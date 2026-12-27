@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="LuxBit 전체 시스템 아키텍처" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>LuxBit 전체 시스템 아키텍처</title>
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">LuxBit 전체 시스템 아키텍처</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">데이터와 응답이 모두 빛으로 전달된다. 두 보드 사이에 신호선은 없다.</text>
+<rect x="28" y="150" width="120" height="90" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="88.0" y="183.5" font-size="15" fill="#5b6b7b" text-anchor="middle" font-weight="700">Master PC</text>
+<text x="88.0" y="201.5" font-size="13" fill="#1b2733" text-anchor="middle">UART 터미널</text>
+<text x="88.0" y="219.5" font-size="13" fill="#1b2733" text-anchor="middle">115200 8N1</text>
+<rect x="180" y="90" width="350" height="430" rx="10" fill="#f5f8fb" stroke="#9aa8b5" stroke-width="1.4"/>
+<text x="196" y="116" font-size="15.5" fill="#12355b" text-anchor="start" font-weight="700">Master  ·  Basys 3 (XC7A35T)</text>
+<rect x="200" y="135" width="150" height="110" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="275.0" y="169.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">MicroBlaze V</text>
+<text x="275.0" y="187.5" font-size="13" fill="#1b2733" text-anchor="middle">송신 FSM</text>
+<text x="275.0" y="205.5" font-size="13" fill="#1b2733" text-anchor="middle">32 KB BRAM</text>
+<text x="275.0" y="223.5" font-size="13" fill="#1b2733" text-anchor="middle">100 MHz</text>
+<rect x="200" y="275" width="150" height="60" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="275.0" y="302.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">AXI UART Lite</text>
+<text x="275.0" y="320.5" font-size="13" fill="#5b6b7b" text-anchor="middle" font-family="Consolas,'D2Coding','Courier New',monospace">0x4060_0000</text>
+<rect x="380" y="135" width="130" height="110" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="445.0" y="169.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">AXI GPIO</text>
+<text x="445.0" y="187.5" font-size="13" fill="#1b2733" text-anchor="middle">0x4000_0000</text>
+<text x="445.0" y="205.5" font-size="13" fill="#1b2733" text-anchor="middle">CH1 ACK 입력</text>
+<text x="445.0" y="223.5" font-size="13" fill="#1b2733" text-anchor="middle">CH2 DATA 출력</text>
+<rect x="380" y="275" width="130" height="60" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="445.0" y="302.0" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">framedebugger</text>
+<text x="445.0" y="320.0" font-size="13" fill="#1b2733" text-anchor="middle">FND 표시 RTL</text>
+<rect x="200" y="410" width="150" height="80" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="275.0" y="447.5" font-size="15" fill="#5b6b7b" text-anchor="middle" font-weight="700">보드 LED 16개</text>
+<text x="275.0" y="465.5" font-size="13" fill="#1b2733" text-anchor="middle">DATA 확인용</text>
+<rect x="380" y="410" width="130" height="80" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="445.0" y="447.5" font-size="15" fill="#5b6b7b" text-anchor="middle" font-weight="700">FND 4자리</text>
+<text x="445.0" y="465.5" font-size="13" fill="#1b2733" text-anchor="middle">하위 8비트 표시</text>
+<polyline points="148,180 170,180 170,305 200,305" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="200.0,305.0 190.9,309.1 190.9,300.9" fill="#5b6b7b"/>
+<polyline points="275,275 275,245" fill="none" stroke="#12355b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="275.0,245.0 279.1,254.1 270.9,254.1" fill="#12355b"/>
+<polygon points="275.0,275.0 270.9,265.9 279.1,265.9" fill="#12355b"/>
+<polyline points="350,190 380,190" fill="none" stroke="#12355b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="380.0,190.0 370.9,194.1 370.9,185.9" fill="#12355b"/>
+<polygon points="350.0,190.0 359.1,185.9 359.1,194.1" fill="#12355b"/>
+<polyline points="445,245 445,275" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="445.0,275.0 440.9,265.9 449.1,265.9" fill="#5b6b7b"/>
+<polyline points="445,335 445,410" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="445.0,410.0 440.9,400.9 449.1,400.9" fill="#5b6b7b"/>
+<polyline points="410,245 410,262 364,262 364,380 275,380 275,410" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="275.0,410.0 270.9,400.9 279.1,400.9" fill="#5b6b7b"/>
+<rect x="690" y="90" width="350" height="430" rx="10" fill="#f5f8fb" stroke="#9aa8b5" stroke-width="1.4"/>
+<text x="706" y="116" font-size="15.5" fill="#12355b" text-anchor="start" font-weight="700">Slave  ·  Basys 3 (XC7A35T)</text>
+<rect x="710" y="135" width="130" height="70" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="775.0" y="167.5" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">cds_rx</text>
+<text x="775.0" y="185.5" font-size="13" fill="#1b2733" text-anchor="middle">동기화 · 필터</text>
+<rect x="710" y="235" width="130" height="95" rx="7" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="775.0" y="271.0" font-size="15" fill="#b45f06" text-anchor="middle" font-weight="700">p2_axi_regs</text>
+<text x="775.0" y="289.0" font-size="13" fill="#1b2733" text-anchor="middle">0x44A0_0000</text>
+<text x="775.0" y="307.0" font-size="13" fill="#1b2733" text-anchor="middle">레지스터 32개</text>
+<rect x="880" y="135" width="140" height="110" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="950.0" y="169.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">MicroBlaze V</text>
+<text x="950.0" y="187.5" font-size="13" fill="#1b2733" text-anchor="middle">수신 FSM</text>
+<text x="950.0" y="205.5" font-size="13" fill="#1b2733" text-anchor="middle">명령 해석</text>
+<text x="950.0" y="223.5" font-size="13" fill="#1b2733" text-anchor="middle">64 KB BRAM</text>
+<rect x="880" y="275" width="140" height="70" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="950.0" y="306.5" font-size="13" fill="#12355b" text-anchor="middle" font-weight="700">UART · Timer · INTC</text>
+<text x="950.0" y="324.5" font-size="13" fill="#1b2733" text-anchor="middle">AXI 주변장치</text>
+<rect x="710" y="365" width="130" height="60" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="775.0" y="392.5" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">fnd_scan</text>
+<text x="775.0" y="410.5" font-size="13" fill="#1b2733" text-anchor="middle">FND 스캔</text>
+<rect x="880" y="365" width="140" height="60" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="950.0" y="392.75" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">motor_drive</text>
+<text x="950.0" y="410.25" font-size="12.5" fill="#1b2733" text-anchor="middle">PWM · 정지 100 ms</text>
+<rect x="710" y="450" width="130" height="50" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="775.0" y="472.5" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">FND 4자리</text>
+<text x="775.0" y="489.5" font-size="12" fill="#1b2733" text-anchor="middle">bit 7 → bit 0</text>
+<polyline points="775,205 775,235" fill="none" stroke="#0b6b64" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="775.0,235.0 770.9,225.9 779.1,225.9" fill="#0b6b64"/>
+<polyline points="840,262 860,262 860,190 880,190" fill="none" stroke="#12355b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="880.0,190.0 870.9,194.1 870.9,185.9" fill="#12355b"/>
+<polygon points="840.0,262.0 849.1,257.9 849.1,266.1" fill="#12355b"/>
+<polyline points="950,245 950,275" fill="none" stroke="#12355b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="950.0,275.0 945.9,265.9 954.1,265.9" fill="#12355b"/>
+<polygon points="950.0,245.0 954.1,254.1 945.9,254.1" fill="#12355b"/>
+<polyline points="775,330 775,365" fill="none" stroke="#0b6b64" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="775.0,365.0 770.9,355.9 779.1,355.9" fill="#0b6b64"/>
+<polyline points="775,425 775,450" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="775.0,450.0 770.9,440.9 779.1,440.9" fill="#5b6b7b"/>
+<polyline points="840,310 862,310 862,395 880,395" fill="none" stroke="#0b6b64" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="880.0,395.0 870.9,399.1 870.9,390.9" fill="#0b6b64"/>
+<polyline points="510,165 690,165 710,165" fill="none" stroke="#b45f06" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polygon points="710.0,165.0 700.9,169.1 700.9,160.9" fill="#b45f06"/>
+<text x="608" y="128" font-size="15" fill="#b45f06" text-anchor="middle" font-weight="700">DATA 8채널</text>
+<text x="608" y="150" font-size="13" fill="#b45f06" text-anchor="middle">LED → CdS</text>
+<polyline points="710,285 660,285 560,285 560,225 510,225" fill="none" stroke="#6a3fa0" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polygon points="510.0,225.0 519.1,220.9 519.1,229.1" fill="#6a3fa0"/>
+<text x="612" y="310" font-size="15" fill="#6a3fa0" text-anchor="middle" font-weight="700">ACK 1채널</text>
+<text x="612" y="330" font-size="13" fill="#6a3fa0" text-anchor="middle">CdS ← LED</text>
+<rect x="1070" y="270" width="110" height="80" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="1125.0" y="298.5" font-size="15" fill="#5b6b7b" text-anchor="middle" font-weight="700">Slave PC</text>
+<text x="1125.0" y="316.5" font-size="13" fill="#1b2733" text-anchor="middle">수신 로그</text>
+<text x="1125.0" y="334.5" font-size="13" fill="#1b2733" text-anchor="middle">115200 8N1</text>
+<polyline points="1020,310 1070,310" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1070.0,310.0 1060.9,314.1 1060.9,305.9" fill="#5b6b7b"/>
+<polygon points="1020.0,310.0 1029.1,305.9 1029.1,314.1" fill="#5b6b7b"/>
+<rect x="1070" y="365" width="110" height="60" rx="7" fill="#ffffff" stroke="#b3261e" stroke-width="1.6"/>
+<text x="1125.0" y="392.75" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">L298N</text>
+<text x="1125.0" y="410.25" font-size="12.5" fill="#1b2733" text-anchor="middle">모터 드라이버</text>
+<rect x="1070" y="455" width="110" height="65" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="1125.0" y="485.0" font-size="15" fill="#5b6b7b" text-anchor="middle" font-weight="700">DC 모터</text>
+<text x="1125.0" y="503.0" font-size="13" fill="#1b2733" text-anchor="middle">모터 · 바퀴</text>
+<polyline points="1020,395 1070,395" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1070.0,395.0 1060.9,399.1 1060.9,390.9" fill="#b3261e"/>
+<polyline points="1125,425 1125,455" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1125.0,455.0 1120.9,445.9 1129.1,445.9" fill="#b3261e"/>
+<rect x="28" y="556" width="22" height="16" rx="6" fill="#e6eff9" stroke="#12355b" stroke-width="1.4"/>
+<text x="58" y="569" font-size="13.5" fill="#1b2733" text-anchor="start">CPU · Xilinx IP</text>
+<rect x="200" y="556" width="22" height="16" rx="6" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.4"/>
+<text x="230" y="569" font-size="13.5" fill="#1b2733" text-anchor="start">직접 작성한 RTL</text>
+<rect x="382" y="556" width="22" height="16" rx="6" fill="#fff4dc" stroke="#b45f06" stroke-width="1.4"/>
+<text x="412" y="569" font-size="13.5" fill="#1b2733" text-anchor="start">AXI 레지스터 IP</text>
+<polyline points="570,564 616,564" fill="none" stroke="#b45f06" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="626" y="569" font-size="13.5" fill="#1b2733" text-anchor="start">가시광 DATA</text>
+<polyline points="740,564 786,564" fill="none" stroke="#6a3fa0" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="796" y="569" font-size="13.5" fill="#1b2733" text-anchor="start">가시광 ACK</text>
+<text x="28" y="612" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: luxbit_mb_bram.bd, luxbit_slave_soc.bd, luxbit_slave_top.v, 양쪽 main.c와 XDC</text>
+</svg>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="마법진을 소환하고 충전해 조준 방향으로 쏘는 3D 판타지 액션 프로토타입. Unity 6 · URP · C#. 저장 횟수 모델, 모듈 계약 구조, 보스 3페이즈, 자동 조종 검증.">
+<title>ARCANE MEADOW — 마법진을 소환·충전·발사하는 3D 마법 액션</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 장면</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#decisions"><b>·</b>설계 판단 4가지</a>
+     <p>LEVEL 02 · 구현 장면</p>
+     <a href="#s1"><b>·</b>챕터별 실제 게임 화면</a>
+     <a href="#s2"><b>·</b>마법 4종과 저장 횟수</a>
+     <a href="#s3"><b>·</b>소환 → 충전 → 발사</a>
+     <a href="#s4"><b>·</b>Q 마법진 누적 규칙</a>
+     <a href="#s5"><b>·</b>보스 이그나로스</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>모듈 구조와 주요 소스</a>
+     <a href="#d2"><b>·</b>코드 발췌</a>
+     <a href="#d3"><b>·</b>문제와 해결</a>
+     <a href="#d4"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap">
+  <div class="hero-txt">
+   <div class="eyebrow">Unity 6 · URP · C# · 3D 판타지 액션 프로토타입</div>
+   <h1 id="h0">마법진을 열고,<br><span>충전해서, 조준한 곳에 쏩니다.</span></h1>
+   <p class="hero-sub">초원에서 출발해 협곡과 성문을 지나 화염 드래곤을 쓰러뜨리고 마왕성 대회랑까지 가는 1인용 프로토타입입니다. <b>모든 공격 마법이 “소환 → 충전 → 발사”라는 같은 문법</b>을 따릅니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p>
+   <p class="hero-not">지금 빌드는 봉인된 안쪽 문 앞에서 끝나고 마왕 전투는 없습니다. 난이도와 조작감은 아직 사람이 평가하지 않았습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="stage">
+   <div class="frame"><img class="zoomable" src="media/fire-circles-dragon.jpg" width="1280" height="720" fetchpriority="high" alt="화염 마법진 두 개가 동시에 충전되는 가운데 아래에서 빙결 충격 고리가 드래곤을 향하는 게임 화면" data-cap="화염구를 두 번 눌러 화염 마법진 2개가 동시에 충전 중이고, 아래에는 빙결창의 충격 고리가 보입니다."></div>
+   <figcaption>Windows 빌드를 실제로 실행해 캡처한 화면(1920×1080 원본을 1280 px로 축소). 화염구를 두 번 눌러 마법진 2개가 동시에 충전 중이고, 아래에는 빙결창의 충격 고리가 보입니다. 누르면 크게 봅니다.<i class="ev rec">실제 게임 화면</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="h1o">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="h1o">한눈에 보기</h2>
+  <p class="lead">전투 방식을 하나로 정하고 코드 구조와 검증도 거기에 맞췄습니다. 기능 목록보다 <b>어떤 판단으로 설계했는지</b>를 중심으로 정리했습니다.</p>
+  <dl class="stats">
+   <div><dd class="num"><b>63<small>/ 63</small></b></dd><dt>EditMode 테스트 통과<small>키 배치·저장 횟수·화상·적·페이즈 등 · 개발 기록</small></dt></div>
+   <div><dd class="num"><b>227.6<small>fps</small></b></dd><dt>자동 조종 전체 실행 평균<small>개발 PC 1대, 프레임 제한 해제 · 개발 기록</small></dt></div>
+   <div><dd class="num"><b>4</b></dd><dt>챕터<small>초원 → 협곡 → 성문 → 대회랑</small></dt></div>
+   <div><dd class="num"><b>5<small>+ 보스</small></b></dd><dt>적 5종과 드래곤 3페이즈<small>드래곤 체력 4200</small></dt></div>
+  </dl>
+  <p class="small mute">수치는 2026-12-05 개발 PC 1대(NVIDIA, VRAM 8 GB)에서 자동 조종 입력으로 실행한 기록입니다. 이후 다시 측정하지 않았고, 저사양 PC 성능은 측정한 적이 없습니다.<i class="ev rec">기록</i></p>
+
+  <div class="grid2 facts" style="margin-top:22px">
+   <div class="panel">
+    <h3>구성</h3>
+    <table><tbody>
+     <tr><th scope="row">엔진</th><td>Unity 6000.6.0f1, URP 17, Input System, C#</td></tr>
+     <tr><th scope="row">구조</th><td>Core · World · Player · Magic · VFX · Audio 모듈. 씬은 비워 두고 코드가 순서대로 생성합니다</td></tr>
+     <tr><th scope="row">에셋</th><td>지형·성·회랑·적·캐릭터(88본)는 Blender 파이썬 스크립트로 생성, 사운드는 코드 합성</td></tr>
+     <tr><th scope="row">대상</th><td>Windows PC(x64) 빌드, 싱글플레이</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>플레이 방식</h3>
+    <dl class="keys">
+     <dt>WASD · 마우스</dt><dd>이동 · 시점/조준 (Space 상승, Ctrl 하강)</dd>
+     <dt>Shift</dt><dd>순간 이동(대시). 이동 중 무적</dd>
+     <dt>Q → 좌클릭</dt><dd>마법진을 쌓아 두었다가 일제 포격</dd>
+     <dt>1 · 2 · 3</dt><dd>연쇄 번개 · 빙결창 · 화염구</dd>
+     <dt>F</dt><dd>마력 방벽(3.5초간 피해 70 흡수)</dd>
+     <dt>R</dt><dd>마지막 체크포인트에서 재시작</dd>
+    </dl>
+   </div>
+  </div>
+
+  <h3 class="sub" id="decisions">설계 판단 4가지</h3>
+  <div class="grid4 decide">
+   <article class="panel"><span class="no">1</span><h4>전투 문법을 하나로</h4><p>마법마다 다른 조작을 외우지 않아도 됩니다. 모든 공격은 소환, 충전, 발사의 순서로 나가고 색과 충전 시간만 다릅니다.</p><a href="#s3">흐름 보기 →</a></article>
+   <article class="panel"><span class="no">2</span><h4>저장 횟수로 연타 허용</h4><p>연달아 누르면 마법진이 서로 다른 자리에 열려 각자 발사되고, 재충전은 하나씩 직렬로 진행됩니다.</p><a href="#s2">직접 눌러 보기 →</a></article>
+   <article class="panel"><span class="no">3</span><h4>빈 씬 + 모듈 계약</h4><p>월드와 플레이어, 마법, 연출, 사운드는 공통 규격에 등록해 연결합니다. 그래서 서로의 내부를 몰라도 각 부분을 만들 수 있습니다.</p><a href="#d1">구조 보기 →</a></article>
+   <article class="panel"><span class="no">4</span><h4>예고 후 발동, 안전 상한</h4><p>적의 공격은 모두 예고한 뒤에 나와서 대시로 피할 수 있습니다. Q 마법진은 개수 제한을 없앴고, 대신 24개 상한과 20초 수명을 두었습니다.</p><a href="#s4">누적 규칙 →</a></article>
+  </div>
+
+  <div class="legend panel" aria-label="자료 종류 표시 안내">
+   <b>자료 종류 표시</b>
+   <span><i class="ev rec">기록</i> 실제 빌드 화면과 개발 기록의 수치</span>
+   <span><i class="ev cr">코드 재현</i> 실제 소스의 로직을 그대로 옮겨 실행</span>
+   <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
+   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="scene dim" id="showcase" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+  <h2 id="h2s">장면으로 보는 구현</h2>
+  <p class="lead">화면은 모두 실제 빌드에서 캡처했고, 아래 시연은 이 페이지가 직접 계산합니다. 플레이 영상은 아직 없어 캡처와 시연으로 구성했습니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s1" aria-labelledby="h-s1">
+ <div class="wrap">
+  <div class="eyebrow">장면 1</div>
+  <h2 id="h-s1">챕터별 실제 게임 화면</h2>
+  <p class="lead">맨 위 화면을 포함해 대표 캡처 14장을 챕터별로 모았습니다. 챕터를 눌러 걸러 볼 수 있고, 누르면 크게 봅니다.</p>
+  <div class="chips tabs" role="group" aria-label="챕터 선택">
+   <button type="button" data-ch="all" aria-pressed="true">전체</button>
+   <button type="button" data-ch="1" aria-pressed="false">CH01 초원</button>
+   <button type="button" data-ch="2" aria-pressed="false">CH02 버려진 길</button>
+   <button type="button" data-ch="3" aria-pressed="false">CH03 성문·보스</button>
+   <button type="button" data-ch="4" aria-pressed="false">CH04 대회랑</button>
+  </div>
+  <div class="gal" id="gal">
+   <figure data-ch="1"><img class="zoomable" src="media/01_meadow_start.jpg" width="1280" height="720" loading="lazy" alt="초원 시작 지점에서 푸른 마법진과 날아오는 적을 마주한 화면" data-cap="CH01 잊혀진 초원, 시작 지점. 푸른 마법진이 열려 있고 멀리서 적이 접근합니다."><figcaption><b>CH01</b>시작 지점. 푸른 마법진이 열려 있고 멀리서 적이 접근합니다.</figcaption></figure>
+   <figure data-ch="1"><img class="zoomable" src="media/chain-lightning.jpg" width="1280" height="720" loading="lazy" alt="보라색 마법진에서 번개가 뻗는 초원 전투 화면" data-cap="연쇄 번개(1): 보라색 마법진에서 굵은 번개가 나갑니다."><figcaption><b>연쇄 번개</b>보라색 마법진에서 굵은 번개가 나갑니다.</figcaption></figure>
+   <figure data-ch="1"><img class="zoomable" src="media/14_fire_sigil.jpg" width="1280" height="720" loading="lazy" alt="초원 위로 큰 황금빛 화염 마법진이 열린 화면" data-cap="화염구(3): 황금빛 화염 마법진이 충전되는 모습."><figcaption><b>화염 마법진</b>황금빛 마법진이 충전되는 모습.</figcaption></figure>
+   <figure data-ch="1"><img class="zoomable" src="media/15_arcane_volley.jpg" width="1280" height="720" loading="lazy" alt="여러 개의 아케인 마법진에서 빛줄기가 한 점으로 일제 발사되는 초원 화면" data-cap="Q 아케인 마법진을 쌓은 뒤 좌클릭으로 일제 포격하는 장면."><figcaption><b>일제 포격</b>Q로 쌓은 아케인 마법진을 좌클릭으로 한꺼번에 발사합니다.</figcaption></figure>
+   <figure data-ch="2"><img class="zoomable" src="media/forsaken-path.jpg" width="1280" height="720" loading="lazy" alt="협곡과 석조 다리가 보이는 CH02 버려진 길" data-cap="CH02 버려진 길: 협곡과 석조 다리."><figcaption><b>협곡</b>CH02 버려진 길의 협곡과 석조 다리.</figcaption></figure>
+   <figure data-ch="2"><img class="zoomable" src="media/04_stalker_telegraph.jpg" width="1280" height="720" loading="lazy" alt="석조 다리 앞에서 마법 광선이 날아가고 날개 달린 적이 가까이 있는 화면" data-cap="CH02 다리 앞. 왼쪽으로 마법 광선이 나가고 오른쪽에 날개 달린 적이 있습니다. 하단 HUD에 마법별 저장 횟수(×2, ×3)가 표시됩니다."><figcaption><b>다리 앞 교전</b>하단 HUD에 번개 ×2, 빙결·화염구 ×3 같은 저장 횟수가 보입니다.</figcaption></figure>
+   <figure data-ch="2"><img class="zoomable" src="media/05_sentinel_telegraph.jpg" width="1280" height="720" loading="lazy" alt="요새 폐허 앞에서 큰 주황 구체와 분홍 파편이 날아오는 화면" data-cap="CH02 요새 구간의 적 공격. 모든 공격은 예고 후 발동하며 대시 중 무적으로 피할 수 있습니다."><figcaption><b>요새 구간</b>적 공격은 예고 뒤에 발동하고, 대시 중 무적으로 피할 수 있습니다.</figcaption></figure>
+   <figure data-ch="3"><img class="zoomable" src="media/frost-lance.jpg" width="1280" height="720" loading="lazy" alt="하늘색 마법진과 얼음창이 보이는 성문 앞 전투 화면" data-cap="빙결창(2): 하늘색 마법진 → 5.5 m 얼음창."><figcaption><b>빙결창</b>하늘색 마법진에서 5.5 m 얼음창이 나갑니다.</figcaption></figure>
+   <figure data-ch="3"><img class="zoomable" src="media/08_dragon_roar.jpg" width="1280" height="720" loading="lazy" alt="붉은 하늘 아래 성벽 앞에서 포효하는 화염 드래곤 이그나로스와 보스 체력 막대" data-cap="CH03 성문 앞, 보스 이그나로스의 포효. 상단에 보스 체력 막대가 보입니다."><figcaption><b>이그나로스</b>성문 앞 포효 장면. 상단에 보스 체력 막대가 보입니다.</figcaption></figure>
+   <figure data-ch="3"><img class="zoomable" src="media/dragon-phase3.jpg" width="1280" height="720" loading="lazy" alt="드래곤 분노 페이즈 중 마법이 집중되는 화면" data-cap="이그나로스 분노(3페이즈) 중 마법 집중."><figcaption><b>3페이즈</b>분노 페이즈 중 마법이 한곳에 집중됩니다.</figcaption></figure>
+   <figure data-ch="3"><img class="zoomable" src="media/11_gate_open.jpg" width="1280" height="720" loading="lazy" alt="열린 성문을 지나 마왕성 안쪽 회랑으로 들어서는 어두운 화면" data-cap="드래곤 처치 후 열린 성문을 지나 마왕성 안으로 들어가는 장면."><figcaption><b>열린 성문</b>드래곤 처치 뒤 성문이 열리고 마왕성 안으로 들어갑니다.</figcaption></figure>
+   <figure data-ch="4"><img class="zoomable" src="media/12_citadel_hall.jpg" width="1280" height="720" loading="lazy" alt="보라색 수정과 붉은 깃발이 있는 어두운 마왕성 대회랑" data-cap="CH04 마왕성 내부 대회랑."><figcaption><b>대회랑</b>CH04 마왕성 내부. 석조 회랑의 첫 전투가 열립니다.</figcaption></figure>
+   <figure data-ch="4"><img class="zoomable" src="media/sealed-door.jpg" width="1280" height="720" loading="lazy" alt="대회랑 끝 봉인된 내문과 To be continued 문구" data-cap="CH04 대회랑 끝, 봉인된 내문 앞 “To be continued”. 마왕 전투는 아직 없습니다."><figcaption><b>현재 끝점</b>봉인된 내문 앞 “To be continued”. 마왕 전투는 아직 없습니다.</figcaption></figure>
+  </div>
+  <p class="small mute">진행: CH01 잊혀진 초원 → CH02 버려진 길(협곡·석조 다리·요새) → CH03 마왕성 입구(보스) → CH04 대회랑. 지역에 들어갈 때마다 체크포인트가 갱신되고, 쓰러지면 R로 마지막 체크포인트에서 다시 시작합니다.<i class="ev rec">실제 게임 화면</i></p>
+ </div>
+</section>
+
+<section class="scene dim" id="s2" aria-labelledby="h-s2">
+ <div class="wrap">
+  <div class="eyebrow">장면 2</div>
+  <h2 id="h-s2">마법 4종과 저장 횟수</h2>
+  <p class="lead">1·2·3 마법은 “저장 횟수”를 가집니다. 연타하면 횟수만큼 마법진이 열리고, 비워진 횟수는 하나씩 다시 찹니다. 아래에서 직접 눌러 볼 수 있습니다.</p>
+  <div class="scroll"><table class="spells">
+   <thead><tr><th>마법</th><th class="r">저장 횟수</th><th class="r">1회 재충전</th><th class="r">충전(마법진)</th><th>피해·효과</th></tr></thead>
+   <tbody>
+    <tr class="fire"><td>3 화염구</td><td class="r num">3</td><td class="r num">1.6 s</td><td class="r num">0.38 s</td><td>직격 26 + 폭발(반경 5.4 m) 7~14 + 화상 4초간 초당 7. 중첩 없이 시간만 갱신, 보스는 절반·3초</td></tr>
+    <tr class="frost"><td>2 빙결창</td><td class="r num">3</td><td class="r num">2.5 s</td><td class="r num">0.55 s</td><td>직격 50 + 주변(4 m) 12, 3초간 이동·공격 속도 0.45배</td></tr>
+    <tr class="bolt"><td>1 연쇄 번개</td><td class="r num">2</td><td class="r num">5 s</td><td class="r num">0.45 s</td><td>38 → 튈 때마다 ×0.8, 최대 4회·15 m, 0.35초 기절</td></tr>
+    <tr class="ward"><td>F 마력 방벽</td><td class="r num">1</td><td class="r num">12 s</td><td class="r num">—</td><td>3.5초간 피해 70 흡수</td></tr>
+   </tbody></table></div>
+  <p class="small mute">표의 수치는 프로젝트 README 기록입니다. 번개·빙결의 재충전 간격과 충전 시간은 소스 상수와 일치합니다.<i class="ev rec">기록</i></p>
+
+  <div class="panel ctlbox live" id="chargeSim" style="margin-top:22px">
+   <div class="grid2">
+    <div>
+     <h3>저장 횟수 시연 <i class="ev cr">코드 재현</i></h3>
+     <p class="small mute">소스의 <code>CastCharges</code>(저장·직렬 재충전·입력 간격 0.12초) 로직을 그대로 옮겼습니다. 화염구와 방벽은 같은 규칙에 README의 수치를 적용한 값입니다.</p>
+     <label for="spellSel">마법 선택</label>
+     <select id="spellSel">
+      <option value="bolt">1 연쇄 번개 (2회 · 5 s)</option>
+      <option value="frost">2 빙결창 (3회 · 2.5 s)</option>
+      <option value="fire" selected>3 화염구 (3회 · 1.6 s)</option>
+      <option value="ward">F 마력 방벽 (1회 · 12 s)</option>
+     </select>
+     <div class="btns" style="margin-top:14px">
+      <button type="button" class="btn pri" id="cast">발사 (누르기)</button>
+      <button type="button" class="btn" id="spam">연타 ×5</button>
+      <button type="button" class="btn" id="reset">초기화</button>
+     </div>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div class="pips" id="pips" aria-hidden="true"></div>
+     <p class="out"><b id="cnt">3 / 3</b> 저장 · 다음 재충전까지 <b id="eta">—</b><br><span id="msg" class="small mute">버튼을 눌러 보세요.</span></p>
+     <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+   </div>
+  </div>
+  <div class="nojs panel"><p class="small mute">JavaScript를 끈 상태에서는 위 표만 보입니다. 시연은 같은 규칙(저장 횟수 소모, 하나씩 직렬 재충전, 연속 입력 0.12초 간격 제한)을 계산합니다.</p></div>
+ </div>
+</section>
+
+<section class="scene" id="s3" aria-labelledby="h-s3">
+ <div class="wrap">
+  <div class="eyebrow">장면 3</div>
+  <h2 id="h-s3">소환 → 충전 → 발사</h2>
+  <p class="lead">모든 공격 마법이 같은 네 단계를 거칩니다. 충전 중에는 빛과 입자가 마법진 중심으로 모이고, 발사 순간의 조준점으로 나갑니다.</p>
+  <figure class="flow">
+   <svg viewBox="0 0 780 190" role="img" aria-labelledby="flowT"><title id="flowT">소환, 충전, 발사, 잔광의 네 단계 흐름</title>
+    <g class="bx g2"><rect x="6" y="20" width="168" height="62" rx="10"/><text x="90" y="48">① 소환</text><text class="s" x="90" y="68">전용 대형 마법진이 열림</text></g>
+    <g class="bx"><rect x="204" y="20" width="168" height="62" rx="10"/><text x="288" y="48">② 충전</text><text class="s" x="288" y="68">빛·입자가 중심으로 모임</text></g>
+    <g class="bx"><rect x="402" y="20" width="168" height="62" rx="10"/><text x="486" y="48">③ 발사</text><text class="s" x="486" y="68">그 순간의 조준점으로</text></g>
+    <g class="bx"><rect x="600" y="20" width="168" height="62" rx="10"/><text x="684" y="48">④ 잔광</text><text class="s" x="684" y="68">빛을 남기고 사라짐</text></g>
+    <path class="ln" d="M174 51h30M372 51h30M570 51h30"/>
+    <text class="cap" x="288" y="112">충전 시간</text>
+    <text class="cap" x="288" y="134" style="fill:var(--fire)">화염구 0.38 s</text>
+    <text class="cap" x="288" y="152" style="fill:var(--bolt)">연쇄 번개 0.45 s</text>
+    <text class="cap" x="288" y="170" style="fill:var(--frost)">빙결창 0.55 s</text>
+    <text class="cap" x="560" y="140">충전 후 “그 순간의 조준점” 으로 고정 발사</text>
+   </svg>
+   <figcaption>마법별로 달라지는 것은 마법진 색과 충전 시간뿐이고 조작 흐름은 같습니다. 충전 시간은 README 기록.<i class="ev con">개념</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene dim" id="s4" aria-labelledby="h-s4">
+ <div class="wrap">
+  <div class="eyebrow">장면 4</div>
+  <h2 id="h-s4">Q 아케인 마법진 누적 규칙</h2>
+  <p class="lead">Q를 누를 때마다 마법진이 1개씩 쌓이고, 좌클릭으로 모두 일제 포격합니다. 예전의 “최대 6개” 제한은 없앴고, 화면과 프레임을 지키기 위한 안전 상한만 남겼습니다.</p>
+  <div class="grid2">
+   <div class="panel ctlbox live">
+    <h3>몇 개까지 얼마나 걸리나 <i class="ev cr">코드 재현</i></h3>
+    <label for="qn">쌓을 마법진 수 <output id="qnV" for="qn"></output></label>
+    <input id="qn" type="range" min="1" max="24" value="10">
+    <p class="out" id="qo" aria-live="polite"></p>
+    <p class="small mute">상수는 <code>SpellCaster.cs</code>의 FreeCircles 6, ExtraSummonGap 0.14, SafetyCap 24, ArmedLifetime 20과 같습니다. 누적 시간은 6개 초과분에 간격을 더한 최소값입니다.</p>
+   </div>
+   <div class="panel">
+    <h3>규칙 요약</h3>
+    <ul class="tick">
+     <li>6개까지는 간격 없이 즉시 소환</li>
+     <li>7개째부터 한 개당 0.14초 간격 필요</li>
+     <li>쏘지 않은 마법진은 20초 뒤 흩어져 쌓아 두기만 하는 전략을 막음</li>
+     <li>24개는 설계 한계가 아니라 성능·가독성 상한</li>
+     <li>길게(0.8초) 누르면 금색 강화 마법진(볼트 피해 46) 1개</li>
+    </ul>
+    <p class="small mute">여러 마법진이 동시에 열리면 화면이 복잡해질 수 있다는 점은 알려진 한계입니다.</p>
+   </div>
+  </div>
+  <div class="nojs panel"><p class="small mute">시연 없이 규칙만: 6개까지 즉시, 이후 개당 0.14초, 안전 상한 24개, 20초 뒤 소멸.</p></div>
+ </div>
+</section>
+
+<section class="scene" id="s5" aria-labelledby="h-s5">
+ <div class="wrap">
+  <div class="eyebrow">장면 5</div>
+  <h2 id="h-s5">보스 이그나로스: 체력 4200, 3페이즈</h2>
+  <p class="lead">66%와 33%에서 페이즈가 바뀌고 포효와 패턴이 추가됩니다. 마지막에는 추락하며 성문이 열립니다. 움직임은 뼈 애니메이션 클립이 아니라 코드 기반 절차 애니메이션입니다.</p>
+  <div class="phase" role="img" aria-label="체력 4200을 세 구간으로 나눈 막대: 1페이즈 4200에서 2772, 2페이즈 2772에서 1386, 3페이즈 1386에서 0">
+   <div class="p1" style="flex:1428"><b>1페이즈</b><span class="num">4200 → 2772</span></div>
+   <div class="p2" style="flex:1386"><b>2페이즈</b><span class="num">2772 → 1386</span></div>
+   <div class="p3" style="flex:1386"><b>3페이즈 · 분노</b><span class="num">1386 → 0</span></div>
+  </div>
+  <p class="small mute">전환 비율(66%·33%)과 체력은 기록값이고, 구간별 체력은 그 값으로 계산했습니다. 드래곤이 추락하는 장면은 카메라가 따라가지 않아 자동 촬영에 담기지 않았습니다.<i class="ev rec">기록</i></p>
+  <div class="gal two">
+   <figure><img class="zoomable" src="media/08_dragon_roar.jpg" width="1280" height="720" loading="lazy" alt="성문 앞에서 포효하는 드래곤" data-cap="이그나로스, 성문 앞 포효."><figcaption><b>도입</b>성문 앞에서 포효하며 전투가 시작됩니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/dragon-phase3.jpg" width="1280" height="720" loading="lazy" alt="분노 페이즈의 드래곤과 마법 집중" data-cap="이그나로스 분노(3페이즈)."><figcaption><b>분노 페이즈</b>마법진 여러 개를 동시에 활용해야 하는 구간입니다.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="h3d">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="h3d">구조와 코드, 문제 해결, 검증</h2>
+
+  <article class="dsec" id="d1">
+   <h3>모듈 구조와 주요 소스</h3>
+   <p class="lead">씬 파일에는 오브젝트가 거의 없고, <code>GameBootstrap</code>이 모듈을 순서대로 만들며 월드 → 플레이어 → … → HUD가 이어집니다. 모듈끼리는 공통 계약 타입을 통해서만 만납니다.</p>
+   <figure class="arch">
+    <svg viewBox="0 0 772 270" role="img" aria-labelledby="archT"><title id="archT">GameBootstrap이 여섯 모듈을 만들고, 모듈들이 공통 계약 위에 올라가는 구조</title>
+     <g class="bx g2"><rect x="256" y="6" width="260" height="46" rx="10"/><text x="386" y="26">GameBootstrap</text><text class="s" x="386" y="42">빈 씬에서 시작해 모듈을 순서대로 생성</text></g>
+     <path class="ln" d="M386 52V76M66 76H706M66 76V100M194 76V100M322 76V100M450 76V100M578 76V100M706 76V100"/>
+     <g class="bx"><rect x="8" y="100" width="116" height="62" rx="9"/><text x="66" y="124">World</text><text class="s" x="66" y="144">초원·협곡·성문·회랑</text></g>
+     <g class="bx"><rect x="136" y="100" width="116" height="62" rx="9"/><text x="194" y="124">Player</text><text class="s" x="194" y="144">비행·카메라·캐릭터</text></g>
+     <g class="bx"><rect x="264" y="100" width="116" height="62" rx="9"/><text x="322" y="124">Magic</text><text class="s" x="322" y="144">마법·적·드래곤</text></g>
+     <g class="bx"><rect x="392" y="100" width="116" height="62" rx="9"/><text x="450" y="124">VFX</text><text class="s" x="450" y="144">마법진·입자 연출</text></g>
+     <g class="bx"><rect x="520" y="100" width="116" height="62" rx="9"/><text x="578" y="124">Audio</text><text class="s" x="578" y="144">코드 합성 사운드</text></g>
+     <g class="bx"><rect x="648" y="100" width="116" height="62" rx="9"/><text x="706" y="124">HUD</text><text class="s" x="706" y="144">Core의 Hud.cs</text></g>
+     <path class="ln d" d="M66 162V206M194 162V206M322 162V206M450 162V206M578 162V206M706 162V206"/>
+     <g class="bx dash"><rect x="8" y="206" width="756" height="54" rx="9"/><text x="386" y="230">Core — 공통 계약과 입력</text><text class="s" x="386" y="248">Contracts · ExpeditionContracts(지역·체크포인트·주문 상태) · SpellContracts · GameInput · GameEvents</text></g>
+    </svg>
+    <figcaption>모듈 이름과 계약 파일명은 소스 구조 그대로이며, 화살표는 생성 순서와 의존 방향을 단순화한 그림입니다.<i class="ev con">개념</i></figcaption>
+   </figure>
+   <div class="scroll"><table class="stack" style="margin-top:20px">
+    <thead><tr><th>역할</th><th>파일</th></tr></thead>
+    <tbody>
+     <tr><td data-l="역할">시작·모듈 생성</td><td data-l="파일"><code>Core/GameBootstrap.cs</code></td></tr>
+     <tr><td data-l="역할">원정 공통 계약(지역·체크포인트·주문 상태)</td><td data-l="파일"><code>Core/ExpeditionContracts.cs</code></td></tr>
+     <tr><td data-l="역할">입력(키 배치 1·2·3·F) / HUD</td><td data-l="파일"><code>Core/GameInput.cs</code> · <code>Core/Hud.cs</code></td></tr>
+     <tr><td data-l="역할">Q 마법진 누적·일제 포격</td><td data-l="파일"><code>Magic/SpellCaster.cs</code></td></tr>
+     <tr><td data-l="역할">화염구 다중 소환 + 화상</td><td data-l="파일"><code>Magic/FireballCaster.cs</code> · <code>Magic/Burning.cs</code></td></tr>
+     <tr><td data-l="역할">번개·빙결·방벽(저장 횟수)</td><td data-l="파일"><code>Magic/Spells/ExpeditionSpellCaster.cs</code></td></tr>
+     <tr><td data-l="역할">진행·조우·체크포인트·성문</td><td data-l="파일"><code>Magic/CombatDirector.cs</code></td></tr>
+     <tr><td data-l="역할">드래곤 / 적 5종</td><td data-l="파일"><code>Magic/Boss/DragonBoss.cs</code> · <code>Magic/Enemy/EnemyFactory.cs</code></td></tr>
+     <tr><td data-l="역할">원정 지형 합성(협곡·성문·회랑)</td><td data-l="파일"><code>World/Expedition/ExpeditionWorld.cs</code> · <code>ExpeditionBuilder.cs</code></td></tr>
+     <tr><td data-l="역할">비행 이동·충돌</td><td data-l="파일"><code>Player/PlayerFlight.cs</code></td></tr>
+     <tr><td data-l="역할">마법진 연출</td><td data-l="파일"><code>VFX/FireVisuals.cs</code> · <code>VFX/Spells/SpellVisuals.cs</code></td></tr>
+     <tr><td data-l="역할">검증용 자동 조종(실제 플레이에는 쓰이지 않음)</td><td data-l="파일"><code>Core/AutoPilot.cs</code> · <code>Core/AutoCapture.cs</code></td></tr>
+    </tbody></table></div>
+   <p class="small mute">경로는 <code>UnityProject/Assets/_Project/</code> 아래 기준이며, 지형·성·회랑·적·캐릭터를 만드는 Blender 스크립트는 <code>ArtSource/Blender/</code>에 있습니다.</p>
+  </article>
+
+  <article class="dsec" id="d2">
+   <h3>코드 발췌</h3>
+   <div class="grid2">
+    <div>
+     <h4>Q 마법진의 상수 (<code>SpellCaster.cs</code>)</h4>
+<pre><code>internal const int FreeCircles = 6;      // summon without any gap up to this many armed circles
+internal const int SafetyCap = 24;       // performance / readability ceiling, not a design limit
+internal const float ExtraSummonGap = 0.14f; // focus needed for each circle beyond FreeCircles
+internal const float ArmedLifetime = 20f;    // unfired circles fade instead of being stockpiled forever</code></pre>
+     <p class="small mute">마법진은 제한 없이 쌓게 하되 상한과 수명을 따로 상수로 두어, 게임 규칙과 성능 보호를 각각 조정할 수 있게 했습니다.</p>
+    </div>
+    <div>
+     <h4>저장 횟수 (<code>ExpeditionSpellCaster.CastCharges</code>)</h4>
+<pre><code>internal void Refill(float now)
+{
+    while (Count &lt; Max &amp;&amp; now &gt;= refillAt)
+    {
+        Count++;
+        refillAt += interval;
+    }
+}
+
+internal bool TrySpend(float now)
+{
+    if (Count == 0 || now &lt; nextPressAt) return false;
+    if (Count == Max) refillAt = now + interval;
+    Count--;
+    nextPressAt = now + PressGap;
+    return true;
+}</code></pre>
+     <p class="small mute">재충전 시각을 하나만 저장하므로 여러 칸이 비어도 하나씩 차례로 찹니다. 장면 2의 시연은 이 코드를 옮긴 것입니다.</p>
+    </div>
+   </div>
+   <p class="small mute src">발췌는 소스 그대로입니다. 주석은 원문(영문)을 유지했습니다.<i class="ev rec">소스 발췌</i></p>
+  </article>
+
+  <article class="dsec" id="d3">
+   <h3>실행으로 찾아 고친 문제</h3>
+   <p class="lead" style="font-size:16px">자동 조종 실행과 빌드 점검에서 발견해 고친 항목입니다.</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>문제</th><th>원인과 조치</th></tr></thead>
+    <tbody>
+     <tr><td data-l="문제">빌드에서 월드 충돌이 생기지 않음</td><td data-l="원인과 조치">FBX 메시를 읽을 수 없는 상태라서 MeshCollider가 만들어지지 않았습니다. 가져오기 설정을 Unity가 읽는 위치로 옮기자 오류가 140건에서 0건이 됐습니다.</td></tr>
+     <tr><td data-l="문제">비행 컨트롤러가 석조 다리에 끼임</td><td data-l="원인과 조치">겹친 충돌 메시 안에 갇히면 R 말고는 빠져나올 방법이 없었습니다. 다리의 충돌을 상판과 교각 상자로 바꿔서 아치 아래를 지나갈 수 있게 했습니다.</td></tr>
+     <tr><td data-l="문제">성문 안내가 성벽을 뚫고 내문을 가리킴</td><td data-l="원인과 조치">드래곤이 옆쪽에서 쓰러진 경우였습니다. 성문 아치에 들어가기 전에는 안내가 성문을 가리키게 고쳤습니다.</td></tr>
+     <tr><td data-l="문제">HUD의 저장 횟수 ×N이 잘림</td><td data-l="원인과 조치">주문 칸을 넓혔습니다.</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="dsec" id="d4">
+   <h3>검증 범위와 한계</h3>
+   <div class="scroll"><table class="ev-t stack">
+    <thead><tr><th>항목</th><th>기록</th><th>범위</th></tr></thead>
+    <tbody>
+     <tr><td data-l="항목">EditMode 테스트</td><td data-l="기록"><span class="ok">63/63 통과</span></td><td data-l="범위">키 배치, 저장 횟수, 소환 간격, 화상, 연쇄·둔화, 적 5종, 드래곤 페이즈 등</td></tr>
+     <tr><td data-l="항목">Windows 빌드</td><td data-l="기록"><span class="ok">성공, 오류 0</span></td><td data-l="범위">빌드 산출물은 이 페이지에 포함하지 않음</td></tr>
+     <tr><td data-l="항목">전체 자동 조종 실행</td><td data-l="기록"><span class="ok">초원→대회랑 약 541초, 1회 사망 후 부활</span></td><td data-l="범위">자동 입력. 평균 227.6 fps, p99 7.38 ms (1920×1080, 프레임 제한 해제)</td></tr>
+     <tr><td data-l="항목">성문 체크포인트에서 시작</td><td data-l="기록"><span class="ok">약 158.7초에 내문 도달</span></td><td data-l="범위">드래곤 66초 만에 처치 → 대회랑 전투 정리 → “To be continued”</td></tr>
+     <tr><td data-l="항목">사람 플레이 평가</td><td data-l="기록"><span class="pend">하지 않음</span></td><td data-l="범위">난이도·손맛·소리는 사람이 아직 평가하지 않음</td></tr>
+    </tbody></table></div>
+   <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+     <h4>알려진 한계</h4>
+     <ul class="tick no">
+      <li>균형은 자동 조종 실행과 로그로만 맞췄음</li>
+      <li>여러 마법진이 동시에 열리면 화면이 복잡해질 수 있음</li>
+      <li>시작 직후 첫 몇 프레임에 로딩 정지가 있음(플레이 중 정지는 아님)</li>
+      <li>아주 가까이서 빙결 충격 고리가 터지면 잠깐 화면이 밝게 덮임</li>
+      <li>다리는 정확한 메시 대신 상자 충돌이라 교각 장식이 일부 겹쳐 지나갈 수 있음</li>
+      <li>저사양 PC 성능 미측정(측정 환경은 개발 PC 1대)</li>
+      <li>마왕 전투 없음 — 봉인된 내문 앞에서 끝남</li>
+      <li>움직이는 플레이 영상은 없고 실행 화면 캡처만 있음</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>출처·에셋</h4>
+     <ul class="tick">
+      <li>코드·모델·셰이더·사운드를 프로젝트 안에서 만들었고, 외부 에셋 구매·다운로드가 없음(프로젝트 README 기록)</li>
+      <li>지형·캐릭터는 Blender 파이썬 스크립트로 생성, 오디오는 코드 합성</li>
+      <li>특정 기존 작품의 캐릭터·에셋·음악을 복제하지 않은 오리지널 구성</li>
+      <li>콘셉트 아트는 개발 참고용이라 이 페이지에 쓰지 않았고, 모든 화면은 실제 빌드 캡처</li>
+     </ul>
+    </div>
+   </div>
+   <p class="small mute src">근거: 프로젝트 README, 검증 요약, 테스트 결과(63/63), 실행 캡처, <code>_Project</code> 소스 파일.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="app.js"></script>
+</body>
+</html>

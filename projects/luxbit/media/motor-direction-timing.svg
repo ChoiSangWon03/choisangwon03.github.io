@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" role="img" aria-label="모터 방향 전환과 Dead Time" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>모터 방향 전환과 Dead Time</title>
+<rect width="1100" height="430" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">모터 방향 전환과 Dead Time</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">CW 70% → CCW 70%. motor_drive.v 시뮬레이션으로 확인한 순서다.</text>
+<text x="28" y="120" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">REG3 방향</text>
+<text x="28" y="180" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">IN1</text>
+<text x="28" y="235" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">IN2</text>
+<text x="28" y="290" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">ENA</text>
+<text x="28" y="345" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">WAITING</text>
+<polygon points="150,112.0 156,98 424,98 430,112.0 424,126 156,126" fill="#e6eff9" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="290.0" y="117.0" font-size="13" fill="#1f5fa8" text-anchor="middle" font-weight="700">1 = CW</text>
+<polygon points="430,112.0 436,98 1064,98 1070,112.0 1064,126 436,126" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="750.0" y="117.0" font-size="13" fill="#b45f06" text-anchor="middle" font-weight="700">2 = CCW</text>
+<polyline points="150,160 430,160 430,186 1070,186 1070,186" fill="none" stroke="#1f5fa8" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="150,241 760,241 760,215 1070,215 1070,215" fill="none" stroke="#b45f06" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="150,351 430,351 430,325 760,325 760,351 1070,351 1070,351" fill="none" stroke="#b3261e" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="150.0,270 174.5,270 174.5,296 185.0,296 185.0,270 209.5,270 209.5,296 220.0,296 220.0,270 244.5,270 244.5,296 255.0,296 255.0,270 279.5,270 279.5,296 290.0,296 290.0,270 314.5,270 314.5,296 325.0,296 325.0,270 349.5,270 349.5,296 360.0,296 360.0,270 384.5,270 384.5,296 395.0,296 395.0,270 419.5,270 419.5,296 430,296 430,296 760.0,296 760.0,270 787.125,270 787.125,296 798.75,296 798.75,270 825.875,270 825.875,296 837.5,296 837.5,270 864.625,270 864.625,296 876.25,296 876.25,270 903.375,270 903.375,296 915.0,296 915.0,270 942.125,270 942.125,296 953.75,296 953.75,270 980.875,270 980.875,296 992.5,296 992.5,270 1019.625,270 1019.625,296 1031.25,296 1031.25,270 1058.375,270 1058.375,296 1070,296 1070,296" fill="none" stroke="#0b6b64" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="430" y="152" width="330" height="206" rx="2" fill="none" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="430,372 760,372" fill="none" stroke="#b3261e" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="760.0,372.0 750.9,376.1 750.9,367.9" fill="#b3261e"/>
+<polygon points="430.0,372.0 439.1,367.9 439.1,376.1" fill="#b3261e"/>
+<text x="595.0" y="392" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="700">100 ms 동안 모든 출력 차단</text>
+<text x="28" y="418" font-size="12.5" fill="#5b6b7b" text-anchor="start">PWM 간격은 그림용으로 넓혔다(실제 1 ms 주기). 근거: motor_drive.v, assets/simulation/tb_motor_drive_result.txt</text>
+</svg>

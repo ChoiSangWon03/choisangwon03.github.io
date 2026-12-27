@@ -1,0 +1,30 @@
+/* DevicePulse 추가 스타일 */
+.lv{display:inline-block;font:500 12px var(--mono);letter-spacing:.04em;color:var(--cobalt);margin-bottom:6px}
+.tl{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.tl .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tl .ctl{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:end;margin-bottom:10px}
+.tl label{display:block;font-size:var(--fs);color:var(--ink2)}
+.tl input[type=range]{width:100%}
+.tl select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+.tl .chk{display:flex;gap:8px;align-items:center;margin-top:8px}
+.tlsvg{overflow-x:auto}.tlsvg svg{min-width:620px;width:100%;height:auto;display:block}
+.tlsvg .lane{font:11px var(--mono);fill:var(--ink2)}
+.tlsvg .tk{stroke:var(--rule);stroke-width:1}
+.tlsvg .tkt{font:11px var(--mono);fill:var(--ink2)}
+.tlsvg .s-n{fill:var(--cobalt-bg);stroke:var(--cobalt)}
+.tlsvg .s-w{fill:var(--panel);stroke:var(--ink)}
+.tlsvg .s-e{fill:var(--verm-bg);stroke:var(--verm)}
+.tlsvg .s-o{fill:none;stroke:var(--ink2);stroke-dasharray:5 4}
+.tlsvg .st{font:500 11px var(--mono);fill:var(--ink)}
+.tlsvg .smp{fill:var(--ink)}.tlsvg .smp.x{fill:none;stroke:var(--ink2);stroke-dasharray:2 2}
+.tlsvg .ev1{fill:var(--cobalt)}.tlsvg .ev2{fill:var(--verm)}
+.tlsvg .cur{stroke:var(--verm);stroke-width:2}
+.tlst{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:14px;border-top:1px solid var(--rule);padding-top:14px}
+.evl{list-style:none;margin:0;padding:0;font-size:14px}
+.evl li{display:grid;grid-template-columns:3.6em 13.5em minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.evl .t{font-family:var(--mono);color:var(--ink2)}
+.evl .e{font:500 12.5px var(--mono)}
+.evl .e.er{color:var(--verm)}.evl .e.in{color:var(--cobalt)}
+.evl .m{color:var(--ink2)}
+.tlnote{font-size:var(--fs);color:var(--ink2);margin-top:10px}
+@media(max-width:700px){.tl .ctl,.tlst{grid-template-columns:1fr}.evl li{grid-template-columns:3.4em 1fr}.evl .m{grid-column:1/-1}}

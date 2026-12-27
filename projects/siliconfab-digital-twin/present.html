@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiliconFab Digital Twin — 발표형 상세 | 최상원</title>
+<meta name="description" content="마스크가 한 칸 어긋나면 REJECT가 되는 과정을 보여 주는 교육용 공정 모델.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#c9a2ff;--a2:#72c6ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>SiliconFab Digital Twin</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">UNITY 6 · URP · C# · 교육용 공정 모델</p><h1>마스크가 한 칸<br>어긋난다면.</h1><p class="lead">웨이퍼가 10단계를 거쳐 산화막 패턴이 되는 과정을 3D 클린룸과 층 단면으로 보여 줍니다. 공정 규칙은 C# 모델에 따로 두었습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>정상 웨이퍼</b>11001010 · PASS</li><li data-step="2"><b>정렬 오류</b>01100101 · REJECT</li><li data-step="3"><b>범위</b>교육용 단순화 모델</li></ul></div>
+ <figure class="ofig"><img src="media/cleanroom-overview.jpg" alt="SiliconFab Digital Twin 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="공정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">공정</p><h2>열 단계</h2></header>
+ <ol class="steps" style="--n:5"><li><b>투입·세정</b><p>LOAD PORT에서 나와 세정합니다.</p></li><li><b>산화·도포</b><p>산화막과 PR을 올립니다.</p></li><li><b>노광·현상</b><p>마스크 패턴을 옮깁니다.</p></li><li><b>식각·제거</b><p>산화막을 깎고 PR을 벗깁니다.</p></li><li><b>검사</b><p>목표 패턴과 비교합니다.</p></li></ol>
+</div></div></section>
+<section class="scene" id="a1" data-title="층 변화" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시뮬레이션 화면</p><h2>단계마다 단면이 바뀝니다</h2></header>
+ <div class="gal" style="--n:2;--h:330px"><figure><img src="media/layer-03.png" alt="산화" loading="lazy"><figcaption>산화</figcaption></figure><figure><img src="media/layer-05.png" alt="노광" loading="lazy"><figcaption>노광</figcaption></figure><figure><img src="media/layer-07.png" alt="식각" loading="lazy"><figcaption>식각</figcaption></figure><figure><img src="media/layer-08.png" alt="PR 제거" loading="lazy"><figcaption>PR 제거</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="a2" data-title="어긋남" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">정렬 오류</p><h2>한 칸이 여섯 칸의 불일치가 됩니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">마스크 개구</th><td>00110101 → 10011010 (오른쪽으로 한 영역 순환 이동)</td></tr><tr><th scope="row">목표 산화막</th><td>11001010 (고정)</td></tr><tr><th scope="row">정상 웨이퍼</th><td>11001010 · 불일치 0 · PASS</td></tr><tr><th scope="row">오류 웨이퍼</th><td>01100101 · 불일치 6 · REJECT</td></tr></tbody></table>
+ <p class="verdict">합성 오류이며 실제 수율이나 불량 원인을 예측한 값이 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="a3" data-title="책임 분리" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">책임 분리 · 설명용 도식</p><h2>모델이 정하고 화면은 읽습니다</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">모델 · 순수 C#</b><ol><li><strong>FabSimulation</strong><span>웨이퍼·8영역 층·레시피·판정</span></li><li><strong>소유권</strong><span>한 번에 한 곳만</span></li><li><strong>이력</strong><span>웨이퍼별 10개</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">Unity</b><ol><li><strong>FabController</strong><span>10 mm 안에서만 인계 알림</span></li><li><strong>장비·단면</strong><span>모델 상태를 읽어 표시</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="b1" data-title="장비 인계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 판단 · 저장소 설계 문서</p><h2>웨이퍼는 확인된 자리에서만 넘어갑니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">도메인</th><td>Unity에 의존하지 않는 C#입니다. 웨이퍼와 Lot ID, 8영역 층, 장비 예약과 점유, 이력, 판정을 관리합니다</td></tr><tr><th scope="row">인계 조건</th><td>갠트리가 픽업·도착 위치를 10 mm 안에서 확인해야 소유권 이전</td></tr><tr><th scope="row">거부하는 것</th><td>순서가 틀린 단계, 중복 인계, 완료 중복</td></tr><tr><th scope="row">장비 재사용</th><td>Track은 도포·현상, Wet Bench는 세정·PR 제거</td></tr><tr><th scope="row">범위</th><td>웨이퍼 2개를 순차 처리. 팹 스케줄러가 아님</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s2" data-title="클린룸" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">클린룸</p><h2>Unity 플레이어 캡처</h2></header>
+ <div class="gal" style="--n:2;--h:380px"><figure><img src="media/foup-closeup.jpg" alt="FOUP" loading="lazy"><figcaption>FOUP</figcaption></figure><figure><img src="media/finished-lot.jpg" alt="완료된 lot" loading="lazy"><figcaption>완료된 lot</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b2" data-title="외형 개선" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">원본을 보존한 별도 작업본 · Unity 캡처</p><h2>같은 모델, 다른 겉모습</h2><p class="lead">제어 좌표와 공정·판정 코드는 그대로 두고 외장, 재질, 조명, 카메라만 고쳤습니다.</p></header>
+ <div class="gal" style="--n:2;--h:470px"><figure><img src="media/v2-before.jpg" alt="개선 전 (첫 버전)" loading="lazy"><figcaption>개선 전 (첫 버전)</figcaption></figure><figure><img src="media/v2-after.jpg" alt="개선 후 — 서비스 배관, 장비 외장, 조명" loading="lazy"><figcaption>개선 후 — 서비스 배관, 장비 외장, 조명</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b3" data-title="장비 상세" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">Unity 플레이어 캡처 · 절차적 컷어웨이</p><h2>장비마다 다른 형상</h2></header>
+ <div class="gal" style="--n:3;--h:300px"><figure><img src="media/v2-eq-expose.jpg" alt="노광 — 받침과 광학부" loading="lazy"><figcaption>노광 — 받침과 광학부</figcaption></figure><figure><img src="media/v2-eq-etch.jpg" alt="식각 계열 — 챔버와 플랜지" loading="lazy"><figcaption>식각 계열 — 챔버와 플랜지</figcaption></figure><figure><img src="media/v2-eq-inspect.jpg" alt="계측 — 정밀 기둥" loading="lazy"><figcaption>계측 — 정밀 기둥</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="s3" data-title="단면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">단면</p><h2>화면은 모델 값을 그대로 읽습니다</h2></header>
+ <div class="gal" style="--n:3;--h:340px"><figure><img src="media/layer-exposed.jpg" alt="노광" loading="lazy"><figcaption>노광</figcaption></figure><figure><img src="media/layer-inspect-pass.jpg" alt="검사 통과" loading="lazy"><figcaption>검사 통과</figcaption></figure><figure><img src="media/rejected-wafer.jpg" alt="불합격 웨이퍼" loading="lazy"><figcaption>불합격 웨이퍼</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="s4" data-title="원칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">원칙</p><h2>증거를 섞지 않습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>검증 층</h3><p>자동 명령, OS 포인터 입력, 사람의 조작을 구분합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>이력</h3><p>실패한 실행 기록을 지우지 않습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>분리</h3><p>모델·이송·화면의 책임을 나눕니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="b4" data-title="실패 기록" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결 · 시험 기록</p><h2>통과한 것처럼 보인 실패 세 가지</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">빈 이력 파일</th><td>화면과 메모리 검사는 PASS였는데 저장된 이력 파일은 {}였습니다. 직렬화를 고친 뒤, 저장된 이력 20개를 Python으로 따로 대조했습니다</td></tr><tr><th scope="row">숨긴 창</th><td>창을 숨기고 실행하자 공정 검사는 돌았지만 화면 캡처가 실패했습니다. 성공으로 치지 않고 창을 띄워 다시 실행했습니다</td></tr><tr><th scope="row">저장 전 검사</th><td>PNG는 비동기로 저장되는데 한 프레임 뒤에 개수를 세어 exit 2가 났습니다. 기준을 낮추지 않고 파일이 완성될 때까지 최대 5초 기다리게 했습니다</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b5" data-title="시험 결과" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">저장소 검증 기록</p><h2>기록에 남은 수치</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">단위 시험</th><td>EditMode 28/28</td></tr><tr><th scope="row">GPU 시험</th><td>M01 PlayMode 4/4, 외형 개선본 6/6 (합산하지 않음)</td></tr><tr><th scope="row">빌드</th><td>Windows 빌드 오류 0 · 경고 0</td></tr><tr><th scope="row">결과</th><td>투입 2 · 완료 2 · PASS 1 · REJECT 1, 웨이퍼별 이력 10개</td></tr><tr><th scope="row">프레임</th><td>평균 16.67 ms (약 60 FPS, 60 상한, RTX 4060 Laptop 1대)</td></tr></tbody></table>
+ <p class="verdict">PC 한 대에서 실행한 결과이며, 사용자가 직접 조작해 확인한 기록은 없습니다.</p>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>모델 값이 시험·빌드 실행·캡처에서 같게 기록</li><li>EditMode는 독립 기대값과 비교, PlayMode는 GPU 실행</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 박막 물리·수율 모델 아님 (NOT TCAD)</li><li>사용자 직접 시연과 시각 평가 없음</li><li>다른 PC·GPU·장시간 성능 미검증</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

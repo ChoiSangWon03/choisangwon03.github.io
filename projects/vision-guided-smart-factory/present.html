@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision-Guided Smart Factory — 발표형 상세 | 최상원</title>
+<meta name="description" content="분류·버퍼·조립·검사·배출을 이은 가상 생산 라인 시뮬레이션. 불확실하면 멈춤.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#72c6ff;--a2:#ff9075;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Vision-Guided Smart Factory</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">UNITY 6 · URP · C# · 시뮬레이션</p><h1>불확실하면<br>멈추는 생산 라인.</h1><p class="lead">부품의 진행을 예약·소비 장부로 추적하고, 판단할 수 없는 상태는 FAULT HOLD로 멈춥니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>EditMode</b>60/60 (M02 기록)</li><li data-step="2"><b>PlayMode</b>8/8 (GPU)</li><li data-step="3"><b>범위</b>실제 카메라·AI 비전 아님</li></ul></div>
+ <figure class="ofig"><img src="media/factory-overview.jpg" alt="Vision-Guided Smart Factory 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="공정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">공정</p><h2>부품이 지나가는 길</h2></header>
+ <ol class="steps" style="--n:4"><li><b>검사·분류</b><p>로봇 팔이 부품을 A와 B 버퍼로 나눕니다.</p></li><li><b>예약</b><p>한 쌍을 예약합니다.</p></li><li><b>조립</b><p>클램프·프레스</p></li><li><b>판정·배출</b><p>기하 검사로 PASS / REJECT</p></li></ol>
+</div></div></section>
+<section class="scene" id="c1" data-title="출발점" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M01 설계 문서</p><h2>처음에는 로봇 한 대의 분류 셀</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">모델</th><td>공정 단계·부품 ID·소유권·카운트를 Unity 위치와 분리한 C# 모델</td></tr><tr><th scope="row">로봇</th><td>Base, Shoulder, Elbow, Wrist를 실제 계층으로 만들고 2링크 역기구학을 풀었습니다. 도달할 수 없으면 FAULT입니다</td></tr><tr><th scope="row">집기</th><td>센서 위치와 도구 끝 거리를 확인한 뒤에만 부품을 붙임</td></tr><tr><th scope="row">세기</th><td>놓기·분리·ID·종류·실제 거리 확인 후에만 생산 수량 증가</td></tr><tr><th scope="row">그다음</th><td>검사·조립·품질 판정·배출을 더해 다중 공정(M02)으로 확장</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="c2" data-title="외형 개선" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">Unity 플레이어 캡처 · 첫 분류 셀</p><h2>제어는 그대로, 겉모습만 교체</h2><p class="lead">Blender로 만든 외관을 붙였습니다. 제어에 쓰는 Transform 11개와 기존 실행 코드 12개가 바뀌지 않았는지 대조했습니다.</p></header>
+ <div class="gal" style="--n:2;--h:430px"><figure><img src="media/v-m01-before.jpg" alt="개선 전 — 기본 도형" loading="lazy"><figcaption>개선 전 — 기본 도형</figcaption></figure><figure><img src="media/v-vu-after.jpg" alt="개선 후 — 안전 펜스·컨베이어·제어반" loading="lazy"><figcaption>개선 후 — 안전 펜스·컨베이어·제어반</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b1" data-title="장부 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 요점</p><h2>같은 부품을 두 번 쓰지 않는 방법</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">Store</th><td>스캔 후 부품이 65 mm 안, 분리 상태, 버퍼 2개 미만일 때만 저장</td></tr><tr><th scope="row">Reserve</th><td>A·B가 각각 있을 때 한 쌍을 예약하고 작업 ID 부여</td></tr><tr><th scope="row">Commit</th><td>예약 일치, 미소비, 중복 없음, 정렬·클램프·프레스·dwell 통과</td></tr><tr><th scope="row">누계와 현재 수</th><td>따로 세므로 이미 쓴 부품을 재고로 착각하지 않습니다</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b2" data-title="판정 게이트" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">합격 조건 · 시뮬레이션 상수</p><h2>모르면 통과시키지 않습니다</h2></header>
+ <ol class="steps" style="--n:4"><li><b>조립 확정</b><p>평면 ≤15 mm, 수직 ≤12 mm, 클램프·프레스·dwell ≥0.8 s</p></li><li><b>기하 검사</b><p>범위 안 PASS, 밖 REJECT</p></li><li><b>측정 불가</b><p>PASS가 아니라 FAULT HOLD</p></li><li><b>도착 확인</b><p>25 mm 안, 판정과 경로가 일치해야 집계</p></li></ol>
+ <p class="verdict">“광학 검사”는 위치·시간 조건으로 동작하는 합성 게이트이며 영상 인식이 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="c3" data-title="수용 시나리오" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M02 공정 계약 · 기대 결과</p><h2>실행하기 전에 정답부터 고정했습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">두 번째만 불량</th><td>입력 4 · 분류 A2/B2 · 조립 2 · PASS 1 · REJECT 1 · 잔여 0</td></tr><tr><th scope="row">B 부품 부족</th><td>버퍼가 차면 입력을 멈추고 대기</td></tr><tr><th scope="row">B 보충</th><td>초기화 없이 조립 재개, 가진 A는 유지</td></tr><tr><th scope="row">판정 불가</th><td>FAULT HOLD, REJECT로도 보내지 않음</td></tr><tr><th scope="row">일시정지 · 초기화</th><td>모든 위치와 공정 시간 정지 · 카운트와 재공품 0, 새 실행 ID</td></tr><tr><th scope="row">잘못된 정렬·중복</th><td>확정 거부, 재고를 소비하지 않음</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s2" data-title="실행 화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실행 화면</p><h2>Unity 플레이어 캡처 (실물 설비 아님)</h2></header>
+ <div class="gal" style="--n:2;--h:250px"><figure><img src="media/robot-sorting.jpg" alt="로봇 분류" loading="lazy"><figcaption>로봇 분류</figcaption></figure><figure><img src="media/assembly-press.jpg" alt="조립 프레스" loading="lazy"><figcaption>조립 프레스</figcaption></figure><figure><img src="media/qc-gauge.jpg" alt="품질 검사" loading="lazy"><figcaption>품질 검사</figcaption></figure><figure><img src="media/completed-hud.jpg" alt="완료 화면" loading="lazy"><figcaption>완료 화면</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="c4" data-title="시험과 측정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M02 결과 문서</p><h2>기록에 남은 수치</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">단위·통합 시험</th><td>EditMode 60/60 · PlayMode 8/8 (GPU)</td></tr><tr><th scope="row">빌드 실행 검사</th><td>21/21 · Windows 빌드 오류 0 · 경고 0</td></tr><tr><th scope="row">도착 시점</th><td>첫 PASS 53.9 s · 두 번째 REJECT 96.1 s (시뮬레이션 시간)</td></tr><tr><th scope="row">버튼</th><td>OS 포인터 자동 입력으로 5개 버튼 동작 확인</td></tr><tr><th scope="row">프레임</th><td>평균 59.8 FPS · p95 16.68 ms (60 상한, RTX 4060 Laptop, 표본 1800)</td></tr></tbody></table>
+ <p class="verdict">REJECT는 정렬을 40 mm 어긋나게 넣은 합성 시험입니다. 사용자가 손으로 조작한 확인은 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="s3" data-title="설계 판단" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 판단</p><h2>장부로 확인합니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>UNKNOWN ≠ PASS</h3><p>판단할 수 없으면 멈춰 불확실함이 드러나게 합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>예약과 소비 분리</h3><p>소비는 한 번만 인정해 중복 사용이 막힙니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>검증 층 분리</h3><p>단위·PlayMode·빌드 실행을 따로 기록합니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="c5" data-title="실패 기록" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결 · 검증 기록</p><h2>막혔던 곳과 고친 방법</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">첫 컴파일 실패</th><td>URP와 엔진의 같은 이름 형식 충돌 2건 → 전체 이름으로 지정</td></tr><tr><th scope="row">글자가 거꾸로</th><td>3D 라벨의 뒷면이 보임 → 라벨을 180° 회전</td></tr><tr><th scope="row">그래픽 없는 시험</th><td>PlayMode 3개 중 1개가 그래픽 없는 환경에서 실패했습니다. GPU에서 다시 실행해 3/3을 확인했습니다</td></tr><tr><th scope="row">너무 어두운 화면</th><td>실제 캡처를 보고 조명만 한 번 보정, 이전 캡처도 보존</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>시나리오: 입력 4개 → 조립 2개, PASS 1 · REJECT 1</li><li>빌드 Runtime 검사 21/21, 오류·경고 0</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>압입력·공차·충돌 안전 등 제조 물리 없음</li><li>사람의 직접 조작·시각 평가 없음</li><li>다른 GPU·PC, 장시간 성능 미검증</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Robot Controller — 발표형 상세 | 최상원</title>
+<meta name="description" content="ATmega128A의 터치와 Wi-Fi 두 입력이 같은 서보에 합류하는 과정을 직접 눌러 보는 발표형 화면.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="present.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/deck/gallery.css">
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Interactive Robot Controller</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html" title="A4 인쇄용 기술 문서">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="2"><div class="wrap"><div class="stage open">
+ <div class="otxt">
+  <p class="eyebrow">ATmega128A · AVR C · 레지스터 직접 제어</p>
+  <h1>화면을 누르면<br>벽 스위치가<br>눌립니다.</h1>
+  <p class="lead">8비트 MCU 하나가 로봇 얼굴, 터치 키오스크, Wi-Fi 통신, 서보 PWM을 한 루프에서 처리합니다.</p>
+  <ul class="nums">
+   <li data-step="1"><strong>2 → 1</strong>입력 경로 → 같은 서보</li>
+   <li data-step="2"><strong>14</strong>PC → 로봇 문자열 명령</li>
+   <li data-step="2"><strong>7</strong>직접 그린 표정</li>
+  </ul>
+ </div>
+ <figure><img src="media/hardware-overview.jpg" width="1338" height="1175" alt="브레드보드 위의 ATmega128A 보드, TFT 터치 화면, ESP-01S, 전원부, 서보"><figcaption><span class="ev rec">실물 사진</span> 구성을 보여 주는 사진이며 전기적 검증을 마쳤다는 뜻은 아닙니다.</figcaption></figure>
+</div></div></section>
+
+<section class="scene" id="goal" data-title="두 개의 입력" data-steps="2"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">목표</p><h2>배선을 건드리지 않고, 두 곳에서 같은 스위치를</h2><p class="lead">서보가 기존 벽 스위치를 직접 누릅니다. 사용자는 화면을 터치하거나 노트북에서 명령을 보낼 수 있습니다.</p></header>
+ <ol class="trio">
+  <li style="--c:var(--a1)"><small>로컬</small><h3>TFT 터치</h3><p>손가락 → XPT2046 → 버튼 판정 → Light 함수를 직접 호출</p></li>
+  <li data-step="1" style="--c:var(--a2)"><small>원격</small><h3>PC GUI · Wi-Fi</h3><p>TCP 문자열 → ESP-01S → UART1 → 파서 → 핸들러</p></li>
+  <li data-step="2" style="--c:var(--a3)"><small>합류</small><h3>같은 서보 함수</h3><p><code>lightControlOn/Off()</code> → <code>servoSetAngle()</code> → Timer1 OC1A(PB5)</p></li>
+ </ol>
+ <p class="small"><span class="ev concept">설계 구조 설명</span> 호출 이름은 소스(app.c, kiosk_ui.c, command.c) 기준입니다.</p>
+</div></div></section>
+
+<section class="scene" id="face" data-title="로봇 얼굴" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">01 · ROBOT FACE</p><h2>프레임버퍼 없이, 사각형과 원으로</h2><p class="lead">240×320 화면 한 장은 153.6 KB인데 SRAM은 4 KB입니다. 그래서 얼굴을 도형으로 그리고 바뀐 영역만 갱신합니다.</p></header>
+ <div class="cols facecols">
+  <div class="lcd js-only"><canvas id="cvFace" width="480" height="640" role="img" aria-label="코드 재현 로봇 얼굴 화면"></canvas></div>
+  <noscript><img class="lcdimg" src="media/lcd-face.png" width="240" height="320" alt="로봇 얼굴 IDLE 표정의 코드 재현 화면"></noscript>
+  <div>
+   <div class="row js-only" id="exprs" role="group" aria-label="표정 선택"></div>
+   <dl class="kv js-only"><div><dt>갱신 픽셀</dt><dd id="fPx">—</dd></div><div><dt>SPI 8 MHz 이론 하한</dt><dd id="fMs">—</dd></div><div><dt>전체 화면이라면</dt><dd id="fFull">—</dd></div></dl>
+   <p class="small"><span class="ev code">코드 재현</span> robot_face.c의 좌표와 색을 그대로 썼습니다. 시간은 명령과 루프의 오버헤드를 뺀 계산값입니다.</p>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="touch" data-title="터치에서 서보까지" data-steps="5"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">02 · TOUCH → SERVO</p><h2 id="tH">터치 한 번이 서보 펄스가 되기까지</h2><p class="lead" id="tD">얼굴 화면을 눌러 KIOSK로 가서 ON과 OFF를 누르면, 서보가 동작한 뒤 스스로 중앙에 돌아옵니다.</p></header>
+ <noscript><p>FACE 화면 터치 → KIOSK → ON(OCR1A 500, 2.0 ms) → 500 tick 뒤 중앙(375, 1.5 ms) → OFF(250, 1.0 ms) → 중앙.</p></noscript>
+ <div class="cols touchcols js-only">
+  <div class="lcd"><canvas id="cvTouch" width="480" height="640" role="img" aria-label="코드 재현 키오스크 화면"></canvas><i id="finger" aria-hidden="true"></i></div>
+  <div>
+   <ol class="tsteps" id="tSteps"></ol>
+   <dl class="kv"><div><dt>화면</dt><dd id="tUi">FACE</dd></div><div><dt>OCR1A</dt><dd id="tOcr">375</dd></div><div><dt>HIGH 폭</dt><dd id="tUs">1.50 ms</dd></div></dl>
+   <p class="small"><span class="ev code">코드 재현</span> 화면과 상태 기계를 다시 계산한 것이며, 누른 좌표는 버튼 중앙이라고 가정했습니다.</p>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="video" data-title="실물 터치" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실물 기록</p><h2>같은 동작, 실제 하드웨어</h2><p class="lead">과거 촬영본입니다. 현재 소스와 같은 펌웨어라는 기록은 없습니다.</p></header>
+ <div class="cols half vids">
+  <figure><video src="media/touch-servo-demo.mp4" poster="media/touch-servo-poster.jpg" muted loop playsinline controls preload="none" aria-label="TFT를 누르면 서보가 벽 스위치를 누르는 시연"></video><figcaption><span class="ev rec">기록</span> 로컬 경로 — TFT 터치 → 서보</figcaption></figure>
+  <figure><video src="media/gui-and-robot.mp4" poster="media/gui-and-robot-poster.jpg" muted loop playsinline controls preload="none" aria-label="노트북 GUI 명령으로 로봇 표정이 바뀌고 서보가 동작하는 시연"></video><figcaption><span class="ev rec">기록</span> 원격 경로 — GUI → Wi-Fi → 로봇 (접속 주소는 가림)</figcaption></figure>
+ </div>
+</div></div></section>
+
+<section class="scene" id="packet" data-appendix data-title="명령 하나의 길" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">03 · ONE COMMAND</p><h2>정확히 일치하는 문자열만 실행합니다</h2><p class="lead">ESP-01S가 <code>+IPD,길이:</code> 명령 앞에 머리를 붙여 UART1로 넘기면 파서가 한 글자씩 조립합니다. 명령을 골라 보세요.</p></header>
+ <noscript><p>예: <code>+IPD,8:LIGHT:ON</code> → <code>ACK:LIGHT:ON</code>과 STATE 6줄. 모르는 문자열은 <code>ACK:ERROR:UNKNOWN</code>.</p></noscript>
+ <div class="row js-only" id="cmds" role="group" aria-label="전송할 명령"></div>
+ <ol class="frame js-only" id="frame" aria-label="수신 프레임"></ol>
+ <div class="cols half js-only">
+  <figure><pre id="ack" class="out" aria-live="polite"></pre><figcaption><span class="ev code">코드 재현</span> 로봇의 응답. ACK는 핸들러 실행 확인이며 서보가 움직였다는 확인이 아닙니다.</figcaption></figure>
+  <figure class="gui"><img src="media/pc-gui.jpg" width="718" height="720" alt="PC GUI의 조명·표정·설정 버튼과 상태 패널" loading="lazy"><figcaption><span class="ev rec">기록</span> PC GUI · 접속 주소는 가림</figcaption></figure>
+ </div>
+</div></div></section>
+
+<section class="scene" id="pwm" data-appendix data-title="서보 PWM" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">04 · SERVO PWM</p><h2>OCR1A 하나가 펄스 폭을 정합니다</h2><p class="lead">16 MHz ÷ 64 → 카운트당 4 µs. <code>ICR1 = 4999</code>가 20 ms 주기를 만듭니다.</p></header>
+ <noscript><p>LIGHT:OFF 1.0 ms · CENTER 1.5 ms · LIGHT:ON 2.0 ms.</p></noscript>
+ <p class="row js-only"><label>논리 각도 <input type="range" id="ang" min="0" max="180" value="90"><output id="angV">90°</output></label><button type="button" data-a="0">OFF</button><button type="button" data-a="90">CENTER</button><button type="button" data-a="180">ON</button></p>
+ <div class="js-only"><svg id="pw" role="img" aria-label="20 ms 주기의 PWM 파형" viewBox="0 0 1600 300"></svg></div>
+ <dl class="kv js-only"><div><dt>OCR1A</dt><dd id="pOcr">375</dd></div><div><dt>HIGH 폭</dt><dd id="pUs">1.50 ms</dd></div><div><dt>듀티</dt><dd id="pDuty">7.5 %</dd></div></dl>
+ <p class="small"><span class="ev code">코드 재현</span> 0°·90°·180°는 소스의 논리 이름이며 기구의 실제 회전각을 잰 값이 아닙니다.</p>
+</div></div></section>
+
+<section class="scene" id="calib" data-appendix data-title="흔들리는 터치 값" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">05 · TOUCH FILTER</p><h2>평균 대신 중앙값</h2><p class="lead">펌웨어는 유효 샘플 5개의 가운데 값을 씁니다. 튀는 값을 넣고 평균과 비교해 보세요.</p></header>
+ <noscript><p>X 샘플 2000, 2010, 1990, 2005, 2900이면 중앙값 2005, 평균 2181입니다.</p></noscript>
+ <div class="row js-only"><button type="button" id="calOut" aria-pressed="false">이상치 1개 넣기</button><span class="ev sim">가상 샘플 · 실제 측정 로그 아님</span></div>
+ <ol class="samples js-only" id="samples"></ol>
+ <dl class="kv js-only"><div><dt>중앙값 → 화면 X</dt><dd id="cMed"></dd></div><div><dt>평균이었다면</dt><dd id="cAvg"></dd></div><div><dt>차이</dt><dd id="cDiff"></dd></div></dl>
+ <p class="small"><span class="ev code">코드 재현</span> x = (3500 − rawX) × 239 / 3000, 0–239로 자름.</p>
+</div></div></section>
+
+<section class="scene" id="fix" data-title="문제 해결" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">개발 과정</p><h2>원인을 좁힌 네 가지</h2></header>
+ <div class="cols c37 stack">
+  <div class="tabs vert js-only" role="group" aria-label="문제 선택"><button type="button" data-tab="0" aria-pressed="true"><em>01</em>터치 RAW 값이 계속 0</button><button type="button" data-tab="1" aria-pressed="false"><em>02</em>서보가 움직이면 MCU 리셋</button><button type="button" data-tab="2" aria-pressed="false"><em>03</em>재연결이 터치를 굼뜨게 함</button><button type="button" data-tab="3" aria-pressed="false"><em>04</em>시간 기준이 주석의 절반</button></div>
+  <div class="panes">
+   <div class="pane" data-pane="0"><h3>터치 RAW 값이 계속 0 <span class="ev rec">기록</span></h3><div class="case"><div><b>증상</b>X·Y RAW가 항상 0, PB3(MISO) 전압이 약 1.5 V</div><div><b>원인</b>LCD의 SDO와 터치의 T_DO가 같은 MISO 선을 동시에 구동</div><div><b>해결</b>LCD는 쓰기만 하므로 SDO를 떼고 T_DO만 MISO에 남겼습니다</div></div></div>
+   <div class="pane" data-pane="1" data-off><h3>서보가 움직이면 MCU 리셋 <span class="ev rec">기록</span></h3><div class="case"><div><b>증상</b>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋</div><div><b>원인</b>서보 3선을 분리하면 증상이 사라져 원인을 전원 쪽으로 좁혔습니다(전류는 재지 않음)</div><div><b>해결</b>서보에 외부 전원 사용 → 동작 중 연결 유지. 전원 회로 전체는 검증하지 않음</div></div></div>
+   <div class="pane" data-pane="2" data-off><h3>재연결이 터치를 굼뜨게 함 <span class="ev rec">기록</span></h3><div class="case"><div><b>증상</b>끊긴 상태에서 재연결을 시도하면 터치 반응이 느려짐</div><div><b>원인</b>AT 명령이 응답을 기다리는 blocking 방식</div><div><b>해결</b>재연결 호출을 끄고 터치 반응을 우선했습니다. 비차단 구조는 다음 과제입니다</div></div></div>
+   <div class="pane" data-pane="3" data-off><h3>시간 기준이 주석의 절반 <span class="ev code">코드 재현</span></h3><div class="case"><div><b>증상</b>Timer0 주석은 1 ms인데 다른 파일은 0.5 ms를 전제</div><div><b>원인</b>Timer0의 CS02:0 = 011은 /32 (Timer1의 011은 /64라 혼동하기 쉬움)</div><div><b>해결</b>(249+1) × 32 / 16 MHz = 0.5 ms로 임계값을 다시 계산. 실측은 하지 않음</div></div></div>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="verify" data-title="검증 범위" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">Evidence</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <ul class="cards" style="--n:3"><li><b>시연 기록으로 확인</b><p>LCD 표시, 터치 버튼, 서보 ON/OFF·중앙 복귀, Wi-Fi·TCP 명령 수신</p></li><li><b>부분 확인</b><p>ACK/STATE는 대표 PC 명령만. 수신 링 버퍼는 소스에만 있음</p></li><li><b>미확인</b><p>펌웨어 전체 빌드, tick·복귀 시간 실측, 지연·처리량</p></li></ul>
+  <div><h3>한계와 후속 개선</h3>
+  <ul class="plain limits"><!--DOC--><li>시연 영상은 과거 촬영본이며 현재 소스(UART1 수신 링 버퍼 128 B 포함)와 같은 펌웨어라는 기록이 없습니다. 링 버퍼는 소스에만 구현했고 실물 검증 전입니다.</li><li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li><li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li><li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li><li>평문 TCP이며 인증·암호화가 없는 신뢰된 시연 LAN 전제입니다.</li><li>서보의 실제 위치·조명 상태를 되먹임하는 센서가 없습니다.</li><li>자동 TCP 재연결은 구현돼 있으나 메인 루프에서 호출하지 않아 비활성입니다.</li><li>LCD 밝기 제어와 설정 저장(EEPROM)은 구현하지 않았습니다.</li><!--/DOC--></ul></div>
+</div></div></section>
+
+<section class="scene" id="wifi" data-title="Wi-Fi 제어 영상" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실물 영상</p><h2>무선으로도 서보를 움직입니다</h2></header>
+ <div class="gal" style="--n:1;--h:500px"><figure><video src="media/wifi-servo-demo.mp4" poster="media/wifi-servo-poster.jpg" controls muted playsinline preload="none" aria-label="Wi-Fi 서보 시연"></video><figcaption>Wi-Fi 서보 시연</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="end" data-title="다음" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">마무리</p><h2>두 손길이 만나는 하나의 서보</h2></header>
+ <div class="cols half">
+  <div><h3>다음 과제</h3><p>다음에는 AT 통신을 비차단 상태 기계로 바꾸고 명령 framing과 재전송, 위치 되먹임을 더한 뒤 타이밍을 실측하려고 합니다.</p></div>
+  <div><h3>담당 범위</h3><p>3인 팀 프로젝트입니다. 최종 발표 자료에 기록된 본인 담당은 <b>소프트웨어 및 하드웨어 작업</b>입니다. 데이터시트 분석 일부와 발표 자료·발표는 다른 팀원이 맡았습니다.</p></div>
+ </div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+</main>
+<script src="core.js"></script><script src="../../assets/deck/deck.js"></script><script src="present.js"></script>
+</body></html>

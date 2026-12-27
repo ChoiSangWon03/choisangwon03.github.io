@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="p2_axi_regs 블록도" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>p2_axi_regs 블록도</title>
+<rect width="1000" height="400" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">p2_axi_regs 블록도</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">CPU 쪽은 AXI4-Lite, RTL 쪽은 512비트 묶음 두 개다.</text>
+<rect x="28" y="150" width="170" height="120" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="113.0" y="198.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">MicroBlaze V</text>
+<text x="113.0" y="216.5" font-size="13" fill="#1b2733" text-anchor="middle">Xil_Out32()</text>
+<text x="113.0" y="234.5" font-size="13" fill="#1b2733" text-anchor="middle">Xil_In32()</text>
+<rect x="300" y="90" width="400" height="250" rx="10" fill="#fff4dc" stroke="#b45f06" stroke-width="1.4"/>
+<text x="316" y="116" font-size="15.5" fill="#b45f06" text-anchor="start" font-weight="700">p2_axi_regs (32비트 × 32개)</text>
+<rect x="320" y="140" width="140" height="170" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="390.0" y="204.5" font-size="15" fill="#12355b" text-anchor="middle" font-weight="700">AXI4-Lite</text>
+<text x="390.0" y="222.5" font-size="13" fill="#1b2733" text-anchor="middle">쓰기 채널</text>
+<text x="390.0" y="240.5" font-size="13" fill="#1b2733" text-anchor="middle">읽기 채널</text>
+<text x="390.0" y="258.5" font-size="13" fill="#1b2733" text-anchor="middle">응답 OKAY</text>
+<rect x="500" y="140" width="180" height="70" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="590.0" y="172.5" font-size="15" fill="#b45f06" text-anchor="middle" font-weight="700">REG0~REG15</text>
+<text x="590.0" y="190.5" font-size="13" fill="#1b2733" text-anchor="middle">저장 레지스터 (R/W)</text>
+<rect x="500" y="240" width="180" height="70" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="590.0" y="272.5" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">REG16~REG31</text>
+<text x="590.0" y="290.5" font-size="13" fill="#1b2733" text-anchor="middle">저장 없음 (RO)</text>
+<rect x="800" y="140" width="172" height="70" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="886.0" y="172.5" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">사용자 RTL 입력</text>
+<text x="886.0" y="190.5" font-size="13" fill="#1b2733" text-anchor="middle">제어 값</text>
+<rect x="800" y="240" width="172" height="70" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="886.0" y="272.5" font-size="15" fill="#0b6b64" text-anchor="middle" font-weight="700">사용자 RTL 출력</text>
+<text x="886.0" y="290.5" font-size="13" fill="#1b2733" text-anchor="middle">상태 값</text>
+<polyline points="198,210 320,210" fill="none" stroke="#12355b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="320.0,210.0 310.9,214.1 310.9,205.9" fill="#12355b"/>
+<polygon points="198.0,210.0 207.1,205.9 207.1,214.1" fill="#12355b"/>
+<text x="249" y="200" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">S00_AXI</text>
+<polyline points="460,175 500,175" fill="none" stroke="#b45f06" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="500.0,175.0 490.9,179.1 490.9,170.9" fill="#b45f06"/>
+<polyline points="500,275 460,275" fill="none" stroke="#0b6b64" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="460.0,275.0 469.1,270.9 469.1,279.1" fill="#0b6b64"/>
+<polyline points="680,175 800,175" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="800.0,175.0 790.9,179.1 790.9,170.9" fill="#b45f06"/>
+<text x="750" y="165" font-size="12.5" fill="#b45f06" text-anchor="middle" font-weight="700">regs_out</text>
+<polyline points="800,275 680,275" fill="none" stroke="#0b6b64" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="680.0,275.0 689.1,270.9 689.1,279.1" fill="#0b6b64"/>
+<text x="750" y="265" font-size="12.5" fill="#0b6b64" text-anchor="middle" font-weight="700">regs_in</text>
+<polyline points="700,325 886,325" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="886,325 886,310" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="886.0,310.0 890.1,319.1 881.9,319.1" fill="#5b6b7b"/>
+<text x="714" y="345" font-size="12.5" fill="#5b6b7b" text-anchor="start">regs_clk, regs_resetn</text>
+<text x="714" y="363" font-size="12.5" fill="#5b6b7b" text-anchor="start">AXI 클럭과 리셋을 그대로 전달</text>
+<text x="28" y="382" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: p2_axi_regs.v, p2_axi_regs_slave_lite_v1_0_S00_AXI.v</text>
+</svg>

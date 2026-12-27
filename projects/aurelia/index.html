@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="가상의 외계 행성을 3D 궤도 지도로 내려다보고 4개 생태 지역을 탐사하는 인터랙티브 SF 웹 작품. Three.js, Canvas 2D, Web Audio로 외부 CDN 없이 구현했습니다.">
+<title>AURELIA — 인터랙티브 SF 탐사 작품</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 장면</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#decisions"><b>·</b>설계 판단 4가지</a>
+     <p>LEVEL 02 · 구현 장면</p>
+     <a href="#s1"><b>·</b>궤도 지도와 4개 지역</a>
+     <a href="#s2"><b>·</b>지역 설정 살펴보기</a>
+     <a href="#s3"><b>·</b>홀드 투 스캔</a>
+     <a href="#s4"><b>·</b>10종 생명체와 출처 구분</a>
+     <a href="#s5"><b>·</b>문제와 해결</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>구조와 모듈</a>
+     <a href="#d2"><b>·</b>검증 범위와 한계</a>
+     <a href="#d3"><b>·</b>역할·출처·라이선스</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap">
+  <div class="hero-txt">
+   <div class="eyebrow">JavaScript (ES modules) · Three.js r180 · Canvas 2D · Web Audio</div>
+   <h1 id="h0">행성 하나, 네 개의 생태계,<br><span>직접 내려가 기록하는 탐사.</span></h1>
+   <p class="hero-sub">AURELIA는 가상의 외계 행성을 <b>실시간 3D 궤도 지도</b>로 내려다보고, <b>4개 탐사 지역</b>에 진입해 환경과 상호작용하며 <b>10종의 외계 생명체</b>를 스캔·기록하는 브라우저 작품입니다. 서버와 외부 CDN 없이 로컬에서 실행됩니다.</p>
+   <p class="hero-not">플레이 영상은 찍지 못해 정지 화면만 실었습니다. 합성한 소리가 어떻게 들리는지, 조작감이 어떤지, 사용자가 이 작품을 받아들이는지는 아직 확인하지 않았습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="stage">
+   <div class="frame"><img class="zoomable" src="media/run-orbit-map.jpg" width="1280" height="720" alt="AURELIA 3D 궤도 행성 지도: 행성, 위성, 좌측 4개 지역 목록, 우측 선택 지역 정보 패널" data-cap="실제 실행 화면: 궤도 행성 지도(1440×810 캡처를 1280×720으로 축소)."></div>
+   <figcaption><b>실제 실행 화면 캡처.</b> 3D 궤도 지도에서 지역을 고르는 장면입니다. 행성 표면과 지역 배경에는 생성 이미지를 썼고, 행성과 대기, 위성, 화면 요소는 코드가 실시간으로 그립니다.<i class="ev rec">실제 실행 기록</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="h1o">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="h1o">한눈에 보기</h2>
+  <p class="lead">만들려던 것은 “하나의 웹 작품 안에서 <b>실시간 3D 궤도 시점</b>과 <b>지역별로 다른 2.5D 탐사 장면</b>, <b>코드로 합성한 음향</b>을 하나의 흐름으로 잇는 것”입니다.</p>
+  <dl class="stats">
+   <div><dd class="num"><b>4</b></dd><dt>탐사 지역<small>지역마다 탐색 방식·환경 상호작용이 다름</small></dt></div>
+   <div><dd class="num"><b>10</b></dd><dt>외계 생명체<small>7종 생성 이미지 + 3종 실시간 절차 렌더</small></dt></div>
+   <div><dd class="num"><b>5</b></dd><dt>합성 음향 장면<small>외부 음원 없이 Web Audio로 합성</small></dt></div>
+   <div><dd class="num"><b>0</b></dd><dt>콘솔 오류<small>원본 기록 · 헤드리스 Chrome 1440×810</small></dt></div>
+  </dl>
+  <p class="small mute">수치는 프로젝트 README와 자동 점검 결과 파일(<code>verification-report.json</code>, 2026-12-18)의 기록입니다. 이 페이지를 만들면서 새로 측정한 값은 없습니다.<i class="ev rec">기록</i></p>
+
+  <div class="grid2 facts" style="margin-top:22px">
+   <div class="panel">
+    <h3>구성</h3>
+    <table><tbody>
+     <tr><th scope="row">흐름</th><td>3D 오프닝 → 회전 가능한 궤도 지도 → 대기권 진입 → 지역 탐사 → 생체 스캔 → 생태 도감</td></tr>
+     <tr><th scope="row">조작</th><td>드래그 회전·휠 확대, 지역 선택, <kbd>SPACE</kbd> 환경 상호작용, 생체 신호 길게 누르기, <kbd>TAB</kbd> 도감, <kbd>M</kbd> 음소거</td></tr>
+     <tr><th scope="row">저장</th><td>발견·방문 기록을 브라우저 <code>localStorage</code>에 저장·복원</td></tr>
+     <tr><th scope="row">실행</th><td>Node 내장 모듈만 쓰는 정적 서버(<code>server.js</code>), <code>npm install</code> 불필요</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>보여 주는 기술</h3>
+    <ul class="tick">
+     <li>Three.js 행성 렌더링과 GLSL 대기 셰이더, 3D→2D 핀 투영</li>
+     <li>지역마다 분리된 Canvas 2D 입자·광원·소나·열화상 루프</li>
+     <li>상태 머신(OPENING → ORBIT → BIOME)과 전환 연출</li>
+     <li>Web Audio API 절차적 음향 합성</li>
+     <li>이미지가 없는 3종을 대체하는 실시간 절차 렌더러</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 class="sub" id="decisions">설계 판단 4가지</h3>
+  <div class="grid4 decide">
+   <article class="panel"><span class="no">1</span><h4>3D 궤도 + 2.5D 지역</h4><p>궤도 지도는 실시간 3D로 그리고, 4개 지역은 세밀한 이미지 위에 실시간 효과를 얹었습니다. 화면은 풍부해 보이면서 프레임이 안정되도록 한 선택입니다.</p><a href="#s1">장면 보기 →</a></article>
+   <article class="panel"><span class="no">2</span><h4>지역마다 다른 조작</h4><p>탐조등으로 비추기, 소나 보내기, 열화상으로 바꾸기처럼 지역의 환경에 맞는 조작을 두어 같은 화면이 반복되지 않게 했습니다.</p><a href="#s2">설정 보기 →</a></article>
+   <article class="panel"><span class="no">3</span><h4>이미지 대신 코드 렌더</h4><p>이미지를 만들지 못한 3종은 다른 생물 그림을 돌려쓰지 않았습니다. 소나나 열화상 센서가 복원한 것처럼 코드로 그리고 그 사실을 화면에 표시했습니다.</p><a href="#s4">구분 보기 →</a></article>
+   <article class="panel"><span class="no">4</span><h4>검증 범위를 분리</h4><p>자동 점검을 통과한 것과 보고 듣고 조작한 느낌은 별개로 적었습니다. 느낌은 아직 평가하지 않았습니다.</p><a href="#d2">범위 보기 →</a></article>
+  </div>
+
+  <div class="legend panel" aria-label="자료 종류 표시 안내">
+   <b>자료 종류 표시</b>
+   <span><i class="ev rec">실제 실행</i> 작품을 실행해 캡처한 화면·원본 기록</span>
+   <span><i class="ev gen">생성 이미지</i> AI 이미지 생성으로 만든 에셋</span>
+   <span><i class="ev cr">소스 값</i> 실제 소스의 설정값을 옮긴 표시</span>
+   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="scene dim" id="showcase" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+  <h2 id="h2s">장면으로 보는 구현</h2>
+  <p class="lead">영상 대신 실행 화면을 장면 순서로 보여 드립니다. 그다음에는 지역 비교, 스캔 시연, 생명체 이미지의 출처, 문제 해결 과정이 이어집니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s1" aria-labelledby="h-s1">
+ <div class="wrap">
+  <div class="eyebrow">장면 1</div>
+  <h2 id="h-s1">오프닝, 궤도 지도, 4개 지역</h2>
+  <p class="lead">오프닝에서 궤도로 접근하고, 지도에서 지역을 골라 대기권으로 진입합니다. 아래는 모두 작품을 실제로 실행해 얻은 캡처입니다.</p>
+  <div class="gal">
+   <figure><img class="zoomable" src="media/run-opening.jpg" width="1280" height="720" loading="lazy" alt="레터박스 오프닝에서 3D 행성이 보이는 화면" data-cap="실제 실행: 시네마틱 오프닝."><figcaption><b>오프닝</b>레터박스 연출과 3D 행성.<i class="ev rec">실제 실행</i></figcaption></figure>
+   <figure><img class="zoomable" src="media/run-lumina.jpg" width="1280" height="720" loading="lazy" alt="발광 우림 지역 탐사 화면과 생체 신호 표시" data-cap="실제 실행: 발광 우림(LUMINA FOREST)."><figcaption><b>발광 우림</b>광학 드론 시점, 포자·빛줄기.<i class="ev rec">실제 실행</i></figcaption></figure>
+   <figure><img class="zoomable" src="media/run-sky-reef.jpg" width="1280" height="720" loading="lazy" alt="부유 암초 지역 탐사 화면" data-cap="실제 실행: 부유 암초(SKY REEF)."><figcaption><b>부유 암초</b>글라이더 기류 시점, 운해 레이어.<i class="ev rec">실제 실행</i></figcaption></figure>
+   <figure><img class="zoomable" src="media/run-abyssal.jpg" width="1280" height="720" loading="lazy" alt="심연의 바다 지역, 소나 반향 메시지와 생체 신호 3개" data-cap="실제 실행: 심연의 바다(ABYSSAL SEA), 소나 펄스 직후."><figcaption><b>심연의 바다</b>탐조등·소나 펄스.<i class="ev rec">실제 실행</i></figcaption></figure>
+   <figure><img class="zoomable" src="media/run-crimson.jpg" width="1280" height="720" loading="lazy" alt="진홍의 황무지 지역 탐사 화면" data-cap="실제 실행: 진홍의 황무지(CRIMSON WASTES)."><figcaption><b>진홍의 황무지</b>열화상 전환, 지진파 관측.<i class="ev rec">실제 실행</i></figcaption></figure>
+   <figure><img class="zoomable" src="media/run-archive.jpg" width="1280" height="720" loading="lazy" alt="외계 생태 도감: 10개 카드와 수집률" data-cap="실제 실행: 외계 생태 도감."><figcaption><b>생태 도감</b>10종 카드, 지역 필터.<i class="ev rec">실제 실행</i></figcaption></figure>
+  </div>
+  <p class="small mute src">원본 기록에 따르면 캡처 환경은 Windows 11의 Google Chrome(헤드리스) 1440×810입니다.<i class="ev rec">기록</i></p>
+ </div>
+</section>
+
+<section class="scene dim" id="s2" aria-labelledby="h-s2">
+ <div class="wrap">
+  <div class="eyebrow">장면 2</div>
+  <h2 id="h-s2">지역마다 다른 설정, 나란히 보기</h2>
+  <p class="lead">지역을 고르면 소스의 데이터 정의(<code>src/data.js</code>)에 적힌 환경 수치, 탐사 방식, <kbd>SPACE</kbd> 상호작용, 발견되는 생명체를 보여 줍니다. 3D 렌더가 아니라 정의된 값의 표시입니다.</p>
+  <div class="tabs chips" role="group" aria-label="지역 선택" id="bTabs">
+   <button type="button" data-b="0" aria-pressed="true">발광 우림</button>
+   <button type="button" data-b="1" aria-pressed="false">부유 암초</button>
+   <button type="button" data-b="2" aria-pressed="false">심연의 바다</button>
+   <button type="button" data-b="3" aria-pressed="false">진홍의 황무지</button>
+  </div>
+  <div class="biomes">
+   <article class="panel biome" data-b="0" style="--ac:#4ce8d6;--tint:#071b22">
+    <header><span class="code">SECTOR 01 · 14.2° N, 48.6° E</span><h3>LUMINA FOREST · 발광 우림</h3></header>
+    <div class="sw" aria-hidden="true"><i style="background:#4ce8d6"></i><i style="background:#e8b968"></i><i style="background:#071b22"></i></div>
+    <table><tbody>
+     <tr><th scope="row">환경</th><td>습도 94% · 기압 1.18 atm · 19.4°C</td></tr>
+     <tr><th scope="row">탐사 방식</th><td>광학 드론 심도 탐사(2.5D 패럴랙스, 빛줄기·부유 포자)</td></tr>
+     <tr><th scope="row"><kbd>SPACE</kbd></th><td>음향 공명 파동: 수관에 숨은 생명체를 드러냄</td></tr>
+     <tr><th scope="row">생명체</th><td>비렐리아 수관보행체 · 미코 랜턴 스트라이더 · 실프 만타(상호작용 후 출현)</td></tr>
+    </tbody></table>
+   </article>
+   <article class="panel biome" data-b="1" style="--ac:#7cd4ff;--tint:#0c1c2e">
+    <header><span class="code">SECTOR 02 · 38.7° N, 142.3° E</span><h3>SKY REEF · 부유 암초</h3></header>
+    <div class="sw" aria-hidden="true"><i style="background:#7cd4ff"></i><i style="background:#f2c777"></i><i style="background:#0c1c2e"></i></div>
+    <table><tbody>
+     <tr><th scope="row">환경</th><td>고도 4,800m · 풍속 22 m/s · 7.1°C</td></tr>
+     <tr><th scope="row">탐사 방식</th><td>고고도 글라이더 기류 탐사(풍향 스트림, 하층 운해)</td></tr>
+     <tr><th scope="row"><kbd>SPACE</kbd></th><td>열상승 기류 전환: 구름층을 걷고 상층 제트기류 진입</td></tr>
+     <tr><th scope="row">생명체</th><td>크리스탈리드 첨탑매 · 에테르 가오리 군주(상호작용 후 출현)</td></tr>
+    </tbody></table>
+   </article>
+   <article class="panel biome" data-b="2" style="--ac:#58b4ff;--tint:#030a16">
+    <header><span class="code">SECTOR 03 · 24.5° S, 118.1° W</span><h3>ABYSSAL SEA · 심연의 바다</h3></header>
+    <div class="sw" aria-hidden="true"><i style="background:#58b4ff"></i><i style="background:#a78bfa"></i><i style="background:#030a16"></i></div>
+    <table><tbody>
+     <tr><th scope="row">환경</th><td>수심 3,420m · 수압 352 atm · 2.8°C</td></tr>
+     <tr><th scope="row">탐사 방식</th><td>잠수정 탐조등(마우스 커서 추적) &amp; 소나 스윕</td></tr>
+     <tr><th scope="row"><kbd>SPACE</kbd></th><td>심해 소나 펄스: 어둠 속 포식자의 위치 노출</td></tr>
+     <tr><th scope="row">생명체</th><td>레비아탄 아우렐리우스 · 심해 유리해파리 · 해구 등불추적자(소나 후 출현)</td></tr>
+    </tbody></table>
+   </article>
+   <article class="panel biome" data-b="3" style="--ac:#ff6e4a;--tint:#1c0a09">
+    <header><span class="code">SECTOR 04 · 19.8° S, 26.4° E</span><h3>CRIMSON WASTES · 진홍의 황무지</h3></header>
+    <div class="sw" aria-hidden="true"><i style="background:#ff6e4a"></i><i style="background:#f5b856"></i><i style="background:#1c0a09"></i></div>
+    <table><tbody>
+     <tr><th scope="row">환경</th><td>유황 가스 4.1% · 복사열 74°C · 지진 활성</td></tr>
+     <tr><th scope="row">탐사 방식</th><td>열화상 로버 &amp; 지진파 관측(상승 불티·화산재 입자)</td></tr>
+     <tr><th scope="row"><kbd>SPACE</kbd></th><td>열화상 스펙트럼 전환: 지진파로 휴면 생명체를 깨움</td></tr>
+     <tr><th scope="row">생명체</th><td>신더 위습 군체 · 이그니스 갑각 타이탄(열화상 전환 후 출현)</td></tr>
+    </tbody></table>
+   </article>
+  </div>
+  <p class="small mute src">수치·문구는 <code>src/data.js</code>의 <code>BIOMES</code> 정의입니다. 색 견본은 각 지역의 강조색·보조색·배경 색조 값입니다.<i class="ev cr">소스 값</i></p>
+ </div>
+</section>
+
+<section class="scene" id="s3" aria-labelledby="h-s3">
+ <div class="wrap">
+  <div class="eyebrow">장면 3</div>
+  <h2 id="h-s3">홀드 투 스캔</h2>
+  <p class="lead">생체 신호를 길게 누르면 원형 진행 표시가 차오르고, 소스에 정한 <code>scanDuration = 1.35</code>초가 지나면 스캔이 완료됩니다. 중간에 손을 떼면 진행이 0으로 돌아갑니다. 아래 버튼은 같은 규칙(<code>진행 += dt / 1.35</code>)만 옮긴 시연입니다.</p>
+  <div class="grid2" style="align-items:center">
+   <div class="panel live scanbox">
+    <h3>스캔 규칙 시연 <i class="ev cr">소스 값</i></h3>
+    <div class="ring" id="ring" style="--deg:0deg"><button type="button" id="scanBtn" aria-describedby="scanHelp">길게 눌러 스캔</button></div>
+    <p class="out" id="scanOut" aria-live="polite">버튼을 1.35초 이상 누르고 있으세요. (키보드: Space 또는 Enter를 누르고 있기)</p>
+    <p class="small mute" id="scanHelp">실제 작품의 화면 효과(카메라 확대, 홀로그램 빔, 음향)는 이 시연에 포함되지 않습니다.</p>
+   </div>
+   <div class="panel">
+    <h4>스캔 후 도시에(dossier) 화면</h4>
+    <figure class="mini"><img class="zoomable" src="media/run-dossier-virelia.jpg" width="1280" height="720" loading="lazy" alt="비렐리아 수관보행체 도시에 화면" data-cap="실제 실행: 스캔 완료 후 도시에(비렐리아 수관보행체). 사진은 생성 이미지."><figcaption>실제 실행 화면. 도시에의 생물 사진은 생성 이미지입니다.<i class="ev rec">실제 실행</i></figcaption></figure>
+   </div>
+  </div>
+  <div class="nojs panel"><p class="small mute">시연 없이 규칙만: 생체 신호를 누르는 동안 진행도가 프레임 간격(dt)/1.35만큼 늘어나고, 1에 도달하면 해당 종이 도감에 기록됩니다. 손을 떼면 진행도는 0으로 초기화됩니다.</p></div>
+ </div>
+</section>
+
+<section class="scene dim" id="s4" aria-labelledby="h-s4">
+ <div class="wrap">
+  <div class="eyebrow">장면 4</div>
+  <h2 id="h-s4">10종 생명체와 자료의 출처 구분</h2>
+  <p class="lead">도감의 10종 중 7종은 생성 이미지를 쓰고, 3종은 이미지 대신 실시간 절차 렌더(소나·열화상 센서 복원 캔버스)로 보여 줍니다. 아래 표시를 눌러 종류를 걸러볼 수 있습니다.</p>
+  <div class="tabs chips" role="group" aria-label="자료 종류 필터" id="srcTabs">
+   <button type="button" data-f="all" aria-pressed="true">전체</button>
+   <button type="button" data-f="gen" aria-pressed="false">생성 이미지</button>
+   <button type="button" data-f="run" aria-pressed="false">실제 실행 캡처</button>
+  </div>
+  <h3 class="sub" style="margin-top:20px">지역 배경 4종 (생성 이미지)</h3>
+  <div class="gal" id="galBiome">
+   <figure data-k="gen"><img class="zoomable" src="media/ai-biome-lumina-forest.jpg" width="1280" height="720" loading="lazy" alt="발광 우림 배경 생성 이미지" data-cap="생성 이미지: 발광 우림 배경(지역 파노라마)."><figcaption><b>발광 우림</b>배경 에셋<i class="ev gen">생성 이미지</i></figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-biome-sky-reef.jpg" width="1280" height="720" loading="lazy" alt="부유 암초 배경 생성 이미지" data-cap="생성 이미지: 부유 암초 배경."><figcaption><b>부유 암초</b>배경 에셋<i class="ev gen">생성 이미지</i></figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-biome-abyssal-sea.jpg" width="1280" height="720" loading="lazy" alt="심연의 바다 배경 생성 이미지" data-cap="생성 이미지: 심연의 바다 배경."><figcaption><b>심연의 바다</b>배경 에셋<i class="ev gen">생성 이미지</i></figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-biome-crimson-wastes.jpg" width="1280" height="720" loading="lazy" alt="진홍의 황무지 배경 생성 이미지" data-cap="생성 이미지: 진홍의 황무지 배경."><figcaption><b>진홍의 황무지</b>배경 에셋<i class="ev gen">생성 이미지</i></figcaption></figure>
+   <figure data-k="run"><img class="zoomable" src="media/run-dossier-procedural.jpg" width="1280" height="720" loading="lazy" alt="레비아탄 아우렐리우스 도시에: 실시간 소나 복원 캔버스" data-cap="실제 실행: 레비아탄 아우렐리우스 도시에. 이미지가 아니라 실시간 절차 렌더(소나 복원 캔버스)."><figcaption><b>레비아탄</b>절차 렌더(소나 복원)<i class="ev rec">실제 실행</i></figcaption></figure>
+  </div>
+  <h3 class="sub" style="margin-top:28px">생명체 7종 (생성 이미지)</h3>
+  <div class="gal sm" id="galCre">
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-virelia-walker.jpg" width="800" height="600" loading="lazy" alt="비렐리아 수관보행체 생성 이미지" data-cap="생성 이미지: 비렐리아 수관보행체."><figcaption><b>비렐리아 수관보행체</b>발광 우림</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-myco-strider.jpg" width="800" height="600" loading="lazy" alt="미코 랜턴 스트라이더 생성 이미지" data-cap="생성 이미지: 미코 랜턴 스트라이더."><figcaption><b>미코 랜턴 스트라이더</b>발광 우림</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-sylph-manta.jpg" width="800" height="600" loading="lazy" alt="실프 만타 생성 이미지" data-cap="생성 이미지: 실프 만타."><figcaption><b>실프 만타</b>발광 우림</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-spire-hawk.jpg" width="800" height="600" loading="lazy" alt="크리스탈리드 첨탑매 생성 이미지" data-cap="생성 이미지: 크리스탈리드 첨탑매."><figcaption><b>크리스탈리드 첨탑매</b>부유 암초</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-aether-ray.jpg" width="800" height="600" loading="lazy" alt="에테르 가오리 군주 생성 이미지" data-cap="생성 이미지: 에테르 가오리 군주."><figcaption><b>에테르 가오리 군주</b>부유 암초</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-glass-medusa.jpg" width="800" height="600" loading="lazy" alt="심해 유리해파리 생성 이미지" data-cap="생성 이미지: 심해 유리해파리."><figcaption><b>심해 유리해파리</b>심연의 바다</figcaption></figure>
+   <figure data-k="gen"><img class="zoomable" src="media/ai-creature-cinder-wisp.jpg" width="800" height="600" loading="lazy" alt="신더 위습 군체 생성 이미지" data-cap="생성 이미지: 신더 위습 군체."><figcaption><b>신더 위습 군체</b>진홍의 황무지</figcaption></figure>
+  </div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>생명체</th><th>지역</th><th>표시 방식</th><th>출현 조건</th></tr></thead>
+   <tbody>
+    <tr><td data-l="생명체">비렐리아 수관보행체</td><td data-l="지역">발광 우림</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">미코 랜턴 스트라이더</td><td data-l="지역">발광 우림</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">실프 만타</td><td data-l="지역">발광 우림</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">음향 공명 파동 후</td></tr>
+    <tr><td data-l="생명체">크리스탈리드 첨탑매</td><td data-l="지역">부유 암초</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">에테르 가오리 군주</td><td data-l="지역">부유 암초</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">열상승 기류 전환 후</td></tr>
+    <tr><td data-l="생명체">레비아탄 아우렐리우스</td><td data-l="지역">심연의 바다</td><td data-l="표시 방식">절차 렌더(소나 복원)</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">심해 유리해파리</td><td data-l="지역">심연의 바다</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">해구 등불추적자</td><td data-l="지역">심연의 바다</td><td data-l="표시 방식">절차 렌더(소나 복원)</td><td data-l="출현 조건">소나 펄스 후</td></tr>
+    <tr><td data-l="생명체">신더 위습 군체</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
+    <tr><td data-l="생명체">이그니스 갑각 타이탄</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">절차 렌더(열화상)</td><td data-l="출현 조건">열화상 전환 후</td></tr>
+   </tbody></table></div>
+  <p class="small mute src">종 구성과 출현 조건은 <code>src/data.js</code>의 <code>hiddenUntilInteraction</code> 값입니다. 절차 렌더 3종은 도시에에 “LIVE SENSOR RECONSTRUCTION // PROCEDURAL CANVAS” 표시가 붙습니다(README).<i class="ev cr">소스 값</i></p>
+ </div>
+</section>
+
+<section class="scene" id="s5" aria-labelledby="h-s5">
+ <div class="wrap">
+  <div class="eyebrow">장면 5</div>
+  <h2 id="h-s5">문제와 해결</h2>
+  <p class="lead">개발 기록(README)에 남은 실제 수정 이력입니다.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead>
+   <tbody>
+    <tr><td data-l="문제">3D 행성이 보이지 않고 오프닝 버튼이 반응하지 않음</td><td data-l="원인">Three.js 0.180의 <code>three.module.js</code>가 상대 경로로 <code>three.core.js</code>를 참조하는데 파일이 빠져 있었음</td><td data-l="해결"><code>three.core.js</code>를 함께 배치. 3D 행성·대기 셰이더·위성 정상 렌더, 콘솔 오류 0건 확인</td></tr>
+    <tr><td data-l="문제">궤도 지도로 돌아온 뒤 4번째 지역 버튼이 눌리지 않음</td><td data-l="원인">숨겨진 지역 화면의 자식 요소 <code>pointer-events: auto</code>가 부모의 <code>none</code>을 덮어씀</td><td data-l="해결">비활성 화면과 그 하위 전체를 <code>pointer-events: none</code> + <code>visibility: hidden</code>으로 처리, 4개 지역 순회 점검 통과(개발 기록)</td></tr>
+    <tr><td data-l="문제">행성 뒷면 핀 잔상, 도감 카드 하단 텍스트 잘림</td><td data-l="원인">가려진 핀 투명도 0.14 잔류, 도감 그리드의 스크롤·정렬 제약 누락</td><td data-l="해결">뒷면 핀 투명도 0, 그리드에 <code>flex:1; min-height:0; align-content:start</code> 적용. 썸네일 비율 고정은 개선 여지로 남김</td></tr>
+    <tr><td data-l="문제">생명체 3종 이미지 생성이 할당량 제한(HTTP 429)으로 실패</td><td data-l="원인">이미지 생성 모델의 사용량 한도</td><td data-l="해결">빈 이미지나 다른 생물 이미지로 대체하지 않고, 소나·열화상 센서 복원 캔버스를 구현하고 출처 표시를 화면에 명시</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="h3d">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="h3d">구조, 검증, 역할과 출처</h2>
+
+  <article class="dsec" id="d1">
+   <h3>구조와 모듈</h3>
+   <figure class="arch">
+    <svg viewBox="0 0 780 250" role="img" aria-labelledby="dfT"><title id="dfT">상태 머신이 3D 궤도 지도와 2.5D 지역 엔진, 음향, 저장소를 연결하는 구조</title>
+     <g class="bx g2"><rect x="4" y="20" width="170" height="76" rx="10"/><text x="89" y="48">app.js</text><text class="s" x="89" y="68">OPENING → ORBIT → BIOME</text><text class="s" x="89" y="83">전환 커튼 · 도감 · 저장</text></g>
+     <g class="bx"><rect x="224" y="20" width="170" height="76" rx="10"/><text x="309" y="48">planet3d.js</text><text class="s" x="309" y="68">Three.js 행성 · 대기 셰이더</text><text class="s" x="309" y="83">3D→2D 핀 투영</text></g>
+     <g class="bx"><rect x="444" y="20" width="170" height="76" rx="10"/><text x="529" y="48">biomeEngine.js</text><text class="s" x="529" y="68">패럴랙스 · 입자 · 탐조등</text><text class="s" x="529" y="83">소나 · 열화상 · 홀드 스캔</text></g>
+     <g class="bx"><rect x="634" y="20" width="140" height="76" rx="10"/><text x="704" y="48">절차 렌더러</text><text class="s" x="704" y="68">proceduralSpecimen</text><text class="s" x="704" y="83">소나 · 열화상</text></g>
+     <path class="ln" d="M174 58h50M394 58h50M614 58h20"/>
+     <g class="bx"><rect x="224" y="150" width="170" height="76" rx="10"/><text x="309" y="178">audio.js</text><text class="s" x="309" y="198">Web Audio 5개 장면 합성</text><text class="s" x="309" y="213">드론 · 노이즈 · 스캔음</text></g>
+     <g class="bx"><rect x="444" y="150" width="170" height="76" rx="10"/><text x="529" y="178">data.js</text><text class="s" x="529" y="198">행성 · 4개 지역 · 10종</text><text class="s" x="529" y="213">상호작용·관계 정의</text></g>
+     <g class="bx g2"><rect x="4" y="150" width="170" height="76" rx="10"/><text x="89" y="178">localStorage</text><text class="s" x="89" y="198">발견·방문 기록</text><text class="s" x="89" y="213">새로고침 후 복원</text></g>
+     <path class="ln d" d="M89 96v54M309 96v0M309 150v-54M529 150v-54"/>
+    </svg>
+    <figcaption>모듈 구성을 단순화한 그림입니다. 실제 호출 관계 전부를 나타내지는 않습니다.<i class="ev con">개념</i></figcaption>
+   </figure>
+   <div class="scroll"><table class="stack" style="margin-top:20px">
+    <thead><tr><th>파일</th><th>줄 수</th><th>역할</th></tr></thead>
+    <tbody>
+     <tr><td data-l="파일"><code>src/app.js</code></td><td data-l="줄 수" class="num">528</td><td data-l="역할">상태 머신, 전환 연출, 저장·복원, 도감·도시에 제어</td></tr>
+     <tr><td data-l="파일"><code>src/planet3d.js</code></td><td data-l="줄 수" class="num">445</td><td data-l="역할">Three.js 행성, GLSL 대기 셰이더, 구름층, 위성, 핀 투영</td></tr>
+     <tr><td data-l="파일"><code>src/biomeEngine.js</code></td><td data-l="줄 수" class="num">435</td><td data-l="역할">지역별 입자·광원·소나·열화상 루프, 홀드 스캔 처리</td></tr>
+     <tr><td data-l="파일"><code>src/audio.js</code></td><td data-l="줄 수" class="num">412</td><td data-l="역할">5개 장면 하모닉 드론, 환경 노이즈, 스캔음, 발견 화음 합성</td></tr>
+     <tr><td data-l="파일"><code>src/data.js</code></td><td data-l="줄 수" class="num">406</td><td data-l="역할">행성 제원, 4개 지역, 10종 생명체와 생태 관계 데이터</td></tr>
+     <tr><td data-l="파일"><code>src/proceduralSpecimen.js</code></td><td data-l="줄 수" class="num">282</td><td data-l="역할">3종 생명체의 실시간 소나·열화상 복원 렌더러</td></tr>
+     <tr><td data-l="파일"><code>verify.mjs</code></td><td data-l="줄 수" class="num">202</td><td data-l="역할">Playwright + Chrome 자동 점검과 장면 캡처(실행에는 별도 패키지 필요)</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="dsec" id="d2">
+   <h3>검증 범위와 한계</h3>
+   <div class="grid2">
+    <div class="panel">
+     <h4>확인된 기록</h4>
+     <ul class="tick">
+      <li>자동 점검(2026-12-18, 헤드리스 Chrome 1440×810): 콘솔 오류·페이지 예외·에셋 로딩 실패 <span class="ok">0건</span></li>
+      <li>궤도 핀 4개 생성, 4개 지역 진입·복귀, 지역 상호작용으로 숨은 생명체 4종 출현 <span class="ok">확인</span></li>
+      <li>도감 카드 10개 표시, 발견 2종 저장 후 새로고침 뒤 “2 / 10” 복원 <span class="ok">확인</span></li>
+      <li>궤도 지도 45프레임 간격 평균 8.65 ms(추정 약 115.7 FPS). 헤드리스 궤도 화면 기준 추정값입니다.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>확인하지 못한 것</h4>
+     <ul class="tick no">
+      <li>합성 음향의 실제 스피커 청감과 음량 밸런스</li>
+      <li>사용자의 직접 조작감, 감상·창작 품질에 대한 평가 (<b>사용자 수용: 대기 중</b>)</li>
+      <li>실시간 플레이 영상(미확보), 장시간 플레이 성능, 4개 지역 전체를 이어서 실행한 성능</li>
+      <li>모바일·터치 기기와 Chrome 외 브라우저</li>
+      <li>자동 점검 통과는 완성도나 재미의 승인을 뜻하지 않음</li>
+     </ul>
+    </div>
+   </div>
+   <p class="small mute src">근거: 프로젝트 README, <code>evidence/verification-report.json</code>, <code>verify.mjs</code>, 실행 캡처 9종. 이 페이지 작성 중 작품을 다시 실행해 측정하지는 않았습니다.</p>
+  </article>
+
+  <article class="dsec" id="d3">
+   <h3>역할·출처·라이선스</h3>
+   <div class="grid2">
+    <div class="panel">
+     <h4>역할과 도구</h4>
+     <p class="small mute" style="margin:0">작품의 기획과 세계관 방향, 품질 기준, 공개·보안 정책은 작성자가 정했습니다. 구조 설계와 코드 구현, 이미지 생성 지시문, 자동 점검과 수정은 AI(Google Antigravity 환경의 Gemini 모델)가 했습니다. 구현은 AI가 주도한 협업이었습니다.</p>
+    </div>
+    <div class="panel">
+     <h4>에셋 출처</h4>
+     <ul class="tick">
+      <li>생성 이미지 12종(행성 표면 1, 지역 배경 4, 생명체 7): 이미지 생성 도구로 이 작품을 위해 제작. 외부 재배포·상업 이용 권리는 아직 확정하지 않았습니다.</li>
+      <li>음향: 외부 음원 없이 Web Audio로 전량 코드 합성</li>
+      <li>영상: 사용하지 않음</li>
+      <li>코드: Three.js 0.180.0(MIT, 라이선스 원문과 함께 포함)</li>
+     </ul>
+    </div>
+   </div>
+   <p class="small mute src">작품의 공개 라이선스는 아직 정하지 않았습니다. 이 페이지의 화면과 이미지는 포트폴리오 설명에만 썼습니다.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="app.js"></script>
+</body>
+</html>

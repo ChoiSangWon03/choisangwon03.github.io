@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="DUNVYR(던비르) — 개발 초기. Godot 4.8과 Rust(godot-rust) 연동 기반, 규칙·표현 분리 구조와 합성 입력 테스트 기록. 게임 콘텐츠는 아직 임시 단계입니다.">
+<title>DUNVYR — 개발 초기, Godot와 Rust 연동 기반</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+.state{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;border:1px solid #ffcf8a66;background:#ffffff10;border-radius:10px;padding:10px 14px;margin:0 0 20px;font-size:14px}
+.state b{color:#ffcf8a;font:700 13px var(--mono);letter-spacing:.04em}
+@media print{.state{border-color:#999;background:none}.state b{color:#8a4a00}}
+</style>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 장면</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>현재 상태</a>
+     <p>LEVEL 02 · 구현 장면</p>
+     <a href="#s1"><b>·</b>책임 분리 구조</a>
+     <a href="#s2"><b>·</b>임시 그래픽 화면</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>검증 기록</a>
+     <a href="#d2"><b>·</b>문제 해결</a>
+     <a href="#d3"><b>·</b>미검증과 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="state" role="note"><b>개발 초기</b><span>Godot와 Rust를 연결하는 기반 단계입니다. 그래픽과 수치는 임시이고 콘텐츠와 재미, 밸런스는 검증하지 않았습니다</span></div>
+   <div class="eyebrow">Godot 4.8 · Rust · godot-rust 0.5.6</div>
+   <h1 id="h0">DUNVYR,<br><span>규칙은 Rust로, 화면은 Godot로.</span></h1>
+   <p class="hero-sub">던전을 정복해 채굴장·생산 시설·자동화 공장으로 바꿔 나가는 Windows 오프라인 싱글플레이 게임의 <b>초기 기반</b>입니다. 지금까지는 게임 규칙을 Rust로 작성해 Godot에서 부르는 구조와 그 위의 최소 기능을 만들었습니다. 완성된 게임은 아닙니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   <p class="hero-not">장르 목표: Dungeon Crawler · Action RPG · Mining · Factory Automation. 탐험, 전투, 정복, 채굴, 건설, 자동화로 이어지는 목표 흐름은 기획이며 아직 모두 구현하지는 않았습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구조와 화면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#d3">미검증 항목</a></div>
+  </div>
+  <figure class="shot" aria-labelledby="heroCap">
+   <img src="media/factory.jpg" width="1280" height="720" alt="임시 그래픽의 2D 탑다운 화면. 초록 바닥의 방에 채굴기, 컨베이어, 제련기가 줄지어 놓여 있고 다른 방에는 붉은 몬스터가 있습니다.">
+   <figcaption id="heroCap">합성 입력 테스트 중 캡처한 화면(P1, Release 내보내기 빌드). 모든 그림은 임시 그래픽입니다.<i class="ev shot">테스트 캡처</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="h1o">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="h1o">현재 상태</h2>
+  <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 확인하지 못한 것을 나눠 적었습니다.</p>
+  <dl class="stats">
+   <div><dd class="num"><b>178</b></dd><dt>Rust 테스트<small>core 176 + 연동 2 · P1 기록</small></dt></div>
+   <div><dd class="num"><b>106</b></dd><dt>합성 입력 검사<small>Godot 통합 테스트, 사람이 플레이한 결과 아님</small></dt></div>
+   <div><dd class="num"><b>21.9 → 6.9ms</b></dd><dt>창 모드 평균 프레임<small>설비 462개, 이 PC 한 대 기준</small></dt></div>
+   <div><dd class="num"><b>3 / 3</b></dd><dt>새 캐시 Smoke<small>import 크래시 수정 후</small></dt></div>
+  </dl>
+  <div class="grid2 facts">
+   <div class="panel">
+    <h3>구성</h3>
+    <table><tbody>
+     <tr><th scope="row">게임 규칙</th><td><code>rust/dunvyr_core</code> — 순수 Rust, <code>cargo test</code>로 검증</td></tr>
+     <tr><th scope="row">연동</th><td><code>rust/dunvyr</code> — GDExtension, <code>DunvyrGame</code>으로 규칙을 Godot에 노출</td></tr>
+     <tr><th scope="row">표현·입력</th><td><code>game/</code> — Godot 프로젝트(스크립트, 데이터 JSON, 통합 테스트)</td></tr>
+     <tr><th scope="row">검증</th><td><code>tools/smoke.ps1</code> — 빌드, import, 연동 Smoke, 통합 테스트를 한 번에 실행</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>지금까지 구현된 범위(임시 값)</h3>
+    <ul class="tick">
+     <li>3단 콤보·회피·몬스터 AI 1종, 레벨업 능력 3택 1</li>
+     <li>24칸 슬롯 인벤토리, 장비 4칸, 손 제작, 골드 상점, 기술 트리</li>
+     <li>채굴기·컨베이어·분기기·합류기·제련기·가공기·저장소</li>
+     <li>저장 슬롯, 자동 저장, 손상 파일 백업 복구</li>
+    </ul>
+    <p class="small mute">수제 던전 방 3개, 아이템 6종, 레시피 4종 수준입니다. 아트·수치·던전 규모는 확정되지 않았습니다.</p>
+   </div>
+  </div>
+  <div class="legend panel" aria-label="자료 종류 표시 안내">
+   <b>자료 종류 표시</b>
+   <span><i class="ev shot">테스트 캡처</i> 합성 입력 테스트가 실행 중 남긴 화면</span>
+   <span><i class="ev rec">기록</i> README·검증 로그의 수치</span>
+   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="scene dim" id="showcase" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+  <h2 id="h2s">구조와 화면</h2>
+  <p class="lead">플레이 영상은 없습니다. 아래 화면은 사람이 플레이한 것이 아니라 코드가 만든 입력으로 동작을 검사하면서 남긴 것입니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s1" aria-labelledby="h-s1">
+ <div class="wrap">
+  <div class="eyebrow">장면 1</div>
+  <h2 id="h-s1">책임 분리 구조</h2>
+  <p class="lead">“언제, 누구에게, 한 번만 피해를 주는가”는 Rust가, “어디에 맞았는가”(형상)와 화면은 Godot가 맡습니다. 임시 그래픽은 파일 하나(<code>placeholder_art.gd</code>)에 모아 두어 최종 스프라이트로 바꿀 때 그 파일만 교체하도록 했습니다.</p>
+  <figure class="panel flow">
+   <div class="sc">
+   <svg viewBox="0 0 760 200" role="img" aria-labelledby="aT aD">
+    <title id="aT">DUNVYR 계층 구조</title>
+    <desc id="aD">Godot 표현·입력 계층이 GDExtension 연동 계층을 통해 순수 Rust 게임 규칙을 호출하고, 밸런스·아이템 등은 JSON 데이터에서 읽는다.</desc>
+    <g class="bx"><rect x="10" y="40" width="170" height="70" rx="8"/><text x="95" y="70" text-anchor="middle">Godot 표현·입력</text><text class="m" x="95" y="90" text-anchor="middle">game/scripts</text></g>
+    <g class="bx k"><rect x="295" y="40" width="170" height="70" rx="8"/><text x="380" y="70" text-anchor="middle">GDExtension 연동</text><text class="m" x="380" y="90" text-anchor="middle">DunvyrGame</text></g>
+    <g class="bx p"><rect x="580" y="40" width="170" height="70" rx="8"/><text x="665" y="70" text-anchor="middle">게임 규칙(순수 Rust)</text><text class="m" x="665" y="90" text-anchor="middle">dunvyr_core</text></g>
+    <path class="w" d="M180 75H295M465 75H580"/>
+    <g class="bx"><rect x="295" y="140" width="170" height="44" rx="8"/><text x="380" y="167" text-anchor="middle">game/data/*.json</text></g>
+    <path class="w d" d="M380 110V140"/>
+   </svg></div>
+   <figcaption>개념 그림 — docs/DESIGN.md의 책임 분리 표를 옮겨 그렸습니다.<i class="ev con">개념</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene dim" id="s2" aria-labelledby="h-s2">
+ <div class="wrap">
+  <div class="eyebrow">장면 2</div>
+  <h2 id="h-s2">임시 그래픽 화면</h2>
+  <p class="lead">건설 모드, 공장 물류, 기술 트리, 캐릭터·장비 창입니다. 모두 프로그래머 아트이며 최종 디자인이 아닙니다.</p>
+  <div class="gallery two">
+   <figure><img src="media/build.jpg" width="1280" height="720" loading="lazy" alt="건설 모드 화면. 왼쪽 위에 설비 목록과 비용, 방 안에 설치 미리보기가 보입니다."><figcaption><b>건설 모드</b> 설비 목록·비용, 설치 가능 여부 미리보기.<i class="ev shot">테스트 캡처</i></figcaption></figure>
+   <figure><img src="media/factory.jpg" width="1280" height="720" loading="lazy" alt="채굴기에서 컨베이어를 거쳐 제련기로 이어지는 생산 라인."><figcaption><b>생산 라인</b> 채굴기 → 컨베이어 → 제련기.<i class="ev shot">테스트 캡처</i></figcaption></figure>
+   <figure><img src="media/tech.jpg" width="1280" height="720" loading="lazy" alt="기술 창. 기초 도구, 금속 가공, 배선 연구 항목과 비용."><figcaption><b>기술 트리</b> 선행 기술과 비용이 있고, 연구하면 제작법이 열립니다.<i class="ev shot">테스트 캡처</i></figcaption></figure>
+   <figure><img src="media/equipment.jpg" width="1280" height="720" loading="lazy" alt="캐릭터 창. 능력치와 무기·방어구·도구·장신구 장비 칸."><figcaption><b>캐릭터·장비</b> 능력치 계산과 장비 4칸.<i class="ev shot">테스트 캡처</i></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="h3d">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="h3d">검증 기록, 문제 해결, 한계</h2>
+
+  <div class="dsec" id="d1">
+   <h3>검증 기록</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>단계(모두 2026-12-13 기록)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
+    <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI Smoke, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
+    <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
+    <tr><td data-l="단계">Foundation-1</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
+    <tr><td data-l="단계">P1 (현재)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
+   </tbody></table></div>
+   <p class="small mute">수치는 모두 프로젝트 README와 evidence 폴더에서 가져왔고, 이 페이지를 만들면서 다시 실행하지 않았습니다.<i class="ev rec">기록</i></p>
+  </div>
+
+  <div class="dsec" id="d2">
+   <h3>문제 해결</h3>
+   <div class="grid2">
+    <div class="panel"><h4>새 캐시 import 크래시</h4>
+     <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 Smoke를 돌려 3/3 통과를 기록했습니다.</p></div>
+    <div class="panel"><h4>Godot 쪽 프레임 시간</h4>
+     <p>설비 462개를 놓은 맵에서 평균 프레임 시간이 창 모드는 21.9ms에서 6.9ms로, 헤드리스는 12.9ms에서 7.7ms로 줄었습니다. 원인은 설비 목록을 프레임마다 여러 번 받아 오고 모든 설비를 매번 다시 그리는 것이었습니다. 목록은 프레임마다 한 번만 받고, 설비는 배치가 바뀔 때만 다시 그리게 고쳤습니다. 지금 가장 큰 비용은 목록을 한 번 받는 약 1~2.4ms입니다.</p></div>
+    <div class="panel"><h4>거래로 골드가 늘지 않는 규칙</h4>
+     <p>구매가가 판매가보다 낮은 데이터는 거부해 사고팔기만으로 골드가 늘지 않게 했습니다. 판매와 구매, 제작, 장비 교체가 중간에 끊기지 않고 한 번에 처리되는지 테스트합니다.</p></div>
+    <div class="panel"><h4>저장 호환과 손상 복구</h4>
+     <p>예전 형식(M00)의 저장 파일은 읽기만 하고 덮어쓰지 않습니다. 저장 파일이 손상되면 백업에서 복구하고, 둘 다 손상되면 불러오지 않습니다. 더 새로운 형식(버전 3 이상)도 불러오지 않습니다.</p></div>
+   </div>
+  </div>
+
+  <div class="dsec" id="d3">
+   <h3>미검증과 한계</h3>
+   <div class="grid2">
+    <div class="panel"><h4>확인하지 못한 것</h4>
+     <ul class="tick no">
+      <li>사람이 직접 플레이한 결과. 합성 입력 테스트는 플레이 검증이 아닙니다.</li>
+      <li>재미·조작감·난이도·경제 균형·아트 품질</li>
+      <li>다른 PC, 실제 키보드 입력, Steam 배포</li>
+      <li>Godot ↔ Rust 호출 비용(Foundation-1 단계에서는 미측정, P1에서는 설비 목록 1회 약 1~2.4ms만 확인)</li>
+     </ul></div>
+    <div class="panel"><h4>아직 정해지지 않은 것</h4>
+     <ul class="tick no">
+      <li>그래픽과 모든 수치(임시 값)</li>
+      <li>Perk Selection의 수치·희귀도·경험치 규칙(레벨업 시 능력 3개 중 1개 선택은 확정 요구)</li>
+      <li>던전 규모와 콘텐츠, 라이선스(미정, 외부 에셋은 권리 확인 전 넣지 않음)</li>
+     </ul></div>
+   </div>
+   <p class="small mute src">근거: 프로젝트 README(P1·Foundation-1·M00·기준선 검증 기록), <code>docs/DESIGN.md</code>, <code>evidence/</code> 로그와 화면. 화면 이미지는 <code>evidence/p1/screens-release</code>의 테스트 캡처입니다.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

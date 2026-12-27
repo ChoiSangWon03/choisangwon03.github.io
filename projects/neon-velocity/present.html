@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON VELOCITY — 발표형 상세 | 최상원</title>
+<meta name="description" content="도시·도로·소리를 코드로 만든 야간 고가도로 타임어택 프로토타입.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#ff5fb0;--a2:#7ee0ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>NEON VELOCITY</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">UNITY 6 · HLSL · BLENDER · 아케이드 레이싱</p><h1>코드로 만든<br>야간의 고가도로.</h1><p class="lead">도시와 도로, 소품, 소리는 실행할 때 코드로 만듭니다. 차체만 Blender 스크립트로 직접 만든 모델입니다.</p><ul class="facts"><li data-step="1"><b>통합 검사</b>24/24 (합성 입력)</li><li data-step="2"><b>코스</b>1.64 km 하나</li><li data-step="3"><b>상태</b>직접 완주 근거 없음</li></ul></div>
+ <figure class="ofig"><img src="media/game-06-harbor-pursuit.jpg" alt="NEON VELOCITY 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="실행 화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실행 화면</p><h2>합성 입력 검사 실행에서 캡처</h2></header>
+ <div class="gal" style="--n:3;--h:340px"><figure><img src="media/game-01-title.jpg" alt="타이틀" loading="lazy"><figcaption>타이틀</figcaption></figure><figure><img src="media/game-02-drift.jpg" alt="드리프트" loading="lazy"><figcaption>드리프트</figcaption></figure><figure><img src="media/game-07-result.jpg" alt="결과" loading="lazy"><figcaption>결과</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="g1" data-title="조작" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">README · Windows</p><h2>드리프트와 부스트를 나눠 씁니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">주행</th><td>W 가속 · S 브레이크 · A/D 조향</td></tr><tr><th scope="row">드리프트</th><td>65 km/h 이상에서 Space + 조향, 반대 조향으로 수습</td></tr><tr><th scope="row">부스트</th><td>Shift + 가속, 잔량 소모 · 드리프트 중 더 빨리 회복</td></tr><tr><th scope="row">복귀</th><td>Backspace는 마지막 구간으로, +2초</td></tr><tr><th scope="row">화면</th><td>C 카메라 전환 · M 음소거</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b1" data-title="구조" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조 · 설명용 도식</p><h2>한 개의 선에서 트랙 전체가 나옵니다</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">트랙</b><ol><li><strong>제어점 12개</strong><span>Catmull-Rom 곡선</span></li><li><strong>중심선</strong><span>거리·좌우 오프셋·방향</span></li><li><strong>도로·난간·게이트</strong><span>같은 선에서 생성</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">주행</b><ol><li><strong>고정 시간 계산</strong><span>물리 틱에서만</span></li><li><strong>상태 보간</strong><span>렌더링 때 이전·현재 사이</span></li><li><strong>체크포인트</strong><span>순서·방향·속도 조건</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="g2" data-title="주행 모델" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M00 결과 기록</p><h2>타이어 시뮬레이터가 아닌 아케이드 모델</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">방식</th><td>지면에 붙인 차를 고정 시간 간격으로 계산</td></tr><tr><th scope="row">조향</th><td>속도가 높을수록 최대 회전 속도를 낮춤</td></tr><tr><th scope="row">레일</th><td>도로 좌표로 막고 속도를 반사·감속</td></tr><tr><th scope="row">체크포인트</th><td>순서·방향·폭·이동량을 함께 검사</td></tr><tr><th scope="row">없는 것</th><td>휠 콜라이더와 서스펜션, AI 경쟁 차량</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s2" data-title="판단" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">판단</p><h2>세 가지 설계</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>한 줄 트랙</h3><p>진행 거리와 중심선 이탈 두 값으로 충돌·체크포인트를 처리합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>보간</h3><p>물리 틱에서 계산하고 화면에서 이전·현재 상태를 보간합니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>가져오기 검사</h3><p>차체의 방향과 바퀴 위치가 어긋나면 멈춥니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="g3" data-title="차체 교체" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">품질 개선 #01</p><h2>마음에 들지 않았던 차체를 다시 만들었습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">계기</th><td>기술 검사는 통과했지만 사용자는 외형과 조작감을 받아들이지 않았습니다</td></tr><tr><th scope="row">제작</th><td>Blender 스크립트로 곡면 차체 Kestrel R</td></tr><tr><th scope="row">가져온 결과</th><td>메시 118개 · 정점 43,072개 · 재질 8종</td></tr><tr><th scope="row">검사</th><td>노멀·UV, 단위와 축, 바퀴 피벗 25 mm 이내</td></tr><tr><th scope="row">새 후보</th><td>사용자 수용 PENDING</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b2" data-title="막혔던 문제" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결</p><h2>검사가 잡아낸 네 가지</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">새 차체 첫 실행 중단</th><td>바퀴 피벗 검사가 2.08 m 오차 검출 → 축 연결 순서 수정</td></tr><tr><th scope="row">완주가 더 느려짐</th><td>27.66초 → 고속 조향 상한 보정 후 25.56초</td></tr><tr><th scope="row">오디오 검사가 0</th><td>생성·재생·콜백·믹스로 나눠 측정</td></tr><tr><th scope="row">재시작 뒤 충돌 검사 실패</th><td>쿨다운이 초기화되지 않던 결함 수정</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="전과 후" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">전과 후</p><h2>차체 교체 (같은 캡처 조건)</h2></header>
+ <div class="gal" style="--n:2;--h:420px"><figure><img src="media/before-06-pursuit.jpg" alt="교체 전" loading="lazy"><figcaption>교체 전</figcaption></figure><figure><img src="media/game-06-harbor-pursuit.jpg" alt="교체 후" loading="lazy"><figcaption>교체 후</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="s4" data-title="측정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">측정</p><h2>같은 PC, 각 1회</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">정지 후 3초 속도</th><td>46.76 → 51.36 m/s</td></tr><tr><th scope="row">자동 조향 완주</th><td>25.42초 → 25.56초</td></tr><tr><th scope="row">레일 접촉</th><td>2회 → 3회</td></tr><tr><th scope="row">평균 FPS (120 제한)</th><td>119.51 → 119.95</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="g4" data-title="조작감 수치" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">20 ms 단위 입력 시험 · 합성 입력</p><h2>드리프트를 풀면 얼마나 돌아오는가</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">조향 0.2초</th><td>14 m/s에서 5.68°, 70 m/s에서 ±2.82°</td></tr><tr><th scope="row">드리프트 0.34초</th><td>32 m/s에서 미끄럼 각 9.43°</td></tr><tr><th scope="row">반대 조향 0.24초</th><td>1.35°</td></tr><tr><th scope="row">Space 해제 0.40초</th><td>0.19°</td></tr><tr><th scope="row">의미</th><td>수치 기록이며 손맛 평가는 아님</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>실제 GPU Player에서 합성 입력 검사 24/24</li><li>AI 코딩 에이전트의 도움을 받아 구현 (README 기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>시각·조작감·재미 수용 PENDING</li><li>사람이 키보드로 완주한 근거 없음</li><li>AI 경쟁차·두 번째 코스 없음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

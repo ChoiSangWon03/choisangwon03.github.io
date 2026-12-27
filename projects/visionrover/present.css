@@ -1,0 +1,41 @@
+/* VisionRover 전용 도식. 색의 의미: a1(라임)=명령, a2(하늘)=영상, a3(호박)=구동 */
+#goal .trio{flex:1;margin-top:30px;max-height:460px}
+.pinned{position:relative;align-self:start}.pinned img{width:100%;border-radius:20px}
+.pinned i{position:absolute;transform:translate(-50%,-50%);width:2em;height:2em;border-radius:50%;display:grid;place-items:center;font:800 1em var(--mono);font-style:normal;background:#090b0ad9;border:3px solid var(--mute);transition:.3s}
+.pinned i.on{border-color:var(--a1);background:var(--a1);color:var(--on);box-shadow:0 0 40px var(--a1);transform:translate(-50%,-50%) scale(1.35)}
+.parts{list-style:none;margin:0;padding:0}.parts li{padding:.8em 1em;border-left:4px solid var(--line);color:var(--mute);transition:.3s}.parts li b{display:block;color:var(--ink)}
+.parts li.on{border-color:var(--a1);background:var(--panel);color:var(--ink)}.parts li.note{font-size:.75em;border:0}
+.vids{grid-template-columns:1fr 1fr 1.25fr;align-items:start}.vids video{width:100%;height:640px;object-fit:contain;background:#000;border-radius:18px}.vids img{width:100%;border-radius:18px}
+.arch{width:1680px;height:600px}.arch .n rect{fill:var(--panel);stroke:var(--line);stroke-width:2}.arch text{fill:var(--ink);font:700 30px var(--sans);text-anchor:middle}.arch text.s{fill:var(--mute);font:500 21px var(--sans)}
+.arch .w path{fill:none;stroke-width:5;stroke-dasharray:14 12;animation:dash 1s linear infinite}.arch .w text{font:700 22px var(--mono);stroke:none;text-anchor:start}
+.arch .cmd path{stroke:var(--a1)}.arch .cmd text{fill:var(--a1)}.arch .vid path{stroke:var(--a2)}.arch .vid text{fill:var(--a2)}
+.arch .w.cut path{stroke:var(--red);animation:none;opacity:.45}.arch .w.cut text{fill:var(--red)}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.alt{display:none}
+.exhibit svg.graph{max-height:330px;margin:0 auto}
+.exhibit .keys{display:flex;gap:16px;justify-content:center;margin-bottom:30px}
+.exhibit kbd{width:2.6em;height:2.6em;display:grid;place-items:center;border-radius:14px;border:2px solid var(--line);font:700 1.3em var(--mono);color:var(--mute)}.exhibit kbd.on{background:var(--a1);border-color:var(--a1);color:var(--on)}
+.wheels{display:flex;gap:120px;justify-content:center}.wheels i{display:block;width:8em;height:8em;border-radius:50%;border:1.1em solid #222824;box-shadow:0 0 0 3px var(--a3);background:repeating-conic-gradient(var(--a3) 0 7deg,#121613 7deg 60deg);animation:spin var(--d,1s) linear infinite}.wheels b{display:block;font:800 1.8em var(--mono);color:var(--a3);margin-top:.4em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bytes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bytes button{width:2.9em;height:2.9em;justify-content:center;flex-direction:column;border-radius:12px;padding:0;font:700 1.25em var(--mono);border:2px solid var(--c);color:var(--c);gap:0}
+.bytes button small{font:600 .42em var(--sans);color:var(--mute)}.bytes button[aria-pressed=true]{background:var(--c);color:var(--on)}.bytes button[aria-pressed=true] small{color:var(--on)}
+#wave{width:1600px;height:190px}#wave path{fill:none;stroke:var(--a1);stroke-width:4}#wave text{fill:var(--mute);font:600 20px var(--mono);text-anchor:middle}#wave line{stroke:var(--line)}
+.only-arm,.only-drive{display:none}[data-type=drive] .only-drive,[data-type=arm] .only-arm{display:inline-flex}
+.tasks li{padding:22px 28px}.queues{display:grid;grid-template-columns:1fr 2.6fr;gap:28px}.queues ol{list-style:none;padding:0;margin:.4em 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.queues li{flex:1;min-width:4em;border:2px dashed var(--line);border-radius:12px;min-height:3.4em;display:grid;place-items:center;font:700 .8em var(--mono)}.queues li.full{border:2px solid var(--a1);color:var(--a1)}
+.diff{background:var(--panel);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.bars{display:flex;gap:40px;justify-content:center;flex:1;min-height:260px}.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:110px}.bars i{width:100%;background:var(--a3);border-radius:10px 10px 0 0;transition:height .25s}.bars b{font:800 1.4em var(--mono)}
+#ikS{width:100%;height:100%;min-height:0;background:var(--panel);border-radius:24px;touch-action:none;cursor:crosshair}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font:700 1em var(--mono)}
+#ik figure img{max-height:250px;border-radius:12px}
+.state{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0}.state div{background:var(--panel);border-radius:14px;padding:.6em .9em}.state dt{font-size:.68em;color:var(--mute)}.state dd{margin:0;font:800 1.3em var(--mono)}.state .bad dd{color:var(--red)}.state .ok dd{color:var(--a1)}
+
+html.flow .queues,html.flow .vids{grid-template-columns:minmax(0,1fr)}
+html.flow #goal .trio{max-height:none}
+html.flow .vids video{height:auto;max-height:70vh}
+html.flow .arch{display:none}html.flow .alt{display:block;margin:0;padding-left:1.1em}
+html.flow .wheels{gap:40px}
+html.flow .state{grid-template-columns:1fr 1fr}
+html.flow #wave{width:100%;height:auto}html.flow #wave text{font-size:12px}html.flow #wave path{stroke-width:2.5}
+html.flow #ikS{height:auto;aspect-ratio:520/420}

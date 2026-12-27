@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCPI Instrument Evidence Lab — 발표형 상세 | 최상원</title>
+<meta name="description" content="계측기 응답을 판정하고 무엇으로 판정했는지를 남기는 CLI.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#7ee0b0;--a2:#ffd166;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>SCPI Instrument Evidence Lab</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">계측 · PYTHON CLI · 합성 TRANSCRIPT</p><h1>판정과 함께<br>근거를 남깁니다.</h1><p class="lead">계측 응답을 Limit과 비교해 PASS / FAIL / UNKNOWN으로 판정합니다. 형식에 맞지 않는 입력은 INPUT_ERROR로 거부합니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>fixture</b>24개</li><li data-step="2"><b>결과</b>PASS 5 · FAIL 6 · UNKNOWN 9 · INPUT_ERROR 4</li><li data-step="3"><b>범위</b>실제 계측기 연결 없음</li></ul></div>
+ <figure class="ofig"><img src="../../assets/hub/thumbs/scpi.jpg" alt="SCPI Instrument Evidence Lab 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">흐름</p><h2>값을 읽기 전에 입력부터</h2></header>
+ <ol class="steps" style="--n:4"><li><b>검사</b><p>transcript JSON을 엄격하게 확인</p></li><li><b>허용 질의</b><p>허용 목록의 질의만 받음</p></li><li><b>해석</b><p>Decimal로 값 읽기, mV → V</p></li><li><b>보고</b><p>사유 코드와 입력 SHA-256</p></li></ol>
+</div></div></section>
+<section class="scene" id="e1" data-title="입력 형식" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">저장소 README · 합성 데이터</p><h2>기록 파일과 한계 파일 두 개</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">기록</th><td>합성 표시, 프로필, 장비 모델·세션, 단계 목록</td></tr><tr><th scope="row">단계</th><td>번호 · 순서 · 질의 · 응답 · 단위 · 상태</td></tr><tr><th scope="row">상태 값</th><td>ok · timeout · error · missing</td></tr><tr><th scope="row">한계</th><td>하한·상한과 경계값 포함 여부 (예: 3.0 ≤ vdd ≤ 3.6 V)</td></tr><tr><th scope="row">허용 질의</th><td>*IDN? 와 MEAS:VOLT:DC? 두 가지</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s2" data-title="상태" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">상태</p><h2>네 가지를 섞지 않습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">PASS 5</th><td>하한·상한 경계, mV 응답, 여러 항목, 정상 3.3 V</td></tr><tr><th scope="row">FAIL 6</th><td>상한·하한 위반, 거부된 연결 명령 등</td></tr><tr><th scope="row">UNKNOWN 9</th><td>판정할 근거가 부족</td></tr><tr><th scope="row">INPUT_ERROR 4</th><td>입력 자체가 잘못됨</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="e2" data-title="종료 코드" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">저장소 README</p><h2>입력 오류와 측정 불합격을 나눕니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">0 · 1 · 2</th><td>PASS · FAIL · UNKNOWN</td></tr><tr><th scope="row">3</th><td>INPUT_ERROR는 형식이 틀려 판정 자체를 하지 않았다는 뜻입니다</td></tr><tr><th scope="row">4 · 5</th><td>사용법·파일 오류 · 내부 오류</td></tr><tr><th scope="row">누락</th><td>필수 측정이 없거나 한계 없는 측정이 섞이면 UNKNOWN</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b1" data-title="거부 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">입력 안전장치</p><h2>허용한 질의 두 개만 받습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">허용 명령</th><td>*IDN? 와 MEAS:VOLT:DC? 뿐</td></tr><tr><th scope="row">명령 연결·쓰기 명령</th><td>COMMAND_REJECTED</td></tr><tr><th scope="row">크기 제한</th><td>256 KiB, JSON 깊이 16, 응답 512자</td></tr><tr><th scope="row">실행 금지</th><td>eval·shell·네트워크 호출 없음, 기존 출력은 덮어쓰지 않음</td></tr><tr><th scope="row">경계값</th><td>3.0 V ≤ vdd ≤ 3.6 V, 경계 포함</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="e3" data-title="숫자와 단위" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">숫자 처리 규칙</p><h2>애매한 값은 숫자로 바꾸지 않습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">길이 제한</th><td>128자, 유효 숫자 64자리, 지수 100을 넘으면 UNKNOWN입니다</td></tr><tr><th scope="row">단위</th><td>V와 mV만, 소수점 이동으로 정확히 변환</td></tr><tr><th scope="row">불일치</th><td>응답의 접미사와 적힌 단위가 다르면 UNKNOWN</td></tr><tr><th scope="row">계산</th><td>Decimal을 써서 외부의 정밀도 설정에 영향을 받지 않습니다</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="검증의 검증" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증의 검증</p><h2>일부러 고장 낸 판정기</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>변이 3건</h3><p>잘못 구현한 검증기를 만듭니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>독립 정답</h3><p>저장소에는 oracle이 3건을 모두 거부한 기록이 있습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>재현</h3><p>같은 입력은 같은 보고서를 남깁니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="e4" data-title="첫 실패" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M01 결과 기록 · 실패 로그 보존</p><h2>첫 실행에서 2건이 터졌습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">첫 실행</th><td>48개 중 오류 2건</td></tr><tr><th scope="row">원인</th><td>5,000자리 JSON 정수와 배열로 들어온 status 값이 문제였습니다</td></tr><tr><th scope="row">수정</th><td>타입 검사를 먼저 하고 입력 오류로 처리</td></tr><tr><th scope="row">원칙</th><td>정답표와 기대 판정은 바꾸지 않음</td></tr><tr><th scope="row">최종</th><td>49/49 통과, 정답표 24/24 일치</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b2" data-title="판정 예" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">합성 transcript 24개</p><h2>같은 틀, 다른 결과</h2></header>
+ <ul class="cards" style="--n:4"><li><strong>5</strong><b>PASS</b><p>정상 3.3 V, 경계값, mV 단위</p></li><li><strong>6</strong><b>FAIL</b><p>상·하한 초과, 거부된 명령</p></li><li><strong>9</strong><b>UNKNOWN</b><p>장비 오류, 읽을 수 없는 숫자 등</p></li><li><strong>4</strong><b>INPUT_ERROR</b><p>입력 자체가 잘못됨. 판정하지 않음</p></li></ul>
+ <p class="verdict">실제 계측기에는 연결하지 않았습니다.</p>
+</div></div></section>
+<section class="scene" id="e5" data-title="다음 단계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M01 결과 · 다음 관문</p><h2>실제 장비 연결은 시작하지 않았습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">지금</th><td>오프라인 합성 기록 재생까지</td></tr><tr><th scope="row">필요한 것</th><td>실제 측정 업무 · 장비 모델 · 공식 프로그래밍 매뉴얼</td></tr><tr><th scope="row">이유</th><td>측정 질의 하나만 보내도 장비의 수집 상태가 바뀔 수 있습니다</td></tr><tr><th scope="row">상태</th><td>M02 미착수 (조건부 보류)</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>합성 transcript 24개 판정 기록</li><li>변이 3건을 oracle이 거부</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 계측기 연결 없음 (PyVISA·serial·socket 없음)</li><li>범용 SCPI 파서 아님</li><li>GUI 없음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

@@ -1,0 +1,8 @@
+/* 여러 사진·영상 장면 */
+.gal{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px 22px;align-items:start;width:100%}
+.gal figure{margin:0;min-width:0;text-align:center}
+.gal img,.gal video{display:block;width:100%;height:var(--h,380px);object-fit:contain;border-radius:14px;background:#0d0d0f}
+.gal figcaption{margin-top:6px;font-size:.72em;color:var(--mute,#a1a1a8)}
+.gal .paper img{background:#fff}
+html.flow .gal{grid-template-columns:minmax(0,1fr)}
+html.flow .gal img,html.flow .gal video{height:auto;max-height:70vh}

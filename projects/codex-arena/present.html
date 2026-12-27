@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Arena — 발표형 상세 | 최상원</title>
+<meta name="description" content="원작 IP 없는 브라우저 탑다운 전투 프로토타입.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#4fe3ff;--a2:#ff6b7a;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Codex Arena</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="../../index.html#index">프로젝트 목록</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. 인쇄용 문서는 아직 없습니다.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">REACT · TYPESCRIPT · CANVAS</p><h1>한 줄짜리 전장,<br>네 개의 스킬.</h1><p class="lead">우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략합니다. 화면의 도형은 모두 코드로 그립니다.</p><ul class="facts"><li data-step="1"><b>Vitest</b>8/8</li><li data-step="2"><b>브라우저 점검</b>승리·패배·재시작 확인</li><li data-step="3"><b>상태</b>사용자 수락 대기</li></ul></div>
+ <figure class="ofig"><img src="media/card.jpg" alt="Codex Arena 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s2" data-title="조작" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">조작</p><h2>입력과 동작</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">우클릭</th><td>이동 · 대상 공격</td></tr><tr><th scope="row">Q · W</th><td>펄스 탄 · 보호막</td></tr><tr><th scope="row">E · R</th><td>돌진 · 광역 장판</td></tr><tr><th scope="row">Esc</th><td>취소 · 일시정지</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="구조" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">구조</p><h2>게임과 화면 표시를 분리</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>엔진</h3><p>위치·투사체·AI는 게임 엔진 안에서 갱신합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>HUD</h3><p>React에는 1초에 10번 요약한 값만 넘깁니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>그림</h3><p>Canvas와 코드 효과만 사용합니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="b1" data-title="성능 설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조 · 설명용 도식</p><h2>매 프레임 계산과 화면 UI를 분리</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">게임</b><ol><li><strong>engine</strong><span>requestAnimationFrame 시뮬레이션</span></li><li><strong>systems</strong><span>AI·목표·경험치·쿨타임</span></li><li><strong>rendering</strong><span>Canvas, 코드로 만든 효과</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">화면</b><ol><li><strong>10 Hz 스냅샷</strong><span>체력·자원만 전달</span></li><li><strong>React HUD</strong><span>메뉴와 오버레이</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>typecheck·lint 0, 테스트 8/8 (2026-08-25 기록)</li><li>선택한 전투 로직 커버리지 100%</li><li>1366×768·1920×1080 화면 점검</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>사용자 수락 대기</li><li>백엔드·멀티플레이·상점 없음</li><li>이번에 다시 실행하지 않음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

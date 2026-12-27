@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="HW/SW 데이터 흐름도" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>HW/SW 데이터 흐름도</title>
+<rect width="1200" height="600" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">HW/SW 데이터 흐름도</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">펌웨어는 순서와 의미를, RTL은 정해진 시간 안에 반복되는 일을 맡는다.</text>
+<rect x="28" y="86" width="1144" height="100" rx="8" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="44" y="142" font-size="15" fill="#12355b" text-anchor="start" font-weight="700">C 펌웨어</text>
+<rect x="28" y="198" width="1144" height="100" rx="8" fill="#fff4dc" stroke="#b45f06" stroke-width="1.2"/>
+<text x="44" y="254" font-size="15" fill="#b45f06" text-anchor="start" font-weight="700">AXI 레지스터</text>
+<rect x="28" y="310" width="1144" height="100" rx="8" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="44" y="366" font-size="15" fill="#0b6b64" text-anchor="start" font-weight="700">RTL · IP</text>
+<rect x="28" y="422" width="1144" height="100" rx="8" fill="#f5f8fb" stroke="#5b6b7b" stroke-width="1.2"/>
+<text x="44" y="478" font-size="15" fill="#5b6b7b" text-anchor="start" font-weight="700">외부 회로</text>
+<polyline points="478,80 478,540" fill="none" stroke="#5b6b7b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="320" y="560" font-size="16" fill="#12355b" text-anchor="middle" font-weight="700">Master</text>
+<text x="830" y="560" font-size="16" fill="#12355b" text-anchor="middle" font-weight="700">Slave</text>
+<rect x="170" y="98" width="140" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="240.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">UpdateDisplay()</text>
+<text x="240.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">DATA 쓰기</text>
+<rect x="324" y="98" width="140" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="394.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">ReadAckRaw()</text>
+<text x="394.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">ACK 읽기</text>
+<rect x="170" y="210" width="140" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="240.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">GPIO2_DATA</text>
+<text x="240.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x4000_0008</text>
+<rect x="324" y="210" width="140" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="394.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">GPIO_DATA</text>
+<text x="394.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x4000_0000</text>
+<rect x="170" y="322" width="140" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="240.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">AXI GPIO CH2</text>
+<text x="240.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">16비트 출력</text>
+<rect x="324" y="322" width="140" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="394.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">AXI GPIO CH1</text>
+<text x="394.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">1비트 입력</text>
+<rect x="170" y="434" width="140" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="240.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">DATA LED 8개</text>
+<text x="240.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">JA</text>
+<rect x="324" y="434" width="140" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="394.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">ACK CdS</text>
+<text x="394.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">JXADC1</text>
+<rect x="492" y="98" width="126" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="555.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">ReadCdsData()</text>
+<text x="555.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">수신값 읽기</text>
+<rect x="492" y="210" width="126" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="555.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">REG16</text>
+<text x="555.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x40 · R</text>
+<rect x="492" y="322" width="126" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="555.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">cds_rx</text>
+<text x="555.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">동기화 · 필터</text>
+<rect x="492" y="434" width="126" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="555.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">DATA CdS 8개</text>
+<text x="555.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">JA</text>
+<rect x="628" y="98" width="126" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="691.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">SetAck()</text>
+<text x="691.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">ACK 켜고 끄기</text>
+<rect x="628" y="210" width="126" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="691.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">REG0</text>
+<text x="691.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x00 · R/W</text>
+<rect x="628" y="322" width="126" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="691.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">조합 논리</text>
+<text x="691.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">리셋과 AND</text>
+<rect x="628" y="434" width="126" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="691.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">ACK LED</text>
+<text x="691.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">JB4</text>
+<rect x="764" y="98" width="126" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="827.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">SetFnd()</text>
+<text x="827.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">EnableFnd()</text>
+<rect x="764" y="210" width="126" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="827.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">REG1 · REG2</text>
+<text x="827.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x04 · 0x08</text>
+<rect x="764" y="322" width="126" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="827.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">fnd_scan</text>
+<text x="827.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">4 ms 주기</text>
+<rect x="764" y="434" width="126" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="827.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">FND</text>
+<text x="827.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">4자리</text>
+<rect x="900" y="98" width="126" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="963.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">ApplyMotor()</text>
+<text x="963.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">방향 · 듀티</text>
+<rect x="900" y="210" width="126" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="963.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">REG3</text>
+<text x="963.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x0C · R/W</text>
+<rect x="900" y="322" width="126" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="963.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">motor_drive</text>
+<text x="963.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">PWM · 정지</text>
+<rect x="900" y="434" width="126" height="76" rx="7" fill="#ffffff" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="963.0" y="469.25" font-size="14" fill="#5b6b7b" text-anchor="middle" font-weight="700">L298N</text>
+<text x="963.0" y="486.75" font-size="12.5" fill="#1b2733" text-anchor="middle">JB1~JB3</text>
+<rect x="1036" y="98" width="126" height="76" rx="7" fill="#ffffff" stroke="#12355b" stroke-width="1.6"/>
+<text x="1099.0" y="133.25" font-size="14" fill="#12355b" text-anchor="middle" font-weight="700">모터 상태</text>
+<text x="1099.0" y="150.75" font-size="12.5" fill="#1b2733" text-anchor="middle">터미널 출력</text>
+<rect x="1036" y="210" width="126" height="76" rx="7" fill="#ffffff" stroke="#b45f06" stroke-width="1.6"/>
+<text x="1099.0" y="245.25" font-size="14" fill="#b45f06" text-anchor="middle" font-weight="700">REG17</text>
+<text x="1099.0" y="262.75" font-size="12.5" fill="#1b2733" text-anchor="middle">0x44 · R</text>
+<rect x="1036" y="322" width="126" height="76" rx="7" fill="#ffffff" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="1099.0" y="357.25" font-size="14" fill="#0b6b64" text-anchor="middle" font-weight="700">motor_drive</text>
+<text x="1099.0" y="374.75" font-size="12.5" fill="#1b2733" text-anchor="middle">active_dir 등</text>
+<polyline points="240,174 240,210" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="240.0,210.0 235.9,200.9 244.1,200.9" fill="#b45f06"/>
+<polyline points="240,286 240,322" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="240.0,322.0 235.9,312.9 244.1,312.9" fill="#b45f06"/>
+<polyline points="240,398 240,434" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="240.0,434.0 235.9,424.9 244.1,424.9" fill="#b45f06"/>
+<polyline points="394,210 394,174" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="394.0,174.0 398.1,183.1 389.9,183.1" fill="#b45f06"/>
+<polyline points="394,322 394,286" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="394.0,286.0 398.1,295.1 389.9,295.1" fill="#b45f06"/>
+<polyline points="394,434 394,398" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="394.0,398.0 398.1,407.1 389.9,407.1" fill="#b45f06"/>
+<polyline points="555,210 555,174" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="555.0,174.0 559.1,183.1 550.9,183.1" fill="#b45f06"/>
+<polyline points="555,322 555,286" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="555.0,286.0 559.1,295.1 550.9,295.1" fill="#b45f06"/>
+<polyline points="555,434 555,398" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="555.0,398.0 559.1,407.1 550.9,407.1" fill="#b45f06"/>
+<polyline points="691,174 691,210" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="691.0,210.0 686.9,200.9 695.1,200.9" fill="#b45f06"/>
+<polyline points="691,286 691,322" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="691.0,322.0 686.9,312.9 695.1,312.9" fill="#b45f06"/>
+<polyline points="691,398 691,434" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="691.0,434.0 686.9,424.9 695.1,424.9" fill="#b45f06"/>
+<polyline points="827,174 827,210" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="827.0,210.0 822.9,200.9 831.1,200.9" fill="#b45f06"/>
+<polyline points="827,286 827,322" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="827.0,322.0 822.9,312.9 831.1,312.9" fill="#b45f06"/>
+<polyline points="827,398 827,434" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="827.0,434.0 822.9,424.9 831.1,424.9" fill="#b45f06"/>
+<polyline points="963,174 963,210" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="963.0,210.0 958.9,200.9 967.1,200.9" fill="#b45f06"/>
+<polyline points="963,286 963,322" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="963.0,322.0 958.9,312.9 967.1,312.9" fill="#b45f06"/>
+<polyline points="963,398 963,434" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="963.0,434.0 958.9,424.9 967.1,424.9" fill="#b45f06"/>
+<polyline points="1099,210 1099,174" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="1099.0,174.0 1103.1,183.1 1094.9,183.1" fill="#b45f06"/>
+<polyline points="1099,322 1099,286" fill="none" stroke="#b45f06" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="1099.0,286.0 1103.1,295.1 1094.9,295.1" fill="#b45f06"/>
+<text x="28" y="586" font-size="12.5" fill="#5b6b7b" text-anchor="start">주소는 Slave의 경우 기준 주소 0x44A0_0000에 대한 오프셋이다. 근거: 양쪽 main.c, .bd, luxbit_slave_top.v</text>
+</svg>

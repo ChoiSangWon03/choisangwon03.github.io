@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNVYR — 발표형 상세 | 최상원</title>
+<meta name="description" content="게임 규칙은 Rust, 화면은 Godot로 나눈 채굴·자동화 액션 RPG의 초기 기반.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#ffa05c;--a2:#7ee0b0;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>DUNVYR</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">GODOT 4.8 · RUST · 개발 초기</p><h1>규칙은 Rust로,<br>화면은 Godot로.</h1><p class="lead">던전을 정복해 자동화 공장으로 바꾸는 게임의 첫 뼈대입니다. 아직 완성된 게임이 아니며 그래픽과 수치는 모두 임시입니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>Rust 테스트</b>178개 (P1 기록)</li><li data-step="2"><b>합성 입력 검사</b>106개</li><li data-step="3"><b>상태</b>개발 초기</li></ul></div>
+ <figure class="ofig"><img src="media/factory.jpg" alt="DUNVYR 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="구조" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">구조</p><h2>책임을 나눴습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>Rust</h3><p>언제, 누구에게, 한 번만 피해를 주는지 결정합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>Godot</h3><p>어디에 맞았는지와 화면을 맡습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>임시 그래픽</h3><p>임시 그래픽을 파일 하나에 모아 두어 나중에 그 파일만 바꾸면 됩니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="b1" data-title="책임 분리" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조 · 설명용 도식</p><h2>규칙은 Rust, 형상과 화면은 Godot</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">규칙</b><ol><li><strong>dunvyr_core</strong><span>순수 Rust, 피해·인벤토리·생산</span></li><li><strong>cargo test</strong><span>178개 (P1 기록)</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">연동</b><ol><li><strong>GDExtension</strong><span>규칙을 Godot에 노출</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">표현</b><ol><li><strong>Godot</strong><span>입력·충돌 형상·화면</span></li><li><strong>placeholder_art.gd</strong><span>임시 그래픽을 한 파일에</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="s2" data-title="임시 화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">임시 화면</p><h2>프로그래머 아트 (최종 디자인 아님)</h2></header>
+ <div class="gal" style="--n:2;--h:260px"><figure><img src="media/build.jpg" alt="건설 모드" loading="lazy"><figcaption>건설 모드</figcaption></figure><figure><img src="media/factory.jpg" alt="공장 물류" loading="lazy"><figcaption>공장 물류</figcaption></figure><figure><img src="media/tech.jpg" alt="기술 트리" loading="lazy"><figcaption>기술 트리</figcaption></figure><figure><img src="media/equipment.jpg" alt="캐릭터·장비" loading="lazy"><figcaption>캐릭터·장비</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b2" data-title="import 크래시" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결</p><h2>새 캐시에서만 죽던 문제</h2></header>
+ <ol class="steps" style="--n:4"><li><b>증상</b><p>--import 종료 중 0xC0000005</p></li><li><b>재현 조건</b><p>Rust 클래스 등록과 시작 직후 종료가 겹침</p></li><li><b>대응</b><p>import 방식 변경</p></li><li><b>확인</b><p>새 캐시 Smoke 3/3 통과</p></li></ol>
+</div></div></section>
+<section class="scene" id="s3" data-title="기록" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">기록</p><h2>단계마다 늘어난 검사</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">M00</th><td>Rust 57개 · 검사 57개</td></tr><tr><th scope="row">Foundation-1</th><td>Rust 136개 · 검사 84개</td></tr><tr><th scope="row">P1</th><td>Rust 178개 · 검사 106개</td></tr><tr><th scope="row">공장 성능</th><td>설비 500개 × 6000틱 468.6ms (Foundation-1)</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>Rust와 합성 입력 통합 테스트 (2026-12-13 기록)</li><li>Release 내보내기 후 별도 폴더 실행</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>사람이 직접 플레이한 결과 없음</li><li>재미·조작감·균형·아트 품질 미검증</li><li>다른 PC·실제 키보드 입력 미검증</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

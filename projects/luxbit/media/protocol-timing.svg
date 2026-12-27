@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="통신 프로토콜 타이밍 (펌웨어 설계 기준)" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>통신 프로토콜 타이밍 (펌웨어 설계 기준)</title>
+<rect width="1200" height="520" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">통신 프로토콜 타이밍 (펌웨어 설계 기준)</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">2글자 &#x27;OK&#x27;를 보내는 예. 센서 응답 지연은 표시하지 않았다.</text>
+<text x="28" y="150" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">DATA (LED)</text>
+<text x="28" y="230" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">ACK (LED)</text>
+<text x="28" y="310" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">Slave 샘플</text>
+<text x="28" y="370" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">Slave 상태</text>
+<text x="28" y="430" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700">Master 상태</text>
+<polygon points="150.0,145.0 156.0,128 267.8787878787879,128 273.8787878787879,145.0 267.8787878787879,162 156.0,162" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="211.93939393939394" y="150.0" font-size="13" fill="#b45f06" text-anchor="middle" font-weight="700">IDLE 0xFF</text>
+<polygon points="273.8787878787879,145.0 279.8787878787879,128 453.6969696969697,128 459.6969696969697,145.0 453.6969696969697,162 279.8787878787879,162" fill="#eceff2" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="366.78787878787875" y="150.0" font-size="13" fill="#5b6b7b" text-anchor="middle" font-weight="700">START 0x00</text>
+<polygon points="459.6969696969697,145.0 465.6969696969697,128 608.5454545454545,128 614.5454545454545,145.0 608.5454545454545,162 465.6969696969697,162" fill="#e6eff9" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="537.1212121212121" y="150.0" font-size="13" fill="#1f5fa8" text-anchor="middle" font-weight="700">&#x27;O&#x27; 0x4F</text>
+<polygon points="614.5454545454545,145.0 620.5454545454545,128 763.3939393939394,128 769.3939393939394,145.0 763.3939393939394,162 620.5454545454545,162" fill="#e6eff9" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="691.969696969697" y="150.0" font-size="13" fill="#1f5fa8" text-anchor="middle" font-weight="700">&#x27;K&#x27; 0x4B</text>
+<polygon points="769.3939393939394,145.0 775.3939393939394,128 1008.0545454545454,128 1014.0545454545454,145.0 1008.0545454545454,162 775.3939393939394,162" fill="#eceff2" stroke="#5b6b7b" stroke-width="1.6"/>
+<text x="891.7242424242424" y="150.0" font-size="13" fill="#5b6b7b" text-anchor="middle" font-weight="700">STOP 0x00</text>
+<polygon points="1014.0545454545454,145.0 1020.0545454545454,128 1166.0,128 1172.0,145.0 1166.0,162 1020.0545454545454,162" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="1093.0272727272727" y="150.0" font-size="13" fill="#b45f06" text-anchor="middle" font-weight="700">IDLE 0xFF</text>
+<polyline points="150.0,242 304.8484848484849,242 304.8484848484849,208 459.6969696969697,208 459.6969696969697,242 851.4636363636364,242 851.4636363636364,208 1006.3121212121212,208 1006.3121212121212,242 1172.0,242 1172.0,242" fill="none" stroke="#6a3fa0" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="304.8484848484849,262 459.6969696969697,262" fill="none" stroke="#6a3fa0" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="459.7,262.0 450.6,266.1 450.6,257.9" fill="#6a3fa0"/>
+<polygon points="304.8,262.0 314.0,257.9 314.0,266.1" fill="#6a3fa0"/>
+<text x="382.27272727272725" y="255" font-size="12.5" fill="#6a3fa0" text-anchor="middle" font-weight="700">500 ms</text>
+<polyline points="851.4636363636364,262 1006.3121212121212,262" fill="none" stroke="#6a3fa0" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1006.3,262.0 997.2,266.1 997.2,257.9" fill="#6a3fa0"/>
+<polygon points="851.5,262.0 860.6,257.9 860.6,266.1" fill="#6a3fa0"/>
+<text x="928.8878787878788" y="255" font-size="12.5" fill="#6a3fa0" text-anchor="middle" font-weight="700">500 ms</text>
+<polyline points="459.6969696969697,118 614.5454545454545,118" fill="none" stroke="#1f5fa8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="614.5,118.0 605.4,122.1 605.4,113.9" fill="#1f5fa8"/>
+<polygon points="459.7,118.0 468.8,113.9 468.8,122.1" fill="#1f5fa8"/>
+<text x="537.1212121212121" y="111" font-size="12.5" fill="#1f5fa8" text-anchor="middle" font-weight="700">500 ms</text>
+<polyline points="614.5454545454545,118 769.3939393939394,118" fill="none" stroke="#1f5fa8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="769.4,118.0 760.3,122.1 760.3,113.9" fill="#1f5fa8"/>
+<polygon points="614.5,118.0 623.7,113.9 623.7,122.1" fill="#1f5fa8"/>
+<text x="691.969696969697" y="111" font-size="12.5" fill="#1f5fa8" text-anchor="middle" font-weight="700">500 ms</text>
+<polyline points="537.1212121212121,165 537.1212121212121,318" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="537.1212121212121" cy="300" r="5" fill="#b3261e"/>
+<text x="546.1212121212121" y="316" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">O</text>
+<polyline points="691.969696969697,165 691.969696969697,318" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="691.969696969697" cy="300" r="5" fill="#b3261e"/>
+<text x="700.969696969697" y="316" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">K</text>
+<polyline points="846.8181818181818,165 846.8181818181818,318" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="846.8181818181818" cy="300" r="5" fill="#b3261e"/>
+<text x="855.8181818181818" y="316" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">0x00</text>
+<polyline points="459.6969696969697,244 459.6969696969697,318" fill="none" stroke="#5b6b7b" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="459.6969696969697,304 531.1212121212121,304" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="531.1,304.0 522.0,308.1 522.0,299.9" fill="#b3261e"/>
+<polygon points="459.7,304.0 468.8,299.9 468.8,308.1" fill="#b3261e"/>
+<text x="498.4090909090909" y="297" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="700">250 ms</text>
+<rect x="150.0" y="348" width="154.84848484848487" height="32" rx="3" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="227.42424242424244" y="369" font-size="11.5" fill="#0b6b64" text-anchor="middle" font-weight="700">WAIT_START</text>
+<rect x="304.8484848484849" y="348" width="154.84848484848482" height="32" rx="3" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="382.27272727272725" y="369" font-size="11.5" fill="#0b6b64" text-anchor="middle" font-weight="700">SEND_START_ACK</text>
+<rect x="459.6969696969697" y="348" width="387.12121212121207" height="32" rx="3" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="653.2575757575758" y="369" font-size="12.5" fill="#0b6b64" text-anchor="middle" font-weight="700">RECEIVE_DATA</text>
+<rect x="851.4636363636364" y="348" width="154.84848484848476" height="32" rx="3" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="928.8878787878788" y="369" font-size="11.5" fill="#0b6b64" text-anchor="middle" font-weight="700">SEND_STOP_ACK</text>
+<rect x="1006.3121212121212" y="348" width="165.68787878787884" height="32" rx="3" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.2"/>
+<text x="1089.1560606060607" y="369" font-size="12.5" fill="#0b6b64" text-anchor="middle" font-weight="700">WAIT_IDLE → START</text>
+<rect x="150.0" y="408" width="123.87878787878788" height="32" rx="3" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="211.93939393939394" y="429" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">IDLE</text>
+<rect x="273.8787878787879" y="408" width="185.8181818181818" height="32" rx="3" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="366.78787878787875" y="429" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">START ACK 대기</text>
+<rect x="459.6969696969697" y="408" width="309.6969696969697" height="32" rx="3" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="614.5454545454545" y="429" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">SEND_DATA</text>
+<rect x="769.3939393939394" y="408" width="244.66060606060603" height="32" rx="3" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="891.7242424242424" y="429" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">STOP ACK 대기</text>
+<rect x="1014.0545454545454" y="408" width="157.9454545454546" height="32" rx="3" fill="#e6eff9" stroke="#12355b" stroke-width="1.2"/>
+<text x="1093.0272727272727" y="429" font-size="12.5" fill="#12355b" text-anchor="middle" font-weight="700">IDLE</text>
+<text x="28" y="474" font-size="13.5" fill="#1b2733" text-anchor="start">첫 샘플은 ACK가 꺼진 시점에서 250 ms 뒤, 그 뒤로는 500 ms마다 읽는다. STOP도 샘플 시점에 0x00으로 인식한다.</text>
+<text x="28" y="500" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: 양쪽 main.c의 상수와 상태 전이. 실제 측정 파형은 handshake-timing-measured.svg에 있다.</text>
+</svg>

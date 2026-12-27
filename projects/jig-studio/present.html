@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parametric Jig Studio — 발표형 상세 | 최상원</title>
+<meta name="description" content="JSON 하나로 조립 지그 CAD를 만들고 파일을 다시 읽어 검증하는 도구.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#ffd166;--a2:#7ee0b0;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Parametric Jig Studio</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">PYTHON · CADGEN / OPENCASCADE · FREECAD</p><h1>만든 CAD를<br>다시 읽어 검증합니다.</h1><p class="lead">부품 치수와 구멍 두 개의 위치를 적으면 지그의 STEP과 STL을 만듭니다. 만든 파일은 네 가지 방법으로 다시 읽어 정렬과 간격, 간섭, 접촉을 확인합니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>설계 3종</b>모두 PASS (기록)</li><li data-step="2"><b>검증</b>13항목 × 4경로</li><li data-step="3"><b>범위</b>합성 부품, 실물 제작 아님</li></ul></div>
+ <figure class="ofig"><img src="media/hero.png" alt="Parametric Jig Studio 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="형상" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">형상</p><h2>저장소가 만든 결과</h2></header>
+ <div class="gal" style="--n:3;--h:360px"><figure><img src="media/exploded_standard.png" alt="분해" loading="lazy"><figcaption>분해</figcaption></figure><figure><img src="media/hole_pin_alignment.png" alt="핀–구멍 정렬" loading="lazy"><figcaption>핀–구멍 정렬</figcaption></figure><figure><img src="media/clearance_section.png" alt="간격 단면" loading="lazy"><figcaption>간격 단면</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="a1" data-title="검증 흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 흐름 · 설명용 도식</p><h2>만든 파일을 다시 읽어 판정합니다</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">생성</b><ol><li><strong>JSON 입력</strong><span>부품·핀·펜스·간격</span></li><li><strong>설계 규칙 20개</strong><span>어기면 CAD를 부르지 않음</span></li><li><strong>CAD 생성</strong><span>STEP · STL</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">재판독</b><ol><li><strong>A 매니페스트</strong><span>SHA-256</span></li><li><strong>B STEP 텍스트</strong><span>글자로 읽기</span></li><li><strong>C FreeCAD</strong><span>B-Rep 측정</span></li><li><strong>D STL</strong><span>삼각형 직접 계산</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">판정</b><ol><li><strong>FAIL 우선</strong><span>도구가 없으면 NOT VERIFIED</span></li><li><strong>export</strong><span>PASS일 때만</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="b1" data-title="네 가지 경로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">저장소 README · F01~F13</p><h2>한 파일을 네 번 다르게 읽습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">A 매니페스트</th><td>SHA-256, 입력과 기하의 일치, 배치 변환</td></tr><tr><th scope="row">B STEP 텍스트</th><td>CAD 커널 없이 글자를 직접 읽어 원통 중심·반지름·평면 확인</td></tr><tr><th scope="row">C FreeCAD B-Rep</th><td>다시 불러와 체적, 접촉 면적, Boolean 간섭 측정</td></tr><tr><th scope="row">D STL 삼각형</th><td>수밀성, 체적(0.1 %), 핀·구멍 원</td></tr><tr><th scope="row">판정</th><td>한 경로라도 FAIL이면 FAIL, 도구가 없으면 NOT VERIFIED</td></tr></tbody></table>
+ <p class="verdict">만드는 쪽과 B-Rep 검증이 모두 OpenCASCADE 계열이라 완전히 독립된 검증은 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="s2" data-title="세 설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">세 설계</p><h2>Standard · Compact · Wide</h2></header>
+ <div class="gal" style="--n:3;--h:360px"><figure><img src="media/iso-standard.png" alt="Standard" loading="lazy"><figcaption>Standard</figcaption></figure><figure><img src="media/iso-compact.png" alt="Compact" loading="lazy"><figcaption>Compact</figcaption></figure><figure><img src="media/iso-wide.png" alt="Wide" loading="lazy"><figcaption>Wide</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b2" data-title="설계 수치" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">B-Rep 측정 기록 · 합성 부품</p><h2>세 설계의 입력과 측정</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">부품 L×W×H (mm)</th><td>Standard 60×40×10 · Compact 40×30×6 · Wide 100×60×14</td></tr><tr><th scope="row">구멍 / 핀 지름</th><td>6.6/6.0 · 5.4/5.0 · 8.5/8.0</td></tr><tr><th scope="row">반지름 간격</th><td>0.3 · 0.2 · 0.25 mm</td></tr><tr><th scope="row">간섭 체적</th><td>세 설계 모두 0.0 mm³</td></tr><tr><th scope="row">접촉 면적 (측정=수식)</th><td>2331.576 · 1154.196 · 5886.510 mm²</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="원칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">원칙</p><h2>틀리면 통과시키지 않습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>입력 먼저</h3><p>스키마나 설계 규칙을 어기면 CAD 엔진을 부르지 않습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>독립 재판독</h3><p>만든 코드와 따로 파일을 처음부터 다시 읽습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>기준 유지</h3><p>결과에 맞춰 기준을 완화하지 않고, 고치기 전에 위험을 먼저 재현합니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="a2" data-title="틀린 입력 시험" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">부정 대조군</p><h2>일부러 망가뜨려 잡는지 확인</h2></header>
+ <div class="cols half"><div><h3>기록</h3><ul class="list"><li>대조군 38행 (사례 19개 + 확인 행)</li><li>판정 항목 98/98: 설계 거부 29, 결함 CAD 27, 산출물 변조 29, 경로 정책 2, 검토 후 추가 11</li></ul></div><div><h3>방법</h3><ul class="list"><li>검증기는 생성 코드를 import하지 않고 기대값을 수식으로 계산</li><li>빈틈을 찾으면 고치기 전에 먼저 재현</li><li>결과에 맞춰 기준을 완화하지 않음</li></ul></div></div>
+ <p class="verdict">98은 판정 항목 수이며 독립된 결함 변형 수가 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="b3" data-title="잡아낸 결함" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">결함 주입 기록 · 허용 정렬 0.01 mm</p><h2>0.02 mm는 잡고 0.004 mm는 통과</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">핀 0.02 mm 이동</th><td>FAIL — 핀·구멍 정렬</td></tr><tr><th scope="row">핀 0.004 mm 이동</th><td>PASS — 허용 범위 안</td></tr><tr><th scope="row">구멍이 핀보다 작음</th><td>FAIL — 간섭 36.4 mm³</td></tr><tr><th scope="row">부품이 바닥에 파묻힘</th><td>FAIL — 간섭 1165.8 mm³</td></tr><tr><th scope="row">부품이 펜스로 밀림</th><td>FAIL — 펜스 간격 0, 간섭 63.3 mm³</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="a3" data-title="보정 이력" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">보정 이력</p><h2>게이트 실행 기록</h2></header>
+ <div class="gal" style="--n:2;--h:520px"><figure class="paper"><img src="media/quality-history.png" alt="실행 기록 (줄마다 항목 수가 달라 합산하지 않음)" loading="lazy"><figcaption>실행 기록 (줄마다 항목 수가 달라 합산하지 않음)</figcaption></figure><figure class="paper"><img src="media/top_view.png" alt="위에서 본 형상" loading="lazy"><figcaption>위에서 본 형상</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="b4" data-title="검토와 수정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결 · 계약 A-4, A-5</p><h2>검토에서 나온 빈틈을 먼저 재현했습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">발견 1</th><td>핀이 하나 빠져도 체적 차이가 0.49 %라서 0.5 % 기준을 통과할 수 있었습니다. STL 기준을 0.1 %로 좁히고 원 모양을 확인하는 검사를 추가했습니다</td></tr><tr><th scope="row">발견 2</th><td>조립 파일 안의 부품 위치를 확인하지 않고 있어 솔리드별 비교를 추가했습니다</td></tr><tr><th scope="row">발견 3</th><td>이전 결과를 지우는 코드가 사용자 파일까지 지울 수 있었습니다. 새 폴더나 빈 폴더에만 쓰고 아무것도 삭제하지 않게 했습니다</td></tr><tr><th scope="row">재현 먼저</th><td>안전 시험 22건은 고치기 전에 8건, 고친 뒤에 22건이 통과했습니다</td></tr></tbody></table>
+ <p class="verdict">마지막 수정은 스스로 평가했고 따로 재검토를 받지는 않았습니다.</p>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>B-Rep 간섭 체적 0.0 mm³ (기록)</li><li>단위 테스트 16/16 (README 기록)</li><li>STL 항목을 브라우저가 다시 계산해 기록과 대조</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>제조 가능성·출력 공차·실물 끼워맞춤·강도 미검증</li><li>생성과 B-Rep 검증이 같은 커널 계열</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

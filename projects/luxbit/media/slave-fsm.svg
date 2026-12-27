@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Slave 수신 상태 머신" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>Slave 수신 상태 머신</title>
+<rect width="1200" height="460" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">Slave 수신 상태 머신</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">main.c의 ServiceSlave(). 1 ms 타이머로 시간을 잰다.</text>
+<rect x="28" y="110" width="220" height="66" rx="7" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="138.0" y="140.25" font-size="13.5" fill="#b45f06" text-anchor="middle" font-weight="700">WAIT_IDLE</text>
+<text x="138.0" y="157.25" font-size="12" fill="#1b2733" text-anchor="middle">0xFF가 될 때까지 대기</text>
+<rect x="320" y="110" width="220" height="66" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="430.0" y="140.25" font-size="13.5" fill="#0b6b64" text-anchor="middle" font-weight="700">WAIT_START</text>
+<text x="430.0" y="157.25" font-size="12" fill="#1b2733" text-anchor="middle">0x00을 기다림</text>
+<rect x="612" y="110" width="220" height="66" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="722.0" y="140.25" font-size="13.5" fill="#0b6b64" text-anchor="middle" font-weight="700">SEND_START_ACK</text>
+<text x="722.0" y="157.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 켜고 500 ms</text>
+<rect x="904" y="110" width="220" height="66" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="1014.0" y="140.25" font-size="13.5" fill="#0b6b64" text-anchor="middle" font-weight="700">RECEIVE_DATA</text>
+<text x="1014.0" y="157.25" font-size="12" fill="#1b2733" text-anchor="middle">250 ms + 500n ms 샘플</text>
+<rect x="904" y="290" width="220" height="66" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="1014.0" y="320.25" font-size="13.5" fill="#0b6b64" text-anchor="middle" font-weight="700">DETECT_STOP</text>
+<text x="1014.0" y="337.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 켜기</text>
+<rect x="466" y="290" width="220" height="66" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="576.0" y="320.25" font-size="13.5" fill="#0b6b64" text-anchor="middle" font-weight="700">SEND_STOP_ACK</text>
+<text x="576.0" y="337.25" font-size="12" fill="#1b2733" text-anchor="middle">500 ms 뒤 ACK 끄기</text>
+<polyline points="248,143 320,143" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="320.0,143.0 310.9,147.1 310.9,138.9" fill="#5b6b7b"/>
+<text x="284.0" y="133" font-size="12.5" fill="#5b6b7b" text-anchor="middle" font-weight="700">0xFF</text>
+<polyline points="540,143 612,143" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="612.0,143.0 602.9,147.1 602.9,138.9" fill="#5b6b7b"/>
+<text x="576.0" y="133" font-size="12.5" fill="#5b6b7b" text-anchor="middle" font-weight="700">0x00</text>
+<polyline points="832,143 904,143" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="904.0,143.0 894.9,147.1 894.9,138.9" fill="#5b6b7b"/>
+<text x="868.0" y="133" font-size="12.5" fill="#5b6b7b" text-anchor="middle" font-weight="700">ACK 끔</text>
+<polyline points="1014,176 1014,290" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1014.0,290.0 1009.9,280.9 1018.1,280.9" fill="#5b6b7b"/>
+<text x="1026" y="238" font-size="12.5" fill="#5b6b7b" text-anchor="start" font-weight="700">샘플 = 0x00</text>
+<polyline points="904,323 686,323" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="686.0,323.0 695.1,318.9 695.1,327.1" fill="#5b6b7b"/>
+<polyline points="466,323 138,323 138,176" fill="none" stroke="#0b6b64" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="138.0,176.0 142.1,185.1 133.9,185.1" fill="#0b6b64"/>
+<text x="302" y="313" font-size="12.5" fill="#0b6b64" text-anchor="middle" font-weight="700">프레임 확정 → 명령 실행</text>
+<polyline points="1080,110 1080,84 1150,84 1150,143 1124,143" fill="none" stroke="#5b6b7b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1124.0,143.0 1133.1,138.9 1133.1,147.1" fill="#5b6b7b"/>
+<text x="1066" y="98" font-size="12.5" fill="#5b6b7b" text-anchor="end" font-weight="700">글자 저장</text>
+<polyline points="960,176 960,226 190,226 190,176" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="190.0,176.0 194.1,185.1 185.9,185.1" fill="#b3261e"/>
+<text x="580" y="217" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">프레임 35.5초 초과, 샘플 시점 500 ms 이상 놓침</text>
+<text x="28" y="396" font-size="13.5" fill="#1b2733" text-anchor="start">0x20~0x7E 밖의 값이나 65번째 글자가 들어오면 프레임을 무효로 표시하고, STOP ACK까지 마친 뒤 버린다. 명령은 실행하지 않는다.</text>
+<text x="28" y="436" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: slave main.c의 ServiceSlave(), StoreReceivedByte(), FinishFrame(), AbortFrame()</text>
+</svg>

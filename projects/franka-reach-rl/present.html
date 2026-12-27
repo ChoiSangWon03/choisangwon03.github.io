@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franka Reach RL — 발표형 상세 | 최상원</title>
+<meta name="description" content="로봇팔 목표점 도달을 PPO로 학습하고 같은 목표의 무작위 제어와 비교한 시뮬레이션.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#ff9075;--a2:#72c6ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Franka Reach RL</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">MUJOCO · GYMNASIUM · PPO</p><h1>같은 목표,<br>무작위와 비교.</h1><p class="lead">환경, 보상, 학습, 평가 규칙을 먼저 정하고 파일 해시로 고정했습니다. 모든 결과는 MuJoCo 시뮬레이션에서 얻었습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · 코드는 대부분 AI 코딩 도구가 작성, 기획과 방향 결정은 본인</li><li data-step="1"><b>평가</b>PPO 20/20</li><li data-step="2"><b>평균 최종 거리</b>1.20 mm</li><li data-step="3"><b>범위</b>시뮬레이션. 실물 없음</li></ul></div>
+ <figure class="ofig"><img src="media/checkpoint-comparison.jpg" alt="Franka Reach RL 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="같은 목표" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">같은 목표</p><h2>seed 1000</h2></header>
+ <div class="gal" style="--n:2;--h:420px"><figure><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" controls muted playsinline preload="none" aria-label="PPO 정책"></video><figcaption>PPO 정책</figcaption></figure><figure><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" controls muted playsinline preload="none" aria-label="무작위 제어"></video><figcaption>무작위 제어</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="f1" data-title="과제 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">환경 계약 R0 · 시뮬레이션</p><h2>3 cm 안에서 0.2초를 버텨야 성공</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">목표</th><td>손의 시작 위치 주변에서 목표를 뽑고, 거리가 4 cm보다 가까우면 다시 뽑습니다.</td></tr><tr><th scope="row">성공</th><td>거리 3 cm 이하를 제어 10단계 연속으로 유지해야 합니다.</td></tr><tr><th scope="row">시간</th><td>초당 50번 제어하고, 한 에피소드는 최대 250단계(약 5초)입니다.</td></tr><tr><th scope="row">보상</th><td>−거리 − 0.001×행동² , 첫 성공에 +1</td></tr><tr><th scope="row">손 위치</th><td>실물의 TCP가 아니라 hand 몸체 원점</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b1" data-title="환경 설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">환경 구성</p><h2>무엇을 보고, 무엇을 움직이는가</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">로봇 모델</th><td>MuJoCo Menagerie Franka Panda (읽기 전용)</td></tr><tr><th scope="row">관측 23차원</th><td>관절 위치·속도, 손·목표 좌표, 오차</td></tr><tr><th scope="row">행동 7차원</th><td>관절 목표 증분, 스텝당 최대 0.05 rad</td></tr><tr><th scope="row">보상</th><td>거리 패널티 + action 패널티 + 성공 보너스</td></tr><tr><th scope="row">비교</th><td>PPO 20/20 (평균 1.20 mm) · 무작위 0/20, 같은 목표 20개</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="f2" data-title="기준선" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">동결 기준선 · 목표 20개</p><h2>먼저 아무렇게나 움직여 봤습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">성공</th><td>0 / 20</td></tr><tr><th scope="row">평균 최종 거리</th><td>46.2 cm (시작은 8.4 cm)</td></tr><tr><th scope="row">중앙 최소 거리</th><td>6.3 cm — 지나가기는 해도 머물지 못함</td></tr><tr><th scope="row">짝 맞추기</th><td>목표 seed 1000~1019와 행동 seed 2000~2019를 하나씩 짝지어 고정했습니다.</td></tr></tbody></table>
+ <p class="verdict">학습한 정책도 같은 20개 목표로 비교합니다.</p>
+</div></div></section>
+<section class="scene" id="s2" data-title="학습 과정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">학습 과정</p><h2>체크포인트 7개를 같은 장면으로</h2></header>
+ <div class="gal" style="--n:1;--h:540px"><figure><video src="media/reach-learning-progress.mp4" poster="media/checkpoint-comparison.jpg" controls muted playsinline preload="none" aria-label="단계별 결과"></video><figcaption>단계별 결과</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="f3" data-title="학습 설정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">학습 계약 R2 · 실행 기록</p><h2>값을 고정한 뒤 한 번 학습했습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">알고리즘</th><td>Stable-Baselines3 PPO, CPU</td></tr><tr><th scope="row">신경망</th><td>64×64 두 층(Tanh), 정책과 가치 각각</td></tr><tr><th scope="row">분량</th><td>512,000 스텝 · 관측 정규화 사용</td></tr><tr><th scope="row">걸린 시간</th><td>약 5분 36초</td></tr><tr><th scope="row">모델 선택</th><td>마지막 모델만 사용했고 학습 중에는 평가하지 않았습니다.</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="f4" data-title="평가 무결성" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">평가 기록 · 해시 대조</p><h2>평가하면서 모델이 바뀌지 않았습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">행동</th><td>평가할 때는 결정적으로 추론하고 추가 학습을 하지 않았습니다.</td></tr><tr><th scope="row">정규화</th><td>학습 때 통계를 얼려서 사용</td></tr><tr><th scope="row">파일</th><td>모델·정규화 파일의 해시가 평가 전후 동일</td></tr><tr><th scope="row">안전 실패</th><td>평가 0건 · 학습 중 횟수는 기록이 없어 UNKNOWN</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>MuJoCo 동결 평가 20/20, 성공까지 평균 13.75 제어 스텝, 최종 거리 평균 1.20 mm (evidence JSON)</li><li>같은 목표의 무작위 제어와 비교</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실물 Franka·TCP·안전 제어 미검증</li><li>학습 seed 1개, 평가 1회</li><li>다른 환경 재현 미보장, 저장소 LICENSE 없음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Basys3의 MicroBlaze V SoC에서 Timer 인터럽트 기반 Software PWM으로 LED 16개의 밝기를 따로 제어하고, 16가지 효과·UART 제어·120초 자동 공연을 구현한 C 펌웨어 프로젝트.">
+<title>Christmas LED Light Show — 소프트웨어로 그린 16채널 LED 조명</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 연출 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
+(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
+var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localStorage.getItem('pfTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}c.add('js');if(fx)c.add('fx');})();
+</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">쇼케이스</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview">한눈에 보기</a>
+     <a href="#eng">해결한 엔지니어링 문제</a>
+     <p>LEVEL 02 · 쇼케이스</p>
+     <a href="#demo">실제 보드 시연 영상</a>
+     <a href="#s1">구조: 하드웨어는 그대로</a>
+     <a href="#s2">Software PWM 파형</a>
+     <a href="#s3">PWM 테이블과 Double Buffering</a>
+     <a href="#s4">16가지 효과와 120초 공연</a>
+     <a href="#s5">기다리지 않는 UART</a>
+     <a href="#s6">제어 우선순위</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1">하드웨어·제약</a>
+     <a href="#d2">핵심 코드</a>
+     <a href="#d3">문제 해결</a>
+     <a href="#d4">구현 및 테스트 결과</a>
+     <a href="#d5">개발 과정 및 담당 역할</a>
+     <a href="#d6">고찰 및 향후 개선</a>
+     <a href="#d7">소스 위치</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button><button type="button" id="themeBtn" aria-label="화면 테마 전환">테마</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero night" id="s0" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">Basys 3 · MicroBlaze V SoC · C 펌웨어</div>
+   <h1 id="h0">소프트웨어로 그린<br><span>16채널 LED 조명.</span></h1>
+   <p class="hero-sub">켜고 끄는 GPIO만 있는 보드에서, 100 µs Timer 인터럽트로 LED 16개의 밝기를 따로 만들었습니다. 하드웨어는 그대로 두고 C 펌웨어만으로 16가지 효과, 스위치·UART 제어, 120초 자동 공연까지 구현했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#demo">▶ 자동 공연 영상 2분 4초</a><a class="btn" href="#demo-uart">스위치·UART 시연 1~2분</a><a class="btn" href="#s2">알고리즘 2분</a></div>
+  </div>
+  <figure class="phone">
+   <div class="phone-in">
+    <video id="vHero" src="media/auto-show.mp4" poster="media/poster-auto.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Basys3 보드에서 LED가 자동 공연을 하는 영상"></video>
+    <img class="printimg" src="media/poster-auto.jpg" alt="자동 공연 중인 Basys3 보드">
+   </div>
+   <figcaption><i class="ev">기록</i> 실제 Basys3 보드 촬영 · 자동 공연 2분 4초</figcaption>
+  </figure>
+ </div>
+ <div class="wrap">
+  <dl class="stats">
+   <div><dt>개별 밝기 LED 채널</dt><dd class="num"><b>16</b></dd></div>
+   <div><dt>조명 효과</dt><dd class="num"><b>16</b></dd></div>
+   <div><dt>Timer 인터럽트 주기</dt><dd class="num"><b>100 µs</b></dd></div>
+   <div><dt>PWM 주파수<small>설계 계산값</small></dt><dd class="num"><b>100 Hz</b></dd></div>
+   <div><dt>자동 공연 시간표</dt><dd class="num"><b>120 s</b></dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="hov">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b> 요약</div>
+  <h2 id="hov">LED를 켜고 끄는 보드에서, 밝기를 그리는 조명 장치로</h2>
+  <div class="ov">
+   <div class="ov-w">
+    <h3>무엇을 만들었나</h3>
+    <p class="lead">수업에서 구성한 SoC(GPIO·Timer·INTC·UART) 위에서 <b>펌웨어만으로</b> LED 밝기를 제어했습니다. 10 ms를 100칸으로 나누고 LED마다 켜 두는 칸 수를 정하는 방식이라 별도 PWM 하드웨어나 외부 부품이 필요 없습니다.</p>
+    <div class="cols">
+     <div class="box"><h4>수업에서 제공·구축한 기반</h4><ul><li>SoC 하드웨어 구성(Block Design, 핀 제약)</li><li>GPIO·Timer·INTC 초기화와 인터럽트 연결 흐름</li><li>UART 1바이트 송수신, 16진수 출력의 틀</li></ul></div>
+     <div class="box ext"><h4>이번 소프트웨어 확장</h4><ul><li>100 µs Timer 기반 Software PWM, Double Buffering</li><li>16가지 효과와 밝기 패턴</li><li>UART 명령 처리, Non-blocking 송신 큐</li><li>제어 우선순위, 120초 AUTO SHOW</li></ul></div>
+    </div>
+    <p class="small mute">과제 조건에 따라 Vivado Hardware, RTL, XDC, Hardware Platform은 변경하지 않았습니다.</p>
+   </div>
+   <div class="ov-d">
+    <h3>어떤 점이 다른가</h3>
+    <table class="cmp"><thead><tr><th></th><th>기본 LED 예제</th><th class="us">이 프로젝트</th></tr></thead><tbody>
+     <tr><th>LED 상태</th><td>켜짐 / 꺼짐</td><td class="us">LED별 밝기 0~100%</td></tr>
+     <tr><th>밝기 방법</th><td>없음</td><td class="us">Timer 인터럽트 기반 Software PWM</td></tr>
+     <tr><th>화면 갱신</th><td>값을 바로 출력</td><td class="us">미리 계산한 테이블을 Double Buffering</td></tr>
+     <tr><th>제어</th><td>스위치</td><td class="us">스위치 + UART 명령 + 자동 공연</td></tr>
+    </tbody></table>
+   </div>
+   <div class="ov-r">
+    <h3>구현한 것</h3>
+    <ul class="ach">
+     <li><b class="num">16 × 101</b><span>채널 × 밝기 단계 <i class="ev">코드 재현</i></span></li>
+     <li><b class="num">16 효과</b><span>스위치 번호와 1:1 대응하는 비트마스크 enum <i class="ev">코드 재현</i></span></li>
+     <li><b class="num">120 s</b><span>16단계 자동 공연, 보드 시연 영상 <i class="ev">기록</i></span></li>
+     <li><b class="num">WNS +1.347 ns</b><span>기존 SoC 하드웨어를 Vivado에서 재생성한 타이밍 결과 <i class="ev">기록</i></span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="legend small"><b>근거 표기</b> <i class="ev">기록</i> 촬영·빌드 화면 · <i class="ev">코드 재현</i> 소스 규칙을 옮긴 화면 · <i class="ev">시뮬레이션</i> 난수 포함 · <i class="ev">개념</i> 원리를 설명하는 도식입니다. 파형은 모두 설계값이며 계측기로 측정하지 않았습니다.</p>
+ </div>
+</section>
+
+<section class="scene dim" id="eng" aria-labelledby="heng">
+ <div class="wrap">
+  <div class="eyebrow">Engineering</div>
+  <h2 id="heng">직접 풀어낸 다섯 가지 문제</h2>
+  <p class="lead">무엇이 문제였고, 무엇을 선택했고, 어떤 결과가 되었는지를 한 줄씩 정리했습니다.</p>
+  <ol class="eng">
+   <li><div class="en">01</div><div class="et"><h3>밝기를 만들 하드웨어가 없다</h3><span class="tag">Software PWM</span></div>
+    <div class="ec"><b>문제</b>Vivado 하드웨어를 바꿀 수 없고, GPIO는 켜짐·꺼짐만 있음</div>
+    <div class="ec"><b>선택</b>Timer 인터럽트 100 µs × 100 slot = 10 ms 주기. duty만큼 앞 slot에서 켬</div>
+    <div class="ec r"><b>결과</b>LED 16개 × 0~100% 밝기, 설계상 100 Hz</div><a class="go" href="#s2">파형 보기 →</a></li>
+   <li><div class="en">02</div><div class="et"><h3>출력 시점을 지키며 계산하기</h3><span class="tag">ISR 분리</span></div>
+    <div class="ec"><b>문제</b>효과 계산과 UART 출력을 인터럽트 안에서 하면 출력 주기가 흔들림</div>
+    <div class="ec"><b>선택</b>ISR은 배열 한 칸 출력만, 계산은 Main Loop에서 PWM 테이블로 미리 작성</div>
+    <div class="ec r"><b>결과</b>ISR이 하는 일: 출력, 카운터 증가, 주기 경계 교체</div><a class="go" href="#s3">구조 보기 →</a></li>
+   <li><div class="en">03</div><div class="et"><h3>읽는 중인 테이블을 고치지 않기</h3><span class="tag">Double Buffering</span></div>
+    <div class="ec"><b>문제</b>Main이 쓰는 중에 ISR이 읽으면 한 주기 안에 이전·새 패턴이 섞일 수 있음</div>
+    <div class="ec"><b>선택</b>버퍼 2개. 비활성 버퍼에만 쓰고, PWM 주기 경계에서만 교체</div>
+    <div class="ec r"><b>결과</b>패턴이 바뀌어도 한 주기는 항상 한 패턴</div><a class="go" href="#s3">단계 보기 →</a></li>
+   <li><div class="en">04</div><div class="et"><h3>UART를 기다리면 조명이 멈춘다</h3><span class="tag">Non-blocking</span></div>
+    <div class="ec"><b>문제</b>입력 대기·송신 대기 동안 효과 갱신이 정지</div>
+    <div class="ec"><b>선택</b>루프마다 1 byte만 수신, 송신은 2,048 byte 원형 큐로 분리</div>
+    <div class="ec r"><b>결과</b>명령을 입력하는 동안에도 효과가 이어지며, 큐가 넘치면 글자를 버리고 알립니다</div><a class="go" href="#s5">UART 보기 →</a></li>
+   <li><div class="en">05</div><div class="et"><h3>STOP이 다시 켜지는 문제</h3><span class="tag">제어 설계</span></div>
+    <div class="ec"><b>문제</b>정지 중 MODE·스위치 입력으로 LED가 다시 켜짐</div>
+    <div class="ec"><b>선택</b>정지 상태(<code>running_flag</code>)와 효과 선택을 분리하고 STOP을 최우선으로 확인</div>
+    <div class="ec r"><b>결과</b>START 명령만 정지를 해제</div><a class="go" href="#s6">우선순위 보기 →</a></li>
+  </ol>
+  <h3 class="mt">기술이 시스템에서 하는 일</h3>
+  <ul class="roles">
+   <li><b>C · Bare-metal</b><span>OS 없이 Main Loop와 ISR로 구성한 펌웨어</span></li>
+   <li><b>AXI Timer · INTC</b><span>100 µs 인터럽트 발생과 CPU 전달</span></li>
+   <li><b>AXI GPIO</b><span>LED 16개 출력, 스위치 16개 입력</span></li>
+   <li><b>UARTLite</b><span>115200 8N1, 명령 입력과 상태 출력</span></li>
+   <li><b>Software PWM</b><span>duty에 따른 slot별 GPIO 마스크</span></li>
+   <li><b>Vivado · Vitis 2024.2</b><span>SoC 구성 재생성, 펌웨어 빌드</span></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<div class="band night" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 쇼케이스</div><p>먼저 실제 보드 영상으로 결과를 보고, 그 밝기가 어떻게 만들어지는지 스크롤하고 조작하며 따라갈 수 있습니다. 시간이 없다면 <a href="#deep">기술 상세</a>로 바로 가세요.</p></div></div>
+
+<section class="scene night" id="demo" aria-labelledby="hd">
+ <div class="wrap">
+  <div class="eyebrow">00 · 실제 보드 시연</div>
+  <h2 id="hd">보드에서 실제로 움직이는 모습</h2>
+  <p class="lead">자동 공연, 스위치 전환, UART 제어를 Basys3 보드에서 시연한 영상입니다. 보드 영상과 터미널 영상은 따로 촬영했습니다.</p>
+  <div class="vids">
+   <figure><video src="media/auto-show.mp4" poster="media/poster-auto.jpg" controls muted playsinline preload="none" aria-label="120초 자동 공연 영상"></video><img class="printimg" src="media/poster-auto.jpg" alt="자동 공연 영상의 한 장면"><figcaption><b>① 자동 공연</b> · 2분 4초</figcaption></figure>
+   <figure><video src="media/switch-effects.mp4" poster="media/poster-effects.jpg" controls muted playsinline preload="none" aria-label="스위치로 효과를 바꾸는 영상"></video><img class="printimg" src="media/poster-effects.jpg" alt="스위치 조작 영상의 한 장면"><figcaption><b>② 스위치로 효과 전환</b> · 1분 6초</figcaption></figure>
+   <figure id="demo-uart"><video src="media/uart-board.mp4" poster="media/poster-uart-board.jpg" controls muted playsinline preload="none" aria-label="UART 명령에 따른 보드 LED 영상"></video><img class="printimg" src="media/poster-uart-board.jpg" alt="UART 제어 중 보드 영상의 한 장면"><figcaption><b>③ UART 제어 (보드)</b> · 2분 1초</figcaption></figure>
+  </div>
+  <figure class="wide"><video src="media/uart-terminal.mp4" poster="media/poster-uart-terminal.jpg" controls muted playsinline preload="none" aria-label="UART 명령을 입력하는 터미널 화면"></video><img class="printimg" src="media/poster-uart-terminal.jpg" alt="Tera Term 터미널 화면"><figcaption><b>④ UART 제어 (PC 터미널, Tera Term)</b> · 2분. STOP, START, MODE, SPEED, BRIGHT, AUTO, SW, MANUAL, STATUS, HELP를 입력합니다.</figcaption></figure>
+ </div>
+</section>
+
+<section class="scene night dim" id="s1" aria-labelledby="h1">
+ <div class="wrap">
+  <div class="eyebrow">01 · 구조</div>
+  <h2 id="h1">하드웨어는 그대로, 일은 둘로 나눕니다</h2>
+  <p class="lead">정해진 시간에 해야 하는 일은 Timer ISR에, 계산과 통신은 Main Loop에 두었습니다. <b>ISR에는 UART 문자열 출력과 조명 효과 계산을 넣지 않았습니다.</b></p>
+  <figure class="sysfig">
+   <svg viewBox="0 0 1100 380" role="img" aria-labelledby="sysT sysD">
+    <title id="sysT">Basys3 SoC와 펌웨어의 역할 분담</title>
+    <desc id="sysD">MicroBlaze V CPU 안에서 Main Loop는 스위치 읽기, 효과 계산, PWM 테이블 작성, UART 처리를 하고, Timer ISR은 100마이크로초마다 PWM 테이블의 한 칸을 GPIO로 출력합니다. AXI Timer는 INTC를 거쳐 CPU에 인터럽트를 보냅니다.</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g class="cpu"><rect x="300" y="10" width="520" height="360" rx="12"/><text class="h" x="322" y="42">MicroBlaze V · 100 MHz · LMB BRAM 64 KB</text>
+     <rect class="m" x="322" y="64" width="230" height="286" rx="8"/><text x="340" y="94">Main Loop</text>
+     <text class="s" x="340" y="124">① 스위치 읽기·제어권 판단</text><text class="s" x="340" y="148">② 효과 계산 (led_state, bright[])</text><text class="s" x="340" y="172">③ PWM 테이블 작성</text><text class="s" x="340" y="196">④ AUTO 시간표</text><text class="s" x="340" y="220">⑤ UART 수신 1 byte</text><text class="s" x="340" y="244">⑥ UART 송신 큐 처리</text>
+     <text class="s dimt" x="340" y="288">기다리지 않고 한 바퀴씩 반복</text>
+     <rect class="m isr" x="572" y="64" width="226" height="286" rx="8"/><text x="590" y="94">Timer ISR · 100 µs</text>
+     <text class="s" x="590" y="124">interrupt_count++</text><text class="s" x="590" y="148">STOP이면 0, 아니면</text><text class="s" x="590" y="172">pwm_table[active][slot]</text><text class="s" x="590" y="196">→ GPIO 출력</text><text class="s" x="590" y="220">slot 99 다음이면 버퍼 교체</text>
+     <text class="s dimt" x="590" y="288">계산·문자열 출력 없음</text></g>
+    <g class="io"><rect x="10" y="40" width="200" height="70" rx="8" class="blk"/><text x="26" y="70">AXI Timer</text><text class="s" x="26" y="94">0x41C0_0000 · 100 µs</text>
+     <rect x="10" y="150" width="200" height="70" rx="8" class="blk"/><text x="26" y="180">AXI INTC</text><text class="s" x="26" y="204">0x4120_0000</text>
+     <rect x="880" y="40" width="210" height="100" rx="8" class="blk"/><text x="896" y="70">AXI GPIO</text><text class="s" x="896" y="94">0x4000_0000</text><text class="s" x="896" y="116">ch1 LED 16 · ch2 SW 16</text>
+     <rect x="880" y="250" width="210" height="100" rx="8" class="blk"/><text x="896" y="280">AXI UARTLite</text><text class="s" x="896" y="304">0x4060_0000</text><text class="s" x="896" y="326">115200 8N1 · polling</text>
+     <path d="M110 110V150" marker-end="url(#ah)"/><path d="M210 185H300" marker-end="url(#ah)"/><text class="s" x="214" y="175">IRQ</text>
+     <path d="M798 100H880" marker-end="url(#ah)"/><path d="M880 120H552" marker-end="url(#ah)" class="thin"/>
+     <path d="M552 300H880" marker-end="url(#ah)"/><path d="M880 320H552" class="thin" marker-end="url(#ah)"/></g>
+   </svg>
+   <figcaption><i class="ev">개념</i> 주소와 구성은 Vivado Block Design을 따릅니다. 인터럽트 소스는 AXI Timer 하나이며 UART 인터럽트는 연결되어 있지 않습니다.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- S2 : PWM lab (scroll-driven) -->
+<section class="scene night has-track" id="s2" aria-labelledby="h2">
+ <div class="track" id="pwmTrack">
+  <div class="stick"><div class="wrap">
+   <div class="head">
+    <div class="eyebrow">02 · Software PWM</div>
+    <h2 id="h2">10 ms를 100칸으로 나눠 밝기를 만듭니다</h2>
+    <p class="lead">Timer가 100 µs마다 인터럽트를 걸면 그 한 번이 slot 하나입니다. 100 slot이 PWM 한 주기(10 ms)이고, duty가 <i>d</i>인 LED는 앞 <i>d</i> slot 동안 HIGH입니다.</p>
+   </div>
+   <div class="lab needs-js" id="lab">
+    <div class="labtop"><span class="num" id="slotTxt">slot 0 · 0.0 ms</span><span class="ev-note"><i class="ev">코드 재현</i> 설계값 기반 파형 · 계측기 실측 아님</span></div>
+    <svg class="wave" id="wave" role="img" aria-label="LED 4개의 PWM 파형 2주기"></svg>
+    <div class="readout">
+     <div class="gpio"><span class="k">GPIO 출력 <code>pwm_table[active][slot]</code></span><b class="num" id="mask">0x0000</b><span class="num bits" id="bits">0000 0000 0000 0000</span></div>
+     <div class="lamps" id="lamps" aria-hidden="true"></div>
+    </div>
+    <div class="ctrl">
+     <div class="sl" id="sliders"></div>
+     <div class="tr"><button type="button" class="btn" id="playBtn">▶ 재생</button><label class="scrub">slot <input type="range" id="scrub" min="0" max="199" value="0" aria-label="slot 위치"></label></div>
+    </div>
+    <p class="small mute lampnote">램프 모서리의 점은 <b>지금 HIGH인지</b>, 램프 밝기는 <b>한 주기 평균(duty)</b>입니다. 100 Hz로 깜박이는 LED는 눈에 평균 밝기로 보이며, 펌웨어에 Gamma 보정은 없어 duty에 선형입니다.</p>
+   </div>
+   <noscript><p class="small">대화형 파형은 JavaScript가 필요합니다. 같은 원리의 정지 파형은 <a href="#d2">기술 상세</a>에 있습니다.</p></noscript>
+   <a class="skipnext" href="#s3">다음 장면으로 ↓</a>
+  </div></div>
+ </div>
+ <div class="wrap">
+  <table class="specs"><thead><tr><th>항목</th><th>값 (설계 계산값, 계측기 실측 아님)</th></tr></thead><tbody>
+   <tr><td>Timer clock</td><td class="num">100 MHz</td></tr>
+   <tr><td>Timer tick / reset value</td><td><span class="num">10,000 cycles / 9,998</span> (down count 주기 = (reset value + 2) / clock)</td></tr>
+   <tr><td>Timer interrupt</td><td class="num">100 µs</td></tr>
+   <tr><td>PWM slot / 주기 / 주파수</td><td class="num">100개 / 10 ms / 100 Hz</td></tr>
+   <tr><td>Duty 표현</td><td>0~100%, 101단계. 표현 가능한 값의 개수이며 눈으로 구별되는 밝기 단계 수가 아닙니다</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="scene night dim" id="s3" aria-labelledby="h3">
+ <div class="wrap">
+  <div class="eyebrow">03 · PWM 테이블과 Double Buffering</div>
+  <h2 id="h3">ISR이 할 계산을 Main에서 미리 끝냅니다</h2>
+  <p class="lead">Main이 slot마다 켜야 할 LED를 16 bit GPIO 마스크로 만들어 두면, ISR은 배열 한 칸을 읽어 그대로 출력합니다. 읽는 중인 테이블은 고치지 않고, 비활성 버퍼에만 씁니다.</p>
+  <div class="dbuf needs-js" id="dbuf">
+   <div class="hd"><b id="bt"></b><span class="ev-note"><i class="ev">개념</i> 동작 원리 도식</span></div>
+   <div class="slotbar" aria-hidden="true"><span>ISR slot</span><div id="isrbar"></div></div>
+   <div class="bufs"><div class="buf" id="bufA"></div><div class="buf" id="bufB"></div></div>
+   <p class="flags num" id="flags"></p>
+   <p id="bd" aria-live="polite"></p>
+   <div class="stp"><button class="btn" type="button" id="bPrev">← 이전</button><button class="btn pri" type="button" id="bNext">다음 단계 →</button><button class="btn" type="button" id="bPlay">▶ 자동 재생</button><span class="small mute" id="bn"></span></div>
+   <ol class="printonly small" id="bAll"></ol>
+  </div>
+  <noscript><p class="small">4단계: ① ISR이 활성 버퍼 A를 읽음 → ② Main이 비활성 버퍼 B를 작성 → ③ 작성이 끝나면 buffer_ready=1, 주기 끝까지 대기 → ④ slot 99 출력 직후 active_buffer를 B로 교체.</p></noscript>
+  <h3 class="mt"><code>volatile</code>과 일관성 규칙은 역할이 다릅니다</h3>
+  <ul class="pl">
+   <li><code>volatile</code>: ISR과 Main이 함께 보는 값(<code>interrupt_count</code>, <code>pwm_table</code>, <code>active_buffer</code>, <code>buffer_ready</code>, <code>running_flag</code>)의 읽기·쓰기를 컴파일러가 생략하지 않게 합니다. 여러 값을 한 번에 안전하게 바꿔 주지는 않습니다.</li>
+   <li>일관성 규칙: Main은 <code>buffer_ready == 0</code>일 때만 새 테이블을 쓰고, 다 쓴 뒤 1로 올립니다. ISR은 slot 99를 출력한 직후에만 <code>active_buffer</code>를 바꾸고 0으로 내립니다.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="scene night has-track" id="s4" aria-labelledby="h4">
+ <div class="wrap">
+  <div class="eyebrow">04 · 16가지 효과와 120초 공연</div>
+  <h2 id="h4">led_state와 bright[]가 모양과 밝기를 만듭니다</h2>
+  <p class="lead">효과는 두 값으로 표현됩니다. <code>led_state</code>는 어떤 LED를 쓸지 정하는 16 bit 마스크, <code>bright[]</code>는 LED별 밝기입니다. 아래는 소스의 갱신 규칙을 그대로 옮긴 시뮬레이터이며, 터미널에 명령을 입력하면 UART 제어와 같은 방식으로 반응합니다.</p>
+  <div class="sim needs-js" id="sim">
+   <div class="simtop">
+    <div class="now"><b id="nowName">BLINK</b><span class="num" id="nowSub">AUTO 1/16 · 0.0 s / 120 s</span></div>
+    <div class="simbtn"><button type="button" class="btn pri" id="sPlay">▶ 재생</button><button type="button" class="btn" id="sStep" title="효과를 한 스텝 진행">한 스텝</button>
+     <span class="seg" role="group" aria-label="시뮬레이션 배속"><button type="button" aria-pressed="true" data-r="1">×1</button><button type="button" aria-pressed="false" data-r="5">×5</button><button type="button" aria-pressed="false" data-r="20">×20</button></span></div>
+   </div>
+   <div class="strip" id="strip" role="img" aria-label="LED 16개의 현재 밝기"></div>
+   <div class="ledlab"><span>LD15</span><span>LD8</span><span>LD0</span></div>
+   <div class="state">
+    <div class="srow"><span class="k"><code>led_state</code></span><div class="cells" id="cState" aria-hidden="true"></div><b class="num" id="hState">0x0000</b></div>
+    <div class="srow"><span class="k"><code>bright[ ]</code></span><div class="cells bars" id="cBright" aria-hidden="true"></div><b class="num" id="hBright">100%</b></div>
+   </div>
+   <div class="auto" id="autoBox">
+    <div class="atl" id="atl" aria-hidden="true"></div>
+    <label class="scrub">AUTO 시각 <input type="range" id="aSeek" min="0" max="1200" value="0" aria-label="자동 공연 시각 0~120초"> <b class="num" id="aTxt">0 s</b></label>
+   </div>
+   <div class="simgrid">
+    <div class="chips" id="chips" role="group" aria-label="효과 선택"></div>
+    <div class="sliders2"><label>SPEED <input type="range" id="spd" min="10" max="5000" step="10" value="100"><b class="num" id="spdT">100 ms</b></label><label>BRIGHT <input type="range" id="brt" min="0" max="100" value="100"><b class="num" id="brtT">100 %</b></label></div>
+   </div>
+   <div class="term" role="group" aria-label="UART 터미널 시뮬레이션">
+    <pre id="tlog" role="log" aria-live="off" tabindex="0"></pre>
+    <form id="tform" autocomplete="off"><label for="tin">&gt;</label><input id="tin" type="text" maxlength="49" spellcheck="false" placeholder="STOP · START · MODE 9 · SPEED 50 · BRIGHT 30 · STATUS · HELP" aria-label="UART 명령 입력"><button class="btn" type="submit">전송</button></form>
+   </div>
+   <p class="small mute vnote"><i class="ev">코드 재현</i> 각 효과의 갱신 규칙은 <code>main.c</code>와 같게 옮겼고, 효과 안의 한 걸음은 <code>SPEED</code>(기본 100 ms), 공연 단계 전환은 별도 시계로 관리합니다. <i class="ev">시뮬레이션</i> STAR·RAIN의 무작위 값은 C <code>rand()</code>가 아닌 브라우저 난수이며, 시뮬레이터의 스위치는 모두 OFF입니다. 실제 보드 영상은 <a href="#demo">위</a>에 있습니다.</p>
+  </div>
+  <noscript><p class="small">시뮬레이터는 JavaScript가 필요합니다. 16가지 효과의 규칙은 <a href="#d2">기술 상세</a>의 표에 있습니다.</p></noscript>
+  <h3 class="mt">두 개의 시계를 따로 둔 이유</h3>
+  <ul class="pl">
+   <li>공연 단계 전환은 <code>auto_last_count</code>, 효과 내부의 한 걸음은 <code>last_interrupt_count</code>가 관리합니다. <code>SPEED</code>를 바꾸면 효과의 움직임만 빨라지고 <b>공연 시간표는 그대로</b>입니다. 위 시뮬레이터에서 SPEED를 바꿔 확인할 수 있습니다.</li>
+   <li>다음 기준 시각은 "현재 시각"이 아니라 <b>이전 기준 + 단계 길이</b>로 옮겨, Main Loop 지연이 단계마다 쌓이지 않게 합니다.</li>
+  </ul>
+<pre><code>if((now - auto_last_count) &gt;= auto_sequence[auto_index].duration_ms * 10U){
+    // 기준 시각에 재생 시간을 더하여 누적 지연 방지
+    auto_last_count += auto_sequence[auto_index].duration_ms * 10U;
+    auto_index++;</code></pre>
+  <p class="src">main.c 777–780행</p>
+ </div>
+</section>
+
+<section class="scene night dim" id="s5" aria-labelledby="h5">
+ <div class="wrap">
+  <div class="eyebrow">05 · UART</div>
+  <h2 id="h5">기다리지 않는 UART</h2>
+  <p class="lead">115200 bps, 8N1. 수신은 polling이며 루프마다 데이터가 있을 때 1 byte만 읽습니다. 송신은 원형 큐에 넣고 바로 돌아옵니다. 보드는 입력 글자를 되돌려 보내지 않아 터미널의 Local echo가 필요합니다.</p>
+  <ol class="flow">
+   <li><b>1 byte 읽기</b><span>RX FIFO가 비어 있으면 바로 복귀</span></li>
+   <li><b>Enter · Backspace · 대문자 변환</b><span>CR/LF에서 NULL 종료 후 처리</span></li>
+   <li><b>길이·문자 검사</b><span>50 byte 배열, 최대 49문자. 넘거나 제어 문자가 섞이면 Enter까지 버리고 오류 출력</span></li>
+   <li><b>명령 검사</b><span><code>strcmp</code> / <code>strncmp</code>로 비교</span></li>
+   <li><b>숫자·범위 검사</b><span><code>ParseNumber()</code>: 빈 값, 숫자 아닌 문자, 범위 초과 거부</span></li>
+  </ol>
+  <h3 class="mt">송신 원형 큐 <span class="ev-note"><i class="ev">개념</i> 실제 큐는 2,048 byte</span></h3>
+  <div class="ring needs-js" id="ring">
+   <div class="rcells" id="rcells" aria-hidden="true"></div>
+   <div class="rstat num" id="rstat"></div>
+   <div class="rbtn"><button class="btn" type="button" data-a="put24">HELP 출력 요청 (+24 byte)</button><button class="btn" type="button" data-a="loop">Main Loop 1회 (≤16 byte 전송)</button><button class="btn" type="button" data-a="fill">한꺼번에 +40 byte</button><button class="btn" type="button" data-a="reset">처음으로</button></div>
+   <p class="small mute" id="rmsg" aria-live="polite">UartPutChar()는 큐에 넣고 바로 돌아옵니다. ServiceUartTx()는 FIFO에 자리가 있을 때만 루프당 최대 16 byte를 보냅니다.</p>
+  </div>
+  <p><code>UartPutChar()</code>는 2,048 byte 원형 큐(실제 수용량 2,047 byte)에 넣고 바로 돌아옵니다. 큐가 포화되면 넘친 글자는 버리고 나중에 <code>!</code>로 알리므로 <b>무손실 통신을 보장하지 않습니다.</b></p>
+  <div class="shots">
+   <figure><img class="zoomable" src="media/uart-welcome.png" alt="시작 화면과 STOP, START, MODE, SPEED 명령 실행" data-cap="시작 화면, 자동 공연 로그, STOP·START·MODE·SPEED 실행" loading="lazy" width="400" height="400"><figcaption><i class="ev">기록</i> <b>시작 화면과 명령 실행</b></figcaption></figure>
+   <figure><img class="zoomable" src="media/uart-help.png" alt="HELP 명령 출력: 명령 목록과 16가지 모드" data-cap="HELP 출력" loading="lazy"><figcaption><i class="ev">기록</i> <b>HELP</b></figcaption></figure>
+   <div>
+    <figure><img class="zoomable" src="media/uart-status.png" alt="STATUS 출력" data-cap="STATUS 출력. SW 0x2900(8, 11, 13번)에서 가장 높은 13번의 HEARTBEAT가 선택된 상태" loading="lazy"><figcaption><i class="ev">기록</i> <b>STATUS.</b> <code>SW 0x2900</code>(8·11·13번) 중 가장 높은 13번의 HEARTBEAT 선택</figcaption></figure>
+    <figure class="mt2"><img class="zoomable" src="media/uart-auto.png" alt="AUTO 명령 후 공연 단계 출력" data-cap="AUTO 명령 후 단계별 공연 정보" loading="lazy"><figcaption><i class="ev">기록</i> <b>AUTO</b> 후 단계 출력</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene night" id="s6" aria-labelledby="h6">
+ <div class="wrap">
+  <div class="eyebrow">06 · 제어 우선순위</div>
+  <h2 id="h6">STOP이 가장 먼저, 그다음이 제어권</h2>
+  <p class="lead">정지 여부(<code>running_flag</code>)와 효과 선택(<code>requested_effect</code>)을 따로 저장합니다. 그래서 정지 중에 효과를 바꿔도 LED는 켜지지 않습니다. 스위치를 눌러 보세요.</p>
+  <div class="prio needs-js" id="prio">
+   <div class="pctl"><span class="k">STOP</span><button type="button" class="tog" id="pRun" aria-pressed="false">정지 아님</button>
+    <span class="k">제어권</span><button type="button" class="tog" id="pMan" aria-pressed="false">스위치 (기본)</button>
+    <label class="k" for="pMode" id="pModeL" hidden>UART 선택</label><select id="pMode" hidden aria-label="UART로 선택한 효과"></select></div>
+   <div class="sws" id="sws" role="group" aria-label="스위치 SW15~SW0"></div>
+   <ol class="flow pflow" id="pflow">
+    <li data-k="stop"><b><code>running_flag == 0</code> (STOP)</b><span>소등 유지. <code>START</code>만 해제합니다. MODE·AUTO·MANUAL·스위치로는 켜지지 않습니다</span></li>
+    <li data-k="uart"><b><code>manual_flag == 0</code> (UART 제어)</b><span><code>MODE n</code> 또는 <code>AUTO</code> 선택을 사용하고 스위치는 무시. <code>MANUAL</code>로 복귀합니다</span></li>
+    <li data-k="sw"><b><code>manual_flag == 1</code> (스위치, 기본)</b><span>켜진 스위치 중 번호가 가장 높은 것의 효과</span></li>
+    <li data-k="auto"><b>스위치 모두 OFF</b><span>AUTO SHOW 실행</span></li>
+   </ol>
+   <p class="pres" aria-live="polite"><span class="k">결과</span> <b id="pRes">AUTO SHOW</b></p>
+  </div>
+  <noscript><p class="small">우선순위: STOP > UART 제어(MODE·AUTO) > 켜진 스위치 중 가장 높은 번호 > 모두 OFF이면 AUTO SHOW.</p></noscript>
+<pre><code>static LightEffect priority_check(void){
+    for(int i = 15; i &gt;= 0; i--){
+        if(switch_value &amp; (1U &lt;&lt; i)){
+            return (LightEffect)(1U &lt;&lt; i);
+        }
+    }
+    return AUTO;
+}</code></pre>
+  <p class="src">main.c 1126–1133행. <code>START</code>는 정지 상태에서만 동작하며, 선택된 효과를 처음부터 다시 시작합니다.</p>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<div class="band" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b> 기술 상세</div><p>설계와 코드, 문제를 푼 과정, 결과와 한계를 정리했습니다. 이 영역은 JavaScript 없이도 모두 읽힙니다.</p></div></div>
+
+<section class="scene" id="d1" aria-labelledby="hd1">
+ <div class="wrap">
+  <h2 id="hd1">하드웨어·제약</h2>
+  <p>MicroBlaze V(rv32i, 100 MHz)와 LMB BRAM 64 KB에 AXI GPIO, UARTLite, Timer, Interrupt Controller가 연결된 구성입니다. 인터럽트 소스는 AXI Timer 하나이며 UART 인터럽트는 연결되어 있지 않습니다.</p>
+  <figure class="dg"><img class="zoomable" src="media/vivado-block-design.png" alt="Vivado Block Design: MicroBlaze V와 AXI GPIO, UARTLite, Timer, INTC" data-cap="Vivado Block Design 실제 화면. 이번 프로젝트에서 수정하지 않았습니다." loading="lazy"><figcaption><i class="ev">기록</i> Vivado Block Design이며 이번 프로젝트에서 수정하지 않았습니다.</figcaption></figure>
+  <figure class="dg" style="max-width:300px"><img class="zoomable" src="media/basys3-board.png" alt="LED 16개가 켜진 Basys3 보드 실물" data-cap="Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다." loading="lazy" width="267" height="422"><figcaption><i class="ev">기록</i> Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다.</figcaption></figure>
+  <table><thead><tr><th>블록</th><th>주소</th><th>이 펌웨어에서의 역할</th></tr></thead><tbody>
+   <tr><td>AXI GPIO (dual channel)</td><td class="num">0x4000_0000</td><td>ch1 LED 16개 출력, ch2 스위치 16개 입력</td></tr>
+   <tr><td>AXI Timer</td><td class="num">0x41C0_0000</td><td>100 µs 주기 인터럽트</td></tr>
+   <tr><td>AXI INTC</td><td class="num">0x4120_0000</td><td>Timer 인터럽트를 CPU에 전달</td></tr>
+   <tr><td>AXI UARTLite</td><td class="num">0x4060_0000</td><td>115200 8N1, polling</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="scene dim" id="d2" aria-labelledby="hd2">
+ <div class="wrap">
+  <h2 id="hd2">핵심 코드</h2>
+  <h3>PWM 파형 예시 (설계값)</h3>
+  <figure class="dg wf">
+   <svg viewBox="0 0 720 240" role="img" aria-label="Duty 30%와 72%의 PWM 파형 2주기. 30%는 한 주기 10ms 중 HIGH 3ms, 72%는 HIGH 7.2ms입니다.">
+    <g class="wg"><path d="M60 24V196M380 24V196M700 24V196" class="per"/><path d="M60 80H700M60 180H700" class="grid"/></g>
+    <text x="0" y="36">HIGH</text><text x="0" y="86">LOW</text><text x="2" y="52" class="s">30%</text>
+    <text x="0" y="136">HIGH</text><text x="0" y="186">LOW</text><text x="2" y="152" class="s">72%</text>
+    <path class="hi" d="M60 30H156V80H60zM380 30H476V80H380z"/><path class="hi" d="M60 130H290.4V180H60zM380 130H610.4V180H380z"/>
+    <path class="sig" d="M60 30H156V80H380V30H476V80H700"/><path class="sig" d="M60 130H290.4V180H380V130H610.4V180H700"/>
+    <g class="ax"><text x="60" y="214" text-anchor="middle">0</text><text x="220" y="214" text-anchor="middle">5</text><text x="380" y="214" text-anchor="middle">10</text><text x="540" y="214" text-anchor="middle">15</text><text x="700" y="214" text-anchor="middle">20</text><text x="380" y="234" text-anchor="middle">Time (ms)</text></g>
+   </svg>
+   <figcaption><i class="ev">개념</i> 한 주기 10 ms(100 slot). 30%는 HIGH 3.0 ms·LOW 7.0 ms, 72%는 HIGH 7.2 ms·LOW 2.8 ms. 오실로스코프 측정이 아닙니다.</figcaption>
+  </figure>
+  <h3>Timer ISR</h3>
+<pre><code>static void TimerCallback(void *CallBackRef, u8 TmrCtrNumber)
+{
+    (void)CallBackRef;
+    (void)TmrCtrNumber;
+    interrupt_count++;
+
+    // STOP이면 기존 PWM 버퍼가 남아 있어도 다음 인터럽트부터 소등
+    XGpio_DiscreteWrite(&amp;Gpio, GPIO_LED_CHANNEL,
+                        running_flag ? pwm_table[active_buffer][pwm_counter] : 0U);
+    pwm_counter++;
+
+    if(pwm_counter &gt;= PWM_STEPS){
+        pwm_counter = 0U;
+
+        if(buffer_ready){
+            active_buffer ^= 1U;
+            buffer_ready = 0U;
+        }
+    }
+}</code></pre>
+  <p class="src">main.c 364–387행, 주석 일부 생략</p>
+  <h3>PWM 테이블 작성</h3>
+  <table class="stack"><thead><tr><th>변수</th><th>실제 역할</th></tr></thead><tbody>
+   <tr><td><code>bright[16]</code></td><td>LED별 밝기 0~100. 효과가 바꾸는 원본값</td></tr>
+   <tr><td><code>led_state</code></td><td>어느 LED를 사용할지 정하는 16 bit mask</td></tr>
+   <tr><td><code>uart_bright</code></td><td><code>BRIGHT</code> 명령으로 받은 전체 밝기</td></tr>
+   <tr><td><code>global_bright</code></td><td>테이블을 만들 때 <code>uart_bright</code>를 복사해 곱하는 값. <code>bright[]</code> 원본은 바꾸지 않아 밝기가 중복 적용되지 않습니다</td></tr>
+   <tr><td><code>pwm_table[2][100]</code></td><td>slot별 GPIO 출력값, 버퍼 2개</td></tr>
+   <tr><td><code>pwm_update_flag</code></td><td>효과 진행·밝기 변경처럼 갱신 사유가 있을 때만 테이블을 다시 만들게 하는 표시</td></tr>
+  </tbody></table>
+<pre><code>static void pwm_update(void){
+    global_bright = uart_bright;
+    u8 duty = 0U;
+    u8 next_buffer = active_buffer ^ 1U;
+    for(u8 step = 0U; step &lt; PWM_STEPS; step++){
+        u32 pwm_state = 0U;
+        for(u8 i = 0U; i &lt; 16U; i++){
+            duty = (bright[i] * global_bright) / 100U;
+            if(led_state &amp; (1U &lt;&lt; i)){
+                if(step &lt; duty){
+                    pwm_state |= (1U &lt;&lt; i);
+                }
+            }
+        }
+        pwm_table[next_buffer][step] = pwm_state;
+    }
+    buffer_ready = 1U;
+}</code></pre>
+  <p class="src">main.c 554–572행</p>
+  <h3>UART 명령</h3>
+  <table class="stack"><thead><tr><th>명령</th><th>범위</th><th>동작</th><th>제어권</th></tr></thead><tbody>
+   <tr><td><code>START</code></td><td>—</td><td>정지 상태에서 선택된 효과를 처음부터 시작</td><td>유지</td></tr>
+   <tr><td><code>STOP</code></td><td>—</td><td>소등·정지. <code>START</code> 전까지 유지</td><td>유지</td></tr>
+   <tr><td><code>MODE n</code></td><td class="num">1~16</td><td>효과 선택(정지 중이면 선택만)</td><td>UART</td></tr>
+   <tr><td><code>AUTO</code></td><td>—</td><td>120초 자동 공연 선택</td><td>UART</td></tr>
+   <tr><td><code>MANUAL</code></td><td>—</td><td>스위치 제어로 복귀</td><td>스위치</td></tr>
+   <tr><td><code>SPEED n</code></td><td class="num">10~5000 ms</td><td>효과 한 걸음 간격</td><td>유지</td></tr>
+   <tr><td><code>BRIGHT n</code></td><td class="num">0~100 %</td><td>전체 밝기</td><td>유지</td></tr>
+   <tr><td><code>SW</code> · <code>STATUS</code> · <code>HELP</code></td><td>—</td><td>스위치 값, 현재 상태, 명령 목록</td><td>유지</td></tr>
+  </tbody></table>
+<pre><code>static void UartPutChar(u8 ch)
+{
+    u32 next = (tx_head + 1U) % UART_TX_SIZE;
+    if(next == tx_tail){
+        tx_overflow = 1U;
+        return;
+    }
+    uart_tx[tx_head] = ch;
+    tx_head = next;
+}</code></pre>
+  <p class="src">main.c 195–205행. <code>ServiceUartTx()</code>는 FIFO에 자리가 있을 때만 루프당 최대 16 byte를 보냅니다.</p>
+  <h3>16가지 효과</h3>
+  <p>각 효과는 <code>LightEffect</code> enum의 bit 하나(<code>1 &lt;&lt; n</code>)라서 스위치 번호와 바로 대응합니다. AUTO 시간은 자동 공연의 시작 시각과 길이입니다.</p>
+  <div class="scroll"><table class="fx"><thead><tr><th>MODE · SW</th><th>이름</th><th>동작과 기법</th><th class="r">AUTO 시간</th></tr></thead><tbody>
+   <tr><td class="num">1 · SW0</td><td><code>BLINK</code></td><td>전체 점멸 · <code>led_state ^= 0xFFFF</code></td><td class="r num">0 s · 5 s</td></tr>
+   <tr><td class="num">2 · SW1</td><td><code>SHIFT_LEFT</code></td><td>한 점이 왼쪽으로 순환 · shift, 0이 되면 <code>0x0001</code></td><td class="r num">5 s · 5 s</td></tr>
+   <tr><td class="num">3 · SW2</td><td><code>SHIFT_RIGHT</code></td><td>한 점이 오른쪽으로 순환 · shift, 0이 되면 <code>0x8000</code></td><td class="r num">10 s · 5 s</td></tr>
+   <tr><td class="num">4 · SW3</td><td><code>BOUNCE</code></td><td>양 끝에서 왕복 · 방향 flag</td><td class="r num">15 s · 8 s</td></tr>
+   <tr><td class="num">5 · SW4</td><td><code>EXPAND</code></td><td>중앙에서 바깥으로 · 상·하위 byte mask</td><td class="r num">23 s · 6 s</td></tr>
+   <tr><td class="num">6 · SW5</td><td><code>CONTRACT</code></td><td>바깥에서 중앙으로 · <code>0x0180</code>에 닿으면 <code>0x8001</code>로</td><td class="r num">29 s · 6 s</td></tr>
+   <tr><td class="num">7 · SW6</td><td><code>ALTERNATE</code></td><td>홀짝 교차 <code>0x5555</code> / <code>0xAAAA</code></td><td class="r num">35 s · 5 s</td></tr>
+   <tr><td class="num">8 · SW7</td><td><code>ACCUMULATE</code></td><td>한 개씩 누적 뒤 방향 전환 · shift + OR</td><td class="r num">40 s · 8 s</td></tr>
+   <tr><td class="num">9 · SW8</td><td><code>WAVE</code></td><td>밝기 배열을 한 칸씩 순환 · <code>wave_pattern</code></td><td class="r num">48 s · 10 s</td></tr>
+   <tr><td class="num">10 · SW9</td><td><code>BREATHING</code></td><td>전체 밝기 ±10씩 증감, 0↔100</td><td class="r num">58 s · 10 s</td></tr>
+   <tr><td class="num">11 · SW10</td><td><code>METEOR</code></td><td>꼬리 있는 패턴 순환 · <code>meteor_pattern</code></td><td class="r num">68 s · 10 s</td></tr>
+   <tr><td class="num">12 · SW11</td><td><code>STAR</code></td><td>기존 밝기 −20 뒤 무작위 LED에 50~100 · <code>rand()</code></td><td class="r num">78 s · 10 s</td></tr>
+   <tr><td class="num">13 · SW12</td><td><code>RAIN</code></td><td>배열 이동, 25% 확률로 새 빗방울</td><td class="r num">88 s · 8 s</td></tr>
+   <tr><td class="num">14 · SW13</td><td><code>HEARTBEAT</code></td><td>12단계 LUT로 두 번 박동 · <code>static</code> step</td><td class="r num">96 s · 8 s</td></tr>
+   <tr><td class="num">15 · SW14</td><td><code>FIREWORK</code></td><td>중앙에서 양쪽으로 이동하며 20씩 감쇠 · 배열 이동</td><td class="r num">104 s · 10 s</td></tr>
+   <tr><td class="num">16 · SW15</td><td><code>CURTAIN</code></td><td>중앙부터 열렸다 닫힘 · <code>static</code> 상태</td><td class="r num">114 s · 6 s</td></tr>
+  </tbody></table></div>
+  <p class="small mute">AUTO 시간표 합계는 120 s이며 마지막 단계 뒤에는 인사말을 출력하고 처음부터 반복합니다. 실제 공연 시간 오차는 측정하지 않았습니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="d3" aria-labelledby="hd3">
+ <div class="wrap">
+  <h2 id="hd3">문제 해결과 방지 구조</h2>
+  <div class="probs">
+   <details class="prob" open><summary><span class="n">01</span><b>PWM counter 범위 오류</b><span>개발 중 발생</span></summary><div class="in"><div><h4>증상 / 위험</h4>PWM 출력이 비정상</div><div><h4>원인</h4>pwm_counter가 배열 크기 100을 넘음</div><div><h4>해결</h4>pwm_counter &gt;= PWM_STEPS이면 0으로 초기화</div></div></details>
+   <details class="prob"><summary><span class="n">02</span><b>PWM Table 일관성</b><span>예방 설계</span></summary><div class="in"><div><h4>증상 / 위험</h4>패턴 전환 순간 이전·새 패턴이 섞일 수 있음</div><div><h4>원인</h4>ISR이 읽는 테이블을 Main이 수정</div><div><h4>해결</h4>Double Buffering과 주기 경계 교체</div></div></details>
+   <details class="prob"><summary><span class="n">03</span><b>변경이 있을 때만 갱신</b><span>예방 설계</span></summary><div class="in"><div><h4>증상 / 위험</h4>루프마다 100 × 16회 계산을 반복</div><div><h4>원인</h4>테이블 재계산 조건이 없음</div><div><h4>해결</h4>pwm_update_flag가 켜졌고 buffer_ready가 0일 때만 계산</div></div></details>
+   <details class="prob"><summary><span class="n">04</span><b>이전 밝기 상태가 남음</b><span>개발 중 발생</span></summary><div class="in"><div><h4>증상 / 위험</h4>WAVE 등을 거친 뒤 기본 효과가 어두움</div><div><h4>원인</h4>bright[]에 이전 효과의 밝기가 남음</div><div><h4>해결</h4>change_clear()가 MODE 1~8 진입 시 100으로 복구</div></div></details>
+   <details class="prob"><summary><span class="n">05</span><b>unsigned underflow</b><span>예방 설계</span></summary><div class="in"><div><h4>증상 / 위험</h4>감쇠 중 값이 0 아래로 내려가면 255 근처로 바뀜</div><div><h4>원인</h4>u8 뺄셈이 음수를 표현하지 못함</div><div><h4>해결</h4>bright[i] &gt; 20U일 때만 빼고, 아니면 0 (FIREWORK도 같은 방식)</div></div></details>
+   <details class="prob"><summary><span class="n">06</span><b>배열 이동 중 원본 덮어쓰기</b><span>예방 설계</span></summary><div class="in"><div><h4>증상 / 위험</h4>한 값이 배열 전체에 복사될 수 있음</div><div><h4>원인</h4>이동 방향과 같은 순서로 복사</div><div><h4>해결</h4>뒤에서부터 복사하고 끝 값은 temp에 보관</div></div></details>
+   <details class="prob"><summary><span class="n">07</span><b>UART 수신 중 조명이 멈춤</b><span>개발 중 발생</span></summary><div class="in"><div><h4>증상 / 위험</h4>입력을 기다리는 동안 효과가 정지</div><div><h4>원인</h4>RecvByte는 데이터가 올 때까지 대기</div><div><h4>해결</h4>IsReceiveEmpty 확인 뒤 1 byte만 읽고, 송신은 큐로 분리</div></div></details>
+   <details class="prob"><summary><span class="n">08</span><b>STOP 뒤 LED가 다시 켜짐</b><span>개발 중 발생</span></summary><div class="in"><div><h4>증상 / 위험</h4>정지 중 다른 명령에 LED가 켜짐</div><div><h4>원인</h4>효과 선택이 정지 상태를 덮어씀</div><div><h4>해결</h4>running_flag를 효과 선택과 분리해 Main·ISR이 먼저 확인, START만 해제</div></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="d4" aria-labelledby="hd4">
+ <div class="wrap">
+  <h2 id="hd4">구현 및 테스트 결과</h2>
+  <table class="stack"><thead><tr><th>항목</th><th>결과</th></tr></thead><tbody>
+   <tr><td><b>펌웨어 구현</b></td><td>16가지 효과, Software PWM, Double Buffering, UART 명령 처리, 120초 AUTO SHOW를 <code>main.c</code>에 구현</td></tr>
+   <tr><td><b>Vitis 소프트웨어 빌드</b></td><td>Platform·Application 빌드 성공 (<code>-O0 -g3</code>)<br><span class="num">text 26,092 · data 718 · bss 6,632</span> byte<br>Platform부터 다시 생성해 빌드해도 기계어 명령 동일</td></tr>
+   <tr><td><b>Vivado 하드웨어 빌드</b></td><td>기존 BD·XDC로 재생성해 bitstream 생성 성공<br><span class="num">WNS +1.347 ns</span> · failing endpoint 0<br><span class="num">LUT 2,762 · FF 2,653 · BRAM 16 · DSP 0</span><br>기존 SoC 하드웨어의 결과이며, 이번 펌웨어 개발 성과와는 별개입니다</td></tr>
+   <tr><td><b>Basys3 실물 테스트</b></td><td>개발한 펌웨어를 Basys3 보드에서 시험</td></tr>
+   <tr><td><b>자동 공연 및 UART 제어 시연</b></td><td>자동 공연, 스위치 전환, UART 명령에 따른 LED 변화를 <a href="#demo">영상으로 기록</a></td></tr>
+  </tbody></table>
+  <figure class="shot"><img class="zoomable" src="media/vitis-build.png" alt="Vitis에서 빌드에 성공한 화면" data-cap="개발 당시 Vitis 빌드 성공 화면" loading="lazy"><figcaption><i class="ev">기록</i> <b>개발 당시 Vitis 빌드 화면</b></figcaption></figure>
+ </div>
+</section>
+
+<section class="scene" id="d5" aria-labelledby="hd5">
+ <div class="wrap">
+  <h2 id="hd5">개발 과정 및 담당 역할</h2>
+  <p>수업에서 만든 SoC 환경 위에서 펌웨어를 단계적으로 늘리며 구현하고 디버깅하고 실물로 시험했습니다.</p>
+  <div class="cols">
+   <div class="box ext"><h4>직접 학습·구현·디버깅·시험</h4><ul><li>Timer Interrupt 주기 변경</li><li>Software PWM, LED별 밝기와 PWM Table</li><li>Counter 범위 오류 디버깅</li><li>Double Buffering 이해와 적용, PWM 갱신 Flag</li><li>비트마스크 효과, 배열 기반 WAVE</li><li><code>static</code>, <code>volatile</code>, unsigned underflow, 배열 이동</li><li>실제 FPGA 보드 시험과 시연 촬영</li></ul></div>
+   <div class="box"><h4>AI 도구 활용</h4><ul><li>ChatGPT와 알고리즘·코드 구조 검토</li><li>일부 후반 조명 효과, AUTO SHOW, 최종 UART 통합 코드는 AI 도움을 받아 작성</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="d6" aria-labelledby="hd6">
+ <div class="wrap">
+  <h2 id="hd6">고찰 및 향후 개선</h2>
+  <p>아래 항목은 아직 구현하지 않은 개선 과제입니다.</p>
+  <table class="stack"><thead><tr><th>개선 과제</th><th>현재 상태와 방향</th></tr></thead><tbody>
+   <tr><td><b>PWM 테이블 생성 연산 최적화</b></td><td>지금은 slot마다 나눗셈을 반복합니다. LED별 duty를 먼저 16번만 계산하고, <code>-O2</code> 빌드와 비교 측정합니다.</td></tr>
+   <tr><td><b>PWM 주기·ISR 실행 시간 계측</b></td><td>10 ms·100 Hz는 설계 계산값입니다. 로직 분석기로 주기와 ISR 시간을 실측합니다.</td></tr>
+   <tr><td><b>UART RX 인터럽트·Ring Buffer</b></td><td>현재는 polling으로 루프마다 1 byte를 읽습니다. 수신을 인터럽트 기반으로 분리합니다.</td></tr>
+   <tr><td><b>입력 손실·STOP/START 안정성</b></td><td>Main Loop가 길어지면 16 byte RX FIFO에서 문자가 손실될 수 있고, <code>STOP</code> 직후 빠른 <code>START</code>에는 이전 버퍼가 잠시 출력될 수 있습니다.</td></tr>
+   <tr><td><b>Gamma Correction</b></td><td>밝기를 duty에 선형으로 적용합니다. 낮은 <code>BRIGHT</code>에서는 정수 버림으로 어두운 LED가 꺼질 수 있어, 보정 곡선을 적용합니다.</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="scene" id="d7" aria-labelledby="hd7">
+ <div class="wrap">
+  <h2 id="hd7">핵심 코드 위치와 전체 소스</h2>
+  <p>펌웨어는 <code>software/christmas_led_app/src/main.c</code> 한 파일입니다. 아래 링크는 커밋 <code>fa121d7</code> 기준입니다.</p>
+  <p class="note"><b>비공개 저장소 · 요청 시 공유.</b> 아래는 커밋 fa121d7의 main.c 행 위치입니다.</p>
+  <table class="stack"><thead><tr><th>내용</th><th>함수</th><th>main.c 위치</th></tr></thead><tbody>
+   <tr><td>ISR, 버퍼 교체</td><td><code>TimerCallback</code></td><td><span class="num">364–387행</span></td></tr>
+   <tr><td>PWM 테이블 생성</td><td><code>pwm_update</code></td><td><span class="num">554–572행</span></td></tr>
+   <tr><td>송신 큐</td><td><code>UartPutChar, ServiceUartTx</code></td><td><span class="num">193–221행</span></td></tr>
+   <tr><td>명령 처리와 수신</td><td><code>ProcessUartCommand, HandleUartCommand</code></td><td><span class="num">590–714행</span></td></tr>
+   <tr><td>효과 시작·갱신 시점</td><td><code>change_clear, timer_check</code></td><td><span class="num">716–737행</span></td></tr>
+   <tr><td>자동 공연 시간표</td><td><code>auto_sequence</code></td><td><span class="num">134–151행</span></td></tr>
+   <tr><td>자동 공연 진행</td><td><code>auto_show</code></td><td><span class="num">764–791행</span></td></tr>
+   <tr><td>16가지 효과</td><td><code>blink ~ curtain</code></td><td><span class="num">793–1123행</span></td></tr>
+   <tr><td>제어 우선순위·Main Loop</td><td><code>priority_check, main</code></td><td><span class="num">1125–1307행</span></td></tr>
+  </tbody></table>
+  <div class="rel"><span class="note">비공개 저장소 · 요청 시 공유</span><a class="btn" href="../basys3-ondevice-ai/index.html">관련: Basys3 On-Device AI</a><a class="btn" href="../../index.html">포트폴리오 전체</a></div>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><p>Christmas LED Light Show · Basys3 MicroBlaze V SoC 펌웨어 프로젝트</p><p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="app.js"></script>
+</body>
+</html>

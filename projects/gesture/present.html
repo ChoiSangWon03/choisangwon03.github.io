@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GestureStockDisplay — 발표형 상세 | 최상원</title>
+<meta name="description" content="손 제스처로 종목을 고르고 현재가를 Arduino TFT에 표시하는 실험.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#c9a2ff;--a2:#72c6ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>GestureStockDisplay</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="../../index.html#index">프로젝트 목록</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. 인쇄용 문서는 아직 없습니다.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">OPENCV · MEDIAPIPE · ARDUINO · REST API</p><h1>손가락으로<br>종목을 고릅니다.</h1><p class="lead">웹캠에서 손 모양을 인식해 종목을 고르고, 조회한 현재가를 2.8인치 TFT에 보냅니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 도구 도움을 받아 만들었습니다</li><li data-step="1"><b>인식</b>손 landmark 21개</li><li data-step="2"><b>선택</b>0.6초 유지</li><li data-step="3"><b>갱신</b>5초 간격</li></ul></div>
+ <figure class="ofig"><img src="../../assets/hub/thumbs/gesture.jpg" alt="GestureStockDisplay 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="제스처" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">제스처</p><h2>손 모양마다 다른 종목</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">주먹</th><td>삼성전자</td></tr><tr><th scope="row">검지</th><td>SK hynix</td></tr><tr><th scope="row">검지·중지</th><td>NVIDIA</td></tr><tr><th scope="row">세 손가락</th><td>현대차</td></tr><tr><th scope="row">네 손가락</th><td>Alphabet A</td></tr><tr><th scope="row">다섯 손가락</th><td>SOXX</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b1" data-title="신호 흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조 · 설명용 도식</p><h2>손 모양이 TFT의 가격이 되기까지</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">인식</b><ol><li><strong>웹캠</strong><span>영상</span></li><li><strong>MediaPipe Hands</strong><span>손 21개 점</span></li><li><strong>판정</strong><span>0.6초 유지하면 선택</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">표시</b><ol><li><strong>현재가 API</strong><span>5초마다 갱신</span></li><li><strong>Serial</strong><span>이름|기호|가격|통화</span></li><li><strong>Arduino TFT</strong><span>2.8인치 표시</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="s3" data-title="설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계</p><h2>세 가지 처리</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>안정화</h3><p>같은 손 모양이 0.6초 유지될 때만 종목을 바꿉니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>토큰</h3><p>접속 토큰은 메모리에만 둡니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>전송</h3><p>이름, 기호, 가격, 통화를 한 줄로 묶어 serial로 보냅니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>Python 문법 검사(py_compile) 통과 기록</li><li>Python↔Arduino 형식과 9600 baud 설정의 정적 일치</li><li>계좌·주문 기능 없음</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 API 호출·웹캠·TFT 동작 미실행</li><li>펌웨어 컴파일 미수행</li><li>손 회전·가림에 오인식 가능, 실물 사진 없음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

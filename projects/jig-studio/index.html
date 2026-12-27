@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="파라미터 JSON 하나로 조립 지그의 STEP·STL을 만들고, 생성된 파일을 네 가지 경로로 다시 읽어 핀–구멍 정렬·간격·간섭을 확인하는 Python CLI. 실제 STL을 브라우저에서 다시 읽어 검증값을 재계산해 볼 수 있습니다.">
+<title>Parametric Jig Studio — 만든 CAD를 다시 읽어 검증하는 지그 생성기</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
+document.documentElement.classList.add('js');window.__REDUCED=r;})();
+</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <p>LEVEL 02 · 구현 쇼케이스</p>
+     <a href="#s1"><b>1</b>실제 STL로 보는 조립</a>
+     <a href="#s2"><b>2</b>숫자를 바꾸면 형상이 다시 만들어진다</a>
+     <a href="#s3"><b>3</b>브라우저가 STL을 다시 읽는다</a>
+     <a href="#s4"><b>4</b>네 경로 · 13개 항목</a>
+     <a href="#s5"><b>5</b>일부러 틀리게 만든 38행</a>
+     <a href="#s6"><b>6</b>보정 이력</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>입력 계약과 세 설계</a>
+     <a href="#d2"><b>·</b>좌표계와 기준(Datum)</a>
+     <a href="#d3"><b>·</b>검증 항목과 허용 오차</a>
+     <a href="#d4"><b>·</b>문제 해결 과정</a>
+     <a href="#d5"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= 히어로 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">Python CLI · cadgen / OpenCASCADE · FreeCAD</div>
+   <h1 id="h0">만든 CAD를<br><span>다시 읽어서 검증합니다.</span></h1>
+   <p class="hero-sub">부품 치수와 구멍 두 개를 적은 JSON 하나로 조립 지그와 시험용 부품의 STEP·STL 파일을 만듭니다. 만든 파일은 네 가지 방법으로 다시 읽어 핀과 구멍의 정렬, 간격, 간섭, 접촉을 확인합니다. 파일이 만들어졌다고 끝내지 않고, 만든 파일이 조건을 지키는지까지 확인하는 도구입니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   <div class="tags"><span class="tag">소프트웨어 실행</span><span class="tag">합성 부품</span><span class="tag">fail-closed 판정</span></div>
+   <div class="cta"><a class="btn pri" href="#s1">3D로 조립 보기 ▶</a><a class="btn" href="#s3">브라우저 재검증</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <div class="viewer hero-v" id="v0" data-design="standard">
+   <img class="fb" src="media/hero.png" alt="Standard, Compact, Wide 세 가지 조립 설계의 등각 렌더">
+   <canvas tabindex="0" aria-label="Standard 설계의 지그와 부품 3D 모형. 끌어서 회전합니다"></canvas>
+   <div class="vmsg" hidden></div>
+   <span class="vtag ev rec">실제 STL</span>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="proof" id="proof">
+   <div><b>3</b><span>설계 모두 PASS<br>(Standard · Compact · Wide)</span><i class="ev rec">기록</i></div>
+   <div><b>13 × 4</b><span>검증 항목 × 검증 경로<br>항목 기록 153개 / 설계</span><i class="ev rec">기록</i></div>
+   <div><b>0.0 mm³</b><span>B-Rep 간섭 체적<br>핀–구멍 중심 오차 0.000000</span><i class="ev rec">기록</i></div>
+   <div><b id="proofJs" data-fallback="96 / 96">96 / 96</b><span>STL 검증 항목을 브라우저가<br>다시 계산해 기록과 일치</span><i class="ev code" id="proofJsEv">코드 재현</i></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 01 ================= -->
+<section class="scene" id="overview" aria-labelledby="h1a">
+ <div class="wrap">
+  <div class="lvl">LEVEL 01 · 요약</div>
+  <h2 id="h1a">무엇을 해결하려 했나</h2>
+  <p class="lede">치수를 바꿔 지그를 다시 만들면 핀 위치가 0.01 mm 어긋나거나 부품과 지그가 겹쳐도 눈으로는 놓치기 쉽습니다. 그래서 만드는 코드와 별개로, 만든 파일을 다시 읽어 판정하게 했습니다.</p>
+  <ol class="flow4">
+   <li><b>입력</b><span>JSON 한 개(<code>jigstudio.stage2/1</code>)로 부품·핀·펜스·간격·공차 가정을 적습니다.</span></li>
+   <li><b>설계 규칙</b><span>입력 형식이나 설계 규칙 20개(S2-*)를 어기면 CAD 엔진을 부르지 않고 거부합니다.</span></li>
+   <li><b>생성</b><span>별도 프로세스(cadgen / build123d)가 STEP·STL을 만듭니다.</span></li>
+   <li><b>재검증</b><span>매니페스트, STEP 텍스트, FreeCAD B-Rep, STL 네 가지로 읽어 입력에서 계산한 기대값과 비교합니다.</span></li>
+   <li><b>판정</b><span>한 경로라도 FAIL이면 FAIL, 도구가 없으면 NOT VERIFIED. PASS일 때만 export합니다.</span></li>
+  </ol>
+  <div class="two">
+   <div class="panel">
+    <h3>이 페이지에서 직접 해 볼 수 있는 것</h3>
+    <ul class="ul">
+     <li>저장소가 만든 <b>실제 STL 6개</b>를 3D로 돌려 보고, 분해·삽입·단면·기준면(Datum)을 확인합니다.</li>
+     <li>입력 숫자를 바꾸면 <b>설계 규칙</b>이 어떤 위반을 내는지 즉시 계산합니다.</li>
+     <li>STL 파일을 브라우저가 <b>처음부터 다시 읽어</b> 기록된 검증값과 대조합니다.</li>
+    </ul>
+    <p class="small mute">화면의 값은 세 종류로 구분합니다. <i class="ev rec">기록</i> 저장소 산출물에서 옮긴 값, <i class="ev code">코드 재현</i> 브라우저가 지금 계산한 값, <i class="ev sim">설명용</i> 이해를 돕는 도식.</p>
+   </div>
+   <div class="panel warn">
+    <h3>어디까지 검증했나</h3>
+    <ul class="ul">
+     <li>검증한 것: 합성 직사각형 부품과 지그의 기하 계약, 조립 적합성(간섭·간격·정렬·접촉).</li>
+     <li>검증하지 않은 것: 제조 가능성, 실제 출력·가공 공차, 실물 끼워맞춤, 구조 강도.</li>
+     <li>만드는 도구(cadgen)와 B-Rep 검증(FreeCAD)이 같은 OpenCASCADE를 쓰기 때문에, 커널 자체의 오류는 다 걸러 내지 못합니다.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<div id="showcase"></div>
+<section class="scene dim" id="s1" aria-labelledby="h2a">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 1 / 6</div>
+  <h2 id="h2a">실제 STL로 보는 조립</h2>
+  <p class="lede">아래 모형은 저장소가 생성한 <b>실제 STL</b>(지그·부품 각 1개, 합계 약 0.8 MB)을 브라우저가 그대로 읽어 그린 것입니다. 부품을 들어 올렸다가 내려 핀이 구멍에 들어가는 모습, 핀 중심을 지나는 단면(핀과 구멍 사이 간격), 기준면 A·B·C를 확인해 보세요.</p>
+  <div class="lab">
+   <div class="viewer" id="v1" data-design="standard">
+    <img class="fb" src="media/exploded_standard.png" alt="Standard 설계의 분해 배치 렌더">
+    <canvas tabindex="0" aria-label="지그와 부품 3D 모형. 끌어서 회전, 방향키로 회전, + - 로 확대 축소"></canvas>
+    <span class="dlab" data-lab="A" style="--c:#2fd0ff">Datum A · 부품 안착면</span>
+    <span class="dlab" data-lab="B" style="--c:#ff58b2">Datum B · X 펜스</span>
+    <span class="dlab" data-lab="C" style="--c:#7dff9a">Datum C · Y 펜스</span>
+    <div class="vmsg" hidden></div>
+    <span class="vtag ev rec">실제 STL</span>
+   </div>
+   <div class="ctrl" id="c1" hidden>
+    <div class="grp"><label class="gl">설계</label><div class="seg" id="dSeg" role="group" aria-label="설계 선택"></div></div>
+    <div class="grp"><label class="gl" for="liftR">부품 높이 띄우기 <output id="liftO">0 mm</output></label>
+     <input type="range" id="liftR" min="0" max="40" step="0.5" value="0">
+     <div class="row"><button type="button" class="btn sm" id="insertBtn">▶ 삽입 다시 보기</button><button type="button" class="btn sm" id="liftZero">조립 위치(0)</button></div></div>
+    <div class="grp"><label class="chk"><input type="checkbox" id="secT"> 단면 보기 (y 방향 절단)</label>
+     <label class="gl" for="secR">절단 위치 y <output id="secO"></output></label>
+     <input type="range" id="secR" step="0.5" disabled>
+     <button type="button" class="btn sm" id="secPin" disabled>핀0 중심에 맞추기</button></div>
+    <div class="grp"><label class="chk"><input type="checkbox" id="datumT"> 기준면 Datum A·B·C</label>
+     <label class="chk"><input type="checkbox" id="ringT"> 검증이 읽는 원(핀 윗면·구멍 가장자리)</label></div>
+    <div class="grp"><label class="gl">시점</label><div class="seg" id="vSeg"><button type="button" data-view="iso">등각</button><button type="button" data-view="top">위</button><button type="button" data-view="front">앞</button><button type="button" data-view="side">옆</button></div>
+     <div class="row"><button type="button" class="btn sm" data-zoom="0.88" aria-label="확대">＋</button><button type="button" class="btn sm" data-zoom="1.14" aria-label="축소">－</button></div></div>
+   </div>
+  </div>
+  <div class="two tight">
+   <dl class="dl" id="dDl"></dl>
+   <div class="panel">
+    <h3>무엇을 보면 되나</h3>
+    <ul class="ul">
+     <li>의도한 접촉은 <b>부품 아랫면과 베이스 윗면(Datum A)의 면 접촉 하나</b>뿐입니다. 핀과 구멍, 부품과 펜스 사이에는 일부러 간격을 둡니다.</li>
+     <li>단면에서 핀(청색)과 구멍 벽 사이의 틈이 Standard 0.3 mm, Compact 0.2 mm, Wide 0.25 mm입니다.</li>
+     <li>청록 원은 핀 윗면, 호박색 원은 부품 구멍 가장자리입니다. STL 검증 경로(D)가 정점에서 이 원을 복원해 위치와 반지름을 확인합니다.</li>
+    </ul>
+    <p class="small mute">모형은 STL 삼각 메쉬이므로 원은 252각형에 가깝습니다. 제작 도면이 아닙니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="s2" aria-labelledby="h2b">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 2 / 6</div>
+  <h2 id="h2b">숫자를 바꾸면 형상과 설계 규칙이 다시 계산됩니다</h2>
+  <p class="lede">입력 JSON의 숫자를 바꾸면 지그 모양이 달라지고, 설계 규칙(S2-*)이 어긴 항목을 찾습니다. 아래는 같은 식을 브라우저에서 계산한 것입니다(<i class="ev code">코드 재현</i>). 형상은 입력 숫자만으로 다시 만든 <b>재현 형상</b>이며 실제 CAD가 아닙니다. 여기서 바꾼 값으로 CAD를 만들거나 검증한 기록은 없습니다.</p>
+  <div class="lab">
+   <div class="viewer" id="v2" data-design="standard">
+    <img class="fb" src="media/top_view.png" alt="Standard 설계의 상면도">
+    <canvas tabindex="0" aria-label="입력 숫자로 다시 만든 지그 형상. 끌어서 회전합니다"></canvas>
+    <div class="vmsg" hidden></div>
+    <span class="vtag ev code" id="v2tag">코드 재현 형상</span>
+   </div>
+   <div class="ctrl" id="c2" hidden>
+    <div class="grp"><label class="gl">출발 설계</label><div class="seg" id="d2Seg" role="group"></div></div>
+    <div id="sliders"></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="ovT"> 저장소 STL 모서리(분홍)와 겹쳐 보기</label></div>
+    <button type="button" class="btn sm" id="p2Reset">기록된 값으로 되돌리기</button>
+   </div>
+  </div>
+  <div class="two">
+   <div class="panel" aria-live="polite"><h3>설계 규칙 판정 <span class="ev code">코드 재현</span></h3><div id="ruleOut"><p class="mute">JavaScript가 켜져 있으면 규칙 결과가 여기에 표시됩니다.</p></div></div>
+   <div class="panel"><h3>간격과 공차 여유 <span class="ev code">코드 재현</span></h3><div class="out" id="fitOut"></div>
+    <p class="small mute" id="fitNote">반지름 간격은 (구멍Ø − 핀Ø) / 2입니다. 가장 나쁜 경우의 간격은 여기서 지름 공차 합의 절반을 뺀 값입니다. 핀과 구멍의 위치 공차 합이 이 값을 넘으면 설계를 거부합니다(S2-TOL-OVERCONSTRAINT).</p></div>
+  </div>
+  <p class="small mute">자체 점검: 같은 규칙 코드로 저장소 설계 거부 사례 16건을 다시 입력했을 때 기대한 규칙 코드가 모두 나왔고(16/16), 세 설계의 기록된 입력은 위반 0건이었습니다. <i class="ev code">코드 재현</i></p>
+ </div>
+</section>
+
+<section class="scene dim" id="s3" aria-labelledby="h2c">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 3 / 6</div>
+  <h2 id="h2c">브라우저가 STL을 처음부터 다시 읽어 검증합니다</h2>
+  <p class="lede">저장소의 STL 검증(D)과 같은 계산을 이 페이지에서 직접 합니다. STL 파일을 읽어 외곽 치수와 체적, 면이 빈틈없이 닫혔는지를 계산하고, 꼭짓점에서 핀과 구멍의 원, 펜스 평면을 다시 찾습니다. 오른쪽 열의 저장소 기록과 같은지 비교합니다.</p>
+  <div class="row between"><div class="seg" id="s3Seg" role="group" aria-label="설계 선택"></div><div><button type="button" class="btn sm" id="s3Run">다시 계산</button> <span class="small mute" id="s3Time"></span></div></div>
+  <div class="verifyhead"><span class="ev code">코드 재현 · 브라우저 계산값</span><span class="ev rec">기록 · fit-verification.json</span><b id="s3Sum" aria-live="polite">계산 대기 중</b></div>
+  <div class="scroll"><table class="vt"><caption class="sr">STL 검증 항목: 브라우저 계산값과 기록값</caption>
+   <thead><tr><th>항목</th><th>내용</th><th class="r">브라우저 계산</th><th class="r">기록</th><th>일치</th></tr></thead><tbody id="stlTbl"><tr><td colspan="5" class="mute">JavaScript가 필요합니다. 저장소 기록은 기술 상세의 표를 참고하세요.</td></tr></tbody></table></div>
+  <div class="two tight">
+   <div class="panel"><h3>왜 STL을 다시 읽어야 하나</h3><p>체적과 외곽 치수만 보면 핀 하나가 없거나 옮겨져도 통과할 수 있습니다. 핀 하나의 체적은 전체의 0.49 %입니다. 그래서 꼭짓점에서 원을 다시 찾아 위치와 반지름을 확인하는 검사를 넣었고(A-4), 체적 허용치도 0.5 %에서 0.1 %로 좁혔습니다.</p></div>
+   <div class="panel"><h3>이 표가 말하지 않는 것</h3><p>브라우저에서 다시 계산할 수 있는 것은 STL 검증(D, 32개 항목)뿐이고 나머지 세 가지 값은 저장소 기록입니다. 값이 같다는 것은 같은 파일에 같은 식을 쓰면 같은 결과가 난다는 뜻입니다. 제조할 수 있는지, 실물이 맞는지는 알려 주지 않습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="s4" aria-labelledby="h2d">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 4 / 6</div>
+  <h2 id="h2d">네 경로가 13개 항목을 나눠 확인합니다</h2>
+  <p class="lede">검증 코드는 파일을 만드는 코드를 가져다 쓰지 않고, 기대값을 입력에서 직접 계산합니다. 한 방법이 놓치는 것을 다른 방법이 잡도록 같은 항목을 여러 방법으로 읽습니다. 경로나 항목을 눌러 기록을 확인하세요.</p>
+  <div class="pipe" id="pipe" aria-label="처리 흐름도">
+   <div class="n">JSON 입력</div><i></i><div class="n">스키마·규칙</div><i></i><div class="n">cadgen 생성<small>별도 프로세스</small></div><i></i>
+   <div class="paths"><div class="n p" data-p="A">A 매니페스트<small>sha256 대조</small></div><div class="n p" data-p="B">B STEP 텍스트<small>파일을 글자로 읽기</small></div><div class="n p" data-p="C">C FreeCAD<small>B-Rep 측정</small></div><div class="n p" data-p="D">D STL 메쉬<small>삼각형 직접 계산</small></div></div>
+   <i></i><div class="n v">판정<small>PASS / FAIL / NOT VERIFIED</small></div><i></i><div class="n">PASS일 때만 export</div>
+  </div>
+  <div class="row"><div class="seg" id="s4Seg" role="group" aria-label="설계 선택"></div><div class="seg" id="pSeg" role="group" aria-label="경로 선택"></div></div>
+  <div class="scroll"><table class="mx" id="mx"><thead><tr><th>코드</th><th>항목</th><th class="c" data-p="A">A</th><th class="c" data-p="B">B</th><th class="c" data-p="C">C</th><th class="c" data-p="D">D</th></tr></thead>
+   <tbody id="mxB"></tbody></table></div>
+  <p class="small mute" id="pInfo" aria-live="polite">13개 항목 × 4개 경로. 칸에 숫자는 해당 설계에서 그 경로가 남긴 기록 항목 수입니다.</p>
+  <div class="panel" id="recBox" hidden><h3 id="recT"></h3><div class="scroll"><table class="rt"><tbody id="recList"></tbody></table></div></div>
+  <div class="two">
+   <div class="panel"><h3>판정 규칙 해 보기 <span class="ev sim">설명용</span></h3>
+    <p class="small mute">경로 버튼을 눌러 PASS → FAIL → NOT VERIFIED 순으로 바꿔 보세요. 실제 실행이 아니라 판정 규칙을 보여 주는 도식입니다.</p>
+    <div class="simrow" id="sim"></div><p class="verdict" id="verdict" aria-live="polite"></p></div>
+   <div class="panel"><h3>독립성은 "보완적"입니다</h3><p>만드는 도구와 B-Rep 검증이 같은 OpenCASCADE를 쓰므로, 커널 오류는 STEP 텍스트와 STL 검증, 수식 비교로 일부만 줄일 수 있습니다. 또 설계 규칙과 검증기는 같은 수식 모듈(<code>s2_model</code>)을 함께 씁니다. 기대값 공식과 좌표 규칙도 같은 사람이 정했고 다른 CAD 커널로 다시 확인하지는 않았습니다. 독립적인 부분은 검증기가 생성 코드를 가져다 쓰지 않는다는 점뿐입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="s5" aria-labelledby="h2e">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 5 / 6</div>
+  <h2 id="h2e">일부러 틀리게 만들어 보고, 검증기가 잡는지 확인했습니다</h2>
+  <p class="lede">기록된 부정 대조군 38행(사례 19개 + export 거부·경로별 확인 행)입니다. 각 사례는 결함을 넣은 CAD를 생성해 검증기를 돌려, 어느 항목이 FAIL로 잡았는지를 기록했습니다. 사례를 고르면 변경 내용과 FAIL이 난 항목을 볼 수 있습니다. 결함 형상 자체는 저장하지 않았으므로 아래 도식은 <i class="ev sim">설명용</i>이며, 판정은 <i class="ev rec">기록</i>입니다.</p>
+  <div class="defgrid">
+   <div><div class="seg" id="gSeg" role="group" aria-label="사례 그룹"><button type="button" data-g="C" aria-pressed="true">설계 결함 (12)</button><button type="button" data-g="H" aria-pressed="false">외부 검토 후 추가 (7)</button></div>
+    <ul class="deflist" id="defList"></ul></div>
+   <div class="panel defd" aria-live="polite"><h3 id="defT">사례를 선택하세요</h3><p class="mute" id="defCh"></p>
+    <svg id="defSvg" viewBox="0 0 320 200" role="img" aria-label="결함 설명 도식"></svg>
+    <div class="fstrip" id="fStrip"></div><p id="defNote" class="small"></p></div>
+  </div>
+  <div class="counts" id="counts"></div>
+  <p class="small mute">"98/98"은 판정 항목 수이고 독립된 결함 변형 수가 아닙니다. 그룹별로 D 설계 거부 29, C 결함 CAD 27, A 산출물·파일 변조 29, P 경로 정책 2, H 검토 후 추가 11입니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s6" aria-labelledby="h2f">
+ <div class="wrap">
+  <div class="lvl">LEVEL 02 · 구현 쇼케이스 · 6 / 6</div>
+  <h2 id="h2f">보정 이력: 고치기 전에 먼저 재현했습니다</h2>
+  <p class="lede">검증기에서 빈틈을 찾을 때마다 변경 기록(A-1 ~ A-5)에 이유와 영향을 적었습니다. 결과에 맞춰 기준을 느슨하게 하지 않고, 고치기 전에 문제를 먼저 재현하는 것을 원칙으로 했습니다.</p>
+  <ol class="hist" id="hist"></ol>
+  <div class="panel"><h3>게이트 실행 기록 <span class="ev rec">기록</span></h3>
+   <div class="bars" id="bars"></div>
+   <p class="small mute">줄마다 서로 다른 실행이며 항목 수가 다르므로 합산하지 않습니다. 빗금은 수정 전에 위험을 재현한 실행입니다. 대조군 87 → 98은 같은 묶음에 H 그룹 11건이 더해진 결과입니다(87 + 11 = 98).</p></div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="deep" id="deep" aria-labelledby="h3a">
+ <div class="wrap">
+  <div class="lvl">LEVEL 03 · 기술 상세</div>
+  <h2 id="h3a">구현 원리와 근거</h2>
+
+  <article id="d1" class="dd">
+   <h3>입력 계약과 세 설계</h3>
+   <p>입력은 <code>jigstudio.stage2/1</code> 스키마의 JSON 하나입니다. 구조, 타입, 유한성(NaN·Infinity 거부), 범위, 개수를 먼저 검사하고, 통과한 입력에 설계 규칙 S2-*를 적용합니다. 스키마나 규칙을 어기면 CAD 엔진을 호출하지 않습니다.</p>
+   <div class="scroll"><table><caption class="sr">입력 값 범위</caption><thead><tr><th>구분</th><th>키</th><th>범위 (mm)</th></tr></thead><tbody>
+    <tr><td>부품</td><td>length · width · height</td><td class="num">10–200 · 10–150 · 1–50</td></tr>
+    <tr><td>부품 구멍 ×2</td><td>x, y · diameter</td><td class="num">±100 · Ø2–20</td></tr>
+    <tr><td>베이스</td><td>length · width · thickness</td><td class="num">60–300 · 40–200 · 3–25</td></tr>
+    <tr><td>핀 ×2</td><td>x, y · diameter · height</td><td class="num">±150 · Ø2–20 · 2–50</td></tr>
+    <tr><td>펜스</td><td>thickness · height</td><td class="num">2–15 · 2–30</td></tr>
+    <tr><td>장착 구멍 ×4</td><td>diameter · spacing_x · spacing_y</td><td class="num">Ø2–12 · 20–280 · 15–180</td></tr>
+    <tr><td>간격</td><td>fence · pin_radial</td><td class="num">0.05–2.0 · 0.02–1.0</td></tr>
+    <tr><td>여백</td><td>edge_margin · min_wall</td><td class="num">2–30 · 1.5–10</td></tr>
+    <tr><td>공차 가정(±)</td><td>구멍Ø · 핀Ø · 구멍위치 · 핀위치</td><td class="num">각 0–0.5</td></tr></tbody></table></div>
+   <p class="mute small">설계 규칙 20종: HOLE-LT-PIN, CLEARANCE-MISMATCH, ALIGN, PIN-DIAM, PIN-ENGAGE, WP-HOLE-EDGE, HOLE-SPACING, WP-HOLE-WEB, TOL-OVERCONSTRAINT, THICKNESS, FENCE-WALL, ENVELOPE-X/Y, MOUNT-EDGE-X/Y, MOUNT-WEB, COLLIDE-MOUNT-FENCE/WORKPIECE/PIN, COLLIDE-PIN-FENCE. 위 2번 장면의 규칙 판정은 이 규칙을 같은 식으로 옮긴 것입니다.</p>
+   <h4>세 설계의 입력과 결과 <span class="ev rec">기록</span></h4>
+   <div class="scroll"><table class="num3"><thead><tr><th>항목</th><th class="r">Standard</th><th class="r">Compact</th><th class="r">Wide</th></tr></thead><tbody>
+    <tr><td>부품 L×W×H</td><td class="r num">60 × 40 × 10</td><td class="r num">40 × 30 × 6</td><td class="r num">100 × 60 × 14</td></tr>
+    <tr><td>구멍 Ø / 핀 Ø</td><td class="r num">6.6 / 6.0</td><td class="r num">5.4 / 5.0</td><td class="r num">8.5 / 8.0</td></tr>
+    <tr><td>구멍·핀 위치</td><td class="r num">(−20,−8) (20,8)</td><td class="r num">(−10,−5) (10,5)</td><td class="r num">(−35,10) (35,−10)</td></tr>
+    <tr><td>지그 베이스</td><td class="r num">120 × 80 × 8</td><td class="r num">90 × 60 × 6</td><td class="r num">160 × 110 × 10</td></tr>
+    <tr><td>핀 높이</td><td class="r num">14</td><td class="r num">9</td><td class="r num">20</td></tr>
+    <tr><td>펜스 두께 / 높이</td><td class="r num">5 / 6</td><td class="r num">4 / 5</td><td class="r num">6 / 8</td></tr>
+    <tr><td>장착 구멍 Ø, 간격</td><td class="r num">5.5, 96 × 60</td><td class="r num">4.5, 74 × 44</td><td class="r num">6.5, 136 × 84</td></tr>
+    <tr><td>반지름 간격 (측정)</td><td class="r num">0.3</td><td class="r num">0.2</td><td class="r num">0.25</td></tr>
+    <tr><td>펜스 간격 X / Y</td><td class="r num">0.3 / 0.3</td><td class="r num">0.2 / 0.2</td><td class="r num">0.4 / 0.4</td></tr>
+    <tr><td>핀–구멍 중심 정렬 오차</td><td class="r num">0.000000</td><td class="r num">0.000000</td><td class="r num">0.000000</td></tr>
+    <tr><td>B-Rep 간섭 체적</td><td class="r num">0.0 mm³</td><td class="r num">0.0 mm³</td><td class="r num">0.0 mm³</td></tr>
+    <tr><td>접촉 면적 (측정 = 기대)</td><td class="r num">2331.576112</td><td class="r num">1154.195579</td><td class="r num">5886.509965</td></tr>
+    <tr><td>datum A 제외 최소 거리</td><td class="r num">0.3</td><td class="r num">0.2</td><td class="r num">0.25</td></tr>
+    <tr><td>최악 공차 최소 간격 → 여유</td><td class="r num">0.265 → 0.185</td><td class="r num">0.170 → 0.110</td><td class="r num">0.205 → 0.125</td></tr>
+    <tr><td>최대 회전 유격 (기록)</td><td class="r num">약 0.89°</td><td class="r num">약 1.18°</td><td class="r num">약 0.46°</td></tr>
+    <tr><td>검증 기록 항목 수</td><td class="r num">153</td><td class="r num">153</td><td class="r num">153</td></tr></tbody></table></div>
+   <p class="small mute">단위 mm. Stage 1의 Wide와 Stage 2의 Wide는 치수가 다르므로 섞어 쓰지 않았습니다.</p>
+  </article>
+
+  <article id="d2" class="dd">
+   <h3>좌표계와 기준(Datum)</h3>
+   <dl class="dl"><dt>좌표계</dt><dd>assembly = jig frame. 원점은 베이스 아랫면 중심, +X 길이 · +Y 폭 · +Z 위</dd>
+    <dt>배치</dt><dd>부품 원점이 assembly (0, 0, T)에 놓이며 회전 없음. 그래서 <code>workpiece.stl</code>은 지그와 같은 좌표계에 이미 놓여 있습니다.</dd>
+    <dt>Datum A</dt><dd>베이스 윗면 z = T, 부품 안착면</dd>
+    <dt>Datum B</dt><dd>X-펜스 안쪽 평면 x = −(L/2 + 펜스 간격)</dd>
+    <dt>Datum C</dt><dd>Y-펜스 안쪽 평면 y = −(W/2 + 펜스 간격)</dd></dl>
+   <p class="small mute">Standard는 datum A z = 8, B x = −30.3, C y = −20.3(펜스 간격 0.3 mm)입니다. 1번 장면의 "기준면" 체크로 확인할 수 있습니다.</p>
+   <figure class="fig"><img src="media/architecture.svg" alt="생성과 검증 구조도: 입력 JSON에서 규칙, 생성, 네 검증 경로, 판정, export로 이어지는 흐름" loading="lazy"><figcaption>저장소의 생성·검증 구조도 <span class="ev rec">기록</span></figcaption></figure>
+  </article>
+
+  <article id="d3" class="dd">
+   <h3>검증 항목 F01–F13과 허용 오차</h3>
+   <div class="scroll"><table><caption class="sr">검증 항목과 경로</caption><thead><tr><th>코드</th><th>항목</th><th>경로</th></tr></thead><tbody>
+    <tr><td class="num">F01</td><td>파일 존재·헤더</td><td>B C D</td></tr><tr><td class="num">F02</td><td>솔리드 유효성</td><td>B C</td></tr><tr><td class="num">F03</td><td>부품 치수·배치</td><td>B C D</td></tr><tr><td class="num">F04</td><td>지그 치수·체적</td><td>B C D</td></tr><tr><td class="num">F05</td><td>부품 구멍 중심·지름</td><td>B C D</td></tr><tr><td class="num">F06</td><td>지그 핀·장착 구멍</td><td>B C D</td></tr><tr><td class="num">F07</td><td>핀–구멍 정렬 오차</td><td>B C</td></tr><tr><td class="num">F08</td><td>노미널 간격</td><td>B C</td></tr><tr><td class="num">F09</td><td>부품–베이스 공간 관계</td><td>B C</td></tr><tr><td class="num">F10</td><td>조립 간섭</td><td>B C</td></tr><tr><td class="num">F11</td><td>STEP import/export</td><td>B C</td></tr><tr><td class="num">F12</td><td>STL 수밀성·체적</td><td>D</td></tr><tr><td class="num">F13</td><td>매니페스트 교차 확인</td><td>A</td></tr></tbody></table></div>
+   <p>허용 오차는 검증 전에 계약에 선언한 값입니다: STEP/B-Rep 선형 ± 0.005 mm, 핀–구멍 정렬 ≤ 0.01 mm, 간섭 체적 ≤ 1×10⁻⁴ mm³, 접촉 면적·체적 상대 1×10⁻⁶, STL bbox ± 0.01 mm, STL 체적 상대 0.1 %(A-4에서 0.5 %에서 좁힘), STL 원 복원 ± 0.01 mm.</p>
+   <h4>STL 원 복원 알고리즘 <span class="ev code">코드 재현</span></h4>
+   <ol class="ul"><li>정점 좌표를 소수 넷째 자리로 반올림해 중복을 제거합니다.</li><li>기대 원의 높이 z(핀 윗면, 구멍 윗 가장자리)에서 중심거리가 기대 반지름 ±0.25 mm 안인 정점을 모읍니다(8개 미만이면 실패).</li><li>모은 정점의 평균 위치와 기대 중심의 차(off), 평균 반지름(r_mean), 기대 반지름 대비 최대 편차(max_dev)가 모두 0.01 mm 이내인지 확인합니다.</li><li>펜스는 평면 위 정점이 펜스 높이 범위에서 4개 이상 있는지 확인합니다.</li></ol>
+   <p class="small mute">Standard 핀0: 정점 252개, off 0.000000, r_mean 3.00001, max_dev 0.00005 mm (3번 장면에서 직접 계산).</p>
+   <figure class="fig"><div class="gal"><img src="media/top_view.png" alt="Standard 상면도: 측정값 기반" loading="lazy"><img src="media/hole_pin_alignment.png" alt="핀·구멍 정렬: 중심 오프셋 0, 간격 0.300 mm" loading="lazy"><img src="media/clearance_section.png" alt="반지름 간격 단면 도식" loading="lazy"></div><figcaption>저장소가 측정값으로 그린 정적 그림(상면도, 핀·구멍 정렬, 간격 단면). 설명용 <span class="ev sim">설명용</span></figcaption></figure>
+  </article>
+
+  <article id="d4" class="dd">
+   <h3>문제 해결 과정</h3>
+   <p class="small mute">제목을 누르면 상황, 판단, 남은 한계가 열립니다. 기록에 근거한 사실만 적었습니다.</p>
+   <div id="probs">
+    <details class="prob"><summary><span class="n">01</span><b>부정 대조군과 최종 게이트</b><span>M13 / M16</span></summary><div class="in"><div><h4>상황</h4>Stage 2를 구현한 뒤, 검증기가 틀린 CAD를 실제로 막는지 확인해야 했습니다.</div><div><h4>판단과 해결</h4>일부러 틀린 CAD, 손상된 산출물, 위험한 출력 경로를 넣는 부정 대조군을 두고 최종 게이트를 돌렸습니다. 게이트 43/43, 대조군 87/87.</div><div><h4>남은 한계</h4>게이트 원본 JSON은 이후 덮어써져 문서 기록으로만 남아 있습니다.</div></div></details>
+    <details class="prob"><summary><span class="n">02</span><b>외부 검토 기록: 판정 B</b><span>검증 공백 3건</span></summary><div class="in"><div><h4>상황</h4>읽기 전용 검토가 MEDIUM 공백 3건을 지적했습니다. ① assembly.step 안 솔리드의 상대 배치를 검증하지 않음 ② STL↔STEP 일치가 bbox와 체적(0.5 %)뿐이라 Standard의 핀 1개 손실(0.49 %)이 통과 가능 ③ 같은 폴더에 다시 생성하면 이전 export·visual이 남음</div><div><h4>판단과 해결</h4>CRITICAL이나 HIGH로 확정된 것은 없었습니다. 빈틈 세 개는 다음 수정(A-4)에서 다뤘습니다.</div><div><h4>남은 한계</h4>검토 보고서 원문은 파일로 보존하지 않았고, 요지는 계약 변경 기록 A-4에 서술되어 있습니다.</div></div></details>
+    <details class="prob"><summary><span class="n">03</span><b>Correction #01 (A-4): 먼저 재현하고 고치기</b><span>새 대조군 → 수정</span></summary><div class="in"><div><h4>상황</h4>공백을 고치기 전에 정말 거짓 PASS가 나는지 확인할 필요가 있었습니다.</div><div><h4>판단과 해결</h4>새 시험 11건(H 그룹)을 먼저 만들어 보니, 고치기 전 코드는 6건을 놓쳤고 그중 4건은 틀린 것을 PASS로 판정했습니다. 그 뒤 조립 파일의 솔리드별 비교(F11)를 추가하고, STL 체적 기준을 0.1 %로 좁혀 원 모양 검사를 넣고, 출력 폴더 정리를 더했습니다. 게이트 44/44, 대조군 98/98이 통과했습니다.</div><div><h4>남은 한계</h4>고치기 전 실행 로그 원본은 보존되지 않았고 A-4 문서에 서술만 있습니다.</div></div></details>
+    <details class="prob"><summary><span class="n">04</span><b>A-4 재검토: 판정 B, 새로 생긴 위험</b><span>자동 삭제 정책</span></summary><div class="in"><div><h4>상황</h4>A-4의 "이름만 보고 이전 산출물을 자동 삭제"는 사용자 파일을 지울 수 있다는 잔여 위험이 지적됐습니다.</div><div><h4>판단과 해결</h4>이 지적이 다음 보정 A-5의 근거가 됐습니다.</div><div><h4>남은 한계</h4>재검토 보고서 원문 파일은 없습니다.</div></div></details>
+    <details class="prob"><summary><span class="n">05</span><b>Correction #02 (A-5): 지우지 않는 정책</b><span>출력 폴더 안전</span></summary><div class="in"><div><h4>상황</h4>출력 폴더 안전 대조군 22건을 먼저 실행하자 수정 전에는 8/22만 통과해 위험이 재현됐습니다.</div><div><h4>판단과 해결</h4>"새 경로 또는 빈 폴더에만 쓰고, 파일이 하나라도 있으면 아무것도 지우거나 덮어쓰지 않고 거부"하는 fail-closed 정책으로 바꿨습니다(<code>--force</code> 없음). 안전 대조군 22/22, 게이트 47/47, 대조군 98/98, Stage 1 회귀 28/28.</div><div><h4>남은 한계</h4>A-5는 스스로 평가했고 따로 재검토를 받지는 않았습니다. 대조군 98은 판정 항목의 수이며, 서로 다른 결함 98개라는 뜻은 아닙니다.</div></div></details>
+   </div>
+  </article>
+
+  <article id="d5" class="dd">
+   <h3>검증 범위와 한계</h3>
+   <div class="scroll"><table><caption class="sr">검증 증거</caption><thead><tr><th>항목</th><th>결과</th><th>근거</th></tr></thead><tbody>
+    <tr><td>세 설계 13항목 × 4경로 판정</td><td>PASS</td><td>저장소 참조 산출물 fit-verification.json (153개 기록 항목)</td></tr>
+    <tr><td>단위 테스트 / 설계 검증 / fit run</td><td>16/16 · 통과 · 3설계 PASS</td><td>README 기록: Windows 11, 임시 폴더에서 재실행</td></tr>
+    <tr><td>STL 바이트·STEP 정규화 해시</td><td>참조 산출물과 일치</td><td>README 기록</td></tr>
+    <tr><td>부정 대조군 / 안전 대조군</td><td>98/98 · 22/22</td><td>README 기록, evidence/a5-correction-02</td></tr>
+    <tr><td>A-5 전체 게이트 / Stage 1 회귀</td><td>47/47 · 28/28</td><td>evidence/a5-correction-02 (원래 작업공간 실행, 이 저장소 단독 재현은 하지 않음)</td></tr>
+    <tr><td>STL 경로 32항목 × 3설계</td><td>96/96 일치</td><td>이 페이지가 브라우저에서 직접 재계산 <span class="ev code">코드 재현</span></td></tr>
+    <tr><td>기본 출력 경로로 fit run</td><td>종료 코드 2로 거부</td><td>A-5 정책대로 동작</td></tr>
+    <tr><td>제조 가능성 · 실제 출력 공차 · 실물 끼워맞춤 · 구조 강도</td><td>미검증</td><td>검증 범위 밖</td></tr>
+    <tr><td>다른 CAD 커널 교차 검증</td><td>미검증</td><td>생성·검증 모두 OpenCASCADE 계열</td></tr>
+    <tr><td>새 PC에서의 환경 구성</td><td>미검증</td><td>uvx 캐시·FreeCAD 설치 필요</td></tr></tbody></table></div>
+   <div class="two tight">
+    <div><h4>알려진 한계</h4><ul class="ul"><li>핀은 둥근 핀 2개뿐입니다(다이아몬드 핀·슬롯 없음).</li><li>펜스는 두 변에만 있는 보조 정지면이고 클램프·핀 모따기·가공 여유는 없습니다.</li><li>검증 기록에 검증기 버전·시각이 없고, 엔진 기록의 build123d_version이 비어 있습니다.</li><li>같은 출력 경로에는 다시 실행할 수 없습니다(A-5 정책).</li><li>라이선스는 미정이며 의존 도구 라이선스 일부는 확인하지 않았습니다.</li></ul></div>
+    <div><h4>환경과 도구</h4><dl class="dl"><dt>언어·도구</dt><dd>Python(표준 라이브러리 CLI), cadgen 0.7.21 / build123d / OpenCASCADE, FreeCAD 1.1.3, NumPy·Matplotlib(설명용 그림)</dd><dt>환경</dt><dd>Windows 11, Python 3.12.10. CAD 생성은 uvx의 오프라인 캐시(uv 관리 Python 3.13)가 필요합니다.</dd><dt>범위</dt><dd>합성 직사각형 부품과 지그. 실제 제품이나 기밀 치수는 없습니다.</dd></dl></div>
+   </div>
+   <p class="small mute">향후 확장 후보(약속 아님): 다이아몬드 핀·슬롯 구멍으로 과구속 제거, 클램프·모따기를 포함한 설계와 검증 항목, 다른 커널이나 실제 출력물 측정과의 비교, 검증 기록에 버전·시각 기록.</p>
+   <p class="small mute">이 페이지의 3D 모형은 저장소에 있는 STL 파일 그대로입니다. "코드 재현"이라고 표시한 값은 브라우저가 계산했습니다. CAD 생성과 FreeCAD 검증은 이 페이지에서 실행하지 않습니다.</p>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<noscript><style>.ctrl,.vtag{display:none}</style></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

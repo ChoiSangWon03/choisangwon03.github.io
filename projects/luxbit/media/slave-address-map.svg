@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 442" width="1000" height="442" role="img" aria-label="Slave 주소 공간" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>Slave 주소 공간</title>
+<rect width="1000" height="442" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">Slave 주소 공간</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">빈 구간은 할당되지 않은 주소다. 높이는 실제 크기와 비례하지 않는다.</text>
+<rect x="330" y="90" width="300" height="52" rx="0" fill="#fff4dc" stroke="#b45f06" stroke-width="1.5"/>
+<text x="480" y="121" font-size="14.5" fill="#b45f06" text-anchor="middle" font-weight="700">p2_axi_regs</text>
+<text x="316" y="108" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x44A0_FFFF</text>
+<text x="316" y="136" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x44A0_0000</text>
+<text x="648" y="121" font-size="13.5" fill="#1b2733" text-anchor="start">사용자 레지스터, 64 KB</text>
+<rect x="330" y="142" width="300" height="52" rx="0" fill="#ffffff" stroke="#12355b" stroke-width="1.5"/>
+<text x="480" y="173" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">AXI Timer</text>
+<text x="316" y="160" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x41C0_FFFF</text>
+<text x="316" y="188" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x41C0_0000</text>
+<text x="648" y="173" font-size="13.5" fill="#1b2733" text-anchor="start">1 ms 기준 시간, 64 KB</text>
+<rect x="330" y="194" width="300" height="52" rx="0" fill="#ffffff" stroke="#12355b" stroke-width="1.5"/>
+<text x="480" y="225" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">AXI Interrupt Controller</text>
+<text x="316" y="212" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x4120_FFFF</text>
+<text x="316" y="240" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x4120_0000</text>
+<text x="648" y="225" font-size="13.5" fill="#1b2733" text-anchor="start">타이머 인터럽트, 64 KB</text>
+<rect x="330" y="246" width="300" height="52" rx="0" fill="#ffffff" stroke="#12355b" stroke-width="1.5"/>
+<text x="480" y="277" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">AXI UART Lite</text>
+<text x="316" y="264" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x4060_FFFF</text>
+<text x="316" y="292" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x4060_0000</text>
+<text x="648" y="277" font-size="13.5" fill="#1b2733" text-anchor="start">PC 터미널 통신, 64 KB</text>
+<rect x="330" y="298" width="300" height="52" rx="0" fill="#f1f4f6" stroke="#5b6b7b" stroke-width="1.5"/>
+<text x="480" y="329" font-size="14.5" fill="#5b6b7b" text-anchor="middle" font-weight="700">미할당</text>
+<text x="316" y="316" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x405F_FFFF</text>
+<text x="316" y="344" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x0001_0000</text>
+<text x="648" y="329" font-size="13.5" fill="#1b2733" text-anchor="start"></text>
+<rect x="330" y="350" width="300" height="52" rx="0" fill="#e6eff9" stroke="#12355b" stroke-width="1.5"/>
+<text x="480" y="381" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">LMB BRAM</text>
+<text x="316" y="368" font-size="13" fill="#5b6b7b" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x0000_FFFF</text>
+<text x="316" y="396" font-size="13" fill="#1b2733" text-anchor="end" font-family="Consolas,'D2Coding','Courier New',monospace">0x0000_0000</text>
+<text x="648" y="381" font-size="13.5" fill="#1b2733" text-anchor="start">명령어와 데이터, 64 KB</text>
+</svg>

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q8.8 Cross-Target Verification · 최상원</title>
+<meta name="description" content="하나의 Q8.8 정수 연산 계약으로 Python, C, RTL의 결과가 같은지 비교하고, 검증기 자체의 허점까지 찾아 고친 검증 프로젝트.">
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#05080d);--bg2:light-dark(#e9eef4,#09101a);--panel:light-dark(#fff,#0d1520);--stage:light-dark(#e3e9f0,#060b12);
+--ink:light-dark(#0c1620,#e9f0f8);--ink2:light-dark(#46566b,#8fa1b6);--rule:light-dark(#cbd5df,#1a2838);
+--cy:light-dark(#0775a1,#35d4ff);--cy2:light-dark(#d6eef7,#0b2a38);
+--mg:light-dark(#b81d73,#ff4fa3);--mg2:light-dark(#f8dcea,#37132b);
+--am:light-dark(#8f5800,#ffc247);--am2:light-dark(#f7e9c8,#33270a);
+--ok:light-dark(#18794e,#4ade80);--bad:light-dark(#b3261e,#ff7a70);
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+--mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
+--top:56px;--max:1180px;--r:8px}
+.hero{--bg:#05080d;--bg2:#0a1019;--panel:#0d1520;--ink:#eef3f9;--ink2:#9fb0c4;--rule:#1c2a3b;--cy:#35d4ff;--cy2:#0b2a38;--mg:#ff4fa3;--am:#ffc247;--ok:#4ade80;color:var(--ink)}
+a:hover{color:var(--cy)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{margin:0;line-height:1.14;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,44px);font-weight:760;margin-bottom:14px}
+h4{font-size:14px;font-weight:600;color:var(--ink2)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre;overflow:auto}
+.eyebrow{font:600 13px var(--mono);letter-spacing:.08em;color:var(--cy);text-transform:uppercase;margin-bottom:12px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:64ch}
+.lvl b{background:var(--cy);color:var(--bg);padding:3px 9px;border-radius:3px;margin-right:10px}
+.ev{font:500 11px var(--mono);color:var(--ink2);margin-left:6px;font-style:normal;white-space:nowrap}
+.ev::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);margin-right:5px;vertical-align:1px}
+.ev.rec::before{background:var(--cy)}.ev.rep::before{background:var(--ok)}.ev.sim::before{background:var(--am)}.ev.con::before{background:var(--mg);border-radius:2px}.ev.drv::before{background:transparent;border:2px solid var(--cy)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin:14px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:700px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.btn,.chips button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:99px;font:600 13px var(--mono);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.chips button:hover{border-color:var(--cy);color:var(--ink)}
+.btn.pri{background:var(--cy);color:#04141c;border-color:var(--cy)}.btn.pri:hover{color:#04141c;filter:brightness(1.08)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button[aria-pressed=true]{background:var(--cy);color:#04141c;border-color:var(--cy)}
+input[type=range]{width:100%;accent-color:var(--cy);min-height:36px}
+input[type=text],input[type=number]{font:600 16px var(--mono);padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);color:var(--ink);width:100%;min-height:44px}
+.brand i{width:10px;height:10px;background:var(--cy);border-radius:2px;display:block}
+.menu .list{position:absolute;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:6px;min-width:250px;max-height:calc(100vh - 90px);overflow:auto;display:grid;box-shadow:0 12px 40px #0006}
+.menu .list a b{font:600 12px var(--mono);color:var(--cy);min-width:1.6em}
+.band{padding:30px 0 26px;background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.band p{margin:0;color:var(--ink2);max-width:66ch}
+.head{margin-bottom:22px}
+.hero{background:radial-gradient(1000px 640px at 74% 36%,#0c2437 0,#05080d 64%);padding:clamp(28px,5vh,64px) 0 clamp(24px,4vh,44px);border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#1c2a3b33 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#1c2a3b33 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(70% 80% at 70% 40%,#000 0,transparent 75%);pointer-events:none}
+.hero>.wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3.6vw,56px);align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,4.4vw,68px);font-weight:820;letter-spacing:-.045em;line-height:1.04}
+.hero h1 span{color:var(--cy)}
+.hero .lead{margin:18px 0 0}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:clamp(22px,4vh,40px)}
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}}@media(max-width:480px){.stats{grid-template-columns:1fr}}
+.stat{border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;background:#0d1520cc}
+.stat b{display:block;font:700 clamp(24px,2.6vw,34px)/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em}
+.stat span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.stat.no b{color:var(--am)}
+.vis{border:1px solid var(--rule);border-radius:var(--r);background:#0a1019;padding:10px}
+.vis svg{width:100%;height:auto}
+.vis text{font-family:var(--mono);fill:#cfdbe9}
+.scene{position:relative;padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--rule)}
+.scene.dim{background:var(--bg2)}
+.scene .head .lead{max-width:70ch}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:l}
+.ladder li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+.ladder li::before{counter-increment:l;content:"0" counter(l);font:700 18px var(--mono);color:var(--cy)}
+.ladder b{display:block;font-size:16px}.ladder small{display:block;color:var(--ink2);margin-top:3px;font-size:13.5px;line-height:1.55}
+.ladder .tag{font:600 11px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap;color:var(--ink2)}
+.ladder .tag.g{border-color:var(--ok);color:var(--ok)}.ladder .tag.a{border-color:var(--am);color:var(--am)}.ladder .tag.n{border-color:var(--bad);color:var(--bad)}
+@media(max-width:640px){.ladder li{grid-template-columns:34px 1fr}.ladder .tag{grid-column:2;justify-self:start}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}.card p{font-size:14px;color:var(--ink2);margin:0}
+.card .k{font:600 11px var(--mono);color:var(--cy);margin-bottom:8px;display:block}
+.link-panel{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* S1 rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.rules{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rules{grid-template-columns:1fr}}
+.rule{text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;cursor:pointer}
+.rule[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.rule b{display:block;font-size:15px;margin-bottom:4px}.rule span{font-size:13px;color:var(--ink2)}
+.ruledetail{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.ruledetail{grid-template-columns:1fr}}
+.code3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:1000px){.code3{grid-template-columns:1fr}}
+.code3 figure{margin:0;background:var(--stage);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.code3 figcaption{font:600 12px var(--mono);padding:8px 12px;border-bottom:1px solid var(--rule);color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.code3 pre{padding:12px;max-height:330px}
+.pf{margin-top:12px}
+/* S2 trace */
+.tr-grid{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}@media(max-width:900px){.tr-grid{grid-template-columns:1fr}}
+.px{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:240px}
+.px i{aspect-ratio:1;border-radius:2px;font:600 10px/1 var(--mono);display:flex;align-items:center;justify-content:center;font-style:normal;color:transparent}
+.px.vals i{color:inherit}
+.ctrl{display:grid;gap:4px;margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--ink2)}
+.eqn{font:13px/1.7 var(--mono);background:var(--stage);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin-top:8px;overflow-wrap:anywhere}
+.eqn b{color:var(--cy)}.eqn .w{color:var(--am)}
+.rec{width:100%;font:12px var(--mono);border-collapse:collapse}
+.rec th,.rec td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+.rec th:first-child,.rec td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.rec td.d{background:var(--mg2);color:var(--mg)}
+.rec .g{border-left:1px solid var(--rule)}
+.verdict{font:600 13px var(--mono);margin:10px 0 0}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+/* S3 */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.calc{grid-template-columns:1fr}}
+dl.out{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:14px}dl.out dt{color:var(--ink2)}dl.out dd{margin:0;font:600 15px var(--mono)}dl.out dd.good{color:var(--ok)}dl.out dd.bad{color:var(--bad)}
+.hl{font:700 clamp(28px,4vw,44px)/1.1 var(--mono);color:var(--cy)}
+.bigstat{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.bar{height:12px;border-radius:99px;background:var(--rule);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--cy)}
+.chk td.ok{color:var(--ok);font-weight:700}.chk td.bad{color:var(--bad);font-weight:700}
+/* S4 */
+.mxwrap{overflow-x:auto}
+.cov{width:100%;font:13px var(--mono)}
+.cov th{font-size:11px;white-space:normal;text-align:center}
+.cov td{text-align:right}.cov td:first-child,.cov th:first-child{text-align:left}
+.cov td.z{color:var(--ink2);opacity:.75}
+.cov td.hit{background:var(--cy2);color:var(--cy);font-weight:700}
+.dm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}@media(max-width:700px){.dm{grid-template-columns:repeat(4,1fr)}}
+.dm div{border:1px solid var(--rule);border-radius:6px;padding:8px;font:600 11px var(--mono);text-align:center;color:var(--ink2)}
+.dm div b{display:block;font-size:12px;margin-top:4px}
+.dm .hit{border-color:var(--ok);color:var(--ok)}.dm .miss{border-color:var(--rule);opacity:.8}.dm .miss b{color:var(--bad)}
+/* S5 */
+.pcard{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+.pcard b.n{font:700 20px var(--mono);color:var(--mg)}
+.pcard p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.demo{background:var(--stage);border:1px solid var(--rule);border-radius:var(--r);padding:14px}
+.lines{font:12px/1.55 var(--mono);display:grid;gap:2px;margin:10px 0}.lines div{padding:1px 6px;border-radius:3px}.lines .x{background:var(--mg2);color:var(--mg)}
+.chk2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.chk2{grid-template-columns:1fr}}
+.chk2 ul{list-style:none;padding:0;margin:8px 0 0;font:12.5px/1.8 var(--mono)}.chk2 li.ok::before{content:"✓ ";color:var(--ok)}.chk2 li.bad::before{content:"✗ ";color:var(--bad)}
+.flag{font:600 10px var(--mono);border:1px solid var(--mg);color:var(--mg);padding:1px 6px;border-radius:99px;margin-left:6px;white-space:nowrap}
+/* S6 */
+.hbar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:6px 0;font:12.5px var(--mono)}.hbar i{display:block;height:12px;border-radius:3px;background:var(--cy)}.hbar i.b{background:var(--am)}
+@media(max-width:600px){.hbar{grid-template-columns:100px 1fr 70px}}
+.deriv{font:700 clamp(18px,2.6vw,28px) var(--mono);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.deriv small{font:500 12px var(--mono);color:var(--ink2)}
+/* details */
+.dd{border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);margin:10px 0}
+.dd>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.dd>summary b{font-size:18px}.dd>summary span{color:var(--ink2);font-size:13.5px}
+.dd[open]>summary{border-bottom:1px solid var(--rule)}
+.ddb{padding:16px 18px}
+.deep{background:var(--bg2)}
+ul.lim{margin:8px 0 0;padding-left:1.1em;color:var(--ink2);font-size:14.5px}ul.lim li{margin:4px 0}
+.tl{list-style:none;padding:0;margin:8px 0;border-left:2px solid var(--rule)}.tl li{padding:2px 0 14px 18px;position:relative}.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.tl b{display:block;font-size:15px}.tl small{color:var(--ink2);font:12px var(--mono)}
+.prob{border:1px solid var(--rule);border-radius:var(--r);margin:8px 0;background:var(--bg)}
+.prob summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}.prob summary .n{font:700 14px var(--mono);color:var(--cy)}.prob summary span:last-child{color:var(--ink2);font-size:13px}
+.prob div{padding:0 14px 12px;font-size:14.5px;color:var(--ink2)}.prob div p{margin:4px 0}.prob div b{color:var(--ink)}
+footer.src{padding:28px 0 60px;color:var(--ink2);font-size:13.5px;border-top:1px solid var(--rule)}
+.hash{font:11.5px var(--mono);word-break:break-all;color:var(--ink2)}
+noscript .panel{margin:12px 0}
+@media print{
+@page{size:A4;margin:12mm}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#f4f6f9;--ink:#000;--ink2:#333;--rule:#bbb;--cy:#075b80;--cy2:#e3f2f8;--mg2:#fbe3ee;--ok:#12603f;--bad:#a02218;--am:#7a4b00}
+.hero{background:#fff;color:#000}.hero::before{display:none}
+.vis{background:#fff}.vis text{fill:#222}
+.top,.skip,.cta,.chips,.ctrl,.btn,.nav-hide{display:none!important}
+body{font-size:11pt}
+.scene,.band{padding:14px 0;break-inside:auto}
+.card,.panel,.dd,.stat,.ladder li,.pcard{break-inside:avoid}
+details.dd>*{display:block}
+.mxwrap,.scroll{overflow:visible}
+.code3{grid-template-columns:1fr}
+.code3 pre{max-height:none;white-space:pre-wrap}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.jsonly{display:none}.js .jsonly{display:revert}.js .nojs{display:none}
+.mxt td.y{color:var(--ok);font-weight:700;text-align:center}.mxt td.n{color:var(--ink2);text-align:center;opacity:.6}
+.mxt th{text-align:center;white-space:normal}.mxt td:first-child,.mxt th:first-child{text-align:left}
+.hero svg text{font-family:var(--mono)}
+.sep{height:1px;background:var(--rule);margin:18px 0}
+@media print{.jsonly{display:none!important}.nojs{display:block!important}}
+
+</style>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html"><i></i>최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a><a class="hide-s" href="#showcase">검증 구조</a><a class="hide-s" href="#deep">기술 상세</a>
+  <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+  <button type="button" id="printBtn">PDF</button>
+  <details class="menu" id="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#eng"><b>·</b>해결한 엔지니어링 문제</a>
+   <p>LEVEL 02 · 검증 구조</p><a href="#s1"><b>·</b>연산 계약</a><a href="#s2"><b>·</b>벡터 하나의 길</a><a href="#s3"><b>·</b>음수 floor</a><a href="#s4"><b>·</b>경계 지도</a><a href="#s5"><b>·</b>검증기의 검증</a><a href="#s6"><b>·</b>100 MHz 리소스·타이밍</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>명세와 고정 파일</a><a href="#d2"><b>·</b>수정 이력</a><a href="#d3"><b>·</b>막힌 지점</a><a href="#d4"><b>·</b>호스트 성능</a><a href="#d5"><b>·</b>한계와 재현</a>
+  </div></details>
+ </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">FPGA · 검증 설계 · Python · C11 · Verilog · Vivado 2024.2</div>
+   <h1>하나의 정수 연산 계약으로<br><span>Python · C · RTL</span>의 같은 결과를 확인했다</h1>
+   <p class="lead">Basys3 On-Device AI의 64→16→10 MLP 코어 추론을 Q8.8 정수 명세로 동결하고, 같은 입력에서 세 구현이 hidden 16개, 점수 10개, 예측 class까지 비트 단위로 같은지 비교했습니다. 이 결과는 소프트웨어, 시뮬레이션, 구현 리포트 수준이며 실제 보드 실행이 아닙니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   <div class="cta"><a class="btn pri" href="#showcase">검증 구조 보기 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <div class="legend small"><span>자료의 종류</span><i class="ev rec">기록</i><i class="ev rep">코드 재현</i><i class="ev sim">시뮬레이션</i><i class="ev con">개념</i><i class="ev drv">계산 유도</i></div>
+  </div>
+  <div class="vis"><svg viewBox="0 0 520 330" role="img" aria-label="Python, C, RTL 세 구현이 같은 연산 계약을 따라 같은 결과 레코드를 내는 구조">
+   <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#35d4ff"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#9fb0c4">Q8.8 정수 연산 계약</text>
+   <g font-size="12"><rect x="20" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="85" y="133" text-anchor="middle">Python 정수</text><text x="85" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">reference</text>
+   <rect x="195" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="260" y="133" text-anchor="middle">이식형 C</text><text x="260" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">-O0 / -O2</text>
+   <rect x="370" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#ffc247"/><text x="435" y="133" text-anchor="middle">RTL / XSim</text><text x="435" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">Basys3 코어 사본</text></g>
+   <path d="M260 62V88M85 88H435M85 88V110M260 88V110M435 88V110" stroke="#35d4ff" fill="none"/>
+   <path d="M85 164V206M260 164V206M435 164V206M85 206H435M260 206V224" stroke="#4ade80" fill="none"/>
+   <rect x="40" y="224" width="440" height="60" rx="6" fill="#0a1019" stroke="#4ade80"/>
+   <text x="260" y="246" text-anchor="middle" font-size="11" fill="#9fb0c4">벡터 0 결과 레코드 (hidden 16 + 점수 10 + class)</text>
+   <text x="260" y="266" text-anchor="middle" font-size="12" fill="#4ade80">S 1 -1 0 1 0 -2 1 -1 -1 -2 → class 0</text>
+   <text x="260" y="308" text-anchor="middle" font-size="11" fill="#cfdbe9">세 줄이 같을 때만 통과 · mismatch 0</text></svg></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>12,271</b><span>RTL 비교 레코드 / 세션 (독립 2세션)</span></div>
+  <div class="stat"><b>0</b><span>mismatch · hidden 196,336 · 점수 122,710 · 예측 12,271</span></div>
+  <div class="stat"><b>21</b><span>검증기 negative control (7 + 14). 전부 실패해야 통과</span></div>
+  <div class="stat"><b>+0.311 ns</b><span>WNS, 100 MHz post-route (보드 top, 내부 경로)</span></div>
+  <div class="stat no"><b>미실행</b><span>물리 Basys3 · STM32 보드. 시뮬레이션과 구현 리포트까지</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="overview"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>같은 계산을 세 곳에서 하되, 기준은 구현이 아니라 명세</h2>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>무엇을 만들었나</h3><p class="mute" style="margin-top:8px">추론 연산의 의미(입력 형식, 반올림, 포화, 동점 규칙)를 문서로 먼저 동결하고, Python 정수 reference, 이식형 C, 기존 RTL 코어를 외부에서 구동하는 testbench와 비교기를 만들었습니다.</p></div>
+  <div class="panel"><h3>어떤 문제를 풀었나</h3><p class="mute" style="margin-top:8px">C의 음수 시프트처럼 구현마다 달라지는 연산, 실제 모델이 밟지 않는 포화 경계, 그리고 틀린 결과를 통과시킬 수 있는 검증기 자체의 틈을 막는 것입니다.</p></div>
+  <div class="panel"><h3>기술적으로 특별한 점</h3><p class="mute" style="margin-top:8px">불일치가 나와도 명세를 고쳐 맞추지 않는 규칙, 경계를 강제로 밟는 진단 입력, 결함을 일부러 주입해 검증이 실패하는지 보는 negative control 21개, 그리고 보존한 raw 결과를 더 엄격한 검증기로 다시 검사하는 재검증입니다.</p></div>
+  <div class="panel"><h3>어디까지 확인했나</h3><p class="mute" style="margin-top:8px">정해 둔 입력 묶음(frozen corpus)에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 합성과 타이밍을 맞춘 뒤 실제 보드에서 확인한 것도 아닙니다. 가중치는 학습된 모델이 아니라 seed-42 초기값이라 모델 품질은 주장하지 않습니다.</p></div>
+ </div>
+ <h3 style="margin:30px 0 12px">검증 단계와 증거 수준</h3>
+ <ol class="ladder">
+  <li><div><b>Python 정수 reference</b><small>고정한 명세를 부동소수점 없이 정수만으로 구현했습니다. 따로 두 번 실행해 semantic hash가 같았습니다</small></div><span class="tag g">소프트웨어 확인</span></li>
+  <li><div><b>이식형 C (host -O0 / -O2)</b><small>stdint만 쓰고 음수 &gt;&gt;에 기대지 않습니다. 모든 frozen corpus에서 reference와 byte 단위로 같았고 -O0과 -O2 결과도 같았습니다</small></div><span class="tag g">소프트웨어 확인</span></li>
+  <li><div><b>ARM Cortex-M4 오브젝트 빌드</b><small>소스 하나의 relocatable object만. .text 684 / 468 / 388 B (O0 / O2 / Os). 링크·실행 없음</small></div><span class="tag a">빌드만</span></li>
+  <li><div><b>RTL / XSim parity</b><small>Basys3 코어를 고치지 않고 공개 포트로만 구동했습니다. 세션마다 12,271 레코드를 두 번 따로 돌려 mismatch는 0이었고, 검증기를 고친 뒤 다시 검증했습니다</small></div><span class="tag g">시뮬레이션 확인</span></li>
+  <li><div><b>Vivado 구현 리포트 (100 MHz)</b><small>xc7a35tcpg236-1에서 route_design까지 실행해 리소스와 post-route 타이밍 리포트를 얻었습니다. 비트스트림은 만들지 않았습니다</small></div><span class="tag a">리포트만</span></li>
+  <li><div><b>물리 STM32 / Basys3 실행</b><small>실행하지 않음. 선택적 확장으로 남김</small></div><span class="tag n">검증 안 됨</span></li>
+ </ol>
+</div></section>
+
+<section class="scene" id="eng"><div class="wrap"><div class="head"><div class="eyebrow">Engineering</div><h2>해결한 네 가지 문제</h2></div>
+ <div class="cards">
+  <div class="card"><span class="k">문제 01</span><h3>RTL의 실제 의미가 예상과 달랐다</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
+  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 경계를 밟지 않았다</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 fixture로 추가했습니다.</p></div>
+  <div class="card"><span class="k">문제 03</span><h3>음수에서 C의 시프트가 달라질 수 있다</h3><p>floor를 <code>-((-v+255)/256)</code>로 정의해 시프트 의존을 없애고, 이 상수만 바꾼 C가 검증에서 실패하는지 확인했습니다.</p></div>
+  <div class="card"><span class="k">문제 04</span><h3>검증기가 틀린 결과를 통과시킬 수 있었다</h3><p>산술이 아니라 검증기의 틈 세 가지를 찾아 v2 검증기로 고치고, 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했습니다.</p></div>
+ </div>
+ <div class="panel link-panel" style="margin-top:22px"><div><h3>Basys3 On-Device AI와의 관계</h3><p class="mute" style="margin:6px 0 0">여기서 검증한 RTL 코어는 Basys3 프로젝트 원본과 byte-identical 사본입니다. 같은 코어는 해당 프로젝트에서 실제 Basys 3 보드로 학습·추론까지 실행했습니다. 이 페이지의 검증과 보드 실행은 별개의 증거이고, 그 프로젝트의 93% 정확도는 여기서 쓴 seed-42 초기 가중치의 성능이 아닙니다.</p><p class="hash" style="margin:8px 0 0">RTL 코어 SHA-256 2152f7b78c65325e0aa63ee46e55b9e8ac0aea01675fadaabf4423b2043f4a03</p></div><a class="btn pri" href="../basys3-ondevice-ai/index.html">Basys3 프로젝트 보기</a></div>
+</div></section>
+
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>검증 구조</div><h2>눌러 보며 확인하는 여섯 장면</h2><p class="lead">각 장면의 작은 표기는 자료의 종류입니다. 기록은 저장소 결과 파일의 값, 코드 재현은 이 페이지가 브라우저에서 같은 규칙으로 다시 계산한 값, 시뮬레이션은 RTL/XSim 출력입니다.</p></div></section>
+
+<section class="scene" id="s1"><div class="wrap"><div class="head"><div class="eyebrow">Scene 01 · 연산 계약</div><h2>구현보다 먼저 연산의 의미를 동결했다 <i class="ev rec">기록</i></h2><p class="lead">기준은 Python도 C도 RTL도 아닌 명세 문서입니다. 규칙을 고르면 세 구현에서 같은 규칙이 있는 자리를 나란히 볼 수 있습니다.</p></div>
+ <div class="rules" id="rules">
+  <div class="rule"><b>입력은 signed int8</b><span>Q8.8이 아닙니다. digits 경로는 픽셀 ≥ 4 → 1.</span></div>
+  <div class="rule"><b>가중치·편향은 Q8.8 raw</b><span>1,210개 · 모델 파일 2,420 B</span></div>
+  <div class="rule"><b>hidden: ReLU, 상한 32767</b><span>acc ≤ 0 이면 0</span></div>
+  <div class="rule"><b>output: 바닥 나눗셈</b><span>floor(acc/256) 후 int16 한계, 반올림 없음</span></div>
+  <div class="rule"><b>동점은 가장 낮은 index</b><span>엄격한 &gt; 비교</span></div>
+  <div class="rule"><b>누산기 넘침은 도달 불가</b><span>48비트, 최악 |acc| &lt; 2^47</span></div>
+ </div>
+ <div class="ruledetail" id="ruleDetail"></div>
+ <div class="code3" id="code3"></div>
+ <p class="small mute pf">코드 발췌는 저장소의 reference, C, RTL 코어 원문에서 옮겼고, 길이만 줄였습니다.</p>
+</div></section>
+
+<section class="scene dim" id="s2"><div class="wrap"><div class="head"><div class="eyebrow">Scene 02 · 벡터 하나의 길</div><h2>같은 입력 하나가 세 구현에서 어떻게 같은 값이 되나</h2><p class="lead">입력 한 개를 골라 hidden 하나, 점수 하나의 합산을 직접 따라가 보세요. 아래 표는 기록된 기대값, RTL 결과, 이 페이지의 재계산을 한 줄씩 비교합니다. 개별 벡터에서 C 구현은 따로 보여 주지 않고, C와 reference의 일치는 corpus 단위 해시로 기록되어 있습니다.</p></div>
+ <div class="tr-grid">
+  <div><div class="jsonly"><div class="chips" id="trGroups"></div><div class="chips" id="trItems"></div></div><div class="px" id="trPx"></div><p class="small mute" id="trIn">입력 8×8</p></div>
+  <div>
+   <div class="jsonly">
+    <div class="ctrl"><label for="trH"><span>hidden 번호 h</span><span id="trHv">0</span></label><input id="trH" type="range" min="0" max="15" value="0"></div>
+    <div class="ctrl"><label for="trJ"><span>더한 입력 수 (0–64)</span><span id="trJv">64</span></label><input id="trJ" type="range" min="0" max="64" value="64"></div>
+    <div class="eqn" id="trHe"></div>
+    <div class="ctrl"><label for="trK"><span>출력 번호 k</span><span id="trKv">0</span></label><input id="trK" type="range" min="0" max="9" value="0"></div>
+    <div class="ctrl"><label for="trL"><span>더한 hidden 수 (0–16)</span><span id="trLv">16</span></label><input id="trL" type="range" min="0" max="16" value="16"></div>
+    <div class="eqn" id="trOe"></div>
+   </div>
+   <div class="scroll" style="margin-top:14px"><table class="rec" id="trTab"><tr><th></th><th>h0</th><th>h1</th><th>h2</th><th>h3</th><th>h4</th><th>h5</th><th>h6</th><th>h7</th><th>h8</th><th>h9</th><th>h10</th><th>h11</th><th>h12</th><th>h13</th><th>h14</th><th>h15</th><th class="g">s0</th><th class="">s1</th><th class="">s2</th><th class="">s3</th><th class="">s4</th><th class="">s5</th><th class="">s6</th><th class="">s7</th><th class="">s8</th><th class="">s9</th><th class="g">class</th></tr><tr><td>Python 기대값 <i class="ev rec">기록</i></td><td class="">46</td><td class="">70</td><td class="">80</td><td class="">61</td><td class="">39</td><td class="">46</td><td class="">65</td><td class="">96</td><td class="">62</td><td class="">49</td><td class="">79</td><td class="">64</td><td class="">59</td><td class="">77</td><td class="">94</td><td class="">60</td><td class="g">1</td><td class="">-1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">-2</td><td class="">1</td><td class="">-1</td><td class="">-1</td><td class="">-2</td><td class="g">0</td></tr><tr><td>RTL/XSim 결과 <i class="ev sim">시뮬레이션</i></td><td class="">46</td><td class="">70</td><td class="">80</td><td class="">61</td><td class="">39</td><td class="">46</td><td class="">65</td><td class="">96</td><td class="">62</td><td class="">49</td><td class="">79</td><td class="">64</td><td class="">59</td><td class="">77</td><td class="">94</td><td class="">60</td><td class="g">1</td><td class="">-1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">-2</td><td class="">1</td><td class="">-1</td><td class="">-1</td><td class="">-2</td><td class="g">0</td></tr></table></div>
+   <p class="verdict ok" id="trVerdict">digits 벡터 0은 최고 점수 1이 s0, s3, s6에서 동률이라 가장 낮은 index인 class 0이 선택됩니다. 표의 두 줄이 같습니다.</p>
+   <p class="small mute">seed-42 모델은 학습되지 않은 초기값이라 digits 1,797개 중 1,775개가 class 0으로 예측됩니다. 이는 모델 품질이 아니라 동점일 때 가장 낮은 index를 고르는 규칙의 결과이며, 이 프로젝트는 정확도를 주장하지 않습니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="scene" id="s3"><div class="wrap"><div class="head"><div class="eyebrow">Scene 03 · 음수 floor</div><h2>음수에서 나눗셈과 floor는 다르다 <i class="ev rep">코드 재현</i></h2><p class="lead">C의 <code>&gt;&gt;</code>와 <code>/</code>는 음수에서 언어와 구현마다 동작이 달라질 수 있습니다. 명세는 floor를 <code>-((-v+255)/256)</code>로 정의했습니다. 실제 모델의 출력 누산기 중 상당수가 이 차이가 드러나는 값입니다.</p></div>
+ <div class="calc">
+  <div class="panel"><h4>Q16.16 누산기 값으로 직접 확인</h4>
+   <div class="jsonly"><input type="text" id="acc" inputmode="numeric" value="-257" aria-label="누산기 정수 값"><div class="chips" id="presets"></div><dl class="out" id="accOut"></dl></div>
+   <table class="nojs"><tr><th>누산기</th><th>floor(acc/256)</th><th>0 방향 절삭</th></tr><tr><td>-1</td><td>-1</td><td>0</td></tr><tr><td>-257</td><td>-2</td><td>-1</td></tr><tr><td>-256</td><td>-1</td><td>-1</td></tr><tr><td>255</td><td>0</td><td>0</td></tr></table>
+  </div>
+  <div class="panel"><h4>digits 1,797개 입력에서 이 차이가 닿는 비율</h4>
+   <div class="bigstat"><span class="hl" id="nifP">52.3%</span><span class="mute"><span class="num" id="nifN">9,405</span> / <span class="num" id="nifT">17,970</span> 출력 누산기</span></div>
+   <div class="bar"><i id="nifBar" style="width:52.3%"></i></div>
+   <p class="small mute">음수이면서 256의 배수가 아닌 값의 비율입니다. directed 입력은 <span class="num" id="nifD">709 / 1,440</span>. 이 비율은 기록 파일에 없고 이 페이지가 재계산한 값입니다. 점수 수 17,970은 기록과 일치합니다. 따라서 0 방향 절삭을 쓰면 많은 점수가 1씩 달라질 수 있고, 아래 결함 주입에서 실제로 검출되었습니다.</p>
+  </div>
+ </div>
+ <h3 style="margin:28px 0 8px">브라우저 재계산 대 기록된 SHA-256 <i class="ev rep">코드 재현</i></h3>
+ <p class="mute">fixture 입력으로 같은 정수 규칙을 이 페이지에서 다시 계산해 결과 레코드(54바이트) 해시를 기록값과 비교합니다. fuzz 10,000개는 Python 난수 순서에 의존해 브라우저에서 다시 만들지 않고 기록만 둡니다.</p>
+ <div class="scroll"><table class="chk"><thead><tr><th>묶음</th><th class="r">개수</th><th>기록 SHA-256</th><th>재계산 SHA-256</th><th>비교</th></tr></thead><tbody id="chkBody"><tr><td>digits (실제 모델)</td><td class="r num">1,797개</td><td class="hash">857de16234736cd6…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>directed</td><td class="r num">144개</td><td class="hash">4e5dbfafdcf3c786…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>fuzz 10,000</td><td class="r num">10,000개</td><td class="hash">82673f8131b299c0…</td><td class="hash mute">(JS 필요)</td><td class="z">기록만 (브라우저 미계산)</td></tr><tr><td>diag +한계</td><td class="r num">8개</td><td class="hash">8a9f278de9e50ad4…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>diag −한계</td><td class="r num">8개</td><td class="hash">db8729f55dab3713…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>diag 공식 모델</td><td class="r num">300개</td><td class="hash">44fbdfc8a068c074…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>HAND-1</td><td class="r num">1개</td><td class="hash">5ac355e82c95cb26…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>HAND-2</td><td class="r num">1개</td><td class="hash">df52d4db188ce054…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr></tbody></table></div>
+ <p class="verdict ok jsonly" id="chkSum"></p>
+</div></section>
+
+<section class="scene dim" id="s4"><div class="wrap"><div class="head"><div class="eyebrow">Scene 04 · 경계 지도</div><h2>실제 모델이 닿지 못하는 경계를 따로 만들었다 <i class="ev rec">기록</i></h2><p class="lead">seed-42 모델은 가중치가 작아 hidden 포화, 출력 clamp, ReLU 0을 한 번도 밟지 않습니다. 그래서 경계를 강제로 통과시키는 모델과 입력을 fixture로 추가했습니다.</p></div>
+ <div class="scroll mxwrap"><table class="cov"><thead><tr><th>fixture</th><th>ReLU 0</th><th>hidden 중간</th><th>hidden 포화</th><th>출력 clamp +</th><th>출력 clamp −</th><th>음수 비정확 floor</th><th>출처</th></tr></thead><tbody id="covBody"><tr><td>diag +한계</td><td>64</td><td>16</td><td class="hit">48</td><td class="hit">40</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr><tr><td>diag −한계</td><td>64</td><td>0</td><td class="hit">64</td><td class="z">0</td><td class="hit">40</td><td>0</td><td class="z">기록</td></tr><tr><td>diag 공식 모델</td><td>2242</td><td>2558</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>1608</td><td class="z">기록</td></tr><tr><td>HAND-1</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>4</td><td class="z">기록</td></tr><tr><td>HAND-2</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr></tbody></table></div>
+ <p class="small mute">진단 모델 DM1은 모든 가중치 +32767, DM2는 −32768, DM3는 공식으로 만든 혼합 모델입니다. 표는 브라우저 재계산이 끝나면 기록과의 일치 여부를 표시합니다. 한 세션 12,271 레코드 = primary 11,941 + diag 316 + hand 2 + replay 12.</p>
+ <h3 style="margin:28px 0 8px">C에 결함을 하나씩 넣었을 때 어느 입력이 잡아내나</h3>
+ <p class="mute">Phase 1에서 C 사본에 결함 5개를 넣고 7개 corpus로 비교한 기록입니다. 어떤 결함도 한 종류의 입력만으로는 전부 잡히지 않아, 입력 종류를 나눈 이유가 됩니다.</p>
+ <div class="scroll mxwrap"><table class="mxt cov"><thead><tr><th>주입한 C 결함</th><th>digits</th><th>directed</th><th>fuzz</th><th>diag +</th><th>diag −</th><th>diag 공식</th><th>helpers</th></tr></thead><tbody><tr><td>음수 floor를 0 방향 절삭으로 <span class="mono small mute">floor_truncates_toward_zero</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td></tr><tr><td>hidden 상한을 32766으로 <span class="mono small mute">hidden_sat_at_32766</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="y">검출</td></tr><tr><td>동점 때 마지막 index 선택 <span class="mono small mute">argmax_last_wins</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td></tr><tr><td>output 편향을 128만 곱함 <span class="mono small mute">output_bias_alignment_128</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td></tr><tr><td>hidden 편향에 256 곱함 <span class="mono small mute">hidden_bias_scaled</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="n">-</td></tr></tbody></table></div>
+</div></section>
+
+<section class="scene" id="s5"><div class="wrap"><div class="head"><div class="eyebrow">Scene 05 · 검증기의 검증</div><h2>산술이 아니라 검증기가 틀린 결과를 통과시킬 수 있었다</h2><p class="lead">별도 검토에서 산술은 맞아도 검증기가 틀린 결과를 통과시키는 틈 세 가지가 발견되었습니다. 산술 의미, 가중치, RTL, 결과 값은 바뀌지 않았고 검증기만 v2로 고쳤습니다.</p></div>
+ <div class="grid3">
+  <div class="pcard"><b class="n">P1</b><div><b>형식 확인 없음</b><p>comparator가 어떤 두 개의 M 레코드든 받아들였고, 단계 이름과 word 수는 확인하지 않았습니다.</p></div></div>
+  <div class="pcard"><b class="n">P2</b><div><b>순서 확인 없음</b><p>레코드를 id로 찾아 비교해서, 파일 안의 순서가 0..n−1인지는 보지 않았습니다.</p></div></div>
+  <div class="pcard"><b class="n">P3</b><div><b>키 충돌</b><p>동결 계약 파일이 이름이 같은 diag_mix의 모델과 입력을 한 키로 합쳐 모델 항목이 덮어써졌습니다.</p></div></div>
+ </div>
+ <div class="demo" style="margin-top:20px"><h4>P1·P2를 개념 모형으로 보기 <i class="ev con">개념</i></h4>
+  <p class="small mute">실제 검증기 코드가 아니라 허점의 성격을 보이는 단순 모형입니다.</p>
+  <div class="jsonly"><div class="chips" id="vmChips"><button type="button" data-m="ok" aria-pressed="true">정상 결과</button><button type="button" data-m="fake" aria-pressed="false">가짜 M 레코드</button><button type="button" data-m="swap" aria-pressed="false">두 레코드 순서 교체</button></div>
+   <div class="lines" id="vmLines"></div>
+   <div class="chk2"><div><h4>수정 전 방식</h4><ul id="vmOld"></ul></div><div><h4>엄격한 v2 방식</h4><ul id="vmNew"></ul></div></div>
+   <p class="small mute" id="vmNote"></p></div>
+  <p class="nojs small mute">JS를 끈 상태입니다. 가짜 M 레코드를 넣거나 두 벡터 레코드의 순서를 바꾸어도 수정 전 방식은 통과했고, v2는 단계 이름·순서·word 수를 확인해 실패시킵니다.</p>
+ </div>
+ <h3 style="margin:28px 0 8px">negative control 21개 <i class="ev rec">기록</i></h3>
+ <p class="mute">정정 뒤 v2는 보존된 세션 A·B와 canary에서 모두 통과했고, 기존 7개와 새 14개 negative control은 모두 실패했습니다. 이 중 두 개는 수정 전 comparator가 통과시켰던 손상입니다. 별도로 nc10c는 P3 키 충돌을 찾는 검사입니다.</p>
+ <div class="jsonly"><div class="chips" id="ncSeg"><button type="button" data-f="all" aria-pressed="true">전체 21</button><button type="button" data-f="fp" aria-pressed="false">수정 전 통과 재현</button></div></div>
+ <p class="small mute" id="ncCount">21개 표시 · 전부 v2 검증기에서 실패</p>
+ <div class="scroll"><table><thead><tr><th>ID</th><th>주입한 손상</th><th>걸린 gate</th><th></th></tr></thead><tbody id="ncBody"><tr data-fp="0"><td class="mono">c1</td><td>점수 1개를 +1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c2</td><td>레코드 1개 누락</td><td class="mono small">D1 구조·순서, D2 거래 순서, D3 누락·중복, G1, G2 개수</td><td></td></tr><tr data-fp="0"><td class="mono">c3</td><td>hidden 값 1개를 −1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c4</td><td>예측 class 변경</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c5</td><td>protocol status를 0이 아니게</td><td class="mono small">E2 status 0, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c6</td><td>메모리 attestation 불일치</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c7</td><td>expected 사본 변경</td><td class="mono small">A9 expected 파일 해시, G1</td><td></td></tr><tr data-fp="1"><td class="mono">nc8</td><td>가짜 모델 레코드(M fake) 삽입</td><td class="mono small">D1 구조·순서</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc8b</td><td>단계 이름 교체, word 수 0</td><td class="mono small">D1</td><td></td></tr><tr data-fp="1"><td class="mono">nc9</td><td>두 벡터 레코드의 순서 교체</td><td class="mono small">D1, D2, E1 첫·끝 벡터</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc9b</td><td>replay 거래 순서 교체</td><td class="mono small">D1, D2, F1 replay 일관성</td><td></td></tr><tr data-fp="0"><td class="mono">nc10a</td><td>segment와 모델 연결 오류</td><td class="mono small">A4 메타·목록 해시, B3 연결, B4 모델 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc10b</td><td>모델·입력 provenance 교체</td><td class="mono small">A5 변환 JSON 해시, B3, B5 모델 해시</td><td></td></tr><tr data-fp="0"><td class="mono">nc11</td><td>다른 벡터를 중복 벡터로 대체 (총수 동일)</td><td class="mono small">D1, D2, D3, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12a</td><td>첫 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12b</td><td>마지막 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12c</td><td>첫 벡터 삭제, 꼬리 중복</td><td class="mono small">D1, D2, D3, E1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc13</td><td>예상 밖의 추가 벡터 레코드</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc14</td><td>예상 밖의 추가 결과 파일</td><td class="mono small">C1 결과 파일 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc15</td><td>segment 실행 순서 교체</td><td class="mono small">C2 실행 순서</td><td></td></tr><tr data-fp="0"><td class="mono">nc16</td><td>세션 testbench 정체성 변경</td><td class="mono small">A6 세션 정체성</td><td></td></tr></tbody></table></div>
+</div></section>
+
+<section class="scene dim" id="s6"><div class="wrap"><div class="head"><div class="eyebrow">Scene 06 · 100 MHz 리소스와 타이밍</div><h2>Vivado 구현 리포트로 본 코어 <i class="ev rec">기록</i></h2><p class="lead">Vivado 2024.2(xc7a35tcpg236-1) 기본 설정으로 합성부터 배치 배선까지만 실행했습니다. 비트스트림은 만들지 않았고 보드에서 돌리지 않았습니다.</p></div>
+ <div class="grid2">
+  <div class="scroll"><table><thead><tr><th>post-route</th><th class="r">코어 단독</th><th class="r">Basys3 top</th></tr></thead><tbody>
+   <tr><td>Slice LUT</td><td class="r num">2,182 (10.49%)</td><td class="r num">2,687 (12.92%)</td></tr>
+   <tr><td>Slice Register</td><td class="r num">644 (1.55%)</td><td class="r num">1,751 (4.21%)</td></tr>
+   <tr><td>DSP</td><td class="r num">3 (3.33%)</td><td class="r num">3 (3.33%)</td></tr>
+   <tr><td>Block RAM</td><td class="r num">0</td><td class="r num">0</td></tr>
+   <tr><td>분산 RAM (LUTRAM)</td><td class="r num">878 LUT</td><td class="r num">878 LUT</td></tr>
+   <tr><td>WNS / WHS</td><td class="r num">+0.128 / +0.193 ns</td><td class="r num">+0.311 / +0.065 ns</td></tr>
+   <tr><td>setup 실패 endpoint</td><td class="r num">0 / 8,113</td><td class="r num">0 / 10,393</td></tr></tbody></table>
+   <p class="small mute">코어 단독은 out-of-context, Basys3 top은 원래 UART 셸이 붙은 전체입니다. WNS는 여유(slack)이며 Fmax가 아닙니다.</p></div>
+  <div class="panel"><h4>한 번의 추론에 걸리는 시간 <i class="ev drv">계산 유도</i></h4>
+   <div class="deriv"><span id="derc">4,489</span><small>클럭 간격</small><span>× 10 ns</span><span>=</span><span id="derv">44.89 µs</span></div>
+   <p class="small mute">시뮬레이션에서 센 start→done 클럭 간격 4,489개(포함 edge로는 4,490개)에 100 MHz 주기 10 ns를 곱한 계산 유도값입니다. 물리 측정이 아니며 입력 로딩과 UART 전송은 포함하지 않습니다.</p>
+   <div class="sep"></div>
+   <h4>이 리포트가 말해 주는 것</h4><ul class="lim"><li>100 MHz 제약에서 제약된 내부 경로의 setup·hold 위반 endpoint 0</li><li>훈련 로직이 포함된 원본 코어 그대로 구현(추론 전용으로 줄이지 않음)</li><li>가중치는 BRAM이 아니라 LUTRAM으로 구현됨</li></ul>
+   <h4 style="margin-top:12px">말해 주지 않는 것</h4><ul class="lim"><li>I/O 타이밍은 미제약, Fmax는 계산하지 않음</li><li>전력, 실보드 동작, 추론 전용 리소스</li></ul></div>
+ </div>
+</div></section>
+
+<section class="scene deep" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div><h2>기술 상세</h2><p class="lead">명세와 고정 파일, 수정 이력, 막힌 지점, 호스트 성능, 한계를 펼쳐서 볼 수 있습니다.</p>
+ <details class="dd" id="d1" open><summary><b>명세와 고정 파일</b><span>ARITHMETIC-SPEC-v1 · SHA-256 목록</span></summary><div class="ddb">
+  <table><thead><tr><th>항목</th><th>동결한 정의</th></tr></thead><tbody>
+   <tr><td>입력 x[0..63]</td><td>signed 8-bit 정수(Q8.8이 아님). digits 경로는 픽셀 ≥ 4 → 1</td></tr>
+   <tr><td>가중치·편향</td><td>signed 16-bit Q8.8 raw. 1,210개 = hidden 1,024 + 16, output 160 + 10. 모델 2,420 바이트(int16 LE, 순서 hw, hb, ow, ob)</td></tr>
+   <tr><td>hidden 16개</td><td>acc = hb[h] + Σ hw[h][i]·x[i] → ReLU, 상한 32767</td></tr>
+   <tr><td>output 10개</td><td>acc = ob[k]·256 + Σ ow[k][h]·hid[h] (Q16.16)를 floor(acc/256)한 뒤 int16으로 자르며 반올림하지 않습니다</td></tr>
+   <tr><td>예측</td><td>argmax, 동점은 가장 낮은 index</td></tr>
+   <tr><td>오버플로</td><td>누산기 48-bit, 최악 |acc| &lt; 2^47이라 도달 가능한 wrap 없음</td></tr>
+   <tr><td>결과 레코드</td><td>54바이트 = hidden int16 16개 + 점수 int16 10개 + 예측 int16</td></tr></tbody></table>
+  <h4 style="margin-top:18px">기대 결과 SHA-256 (fixture별)</h4>
+  <div class="scroll"><table><tbody><tr><td>digits (실제 모델)</td><td class="hash">857de16234736cd615cdb9f9041b0896124e1d25d0205dc4240614d6790d9cd8</td></tr><tr><td>directed</td><td class="hash">4e5dbfafdcf3c7868c4eb15a236e98032f52709b425aeacc78f7739b42125156</td></tr><tr><td>fuzz 10,000</td><td class="hash">82673f8131b299c0ec5378ed5ecac257453834abe91f62d4425e4c9ea6b5df74</td></tr><tr><td>diag +한계</td><td class="hash">8a9f278de9e50ad4e4936ffcbabfe79d38c8b60ec6537900aaac3f69e0b2b7cd</td></tr><tr><td>diag −한계</td><td class="hash">db8729f55dab37137562f78f5dcec405c41f23e125a6ff6f73bd63d83c62b415</td></tr><tr><td>diag 공식 모델</td><td class="hash">44fbdfc8a068c0740789b9505c16353fb1ba6ac4da4805db89f581c3be122e10</td></tr><tr><td>HAND-1</td><td class="hash">5ac355e82c95cb26831e32ec83b870cbd60ca0f1aec3da8a1dbc797a72f9a166</td></tr><tr><td>HAND-2</td><td class="hash">df52d4db188ce054b8d20011407bf96a9efcaa719ce7c65b117d2a11d91820ab</td></tr><tr><td>helper 값 168개</td><td class="hash">4bdedbc8500f92bf89d19325b9c2dd19fe33e10b51621e7615293cccbea8fbfa</td></tr></tbody></table></div>
+  <h4 style="margin-top:18px">의미 해시</h4>
+  <p class="hash">Phase 1 (Python·C semantic) 9deccc079eed00de3064f9bfd8868f904a2ad7306783d99456fd40070dbeb939</p>
+  <p class="hash">Phase 2 (RTL 독립 2세션, 동일) 09d711817e4a34fe809b86b0668608a064dab179aca65baa806966f10e5edf47</p>
+  <p class="hash">RTL 코어 사본 = Basys3 원본 2152f7b78c65325e0aa63ee46e55b9e8ac0aea01675fadaabf4423b2043f4a03</p>
+  <p class="small mute">두 의미 해시는 다른 단계의 결과 집합입니다. 값이 다른 것은 정상이며, 같은 단계의 독립 두 세션끼리는 같은 해시입니다.</p>
+ </div></details>
+ <details class="dd" id="d2" open><summary><b>검증 과정의 수정 이력</b><span>무엇이 언제 바뀌었나</span></summary><div class="ddb">
+  <ol class="tl">
+   <li><b>명세 동결</b><small>2026-10-11</small>기존 RTL의 동작을 거꾸로 읽어 ARITHMETIC-SPEC-v1을 동결했습니다. 불일치가 나와도 명세를 몰래 고치지 않고 정정 기록과 전후 증거를 남기는 규칙을 뒀습니다.</li>
+   <li><b>Phase 1 · Python과 C</b><small>2026-10-11</small>모든 frozen corpus에서 reference와 C(-O0·-O2)가 byte 단위로 일치. 결함 5개 주입, 7개 corpus로 검출 확인. semantic hash 9deccc07…</li>
+   <li><b>Phase 2 · RTL/XSim parity</b><small>2026-10-11 ~ 12</small>세션당 12,271 레코드, 독립 2세션 mismatch 0, semantic hash 09d71181…</li>
+   <li><b>검증기 정정</b><small>2026-10-12</small>비교기의 빈틈 3건(P1~P3)을 찾아 v2 검증기로 고쳤습니다. 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했고, negative control을 7개에서 21개로 늘렸습니다.</li>
+  </ol>
+ </div></details>
+ <details class="dd" id="d3" open><summary><b>막혔던 다섯 지점</b><span>발견 방법과 해결</span></summary><div class="ddb">
+  <div class="prob"><div style="padding-top:12px"><p><b>1. RTL의 실제 의미가 예상과 달랐다</b> 입력은 Q8.8이 아니라 signed int8이었고 출력 requant는 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세와 대조하면서 발견했습니다. 명세를 RTL에 맞춰 동결하고 reference는 그 명세만 보고 작성했습니다.</p></div></div>
+  <div class="prob"><div style="padding-top:12px"><p><b>2. 실제 모델이 포화 경로를 밟지 않았다</b> digits 입력만으로는 hidden 상한 결함이 잡히지 않았고, 진단 coverage를 계산하다 알게 됐습니다. 포화와 음수 floor를 반드시 거치는 진단 모델과 입력을 따로 추가했습니다.</p></div></div>
+  <div class="prob"><div style="padding-top:12px"><p><b>3. C의 음수 시프트</b> 플랫폼에 따라 결과가 달라질 위험. 해결: <code>-((-v+255)/256)</code> 형태의 floor 나눗셈을 썼고, 이 상수 하나만 바꿔도 검증이 실패하는 것을 확인했습니다.</p></div></div>
+  <div class="prob"><div style="padding-top:12px"><p><b>4. 검증기의 false-PASS 틈 (P1~P3)</b> 산술이 어긋난 것이 아니라 검증기가 틀린 결과를 통과시킬 수 있었습니다. v2 검증기와 negative control 21개로 보존한 raw 결과를 다시 검증했습니다.</p></div></div>
+  <div class="prob"><div style="padding-top:12px"><p><b>5. 첫 호스트 측정의 harness 인자 버그</b> C 구현이 32벡터 모두에서 어긋났습니다. Run 1은 무효로 표시해 남기고 성능 결과에서 뺐으며, 고친 뒤 Run 2로 다시 측정했습니다.</p></div></div>
+ </div></details>
+ <details class="dd" id="d4" open><summary><b>호스트 성능 (W32)</b><span>한 대의 Windows PC · MCU나 FPGA 속도가 아님</span></summary><div class="ddb">
+  <p class="mute">Python reference와 C(-O2)를 32 벡터 workload(W32)로 비교했습니다. 측정 경계와 반복 횟수, 집계 방식은 측정하기 전에 정했습니다.</p>
+  <table><thead><tr><th>경계</th><th class="r">Python</th><th class="r">C (-O2)</th><th class="r">비율</th></tr></thead><tbody>
+   <tr><td>kernel, 세션 1 (ns/추론, 중앙값)</td><td class="r num">52,875</td><td class="r num">375.4</td><td class="r num">140.8×</td></tr>
+   <tr><td>kernel, 세션 2</td><td class="r num">52,933</td><td class="r num">387.3</td><td class="r num">136.7×</td></tr>
+   <tr><td>process (ms, 중앙값, n=10)</td><td class="r num">66.96</td><td class="r num">18.44</td><td class="r num">3.63×</td></tr></tbody></table>
+  <p class="small mute">kernel은 모델·입력이 메모리에 올라온 뒤의 추론, process는 프로세스 시작부터 종료까지입니다. 세션 1, 2는 합산하지 않고 따로 표기합니다. 첫 측정(Run 1)은 harness 인자 버그로 C 결과가 32벡터 모두 불일치해 무효로 보존하고 제외했습니다.</p>
+ </div></details>
+ <details class="dd" id="d5" open><summary><b>한계와 재현</b><span>확인하지 않은 것</span></summary><div class="ddb">
+  <h4>검증하지 않은 것</h4><ul class="lim"><li>물리 Basys3·STM32 실행, ARM 런타임</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)</li><li>가중치는 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아닙니다</li></ul>
+  <h4 style="margin-top:14px">검증 과정의 문서화 한계 5건</h4><ul class="lim"><li>최초(오류) 동결 파일은 측정 전에 삭제되어 재구성할 수 없음</li><li>수정 전 전체 소스 사본 없음(역패치 해시로 동일성 확인)</li><li>타임스탬프는 암호학적 연쇄가 아님</li><li>draft JSON schema와 결과 불일치</li><li>두 요약을 사후에 봉인</li></ul>
+  <h4 style="margin-top:14px">다시 돌려 본 것</h4><ul class="lim"><li>Windows + MinGW gcc 9.5.0에서 Python 표준 라이브러리와 C 컴파일러만으로 fixture 해시, reference 기대 해시, C(-O0·-O2) byte 일치를 확인하는 스크립트 실행(저장소 기록)</li><li>RTL/XSim, Vivado, 호스트 성능은 작성자 환경 전용이며 2026-10 기록값입니다</li></ul>
+  <h4 style="margin-top:14px">데이터 출처</h4><p class="small mute">digits 입력은 UCI Optical Recognition of Handwritten Digits(CC BY 4.0)의 파생입니다. 시연 영상은 없습니다. 하드웨어를 실행하지 않았기 때문입니다.</p>
+ </div></details>
+</div></section>
+</main>
+<footer class="src"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a> · <a href="../basys3-ondevice-ai/index.html">Basys3 On-Device AI</a><p style="margin-top:10px">Q8.8 Cross-Target Verification · 소프트웨어 · 시뮬레이션 · 구현 리포트 수준의 검증. 실보드 실행이 아닙니다.</p></div></footer>
+<noscript><div class="wrap"><div class="panel">JavaScript가 꺼져 있어 직접 조작 요소는 숨겼습니다. 모든 표와 설명은 위에 그대로 있습니다.</div></div></noscript>
+
+<script type="application/json" id="data">{"model":"/f/8/wAA//////7//f8EAP3/AgD8//z//f//////BAD8/wQA//8EAAIA//8DAAAA/P/+/wIAAQAAAP7///8BAP3//f8CAP3/AQABAAAA/P8DAAQA/f8CAP3/BAAAAAEA///9//z///8AAP3////9/wIAAAADAAEA/v8BAAEA//8AAP3//v8EAP///v8DAAIAAAAEAP//AQD8/////P8BAAIAAAD9////AQD//wMAAgADAP7/AAD+////BAAEAAAAAgACAAEA///+/wQAAwD9//z//f/+//7/AgD9/wIAAgADAAQAAAAEAPz//f8EAAAAAQD9/wAAAgD+/wMA/P8AAAQA/v8EAP3/AAAEAP///v8BAP7/BAAEAPz/AQADAPz//f8BAAAA///8/////f/9/wMA/f8EAP7//v8DAAQA/v8AAAQAAgD//wQA//8AAAIAAQADAAQAAwD9///////9/wEA/P8EAP/////8//3//P////3//P8BAP3/BAD//wAAAwD//wQA/v8DAP//AwACAP///f/9/wIAAQACAAIAAwD8//3//P8CAAEA/f////////8EAAMA/v8CAP7/AAADAP///f8DAAQA/f/8/wQA/P/9/////v8CAAMAAwD//wIA/P/+/wIA/P8CAAAAAwAAAAIABAADAP7///8AAP///P8EAPz/AQD8//z/AwAEAAQA/v/8/wQA/f/+//3//f///wIA/f////z//f8CAAQAAQAAAP//AQD//wAAAgD+/wAAAwABAP3//P8DAP3//f8EAP//BAAAAP7/AQD9////AQAAAP7/AwAEAAAABAD8/wQAAAD9//7/AAD9//3/BAD+/wAAAAD//wEA//8AAAQAAwAAAPz//f8CAAAA/P/8/wEA/v8AAP7/AwAEAAIABAD8//3//f/+/wQA/P8BAAQA/v8CAP7//P8AAAEA/P8BAP/////9/wEABAACAP7////+//7/AgD8//7/AQACAP//AAD+//3/AgD8/wMA/////wMAAQAAAP/////8////AgABAAAA/f8AAAEABAACAAQAAQD8//3/AAD+/wAA/P/9/wIAAQABAAIABAD9/wIA//8AAPz/AgD8/wQABAD//wEAAgD9/wEAAQD9/wAABAAAAAIAAQACAAAABAD+////AgACAP7/AAACAAQA/P8AAAAA//8CAAEAAwADAAMA//8EAAMA/v/9/wAABAABAP3///8AAP/////+//z//P///wMA/f8DAAIA//8CAAMAAgD///7//P/9/wIA///+/wQAAwD8/wQA///9/wMA/v8DAAQABAABAAMABAACAAQAAwD+/wMAAwAAAP//AAAEAAMA//8AAAMA/f8AAP//AAABAAEABAD9//7//v///wIA/v////3/AgACAAEABAADAAIA/P///wIAAgD8/wIAAwD8/wEAAAACAAIABAAEAP//AwD//wAAAgADAPz/AgABAAIA/v8DAP7/BAD8/wIA/P/9/wIA/v8DAP7//P8AAAIAAQD//wMAAQABAAIAAAACAAAA/f8DAPz/BAD8/wEA///9//z//P///////P/+/////v8DAP3///8DAAAAAQD+//3//v8AAP3//P8AAAIAAgD///3////9/wAA/f/8/wEABAACAAEA/f8EAAEA/P8CAAMA/f8CAAEAAwD+/wIA/v8EAAAABAADAAMAAgAAAAEA///9/wAAAwD//wMAAgABAPz/AwABAP7/AwD//wEAAAABAAAAAAAEAPz/BAD///3///8CAAMABAD//wMAAwADAPz//f8AAP//AgD//wAAAQADAAQABAABAAIABAABAAEAAwAAAAAAAAD///3///8BAP3/BAD+//////8DAAAABAAAAP3///8AAP//AQD+/wAA/P8EAP7/AAD8//z/BAAAAP7/AwD9//z/AAADAAMAAwABAP7//P8AAAMA/f/9/wIAAwD9//z//v/+/wAA/f////3/BAACAP//BAACAAMAAwAAAAIAAAD8//3//////wAA/f/+/////v8EAP3//v/8/wIAAwADAAAA/P///wAAAAADAP3///8AAP//AgD9/wQA///+/wAA/v/9//z//v8AAAAAAwD9/wMAAAACAAAABAAEAAMAAwD9//z/AgABAAAA/P/9/////P8AAPz//v8DAAQAAwAAAP7/AgADAP3/AwABAAIAAQABAP3//v8BAAIAAwAAAAIABAD8/wMA/f8BAAAAAQD9/wIABAD8/wQAAwACAPz///8EAAEAAwADAPz///8AAAQA/v8AAAMAAwD9//z////+/wAABAD8/wQAAgD9/////f8DAP3//v8DAAAABAAAAAIAAwADAP//AwAEAP7/AgD//wQA/v/9/wAAAgABAAQAAAD8/wAAAAADAP7/AwAEAAMAAQABAAQABAACAAMAAQD/////AgD//wIA/P8BAAMAAgACAP7/AwD8//7/BAABAP3/AwD9/wQAAwD8//7/AgD+//3/AwAAAAEAAgD9/wEABAACAAEAAwAEAPz//f///wAA///9/wIA/f/9/wMA/v8AAPz//P8BAPz/AAABAAEAAgD+////BAACAP7//v/+//3/AgD//wMA/v///wMAAAADAAAA/P8DAAAABAD+//3/AwABAAAAAgAAAAMAAAD//wIAAwD9////AgABAAAAAAD8/wIAAAD8//z/AwAAAP//AQBAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAP//AQD//wEAAAABAAEAAQABAP//AQD//wEAAQD//wAAAAD//wEAAAABAP////8AAAAAAQAAAP///////wEAAAABAAEAAAD//wAAAAAAAAEAAAD//wAA////////AQABAAEAAAABAAAA//8AAP//AAABAP//AAAAAAEAAQABAAAAAQAAAAEAAAD//wEA//8AAP//AQABAAAAAQD//wEA//8BAAAAAQAAAAEAAAD//////////wAAAAD///////8BAP//AAAAAAAAAQABAAEAAQAAAAEAAQABAP//AAABAP//AAABAAAAAAD//wEAAAD//wAAAAD//wAA//8BAAAAAQABAAAA//8AAAAA/////wAA//8BAP//AQABAAEA/////wAA/////wEA/////wEA//8BAP////8AAP//AQD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","dig":"GDwuZmZkPDgYHDxsZmZ8OBw8JmZmZDwcPDxuZiY2PBw4fGRmJiY8OBg8LG5uZDw4HDwmZmZkfDgcPHZmZmZ8PAw8PCZmZjwcGDwsLCwsPDgYHBwcHhgYGDg4PDw+ODg4PDw8PDweHBx4fDw+HB4cGBgcHBwcHBwYMDg8PjAwMDAYGBgYGBgYGDA4PD4wMDgwODg4ODg4ODgYGBwYGBgYOBw+NjQwGHz8GBwWFBAYePgcPDgwMHj4fBweGhgYDHx8HDw2FhgYeHw8PjIwGBxsfB4cGBgMDj5+HBwUEBgYPHwcPjYQGAw8fAweHhgYHHx8HD4YGDBgfDw8Pj4YODAwPD52MBg4YGQ+PD4wODhwfDw8PDAwMGB8PDw8MDg4cDgcHD4wGDhwZDw8Pj4cGBg4HDw+PDhwYHw8PDw4HBw4cDwQODw8fj4QGBA4PDQ+PDAQMDg8PH48MDAYLDwefj4cGBg4PDR+PhAYMBgMLn5+MDAwODw+fj4wMBgcLG4+PDgYMDAYaHw+MDAYHAx2fjgwGBwOHj5gYDw8PH4OHBgYGBw4Pg4eHjA4GHw8Nn5kIDQcPj4OHBw4HBw8PgYePDAwPDw+Dh48MBwcPD4Gfm5gNBwMPDw8eHB8PDgcBDx+JDAYGBwOHj5ubHg4HAwOHjxsOAgMDD5+Znw4GAwEBj5sfDgYGAwMfHx8cBgYDBx8TGx4GBwMHDw8PDg4GBwMPHx8eBgYDAx8TEx4CAwMBDx8fDg8PjB4OBgIDBw8EHw8CAwMODw0MHw8GAx4fGA+fjwYHHh8bDR4PBgYPDwwfD4cCAx8fDB8PhgMDDx8MHw8GBgMGDw8MHw8GAx8PDB8fBgYCAwGJDwcHBwcOHw2HBw8PDgYPiY8PGx8eDg+Jjw4PGx4PHw8PBweHBwcPCw8HDw8PBg8OBg8PDw4HHx8PBgcFBx4fGY+OHg4ODwmMhw4LCQ8GDgoPDwgQHwcPjY8fHA4HBgsNDx4ZGx8HD5+fHBwPBw8JCR8eGA0PBg8Jj4sICQ4PHw8fGBgbjw4PHR8eGB8fBw+NjxoQEB8HDw2fHxkfHw8fE5GZiYkPBg8bGQmJDwcHDw+ZmYmPjw8JGZmJiQ8HBw8JmZmZjw8GDw0ZmZmPDgcPGxmZGR8PDx8TEZmZiQcHDwmZmZsPDwcPDZmZmZ8PBw8JmZmZjwcHDwmZmZmfDwYPCxOZkR8PBg8JmZmZDw4ODwmZmZkPDwYPDRmZmQ8OBg+PiZmLDw4ODxmZmZmPDgYOC5uRkR8eDg8fGZufDw4PHxmZiY2Hgw4fHxkZiY8GBw8fmZmZjw8GDwuZmRkfDgMPGxuZiY8HBw8ZGZmZj4cLCxsZGZkPBwYPGxkZmQ8PBg4LGxuZHw4HDxkZmZmPhwcPGRmZmY8HBw8NiZmZmx8HDw8JmZ8PBwYPD4ubmw8OBg8ZmZmLDwYGDwsZGZkbDg4PCZmRmR8OBw8ZGZkbjwcGDxkZmZmPDw8PGxmZn48PBw8JmZmZCw8HDwuZmZ2PhwcPH5mZjY8HDh8bGRmZnw8HDx8ZmZmPBw8PmZmZjY8HBg8JGZmLDw4HDxkZiYmPDwYPjYmZmR8OBw8fGxmZj48PDwmZmZmZDwYPGxETkZ8PBg8JmZmZnw4HD4uZmYkPDgYPGxsbGQ8PBw8JmZmZjw8HD4+ZmZ2PBwcPGZmZmY8HBw8JGZmZjw8GDwuZmZkPDgcPGxsZDw8HDh8bGxuLDwYPDwsbGRkPBwYPD5uZmZ8OBw8LGQuJDw4PDwmJiYkPBgcPCxsTGx8PBw8JiYmNDwcPDxmZiY2HBwYPCxmZmQ8OBw8NmZmZnw8ODxuZmZkPBg8PGRmZiY8HDw8ZmZmZjw8HDxmZmZmPDwYPC5uZmY8ODg8bGZmLjw4PDxmZmZmfDwcPCRmZmZsOBgcPm5sbHw8OHxGZmYkPBg8fGZmZjY8HBw8ZmZubnw8GDw+JiYkPBg8LGRmJiY0HBg8JGwmJDwYHDwuZmZkPDgYPCxkZmQ8PDx8bGxmZj4cGDwmZmZkfDgYOGxsZmY8OBw8ZmZmZj4cPDxsZmZuPBwMPCZmZmZ0PBw8LG5mdjwcHDwsZmZkPDgcPmZmZiY2HBg8JGRERHw4PDxkZiY2PBw8PGxmZmY8PBg8Li5ufDw4ODw8bGY8ODgYPCxuZnQ8OBw8PmZmZnw8PDxuZmZkPDgcPG5ubnY8HBgcNCZmZjw8GDxmJiYkPDg8PG5mZm58OBg8Lm5kZHw4ODxkZGZmfHgYPGRmZmY8OBw8PmZmZjw8HD52ZmZmPDw8fHZmZiQ8HBw8LGZmdDwcHDxmZmZmfDwYPCRkZERsOBg8JmZmZHw4GBw+fG5ufDg8PGZmZmZ8PDxsZmZmdj4cGDwkZmRkPDgcPCZmZmYkPBg8LmZGZHw4PDxmZmZmPDw8PHxmZCQ8HDwsbC4mNBwcGDgsLCw8PBg8fGZmZj48HBw+Ln5mZHw4GDw8bm5+PBg8PGxubj48HBg8PC5ubDw4PDxuZmZkPBwcPmZmZmQ0PBg8ZGZmZGw4PDxuZmZmPBw8PGZmZmQ8OBg8ZGRmZDwcODxkZmZkPDg4fERERiY8HDg8JGZkJDw4ODwuJmRsPDgYPGRmZiY8HBg8PG5mbjw4GDxsZGZ8PDg8PG5mZiQ8PBg8fmZufHw4GDwsbGZkPDwcfGRmZmY8HBg8NmZmZDQcHDwkZmYkPDwYPGRkZmY8OAw8PCxmJDwYPDwkZmZmPDwYPGRmZmZ8PBg+JkZERHx4ODxmRkZkPDgcPGhsZCQ8HBw8LG5uZjw4GDw0ZGYkJDg8fGxuZiY8HBw8LmZmZnw8GDwsbGw8PBgYPDxmZiQ8ODg8bGZmZDw4PHxGZmYmPBw4ODg4ODgYGHB4fHx+ODgwGBgYHBgcGBg8PDw8Pj48PDBwPDwwMHAwMDg8Pjg4OHAMDAwcGBh8/Dw8ODg8PBw8GBgYODg4ODgYPB4eHhwcGAwMHBwYMHz8GDwcHDwcPDgMHBwcGDD8/DAwPj44GDgwMDg4PDwwODA4PD4eGBgYGDBwODw+ODgwPDg8PBwcHBgMDBwcEDD8/BgYGBwcHDwYODg4PDw+PDgcPDg4OBgYOHA4PD40MHBwPDw8HB4eHBwYOBw4HDg8PBgYGBw8MHj4DAwMHBwY/PxwPD40cHBwcBg4ODgcHBwYGDg4ODw8PHhwfH50MDAwcDAwODw+NDAwMDg4PDw4ODAMGBgYODD4/BwcHBwcHDw8HBwcHBww/HwYPDw8HBwcODg4PDwcHBw4MDw+NDAwMDA4ODgcHBwcODg4ODg4PBwYGDg8PBwcHBgcGBgYGDj8+Dw8PDg8PBwcCBgYGDgwfPgcODgYHBwcPHg4PD48ODh4ODg8Pjg4ODgYGBg4GBgYGDAwODwmMDAwODgYHBwcHBwwPD40MHBwcBgYGBgYGBgYPDw8PDw8PDgYHBwcDAwMGAwMHBw4MPz8GDwYGBwYGBgMDBweGBg4/HB4eH58cDAwGBw+HhwcHBgYODg4OBgcGDw8PD4cHBwYHDw8PDwcHBwYGBg4OHD4+HBwODw2MDAwDAwcHBgYfPw8PDw+Pjw8PHw8PB4cDBwMODw8HB4cHDg8PD4+Pj48PBw8PBwcHBwcMHg8Pjg4eHAYGBg4ODgYGBw8eDw8PBwceHx8PDwcPBgwODw+MDBwcDA4PD4wMDgwPDw8PBwcHDwYHBwcHjT8+DA4PD40MDAwODg4Hhg4ODgcHBwcHBwcPBgYOBgYHBgYGBgYGBgYHDgwPD4wMDAwMBgYGBgYGBgYPDwcHBwcPDgwcHg8NjAwcBgcHBwcPPx4CBwcHBwY/Hg8PBwcHDw8PDh4fD58ODg4GBwcHBwcGBg4PBwcHhwcGBgcHBwcHDw4MDg8Pj44ODA8fDw8PDw8PBgYGBgYGBgYPDw8PDw8PDwYHBgcHBwcGDwMPDw8PDw8YHB4fH40MCAYODgYGBwcOBg8Hh4YGBgYIHB8bnBwcHAYGBgYGBgYGDg4PB4eGBg4MDg+NDAwMDAMDAwYGBB8/Hh4fDw8PBwYDAwcHBgY/Pw8PDw8ODg4GHh4PD44ODg4eHg8Pj44eHgYPBwcHBwcGDw8ODg8PDw8cHB8Pj4wMDAYODg4HBwcOAwcHBwcGPj8MDg4GBwcHDAwODw+PjAwMBw8PBwcHBwcMDA4PDg4OHBweHxmYCBwcDAwODw8MDAwGDgcHB4cGBgMDBwcGDB4/Dw8Hh4cHDx4MDg4Pj4YGDAIGBgYMDB8+DBweHx2cDAwDBwcHBwY/Hg4ODw+PBgYODg4ODwcHhwcHBwcHBwcHBwMGBgYODD8/Dh8PDw+HDw4cHh+fnBwcHA4PDw+ODg4OHB4fH5wcHBwGDweHhgcGBgYPDwcHBwcPDAwODg8PjAwGBg8PDwYGBgYOBgcHBwcGDh4PDwcHBwYDAwOHBgYfPw4PD4eGBgYODA8PjYwMDAwGBgYHBgcHBgwODwePDgwMDh4ODg8PBwYPDw8HBwcPBhwcHh+cDAwMHB4PD48ODAwODw8PDw8fDgwMDg4PDw4MDAwODw+MDAwDAwMHBgw/Pw4PDw+ODh4OBgYGBgYGBgYPBwcHB4cHBwMDBwcGBh8/Bw8PDw8PDw8GBweDgwMGBgcGDgYGBgcHHB8fnRwcHBwMDA4GBw8PHA4ODw8ODg4OBwcHBwcPDw8GDgYHBwcHDgwMDA4PD4wcBw+NDAwOHz8OHwkMBgOHjgYPjY2MBj4+BweHDg4OPz8Dh4YGAwMPn4cHDgYHDw+HBweHjAYGHx8HB4YGBgMPHwcHBwYGHz8PBw+NhYYDHx8DB4eGBwMPHwMHhYQGBh8fBw8PDAwOPz8HBwUEBAYfHwOHh4YGGx8fhweNhAYGHx8DBweHBhYfDw4PDQwEBh8+Bw+NDA4HDx8HB4aGBgMfnw8PjQwMBh8fB4eMDAQfD4ODB4eGBgYfH48PjYwGFh8PDw+MBAYDCQ8HB42HhgMfHwcHhgYDAx+PHx8YGAwGDw4HB4eEBgYfHwcHDgwMDB4/Dw+NjAYGHx8ODw0MBgMPngMHh4YGBh8fAweHhwYCDx8HD4+NDA4+PwcHBwYGAg8PBw+NjAQGHj8PDxoYGA8/HwcPDggMDD8/Bg+NhYYGHj4HD42MBAYfHwMHjY2MBh8fBweHhgYDDx8Dh4eGBgYfH4cHDQ0EBh8/AwcGBgYeHw8HB4eHBgYfHwcPjYQGHg8HHBweHg8HjxwPD4+GBgMfDwMHh4YGHh8PBw+NhgMDD58DA4eHBwMfHwcHh4YGBx+fBg8ODAYHj58HD4QGBhIfDw8PjAQGAx8HDw+PhgYbHw4Hj4YGBwMfn4cPDQ4GBh8/Dg4PDgcHnxwHB42FhgYfPwcHjYwGBh8fBg8PDwwGHj4GDw0MDAYODgcHh4cDAx+PBweFBgYGHx8HD4wMBgcfDwMHh4YGBh8PDw+NjAYGHx8DB4cDAwMfj4eHh4YGBh8Phg8LCAwOHx4HB40MDA4fHwMHh4cGBg8fDw8PhwYDDx8PD42MDAwfPw8PjQYGAw8fDg8NjAYWHg4HB4eGAwMPnwcPDQwOBx+HBwcNBQYDFx8MDg8NBgcPj4cHh4cGBx8PBw8PDAYHHx0Dh4YGAwMfHwcHhgYGAw8fBweHh4YDH58HB4WHhgIbHwcHh4YHEx8PDw+MDAYDHx8DBwUFBAYfPgcHhQwGDx+Phw+JiYgEBj8HDwwGBgMJn4cHjwwMDj8/Dw8ZDAwGHx8HD4WGBhsfDwOHhwYGAx8PgweFjAQGHx8PD42GBgMfHwcPDQwGBx+fBw8aGBgMHx8HD40NDA4fPwcHjYQGBh8/Bw8GBgcDD48PDxsYDAwePw8LiQwMDB4/BweHBgYDDw8DB4eGBh8fDw4eGgwGBweeDw+NBgYLDwcHB4YGAwMfj48PjY4GBx8fBw+OBgYDDx8DBwcNDB4fHw8PDQwMBA4fBw+MhAYbHw8Dh4eGBg4fD48PjAwOBx8fDh8NjYYGHg4MHhocDgePHgMDg4ICAx8PBgcFh4YGHj4HD4wGAwMPnwcPjAYHGx8PBwcPDAwOHz8HB4SEBgYfHwMHBwQEBx8fAweHhgYGHx8GBwWFhgYePgcPDQwMBh8/AweHh4YDHz8HBw8EBgYfPwcPDwwOBj8/AwOHBgYfHx8HD4cGBgcPHwYPDQ0EDj8zA4eFhAYOHx8HB40MDB4/HwwMDgwMB48cBw+NBgYbDwcDB4+GBg8fDwcPjQYGAw+HDw8PDAwMHj8HD4eHhgMfHwMHh4aGA5+fBw8FhgIDDw8HD42MBgcfBwYODBgMDh8+AweHh4YGHx8PD42OBwMfnwcPDgYGAw+PBweMDAYOHw+DB4eGBgYfHw8fHAwOBw8PBw8NDAwOHz8MHhoMD4eOHAOHh4YCAx8fhwcHBgYDDw8HD40MDAYPPw8PjYYGCx8PBw+NhgYDDx8HB4YGAwGfjwcHh4YGDx8PDw+NDAYfDwcMDg4MBwefjA8PjAYGDBgPBwcHDx4YHw8fHxgMDAwOBw8PjYYOHB4PBw8MDgwZGw8PD4yGDBgeDwcPho4OGR8PDw+MDAgYGR8PD4wGDBgbDw8fDAwMDA8PDx8cDAwMDwcHDwwGDhgbjw8PjI4eGB8PDh8YDA2Znx4HD4YGDhwfDw4Pj42OHB8eDw+GAw4cHg8PDwwODBgODwcHjAceGB+PDg8Nhg4YHx4PDxwMDAwPBwcPDQ4OGQ8PDw8OBgwYHw8fHxwOHhgODw4PDwQGDBseDw8OBgYODgcHCQwGDBkZHwcPBw+fGB4PDw+NjBwYHg4HB4cODBkfDw8PjQ4cGB8fDg8PDg4Zj48PH5gMDBwMBw+fDg4ODA8Hjx8cBwcODg8HBwUGHxoOBw8PjAYODA0HDw+EBgwYHw8PDxwMDAweDw8PDgwMHB8PDw+PjggYGA8PDwwODg0PDx8fDAYMDA4HBweHDgwYHw8OD42GDBgbHw8PjA4MGAwHDw8MDhwYH48PD4yOHhgYDwcHBYYOGA8PDw+PDgwMDg8OHxkMBwQEBw+fDAwMHB4PBweHDh4Znw8HDw4GBgwODw8PjY4cGB4PDw+MBg4YHg8GD42NjBg3Pg4PDYWMGBMeDg8NjQwYHx4PD4wGDh4eDw8PDgYGBgYDDx+dDgcPDA8ODgwOHBmfDgcPDg4cGZ+fDx+OBgwYHw8PD44ODBkfjwcNBg4IGY2PDx8OBgwMDw8HDwQGDgkPDx8fDAYODAwPDw+Ohg4cGR8HB4eGDBgfDw4PDQ4eHB4ODx+NjgwYDg8fH5wMDBgfDw8ODAwMDA8PD58OBgYGBwMHD40OHBkfDwcHh44YGY+HDx8cDg4cDw8Pn4wODgwPj48PjQ4cGB4PHx8YDAwMDwcPD4wMGBgdDwcHho4PGB8PBw+MBg4YGQ8fGwkMDBgbDg8PDA4eGB8PBweEBg8cHw8PD4+PDBgcDwcPjAwOGB8PDg4MDhgZHx4PD40OHhgeDw8PjI4cGB4fDw8NDh4YGx8PD40ODhgfDw8PjI4YGBgPDx+NjhwYHw8OHwmNDBgODg8PDgQMDA8PDw+OBh4YHw8PDw0GDhgbDw8PjY4OHBkfDx+Njg4YHA8PH4yODBwfDw8PDA4eGA8HDx8YDA4MDAePD42ODBAbHwYPDQwdGZ8ODw+Njg4YHw8OD44HDxgfDw8fjA4OHB4PDw+OBw4MHA8HD4wOHhgbDw8PjY4cGB4PBw8GBwwYn48PD4aPHhkbjx8fDAYODA4PDg+NhwwIGx8PDw4ODAwPDwcPDg4cGZ+PDh+NDAwMDwYPDwwMDg8OBw4PDQQMGBMeDw+OjhwYGx8DB4eODhgfHwYHBY8eGR8OBw+MBg4cHQ8HDQwGDhgbjwcPiAwOGB8PDw8MDg8MGY8PDwwGDw8Pjw8PjAYMGBgPHx+NjhwYHg8Pj4cHBw4eDwcPjY4OGR+PDg+Nj4wYEx4PD4+ODAwPDwcHBgMPGA4PDx+MDg4MDw8HDxwODBwPBw+PjAwMHB4PDw8MDAwMDwcHDwQGDhgcDwcPjA4OGB8fDw+MjgwYGA8PDw8GDgwLDx8fHA4DBw4PDx8MDhwYHw8PDw8OHBgfDw8PDgYGBg0PDw8MDAwMDw8fH44GBwYGBw8PDg4OGA0PBw+GBg4cHw8PD4cDBwweDw8ODg4MDA8PDw+NjhwYHg4PD44ODBmJjwcPDAwMHA8HHx8MBwcODgcPH5wMDAwNBwcPDAYODA+PDw8Phw4YHg8PD44OHhgfDw4PDYWGDB8eDw+EBg4YGQ8PD4wHHhgeDw8JjAYODA8PDw8PDhwYDw8GDw2FhgwbHgcHBwYeGA4PBw+GDx4YHw8MBgMNn5+MDAQGBxsdnwwMBhsdHZ+PhgMGAxsZD4+GBgYHExmfj4YGBhY7H5+MDgYGBxMZn48OBgYGExsdj4cGBgcPn5+HBwcEBjMbH4+MBgYDGxmfDgYGBgcTH5+PBgYENjYfH5gMDAYGAxmfj4wGNhsbH48HBgIMBhobH4+MDgwGAw+Pj48GDg4PHZ+PBAQHAwMZn4eHBwQGDxsPjwwMBg4PDx+PjAY2Mh8fj4wGBgQGGxmPj40EBgYPBw+PhgYGAwMZj4+GBgwOBwcfn4YEDAcLG4+PjwwCAw0dn4+HBgQGFhsfj48EDg8PH48GBgICAw8Nn4+GBgYHExufjwYGBgcbH4+PBgcGBg8PD5+MBAYTGZ+PBgYGAwMbH4+OBgMGFzsfj4wGBgYHCx+fjwYGBgcTG5+PBgYGBgcHn58GBgYGGxufjwwOBAYODx+PjAwOBgMPj4+MDg4GAwudj4+GAwMfD4+HBgMGAxMZj48GBgYDDx2fj4YGBgMbH4+GBgYMBgMbGY+PDAYGAxufjw4GBBYeHx+PjAwGBhsbH4+MBgwGFxufj40MBAYGGxuPjAwGCw8NHY+HhgQGBxufnwwMFh4bDY2Ph4YGBhMbnY+PBgQGAxsfj4wGDAYDEZmfjwQGBwMNj5+GBgYbCw2fj4YGBgcPn5+GBgYGAg8dn4eGBg4GExmfj4wGBgYPH5+PjAYGBgMZjY8GBgYGFhsZj4/OBgcLH4+PDgYGBxsZj48GBgILDwefj4MDBgMDDY+PhwYGCw8dn4MCAwIDG52PjwcHBgMJjZ+PBgYOBwePj4YGBgYDEx2PjwYGBAYOBw8fj4QGCw8Nn4+GBgw2Mx+fjAwGBgYPDQ2PhwYGBgMDjY+HhgYXGw2PhwYGDAYDGZ+PjAQMBgcHDZ+EBAwODgcfj4YMBAYPDw2fjwQGBgMZj48GBg4GBxufnw4GBAYDAw2Pj4QOBgMbj48OBgYODw2dn4eGBgcDD42Pz44GBwMbj4+HBgY3Ox+PjA4GBgMbGY+PhgYDDw8PBwYGAwwGBgcPH4cEDAYWGx+fjYwGAxsfj4wEBgYGGxsfn4wOBgYTGY2PhwQDCY2PhwYDAwYDBxWfj4eGBg4HDx+fBgYEBgMTGY+PjAwGBxufj48MDgYDD4+PhgYGDg8fn4YGBgY2GxkPj4QGBgMPDZ+PhwYGBw8dn4+GBgYODw0fjwQGBgYTGRmPj4YGExsfj44GBgYDDx2fj4YGBhsPDZ+PhgIEBh4bH4+MBAYGCw2fj4cGDA4PDZ+fBAQMBgMLH5+NDAYGExufj48OBgMbH5+PBgYGBxsfj4wGBgYGDw2fn4cGBgcbHY+HhwYGBw8Nn48GBgQGBw8fjwwMBgMJDZ2HhgYCAwMZj4cGBgQWFhsfj4wMBgYPD5+PhgYGBhsbDY+PhgwGBw+fj4UEDA4ODx+fDAwGAwMNn4+HBgYGBwcfn4YGBg4PDR+PhgYMFh8fH5+MDAYCAw+Nj4cGBgYPDZ+PhgYMBgYbD4+PjAwGHxuNn48MBgMPH5+HBgYMBgYTGZ+PDAMLDw8GBgMDDA4ODx+PjAwMBgMbnY+PjBYbGx+PhwYCDAYHGxmfj4wEBgMbGQ+PjAYGBwcPn4YGBgYbH4+NDAYEBg8fj4YGBgYGCw0fj4cGBgcLHZ+HhgYGBwMBh5+PhgYzOx+PjwYGBAYCExkPj4QEDg8Pn4+GBAQWEx8fjAwMBgYODw8PjwYEBhsbH4+MDAwODwWfj4QEBgITGx+NBAYOBwsZn48MBgYGAw+PBgYOBgYDE5mPhwYMBhsbDY+PBAYCCx+Pjw4GBgMDiZ+OBgYPDwOHBgYHAw8DgY+fmA4HHweHj40MBgcPD4WPmQgNBx8PBw8ZCAwHBw+DBw8ODg8fD4GDBgYHgx8fAY+fGB8PHw+BgwMGBwMfHw8PmYwPBw8fA4cGBgcDDw8Dj4+cDgcOBwMHj4wMDg8Pg4MDBgcDHx+DBwYGB4cPA4OHBwwOBx4PAwefnx4OHw8HjxgYD4cfD4ODhw4HBw8PAwePDA4HDw8Hj4gYHw8PDwMPnxkOBw8bDR8LiY8HD4+Dh4cGBwOPDwODh4YHBx+Pg4MGBgeDHw+Bg4cEBwcfH4cHDAwPBw8Pg4+YGBkfHweBh4eGBgMPAwEPmxgMBw8PgwMDBgcDDwcDAwYGBwMPDwGPjwwPBwcHh4+YGB8fHx+Dh4YGBwcfHwODhwYGBx8fgYePDQ8PHx8PDQgJD4cPBwMPGBAZDx+PgYMHBg8Hnw8Bj58YHQ8fCY+PmQgNBx8PgY+PDAYDDw+Dj48MDAcfD4GPnxgPDw8PA4+ICA8HDwODj4wMBwcOBwOHhwYHBx8Pg4cGBgYHDw+Dh48cHg8Pj4GDBwYHA48HhY+ZjA4HHx8Bh48MDwcfHwEHjxgZDx+HgQMDBoODnw8Dg4+fDAceHwcPjQwPBx8Pg4+PDA8HHx+Hj5wMDwcfj4GHjhgMB48PA4ePmB8PHw8Bh48MDw8fh4GBgYcGB48Hg48MGB4PHw8DB58YGB8fH4OHh4wGBw8PgYOHBgcDD5+Pj48MBwOfH4OHDwwPjw8HAwUPGQ4OHwcdHxsMBgMPBwMHDgwOBw8PgYGHDg8HDwMFH5kYCY8fHwcPjAyHhx8Pg4+PGB8PDweDh4YMBAcHB4GPnxgYDx+PgwcGDg8Hjx+BgwcGAwOHBwMPDwwPBg8PgwMDBgeHDweBg4cGBgcPBwePmBgZDw8PgY+JCA0HHx+DBw4MDwcfHwGPm5gPDx8fAQePjAcHH5+DgwMDAwOfBwMHj4wOBx4fAQcPDQ8GDweBh48YGg4PD4eHhgYHAw8DB4+JCA0HHg8HB42MDAYfHwMHjw0PBw4PgYeOGB0PDwEJn5uYCg8fDwePjwwOBg+PgYMHDAcHjweDh4cGBwMfH4ePDAwPDx8HAwcPhIYDDgMBjx+ZDAYfD4GBg4cHAw8PgYGHDg4HDweBgYGDBwcPDwOHh4YCAw8PAY+fGB8PHw8Hj4gIDw8PDwePGBgPjx8DAw8fCA4HHw8HBwwIDgcPD4OPjwwPBw8DA48fGB4PH4+BgwMDBwOPD4ODAwcHBx8fg4+MDA8HDw+HjwgYDwcDDw+Hhw4PBx8HBw+MDA8HHx+HBgYGBwcfHwcPDAwPBw8PgwcPDAcDDw8Bj48MDwMODwMPnxgMDg8PB4+ICA0PDgeBg4eGBgYPD4OHj4wGBx8fAQ+fGA8HH5+Bg4MGBwOPDwOHhwwPBw8fAQ+fmA+PDw8BBw8MDgcfH4ODBwYGBw8fgYGHjwYHB5+BgwcGBgOPDwMPjAwPBw8PAwePDA8PDwYDAwcODAcfD4GDhwYHBx+fgYOCBgcDjweBh58YHg8fD4GDBw4OB58fAQ+PiQ8HHx+DhwYGBgMHBwcPmxgPDwMPiwcODA8HHw8BA4+ICY8PB4GPjwgPBw8HA4+YGBkPDg8Bh4eMDAYPDwcHDQgPBw8PBZ+ZGA8PHw8BD58YDQcPD4OHjgwOBx8fgwcGBgcDDwcDj5gYDAcfH4GBh4cHBx8PgYMGBgeHHw8Bh4eGBgMPA4GHj5gcDw8PAYePDA8PHweDhwYGBgcPDwEDhwQPBx8PB4+YGBkfBwcBDxsYHx8eHwMHj48MBh4HAw2fn44HD4+Bg4MDAwGPB4OHhgYHBwYGAw8fHx8OAgMBDZ+ZHw4GAwMDDx8bHgMDAQGPn58PBgcDBw+fnx4GBwMHD5sfHgcDAYGPmRsPBgMDBR8TGx4GAwMHn5mfDgMDAQEPGxEfBgcDBw8fnw4CAwMDHx8fHg4PAw8Pmx8OAgMBAY+fGw4CBgMPGxMfDg4HAwOPj5seBwMDAw+fHw8OHwsDh48PBgcHAwMDj58PBgYDAw8fHx4GBgcPDx8fHgMDAQWfm58PAwMBAQ0fHx8ODwMHj42fDg4HAwMHDw8OBgMDAQ8fHw4CAwMDB48fHgYHAwMDDx8eDg8DA4+fGx4HAwMDBx8fDwYDAwMPmR8ODgYDD4+bHw4ODwMDD58fHgYDAw8fMz8eAgMBAQ+fHx8GBwMPHxs/HgYDAwMPHzMeBgMDBQ8ZHx4GBwMPHxsfHgQGBgMHDx8MDg8BA4eNCw4GBwMDBx8/Hg4HBwMHDw8OBgcDA4OfGx4GBwMPDxsfDg4PAweFj48OBgcBAY+bHx4GBwMPHxEfDgYHAwEfHx8OBgcDAw8bHx4GBgcPD5sfHgYHAwMPHx8eBgcDAY+fmw4CAwMHH5sbDgIDAwEdHx8OAgMDAY+fmw4GBwMHDxsfHgYGAwcPmx8OBgYDAwcfHx4CAwMBD5sbHw4fAw+fmx8OAgMDAYWNmx4GAwEBD58bHgYHAwMPHx8eAwMDDx+bnw8DAwEBj5+bDwYHAwMPHx8eAgMDAQ+bGw4GBwEBDZ8fHgYHAwMPHzc+DgcBAYeNCw4GBwMDB58fHgYHAw8fExseDgcBAY8ZGx4GBgMDDx+fHgYGBwMPDw8OBwMDAZ+fnw4DAwcfm5mPBwYHAw8fGx8OAwMDAY+fnw8GAwODj4+fHgYHAwMPnxseDgcDB4+bHx4CAw8fG5sfDgIDAwEPHxseBgMDD5mbmw4GAwMDj5+fDgYDAQ2fmx8eBgcDAx8fHw4GBwMBj5+fDgYHAwcfmx8OBgYHAwMPHx4GBgMDDx8fHgYHAwOHjx8eBgYHDx8bHw4GBwMDHxMbHgYDAYGPn5seBgcDAw+ZGx4GBwMHj5sfDgYGBgMfHxYeAgMDAQ0fmw4GBwMBjxsfDg4PAw+fnw8OBgYDBw8bHw4CAwMBHxcbDgYHAwcPmRseAgYDAwMfOx4GBgcHHxsfHgYGAwMPHx8eBgcDDx+bHw4GBwMBDx8bHgYGAwcPHx4ODg8DD5+bHx4GBgMPDxsfHgYHAQEfHxseBgMDAx8fGx4DAwMPn5sbDwYHAwMPnx8eAgMDAYcfnx8CAwEBj5+bDgQGBg8fFx4cDg8CAQ8fHx4OBwMDDxsfHgYCAwMfFx8eBgMBAY+fHw4GBwMDBw8fDgYHAwMfHx8eAgMBBB+bnx4GAwMDD52fHgYPAw8Pn48OBgcDBw8bHw4GBwMPn58fDgYGAwcfGxseBwMDA4+Pnx8GBwMPHzM/HgYHAQefmR8OBgYDAw8flx4GAwMDBx8fHgYGBwcPmx8OBgcDA4+fnx4GBwMHD5ufDgYHAwcPnzseBgYDAw8fHw4DAwMBD5+ZDwYDAQUfmx8OBgcHD5sbGw4GBgcPHzsfHg4PAwcPnx8eAgMBB4+ZHw4GDwIED5sfDg4PA4OHj48OBgcDD5+bHx4ODwMPH5ufHgYGAw8fGx4OAgMDAw8fMx4GBwMDD5ufDgYDAQePmR8OBgMBgY+bGx4GBwEBj5cbHgYGAwcPGx8OBgcDAwcfHx4ODwMDj58fHgYGAwMPHx4eBgcDAw8bEx4OBwMNj5MbHgYGAwcfEx8ODgcBAY+ZDw4GAwGBj5+bDgYGAw8fNz8eBgMDAw+bmx4GBgMPHxMbHh8fiY2MDAYGHx8YHA8HBwMeHxsMHg4GBg4PCAwfDgYDDw0MDB8HAgMHDw4fDwYDAz8fDR4PBwMDBw+NHg8HBgMODwwMH4cGBg4PDY2eBwICDw8MHw+HAwMfHw8NDw+GAw4PDYwfBwYGDw8MHh8DAgMfHxsPDAYCAwcPjJ4PAwMBHh8ZDZ8PBgMHDw0MHwcDAx4fnR4PDwYHHxocHw8GAwMHDwwOHwYGAx8fGB4PBgYDHx8MHw8GAwM+HxgeDwYGBg8PDB4fBgYDBw8MBh+fgwMcHxocDw8MBB4fGR4fDwQGPx8fD4YGBwMeHw0MHgYGBg4PDY4fDwYGDw8MHh8GBgM+PxMZDQwGBg8PDAwPHwYDDg8NDB8fggMPD42eH4cDAw8fGA8fj4YDDh8ZDB8PBgYeHxgeDw0GBgcPHh8HBgIDHh8YHh+PhgYPDwwOHwYCAw4PGR4eBgYGBw8eHwYCAwM+HxsbDAQGBgcPDB8PBwMDPhsbDA4PBgIeHxsNBAYGAh8eGA8fBgIDHj8bGQwOBgMODw2MHw8GAz4+MB4ODAQGHh8bDR4OBgYPD4wfDwYCAw8fDAwPHwIDPx+NhwcPgwM+PzgeDw2EBh4fGAwPH4YDHj4zHh8PBAYeHxgeDwcGBg4PDYwPHwYGDw8MDB4OBgMPDwwfBwYDAw8PDA4fBwMBDg8NHgcGBgIPDw0MHw+GBx4fCQweDgYCHh8bDR4OBgceHwoMHg4GBg4PDAwPD4eGHh8YHw8OBgYfHwweDwYGAwcPHw8GBgMDDw8MHwcDAwEHDw8eDweHAx4fCw0eDwYDDh4YHx+MDgYfHwwfHwYDAx8fHB8fBgYDHw8MDh+HhwceHw2MHw8GAh8fD4YPj4MDDw8MHw8GBgMPDwwPH4eCAw8PDB8fAwMBHh8JDB4OBgMODw8Nng8GBg4PDZ8fhwYCBw8OHh+HgwMPDwweHwcDAwYODg4fj4YCHx8IDB8HAgMHD58HBgcDAR4fCB4fBgYCHw8NDh8GAgMHBg4OH4eDAx8fDQQfg4ICBwcGDx+HgwMGDwwMHwcGAwcHBgYfDgMDDg8MHgcGAgMfHw0fDwYHAwcPjA8fAgMDDw8MHg8GAwMDBwYfH4cDAw4PDAweDgYCHj8bCQwGBgIeHwwOHw8GAw4fGBgfjwwGDw8Njx8DAwMPHxgOHwcDAx8fDB+PBgMDPx8NDg4DAwM+PxsJDAQGAh4/GRkNjAYGHh8YHh4OBgYfHxgeHwwGBgcHBh8HgwEBDw8MDh8OBgMeHxgeDwQGBj8/GAwfDwYCHx8PDR8OBgM+HxsYHg4GBh4fGQgeDgYCPx8cHh8GBwMDBw4OHw8HAwcPDB8fhwYDHw8PDQ8fAgM+PxsbDQYGBh4YGB8fBgYCHw8NhZ8PggM+PxsJDQQGAg8PDB+HAgIDHx8NDR8PBgMPD44fBwIDAz4/ExkMBAYGHg4MHg8GAgMPDwweHwcGAz8/GAwfDwYDDg8MHw+HBgMPDw0FDh8GAx8fCwwODwYDDg8JDA4PBgcODwwcHwYGAgcHhh4PAwMDHx8PBR8PggMODxwfD48HBh8PDR8PAwMDD4+MHwcDA4GfHw0EDwuDAw4PCA+fhAYGDw8cHwcCAwMPDwwfn4YDAz8fGw0fDwYHD4+NHh+Dg4GPDw4fHgYDAw8PCAweBgYDBw+OHw8DAwEeHxkeDweGBh8fDBweBgMDBweEDh8HAwMHB4eGHw8DAR4fGB4fBgYGHx8NBA4PAwMPDwweDwYGAx4fCw0eDgYCBw8EDh8OAwMOH42MHg4GAh4fGwweDgYGBg8PDwcPDwcGDx8OBwWNBg8PiY+PDx8eBwcNh4MHBwYODxufDh4fDg8PBw8PGQ8OBw8NDw4LDwcOHxuPBgcHBh4eDwcHDY8eBwcPDw8fn48OHxsPDgsPBg8fG48ODw8PDg4LDg8bHx4MHh4ODw2LDA4fGw8ODgoOBw8djw8fDw8ODwsPDhobDg4PDYcOGhsODh8PBwcHjwYPDw8HBwcHBw8HDwcPDY+PDA4PDw4PGx4OHwsOBw2PDh4fGQ8ODg4GAwedDwcNiY8GHxmPhw4PBg8fC4+OGxsOBg8PDg8PDw8ODhsPD4MHBgcdDwYGBwUDBw+PjwcHDw8PD48HA4eHBw4fH48ODh4ODg8ZjY8bDg4PD42Hhw8LDwcDHw8PDx0PDw8PBgYHBQcDBx8OBw8Njw8Ph4cPGRseBxcfDwYPCY8OHxsLDg4ODg8PDw4PDwcHDw8PBgcFBQcDB52fDg8Ljw4fHw4PCQkGDh4ODgcNjw4PHx8PDw8PBw8PDwYGDw8PBg8PDw8dHx4OHxmPDgsPDgcFHx4ODwmPBgsLDwcFBwYOHw+Hhw0Phw4bGQ8HB48ODh8bDw4LCw4ODg4ODw8PDg8PDgYPDw0HBgcfDw8PDw4PDw8ODw8PBw8bDwcODw8HDw+PhwcHBwYHDw8GBw8fDw8fjYcPGR0PDA4OBgYPHxwOHw2PDhofDg8fmY8PHx8ODw+PjwcHDwcHD4+PBwcPBwMDHw4GBwWHDx8JDw8PDwYGB4eHjxsfDgYPDw4HDw8ODw8PBwcNDYcHHw4ODg8PBw8PDY8HDw8PBg8PjwcPDw4PHw0HBw2PBw8bjY8GBw0HDxuNhwYHBwMODw4ODxsfDg8PiY8GDxkPDw8PBwcHDwcOHw2PDhsbDg8PDY8PDQ8HBg8PDwcHBwYOGxuPDg8PDgMJjwcHDQ+HDh4KHg8HBwYGDw8HhwUHDgcPjY8HDw8HDgsLDg4PGx4GBw8OBgcPDg8PDw4HDw+PDx8bDw8bn48PDw+Hg4ODAw4PDwcODw8ODh8ZD48eDg4ODw4GBgcHBwcNnQ8GBw0HDw8dnQ8HBQ8PCY2HAwcNhw8PDw8HBw8ODg8Pj48OHg4PDw8GBgcHBw4eGwsOHAwMDg8PDwcPGx4PGx8eDw0NhwMfDwcPDQ8PBw8fDwcNj4ceHwmPBwcPBg8PjY8HBwcODg8PjYcHDw4ODwmPDh4eDg4PDYcOGh4ODx+dh4cPCw8MDg8Nhw4eDA4fH4+OHh4ODh8NhwcLGw4PH48PBwcHBw8PjY8OGxkPDw8HBwMHBwcPCwmPDxkZDw4ODwYHDxseAwcPDwYHDwcGDw+PBw8fDg4ODw4GDx8eDg8PBwcNn54HDxsOBw8ZDw8fj4MHDYsPDw8dj4cHjQ8ODwsPB40PDg4PCQ8HDxkfBw8PBw8NiY8GDwWHhw4fDg8bGw8HDY2PBw8Phw8PDwcPDwkPDhoLDw8PDwcHBQUHDg8JDwcPGR4PDwsODg8PBw8PDwcDAwcHDwuPhYcGBwcPDx8PBw8PDwcPjYcHHx0PBw8bDgcNDwcGD4eHhw8PDwcPDY8HDxkfBgcPh4cOGw4HD42PDx0bjwcbDw4PGw8HHx8PBwMHh4cHD42HDhsbDwMfDwYHDw8HDh8bDgweDg4HDwsPDg4PDw4fDYcODg4GDw+NBwMHBwcDBwcfDg4bHwcPjY8OGxsPDhsNB4cHDwYPH5kPDwkbDw4ODw8PCQsOHx8PAwcFhYcPD4+PBweFBw8Pj58YGBgPBg8PDggYHB4cHh8fHwwMDAcPjY+fGBAfBw+Njx8YHw8GDw8eGBgeHgMPDw0PGBwHAw+dn5sYGR8+Px8fGAwMBgYPHx8eGB8fDw8PHBgYHA8OHxmfjgQGBgcNDw8YGBkfDg8PHhgYGw4GD42fmxkfDwcPHR8fGB8PBw0Znw4IDAcPD48OGBkfjw8PDw8MDQ8PDwsZnx4YGx8HDY2PmggNDwcPGx+PGBgfDw+Zn5oYGw4PD5+fGBwPBwcPDY8YGBsfBwsJDw4YDgceGw+HBgQEBg8PjY8KGBsfBwcPDx4YHg8HDw8eGBgeDwcPDQ8cGB8PDw+Nn5sYGQ8PD4+fGBgcDw4fHx8IDA8ODw8Zjw4MDQccFhsfDwgMDAcHCw4MDA0HDx8fGhgIDwcPH52fHhgfDwYPG5+fCA8PDh8JjwwGBgIPD52fGBgfDwcPDw4YGBkODw8fHxgYDw8PDZ2fGhgJBw8PHw8OCBgPHB8fHwgMBAYPHx8eGBgPBxweHx+PCAwEBw2NjxgYGA8PGRmfGBgJjw4bGZ+fGB8ODg8PHxoZmx4cHxkfmwwMDAcPjg8eGB8HBw8PHx4ZHw8HD5mbHx4cDw8PDw8YGB8PBw+Njx4YHw8GDw4OCBgPDg8PDY+bGB8PBw8PDgwcHA8HDxsPBgwIDw8Ln58YGBkPDw+Nnx4YGx8DB4ePDhgfHw4PHx8cGBsOBwcHDggYHh8PD42PiggJDwcNHx8cGAkPHh8ZH48MBAYPD4+DhgYGAwcPCQ8cEBEfDg8fHhgYGx4OHw2PjwwPhw8Pjx8YGAwPDw2Nnw4MDw8cHw8fGwgMBAcNmZ8YGAgPDw+Nn58YHw8HDY+PGBgZHwcPHR8aGxsPBw8NDw8MGA8HDw8PGBAXHwcPHZ8fGA8PDw+Ph44OBgMODw2NjxgbDw8Pj48IGB8PHh8fHhgMBAIHDw8PDxgQHw8Pj48GBgIDDh8fHxgIj44PD42dnxgbDx4fDY8ICAuPDw8fHxgYDw8eHx8PBgQGAg8PGZ8eGAwPDh8ZnxgYDQ8HDw8fHDg4Hg8PDZ8YGAkPBw0NDxwYER8HDZmPAgQMDwcPjY8eGAwPDw+PnhwcHg8HDY2PGhgZDw8PjY+aGB8PHB4bD4+NDAweGx8bGBoLBgweDw8PDAwMDg8Zjw4GAgIcFhsPjwwMDA8PGY+MBAYGBw+Njx8YHw8HD4+eGBAYDwcPjY8aGB8PDh8PnxgYHx4PD42fGBgYDwcPDw8IGB4PBw8Lj48YGA8PD52fGhgMDw8PjZ8eGAwPBw+Njx4YGx8GDw8eHBgeHg4PDY2PGB8eDg8PDwgID44HBw+PjxgYDwYPDR8aGAsPDw8PHxgYHQ8cHx8fjwwMDAYPHZ+PDA8OBgcNjwoYExwHD40PGBgfDwcPDw4YGBkPHh8fnwgMDAQHB4+PGBgcDwcHDw8IGB4fDw+dnxgIDw8HjY8eGBgZDw4PGZ2fGB8OBw8NHx8YHA8DBw8PjxgQHxw+Gx+PDAwEDg8bHxgYGw4PDxufHhgfDg4LGZ+OBAYCHB4fDw8MBAQcHh8fCwgMDA4PDQ8ICAuOBw8PHx4YHA8HDw8PGBgaHwcPGQ8PCA4HHBYfH4kMDAweHwmPjAYGBgcPDw8YGA8PBw2Nj58YEx8PH52PjwYGAgcLD58YGBkPBw+Znx8YGB8cHh+PDwwMDA8PDx8YGA+PDg8dC5sICw4PD48MDAgPDw4fH4+PDAYCBw+Nj5oYGQ8cHh8PCwwMDB4bHZ+YGA8ODhsfHxgZjw4PDx8eGBgfDw4fHx8YGB+OBw8NjwgICQ8","dir":"AAAAAAAAAAD//////////wEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAEAAAAAAAAAAgAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAQAAAAAAAAACA/v/////////9//////////v/////////9//////////v/////////9//////////v/////////9////////////+//////////3/////////+//////////3/////////+//////////3/////////+//////////3////////////7//////////f/////////7//////////f/////////7//////////f/////////7//////////f////////////v/////////9//////////v/////////9//////////v/////////9//////////v/////////9////////////+//////////3/////////+//////////3/////////+//////////3/////////+//////////3////////////7//////////f/////////7//////////f/////////7//////////f/////////7//////////f////////////v/////////9//////////v/////////9//////////v/////////9//////////v/////////9////////////+//////////3/////////+//////////3/////////+//////////3/////////+//////////3+qqqqqqqqqqlVVVVVVVVVV/////wAAAAAAAAAA/////6pVqlWqVapVVapVqlWqVapVVVVVVVVVVUmSJEmSJEmSEREREREREREhhBBCCCGEEIFAIBAIBAKBAQEBAQEBAQH///8AAAAAAP+BgYGBgYH/","ext":"f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAf4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gH+Af4B/gAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/////////////////////////////////////////////////////////////////////////////////////f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=","hv":[-140737488355328,-140737488355327,-1099511627776,-17188257792,-268435713,-268435712,-268435711,-268435585,-268435584,-268435583,-268435458,-268435457,-268435456,-268435455,-268435454,-268435329,-268435328,-268435327,-268435201,-268435200,-268435199,-8389377,-8389376,-8389375,-8389249,-8389248,-8389247,-8389122,-8389121,-8389120,-8389119,-8389118,-8388993,-8388992,-8388991,-8388866,-8388865,-8388864,-8388863,-8388862,-8388737,-8388736,-8388735,-8388610,-8388609,-8388608,-8388607,-8388606,-8388481,-8388480,-8388479,-8388353,-8388352,-8388351,-1025,-1024,-1023,-897,-896,-895,-770,-769,-768,-767,-766,-641,-640,-639,-514,-513,-512,-511,-510,-385,-384,-383,-258,-257,-256,-255,-254,-129,-128,-127,-2,-1,0,1,2,127,128,129,254,255,256,257,258,383,384,385,510,511,512,513,514,639,640,641,767,768,769,32766,32767,32768,32769,8387839,8387840,8387841,8387967,8387968,8387969,8388094,8388095,8388096,8388097,8388098,8388223,8388224,8388225,8388350,8388351,8388352,8388353,8388354,8388479,8388480,8388481,8388606,8388607,8388608,8388609,8388610,8388735,8388736,8388737,8388863,8388864,8388865,268435199,268435200,268435201,268435327,268435328,268435329,268435454,268435455,268435456,268435457,268435458,268435583,268435584,268435585,268435711,268435712,268435713,17188257792,1099511627776,140737488355327],"items":[{"g":"dig","m":"seed42","l":"digits #0","x":[0,0,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,1,0,1,0,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,0,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,0,0],"rtl":[46,70,80,61,39,46,65,96,62,49,79,64,59,77,94,60,1,-1,0,1,0,-2,1,-1,-1,-2,0],"py":[46,70,80,61,39,46,65,96,62,49,79,64,59,77,94,60,1,-1,0,1,0,-2,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #1","x":[0,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,0,1,1,1,1,1,0,0,0,0,1,1,1,0,0],"rtl":[51,73,75,59,42,57,72,93,70,47,85,75,61,82,90,57,1,-1,0,1,0,-2,1,-1,-1,-2,0],"py":[51,73,75,59,42,57,72,93,70,47,85,75,61,82,90,57,1,-1,0,1,0,-2,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #2","x":[0,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,0,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,0,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0],"rtl":[44,66,77,66,45,45,68,99,53,47,80,65,61,72,93,56,1,-1,0,0,0,-2,1,-1,-1,-2,0],"py":[44,66,77,66,45,45,68,99,53,47,80,65,61,72,93,56,1,-1,0,0,0,-2,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #3","x":[0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,1,1,1,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,0,0,0,1,1,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0],"rtl":[50,60,78,65,57,51,62,87,61,50,82,68,54,83,89,66,1,-1,0,0,0,-1,1,-1,-1,-2,0],"py":[50,60,78,65,57,51,62,87,61,50,82,68,54,83,89,66,1,-1,0,0,0,-1,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #4","x":[0,0,0,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,0,0],"rtl":[42,60,88,58,58,40,70,94,58,52,78,68,56,75,89,65,0,-1,0,0,0,-1,1,-1,-1,-2,6],"py":[42,60,88,58,58,40,70,94,58,52,78,68,56,75,89,65,0,-1,0,0,0,-1,1,-1,-1,-2,6]},{"g":"dig","m":"seed42","l":"digits #100","x":[0,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,1,1,1,0,0,1,0,0,1,1,0,0,0,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1,1,1,1,0,0],"rtl":[57,57,88,75,39,43,67,87,63,53,76,62,55,75,88,57,0,-1,0,1,0,-1,1,-1,-1,-2,3],"py":[57,57,88,75,39,43,67,87,63,53,76,62,55,75,88,57,0,-1,0,1,0,-1,1,-1,-1,-2,3]},{"g":"dig","m":"seed42","l":"digits #250","x":[0,0,1,1,1,0,0,0,0,0,1,1,1,1,1,0,0,0,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0],"rtl":[46,62,79,69,53,42,73,101,49,47,82,74,53,69,94,56,1,-1,0,0,0,-1,1,-1,-1,-2,0],"py":[46,62,79,69,53,42,73,101,49,47,82,74,53,69,94,56,1,-1,0,0,0,-1,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #500","x":[0,0,0,1,1,1,0,0,0,0,0,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,0],"rtl":[46,49,66,70,50,68,64,80,78,49,81,62,78,89,73,76,1,-1,-1,1,0,-2,1,-1,-1,-2,0],"py":[46,49,66,70,50,68,64,80,78,49,81,62,78,89,73,76,1,-1,-1,1,0,-2,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #900","x":[0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,1,0,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,0],"rtl":[52,51,85,74,46,63,72,93,70,62,85,69,67,76,70,75,1,-1,-1,0,0,-1,1,-1,-1,-2,0],"py":[52,51,85,74,46,63,72,93,70,62,85,69,67,76,70,75,1,-1,-1,0,0,-1,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #1300","x":[0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0],"rtl":[42,67,80,71,55,62,80,85,76,38,71,63,75,75,99,63,1,-1,0,1,0,-2,1,-1,-1,-2,0],"py":[42,67,80,71,55,62,80,85,76,38,71,63,75,75,99,63,1,-1,0,1,0,-2,1,-1,-1,-2,0]},{"g":"dig","m":"seed42","l":"digits #1700","x":[0,0,0,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,1,0,1,1,0,0,0,0,1,1,1,1,0],"rtl":[50,74,58,58,47,61,67,96,70,50,73,71,67,73,87,52,1,-1,0,0,0,-2,1,-1,-1,-2,0],"py":[50,74,58,58,47,61,67,96,70,50,73,71,67,73,87,52,1,-1,0,0,0,-2,1,-1,-1,-2,0]},{"g":"pos","m":"pos","l":"all_127","x":[127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"all_0","x":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"all_m128","x":[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"alt_127_m128","x":[127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"all_1","x":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"all_m1","x":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"first_half_127","x":[127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"pos","m":"pos","l":"one_127_rest_m128","x":[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,0]},{"g":"neg","m":"neg","l":"all_127","x":[127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"all_0","x":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"all_m128","x":[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"alt_127_m128","x":[127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128,127,-128],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"all_1","x":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"all_m1","x":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"first_half_127","x":[127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rtl":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"neg","m":"neg","l":"one_127_rest_m128","x":[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128],"rtl":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0],"py":[32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,-32768,0]},{"g":"mix","m":"mix","l":"diag mix #0","x":[-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16],"rtl":[0,0,0,0,0,0,0,0,4228,3119,10714,6021,2352,0,8326,13361,1297,-670,-638,175,-1017,506,-645,-356,456,-992,0],"py":[0,0,0,0,0,0,0,0,4228,3119,10714,6021,2352,0,8326,13361,1297,-670,-638,175,-1017,506,-645,-356,456,-992,0]},{"g":"mix","m":"mix","l":"diag mix #5","x":[-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16],"rtl":[0,0,0,0,0,0,0,0,4943,4912,14097,12018,10451,0,2197,8822,583,-814,185,-758,-606,618,-752,503,-440,-544,5],"py":[0,0,0,0,0,0,0,0,4943,4912,14097,12018,10451,0,2197,8822,583,-814,185,-758,-606,618,-752,503,-440,-544,5]},{"g":"mix","m":"mix","l":"diag mix #77","x":[-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5],"rtl":[0,0,0,6055,15862,16453,20116,2787,818,0,0,543,9326,3261,6412,0,-1245,1478,144,-2374,1684,-1659,1634,557,-1961,1840,9],"py":[0,0,0,6055,15862,16453,20116,2787,818,0,0,543,9326,3261,6412,0,-1245,1478,144,-2374,1684,-1659,1634,557,-1961,1840,9]},{"g":"mix","m":"mix","l":"diag mix #150","x":[-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13],"rtl":[0,5572,5837,6614,6367,0,0,0,0,0,0,0,2343,3120,17209,17474,2176,-224,-1912,1071,-911,304,-135,-1566,1417,-821,0],"py":[0,5572,5837,6614,6367,0,0,0,0,0,0,0,2343,3120,17209,17474,2176,-224,-1912,1071,-911,304,-135,-1566,1417,-821,0]},{"g":"mix","m":"mix","l":"diag mix #299","x":[2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10,-6,-2,2,6,10,14,-15,-11,-7,-3,1,5,9,13,-16,-12,-8,-4,0,4,8,12,16,-13,-9,-5,-1,3,7,11,15,-14,-10],"rtl":[0,0,0,0,1981,3298,9223,12588,11345,886,2715,0,10469,5130,1327,596,-1068,1328,-1061,-175,192,-913,1397,-734,151,262,6],"py":[0,0,0,0,1981,3298,9223,12588,11345,886,2715,0,10469,5130,1327,596,-1068,1328,-1061,-175,192,-913,1397,-734,151,262,6]},{"g":"hand","m":"hand1","l":"HAND-1 (\uc190 \uc720\ub3c4)","x":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"rtl":[164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-2,-2,-1,0,0,1,2,2,3,9],"py":[164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-2,-2,-1,0,0,1,2,2,3,9]},{"g":"hand","m":"hand2","l":"HAND-2 (\ub3d9\uc810)","x":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"rtl":[164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,0],"py":[164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,0]}],"hash":{"digits":"857de16234736cd615cdb9f9041b0896124e1d25d0205dc4240614d6790d9cd8","directed":"4e5dbfafdcf3c7868c4eb15a236e98032f52709b425aeacc78f7739b42125156","fuzz10000":"82673f8131b299c0ec5378ed5ecac257453834abe91f62d4425e4c9ea6b5df74","diag_pos":"8a9f278de9e50ad4e4936ffcbabfe79d38c8b60ec6537900aaac3f69e0b2b7cd","diag_neg":"db8729f55dab37137562f78f5dcec405c41f23e125a6ff6f73bd63d83c62b415","diag_mix":"44fbdfc8a068c0740789b9505c16353fb1ba6ac4da4805db89f581c3be122e10","hand1":"5ac355e82c95cb26831e32ec83b870cbd60ca0f1aec3da8a1dbc797a72f9a166","hand2":"df52d4db188ce054b8d20011407bf96a9efcaa719ce7c65b117d2a11d91820ab"},"hhash":"4bdedbc8500f92bf89d19325b9c2dd19fe33e10b51621e7615293cccbea8fbfa","cov":{"diag_pos":{"hidden_relu_zero":64,"hidden_sat_32767":48,"hidden_mid":16,"out_clamp_pos":40,"out_clamp_neg":0,"out_negative_inexact_floor":0,"max_abs_hidden_acc":268394497,"max_abs_output_acc":17187208976},"diag_neg":{"hidden_relu_zero":64,"hidden_sat_32767":64,"hidden_mid":0,"out_clamp_pos":0,"out_clamp_neg":40,"out_negative_inexact_floor":0,"max_abs_hidden_acc":268402688,"max_abs_output_acc":17187733504},"diag_mix":{"hidden_relu_zero":2242,"hidden_sat_32767":0,"hidden_mid":2558,"out_clamp_pos":0,"out_clamp_neg":0,"out_negative_inexact_floor":1608,"max_abs_hidden_acc":20983,"max_abs_output_acc":676152},"hand1":{"hidden_relu_zero":15,"hidden_sat_32767":0,"hidden_mid":1,"out_clamp_pos":0,"out_clamp_neg":0,"out_negative_inexact_floor":4,"max_abs_hidden_acc":164,"max_abs_output_acc":872},"hand2":{"hidden_relu_zero":15,"hidden_sat_32767":0,"hidden_mid":1,"out_clamp_pos":0,"out_clamp_neg":0,"out_negative_inexact_floor":0,"max_abs_hidden_acc":164,"max_abs_output_acc":1280}}}</script>
+<script>
+const S16MIN=-32768,S16MAX=32767;
+const mod=(a,m)=>((a%m)+m)%m;
+const b64=s=>{const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+function unbits(u,n){const out=[];for(let j=0;j<n;j++){const x=new Array(64);for(let i=0;i<64;i++)x[i]=(u[j*8+(i>>3)]>>(i&7))&1;out.push(x)}return out}
+function floorDiv256(v){return v>=0?Math.floor(v/256):-Math.floor((-v+255)/256)}
+function truncDiv256(v){return v>=0?Math.floor(v/256):-Math.floor((-v)/256)}
+function mk(f){const hw=new Int32Array(1024),hb=new Int32Array(16),ow=new Int32Array(160),ob=new Int32Array(10);
+ for(let h=0;h<16;h++){for(let i=0;i<64;i++)hw[h*64+i]=f('hw',h,i);hb[h]=f('hb',h,0)}
+ for(let k=0;k<10;k++){for(let h=0;h<16;h++)ow[k*16+h]=f('ow',k,h);ob[k]=f('ob',k,0)}return{hw,hb,ow,ob}}
+const H1=(t,a,b)=>t==='hw'?(a===0?1:0):t==='hb'?(a===0?100:-1):t==='ow'?(b===0?a+1:0):-3;
+function buildModels(D){const u=b64(D.model),dv=new DataView(u.buffer);const v=[];for(let i=0;i<1210;i++)v.push(dv.getInt16(i*2,true));
+ return{
+ seed42:mk((t,a,b)=>t==='hw'?v[a*64+b]:t==='hb'?v[1024+a]:t==='ow'?v[1040+a*16+b]:v[1200+a]),
+ pos:mk(()=>32767),neg:mk(()=>-32768),
+ mix:mk((t,a,b)=>t==='hw'?mod(a*997+b*131+7,512)-256:t==='hb'?mod(a*4093+11,8192)-4096:t==='ow'?mod(a*251+b*61+3,33)-16:mod(a*173+5,257)-128),
+ hand1:mk(H1),hand2:mk((t,a,b)=>t==='ow'?0:t==='ob'?5:H1(t,a,b))}}
+function newCov(){return{rz:0,mid:0,sat:0,cp:0,cn:0,nif:0,nacc:0}}
+function infer(m,x,cov){const hid=new Array(16),sc=new Array(10);
+ for(let h=0;h<16;h++){let a=m.hb[h];for(let i=0;i<64;i++)a+=m.hw[h*64+i]*x[i];
+  if(cov){if(a<=0)cov.rz++;else if(a>S16MAX)cov.sat++;else cov.mid++}
+  hid[h]=a<=0?0:(a>S16MAX?S16MAX:a)}
+ for(let k=0;k<10;k++){let a=m.ob[k]*256;for(let h=0;h<16;h++)a+=m.ow[k*16+h]*hid[h];
+  const q=floorDiv256(a);
+  if(cov){if(q>S16MAX)cov.cp++;if(q<S16MIN)cov.cn++;if(a<0&&mod(a,256)!==0)cov.nif++;cov.nacc++}
+  sc[k]=q>S16MAX?S16MAX:q<S16MIN?S16MIN:q}
+ let best=0;for(let k=1;k<10;k++)if(sc[k]>sc[best])best=k;
+ return hid.concat(sc,[best])}
+function packRecs(recs){const u=new Uint8Array(recs.length*54),dv=new DataView(u.buffer);recs.forEach((r,j)=>r.forEach((v,i)=>dv.setInt16(j*54+i*2,v,true)));return u}
+const SPR=(()=>{const k=[];let n=2;while(k.length<64){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}if(p)k.push(n);n++}return k})();
+const SK=SPR.map(n=>Math.floor((Math.cbrt(n)%1)*4294967296));
+const SH0=SPR.slice(0,8).map(n=>Math.floor((Math.sqrt(n)%1)*4294967296));
+function sha256(u8){const H=SH0.slice(),l=u8.length,nb=((l+9+63)>>6)<<6,m=new Uint8Array(nb);m.set(u8);m[l]=0x80;
+ const dv=new DataView(m.buffer);dv.setUint32(nb-8,Math.floor(l/536870912));dv.setUint32(nb-4,(l<<3)>>>0);const w=new Uint32Array(64);
+ for(let o=0;o<nb;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+  for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3);const s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+  let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(let i=0;i<64;i++){const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));const ch=(e&f)^(~e&g);const t1=(h+S1+ch+SK[i]+w[i])>>>0;
+   const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));const mj=(a&b)^(a&c)^(b&c);const t2=(S0+mj)>>>0;
+   h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+  H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0}
+ return H.map(x=>x.toString(16).padStart(8,'0')).join('')}
+function helperBytes(hv){const u=new Uint8Array(hv.length*24),dv=new DataView(u.buffer);hv.forEach((v,j)=>{const hid=v<=0?0:(v>S16MAX?S16MAX:v);const q=floorDiv256(v);const o=q>S16MAX?S16MAX:q<S16MIN?S16MIN:q;dv.setBigInt64(j*24,BigInt(q),true);dv.setBigInt64(j*24+8,BigInt(hid),true);dv.setBigInt64(j*24+16,BigInt(o),true)});return u}
+function runSelfCheck(D,M){const ext=b64(D.ext);const EXT=[];for(let j=0;j<8;j++){const x=[];for(let i=0;i<64;i++){const b=ext[j*64+i];x.push(b>127?b-256:b)}EXT.push(x)}
+ const MIX=[];for(let v=0;v<300;v++){const x=[];for(let i=0;i<64;i++)x.push(mod(i*37+v*53+11,33)-16);MIX.push(x)}
+ const ones=[new Array(64).fill(1)];
+ const corp=[['digits','digits',M.seed42,unbits(b64(D.dig),1797)],['directed','directed',M.seed42,unbits(b64(D.dir),144)],['diag_pos','diag +한계',M.pos,EXT],['diag_neg','diag −한계',M.neg,EXT],['diag_mix','diag 공식',M.mix,MIX],['hand1','HAND-1',M.hand1,ones],['hand2','HAND-2',M.hand2,ones]];
+ const rows=[];const cov={};
+ for(const[key,label,m,xs]of corp){const c=newCov();const recs=xs.map(x=>infer(m,x,c));const hex=sha256(packRecs(recs));cov[key]=c;rows.push({key,label,n:xs.length,rec:D.hash[key],got:hex,ok:hex===D.hash[key]})}
+ const hh=sha256(helperBytes(D.hv));rows.push({key:'helpers',label:'helper 값',n:D.hv.length,rec:D.hhash,got:hh,ok:hh===D.hhash,unit:'값'});
+ return{rows,cov}}
+/*CORE-END*/
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const D=JSON.parse($('data').textContent);
+const M=buildModels(D);
+document.documentElement.classList.add('js');
+/* 메뉴 */
+document.querySelectorAll('.menu .list a').forEach(a=>a.addEventListener('click',()=>{$('menu').open=false}));
+const pb=$('printBtn');if(pb)pb.addEventListener('click',()=>print());
+const dds=[...document.querySelectorAll('details.dd')];dds.forEach(d=>{d.open=false});
+let saved=null;
+addEventListener('beforeprint',()=>{saved=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{if(saved)[...document.querySelectorAll('details')].forEach((d,i)=>d.open=saved[i])});
+if(location.hash){const t=document.querySelector(location.hash.replace(/[^#\w-]/g,''));const p=t&&t.closest&&t.closest('details.dd');if(p)p.open=true}
+
+/* S1 계약 규칙 카드 */
+const RULES=[
+['입력은 signed int8 정수','x[i]는 −128..127 정수이며 Q8.8이 아닙니다. digits 경로는 픽셀 ≥ 4 → 1로 이진화한 0/1만 넣습니다.','명세 ARITHMETIC-SPEC-v1 §2','x: signed int8 64개 (범위 검사)','const int8_t x[Q88_N_IN]','reg signed [7:0] input_mem [0:63]',0],
+['가중치·편향은 Q8.8 raw','int16에 값×256을 담은 raw 값입니다. 1,210개 = hidden 1,024 + 16, output 160 + 10. 모델 파일은 2,420바이트.','명세 §2 · 모델 파일 2,420 B','hw[16][64], hb[16], ow[10][16], ob[10]','int16_t hw, hb, ow, ob','hidden/output 가중치·편향 메모리',0],
+['hidden: 합산 후 ReLU, 상한 32767','acc = hb[h] + Σ hw·x. acc ≤ 0이면 0, 32767을 넘으면 32767로 자릅니다.','RTL 코어 725-774, 279-283행','hidden_activation(acc)','q88_hidden_activation()','HF_INIT · HF_ACC · HF_EMIT, hidden_sat',1],
+['output: 바닥 나눗셈 후 int16 한계','acc = ob·256 + Σ ow·hid (Q16.16). 점수 = floor(acc/256)을 −32768..32767로 자릅니다. 반올림은 없습니다.','RTL 코어 289-296, 790-798행','output_requant(acc)','q88_output_requant()','score_shifted = acc_reg >>> 8, score_sat',2],
+['동점이면 가장 낮은 index','예측 = argmax. 같은 점수가 있으면 index가 작은 쪽이 이깁니다(엄격한 >).','RTL 코어 828-835행','scores[k] > scores[best]','scores[k] > scores[best]','score_sat > best_score',3],
+['누산기 넘침은 도달 불가','48비트 누산기. 최악 |acc| < 2^47이라 어떤 int8 입력과 int16 가중치에서도 wrap이 일어나지 않습니다.','명세 §4 부등식','assert -ACC_LIMIT < acc < ACC_LIMIT','int64_t acc','reg signed [47:0] acc_reg',0]];
+const SNIP={
+py:[
+"acc = model['hb'][h]\nfor i in range(N_IN):\n    acc += model['hw'][h][i] * x[i]",
+"def hidden_activation(acc):\n    if acc <= 0: return 0\n    return S16_MAX if acc > S16_MAX else acc",
+"def floor_div256(v):\n    if v >= 0:\n        return v // 256\n    return -((-v + 255) // 256)\n\ndef output_requant(acc):\n    q = floor_div256(acc)\n    if q > S16_MAX: return S16_MAX\n    if q < S16_MIN: return S16_MIN\n    return q",
+"best = 0\nfor k in range(1, N_OUT):\n    if scores[k] > scores[best]:\n        best = k"],
+c:[
+"int64_t acc = (int64_t)m->hb[h];\nfor (i = 0; i < Q88_N_IN; i++) {\n    int32_t p = (int32_t)m->hw[h][i] * (int32_t)x[i];\n    acc += (int64_t)p;\n}",
+"int16_t q88_hidden_activation(int64_t acc)\n{\n    if (acc <= 0) return 0;\n    if (acc > 32767) return 32767;\n    return (int16_t)acc;\n}",
+"int64_t q88_floor_div256(int64_t v)\n{\n    if (v >= 0) return v / 256;\n    return -((-v + 255) / 256);\n}\n\nint16_t q88_output_requant(int64_t acc)\n{\n    int64_t q = q88_floor_div256(acc);\n    if (q > 32767) return 32767;\n    if (q < -32768) return (int16_t)(-32767 - 1);\n    return (int16_t)q;\n}",
+"for (k = 1; k < Q88_N_OUT; k++) {\n    if (scores[k] > scores[best])\n        best = (uint8_t)k;\n}"],
+v:[
+"HF_INIT: acc_reg <= { {32{hidden_bias_mem[hidden_index][15]}},\n                      hidden_bias_mem[hidden_index] };\nHF_ACC:  acc_reg <= acc_next;   // feature_index 0..63",
+"assign hidden_sat =\n  (acc_reg > 48'sd32767)  ? 16'sd32767 :\n  (acc_reg < -48'sd32768) ? 16'sh8000 :\n  acc_reg[15:0];\n// HF_EMIT: acc_reg <= 0 이면 0, 아니면 hidden_sat",
+"assign score_shifted = acc_reg >>> 8;\nassign score_sat =\n  (score_shifted > 48'sd32767)  ? 16'sd32767 :\n  (score_shifted < -48'sd32768) ? 16'sh8000 :\n  score_shifted[15:0];\n// OF_INIT: acc_reg <= {{24{ob[15]}}, ob, 8'b0}",
+"if ((output_index == 4'd0) ||\n    (score_sat > best_score)) begin\n  best_score <= score_sat;\n  best_index <= output_index;\nend"]};
+let rsel=3;
+function drawRules(){
+ $('rules').innerHTML=RULES.map((r,i)=>`<button type="button" class="rule" data-i="${i}" aria-pressed="${i===rsel}"><b>${esc(r[0])}</b><span>${esc(r[1].split('. ')[0])}.</span></button>`).join('');
+ const r=RULES[rsel];const stage=r[6];
+ $('ruleDetail').innerHTML=`<div class="panel"><h3>${esc(r[0])}</h3><p class="mute" style="margin-top:8px">${esc(r[1])}</p><p class="small mute">근거 위치 <code>${esc(r[2])}</code> <i class="ev rec">기록 · 동결 명세</i></p></div>
+ <div class="panel"><h4>세 구현에서 같은 규칙이 있는 자리</h4><dl class="out"><dt>Python</dt><dd>${esc(r[3])}</dd><dt>C</dt><dd>${esc(r[4])}</dd><dt>RTL</dt><dd>${esc(r[5])}</dd></dl></div>`;
+ const k=['py','c','v'];$('code3').innerHTML=k.map((n,j)=>`<figure><figcaption><span>${['Python reference','이식형 C','Verilog 코어 발췌'][j]}</span><span>${['q88_reference.py','q88_mlp.c','mlp64x16x10_train_core.v'][j]}</span></figcaption><pre>${esc(SNIP[n][stage])}</pre></figure>`).join('');
+}
+$('rules').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rsel=+b.dataset.i;drawRules()});
+
+/* S2 한 벡터 따라가기 */
+const GR=[['dig','실제 모델 · digits'],['pos','진단 · 양의 한계'],['neg','진단 · 음의 한계'],['mix','진단 · 공식 모델'],['hand','손으로 유도']];
+let tg='dig',ti=0,th=0,tj=64,tk=0,tl=16;
+const px=(v,bin)=>{if(bin)return v?'background:var(--cy)':'background:var(--rule)';const a=Math.min(1,Math.abs(v)/127);return v>0?`background:color-mix(in srgb,var(--cy) ${a*100}%,var(--rule))`:v<0?`background:color-mix(in srgb,var(--mg) ${a*100}%,var(--rule))`:'background:var(--rule)'};
+function drawTrace(){
+ $('trGroups').innerHTML=GR.map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${k===tg}">${l}</button>`).join('');
+ const list=D.items.filter(it=>it.g===tg);if(ti>=list.length)ti=0;
+ $('trItems').innerHTML=list.map((it,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ti}">${esc(it.l)}</button>`).join('');
+ const it=list[ti],m=M[it.m],x=it.x,rec=infer(m,x),bin=tg==='dig';
+ $('trPx').className='px'+(bin?'':' vals');
+ $('trPx').innerHTML=x.map(v=>`<i style="${px(v,bin)}" title="${v}">${bin?'':v}</i>`).join('');
+ $('trIn').textContent=bin?'입력 8×8 (픽셀 ≥ 4 → 1로 이진화한 0/1)':'입력 8×8 (int8 값, 진단용)';
+ $('trH').max=15;$('trH').value=th;$('trHv').textContent=th;$('trJ').value=tj;$('trJv').textContent=tj;
+ $('trK').value=tk;$('trKv').textContent=tk;$('trL').value=tl;$('trLv').textContent=tl;
+ let a=m.hb[th];for(let j=0;j<tj;j++)a+=m.hw[th*64+j]*x[j];
+ let he=`<b>acc<sub>h${th}</sub></b> = hb[${th}] (${m.hb[th]}) + Σ<sub>i&lt;${tj}</sub> hw·x = <b>${fmt(a)}</b>`;
+ if(tj<64){const w=m.hw[th*64+tj],xv=x[tj];he+=`<br>다음 항 i=${tj}: hw ${w} × x ${xv} = <span class="w">${fmt(w*xv)}</span>`}
+ else{const r=a<=0?0:a>S16MAX?S16MAX:a;he+=`<br>→ ${a<=0?'acc ≤ 0 이므로 ReLU로 <b>0</b>':a>S16MAX?'32767 초과 → <b>32767로 포화</b>':'범위 안이라 그대로 <b>'+r+'</b>'}`}
+ $('trHe').innerHTML=he;
+ const hid=rec.slice(0,16);let o=m.ob[tk]*256;for(let j=0;j<tl;j++)o+=m.ow[tk*16+j]*hid[j];
+ let oe=`<b>acc<sub>k${tk}</sub></b> = ob[${tk}]·256 (${m.ob[tk]*256}) + Σ<sub>h&lt;${tl}</sub> ow·hid = <b>${fmt(o)}</b>`;
+ if(tl<16){const w=m.ow[tk*16+tl],hv=hid[tl];oe+=`<br>다음 항 h=${tl}: ow ${w} × hid ${hv} = <span class="w">${fmt(w*hv)}</span>`}
+ else{const q=floorDiv256(o),t=truncDiv256(o),s=q>S16MAX?S16MAX:q<S16MIN?S16MIN:q;oe+=`<br>floor(acc/256) = <b>${fmt(q)}</b>${q!==t?` <span class="w">(0 방향 절삭이면 ${fmt(t)} — 다릅니다)</span>`:''}${s!==q?` → int16 한계로 <b>${s}</b>`:` → 점수 <b>${s}</b>`}`}
+ $('trOe').innerHTML=oe;
+ const py=it.py,rt=it.rtl,hd=(r)=>r.map((v,i)=>`<td class="${i===16||i===26?'g ':''}${r!==py&&v!==py[i]?'d':''}">${v}</td>`).join('');
+ const head=`<tr><th></th>${Array.from({length:16},(_,i)=>`<th>h${i}</th>`).join('')}${Array.from({length:10},(_,i)=>`<th class="${i===0?'g':''}">s${i}</th>`).join('')}<th class="g">class</th></tr>`;
+ $('trTab').innerHTML=head+`<tr><td>Python 기대값 <i class="ev rec">기록</i></td>${hd(py)}</tr><tr><td>RTL/XSim 결과 <i class="ev sim">시뮬레이션</i></td>${hd(rt)}</tr><tr><td>브라우저 재계산 <i class="ev rep">코드 재현</i></td>${hd(rec)}</tr>`;
+ const same=JSON.stringify(rec)===JSON.stringify(py)&&JSON.stringify(rt)===JSON.stringify(py);
+ const ties=it.py.slice(16,26).filter(v=>v===Math.max(...it.py.slice(16,26))).length;
+ $('trVerdict').className='verdict '+(same?'ok':'bad');
+ $('trVerdict').textContent=same?`세 줄이 27개 값 모두 같습니다. ${ties>1?`최고 점수가 ${ties}곳에서 동률이라 가장 낮은 index가 class로 선택됩니다.`:'최고 점수가 하나뿐이라 그 index가 class입니다.'}`:'값이 다릅니다.';
+}
+$('trGroups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tg=b.dataset.g;ti=0;drawTrace()});
+$('trItems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;drawTrace()});
+[['trH','th'],['trJ','tj'],['trK','tk'],['trL','tl']].forEach(([id,v])=>$(id).addEventListener('input',e=>{const n=+e.target.value;if(v==='th')th=n;else if(v==='tj')tj=n;else if(v==='tk')tk=n;else tl=n;drawTrace()}));
+
+/* S3 바닥 나눗셈 계산기 */
+const PRE=[0,255,256,-1,-255,-256,-257,-513,8388608,-8388609];
+$('presets').innerHTML=PRE.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');
+const clampS=q=>q>S16MAX?S16MAX:q<S16MIN?S16MIN:q;
+function calc(){const raw=$('acc').value.trim();const v=Math.trunc(Number(raw));
+ if(raw===''||!Number.isFinite(v)||Math.abs(v)>=2**47){$('accOut').innerHTML='<dt>입력</dt><dd>정수를 넣어 주세요</dd>';return}
+ const f=floorDiv256(v),t=truncDiv256(v),o=clampS(f),ot=clampS(t),df=f!==t;
+ $('accOut').innerHTML=`<dt>floor(acc/256) (명세)</dt><dd class="good">${fmt(f)}</dd><dt>0 방향 절삭</dt><dd class="${df?'bad':''}">${fmt(t)}${df?' (명세와 다름)':''}</dd><dt>int16 한계 후 점수</dt><dd>${fmt(o)}${o!==f?' (포화)':''}</dd><dt>절삭을 쓰면 점수</dt><dd class="${o!==ot?'bad':''}">${fmt(ot)}</dd>`}
+$('acc').addEventListener('input',calc);$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('acc').value=b.dataset.v;calc()});calc();
+
+/* 코드 재현 대조 */
+function runChecks(){
+ const r=runSelfCheck(D,M);
+ $('chkBody').innerHTML=r.rows.map(x=>`<tr><td>${esc(x.label)}</td><td class="r num">${fmt(x.n)}${x.unit||'개'}</td><td class="hash">${x.rec.slice(0,16)}…</td><td class="hash">${x.got.slice(0,16)}…</td><td class="${x.ok?'ok':'bad'}">${x.ok?'일치':'불일치'}</td></tr>`).join('');
+ const allok=r.rows.every(x=>x.ok);
+ $('chkSum').className='verdict '+(allok?'ok':'bad');
+ $('chkSum').textContent=allok?`브라우저에서 ${r.rows.length}개 묶음을 다시 계산했고 기록된 SHA-256과 모두 같습니다.`:'일부 묶음이 기록과 다릅니다.';
+ const c=r.cov.digits;$('nifN').textContent=fmt(c.nif);$('nifT').textContent=fmt(c.nacc);$('nifP').textContent=(c.nif/c.nacc*100).toFixed(1)+'%';$('nifBar').style.width=(c.nif/c.nacc*100)+'%';
+ const dc=r.cov.directed;$('nifD').textContent=fmt(dc.nif)+' / '+fmt(dc.nacc);
+ drawCov(r.cov);
+}
+const CK=[['diag_pos','diag +한계','hidden_relu_zero'],['diag_neg','diag −한계'],['diag_mix','diag 공식'],['hand1','HAND-1'],['hand2','HAND-2']];
+function drawCov(cov){
+ const rows=[['digits','digits (실제 모델)',null],['directed','directed (실제 모델)',null],['diag_pos','diag +한계','diag_pos'],['diag_neg','diag −한계','diag_neg'],['diag_mix','diag 공식 모델','diag_mix'],['hand1','HAND-1','hand1'],['hand2','HAND-2','hand2']];
+ const F=[['rz','hidden_relu_zero'],['mid','hidden_mid'],['sat','hidden_sat_32767'],['cp','out_clamp_pos'],['cn','out_clamp_neg'],['nif','out_negative_inexact_floor']];
+ $('covBody').innerHTML=rows.map(([k,l,rk])=>{const c=cov[k];let allm=true,has=!!rk;
+  const tds=F.map(([f,rf])=>{const v=c[f];if(rk&&D.cov[rk][rf]!==v)allm=false;const z=v===0,hit=(f==='sat'||f==='cp'||f==='cn')&&v>0;return `<td class="${z?'z':''}${hit?' hit':''}">${fmt(v)}</td>`}).join('');
+  return `<tr><td>${l}</td>${tds}<td class="${has?(allm?'ok':'bad'):'z'}">${has?(allm?'기록과 일치':'불일치'):'기록 없음 (재계산만)'}</td></tr>`}).join('');
+}
+
+/* S5 검증기 허점 개념 모형 */
+const EXPECT=[[0,5],[1,3],[2,8],[3,1],[4,9]];
+function mkLines(mode){const L=['M after_load 0 1210'];EXPECT.forEach(e=>L.push(`V ${e[0]} ${e[1]}`));L.push('M after_segment 0 1210');
+ if(mode==='fake'){L[0]='M fake 0 0';L[L.length-1]='M fake 0 0'}
+ if(mode==='swap'){const a=L[2];L[2]=L[3];L[3]=a}
+ return L}
+function oldCheck(L){const ms=L.filter(l=>l[0]==='M');const mOk=ms.length===2&&ms.every(l=>l.split(' ')[3]==='0'||l.split(' ')[2]==='0');
+ const map={};L.filter(l=>l[0]==='V').forEach(l=>{const t=l.split(' ');map[+t[1]]=+t[2]});
+ const vOk=EXPECT.every(e=>map[e[0]]===e[1]);return[[ 'M 레코드 2개, 불일치 0',mOk],['id로 찾아 값 비교',vOk]]}
+function newCheck(L){const first=L[0]==='M after_load 0 1210',last=L[L.length-1]==='M after_segment 0 1210';
+ const ids=L.filter(l=>l[0]==='V').map(l=>+l.split(' ')[1]);const ord=ids.every((v,i)=>v===i)&&ids.length===EXPECT.length;
+ const vOk=EXPECT.every(e=>{const l=L.find(z=>z.startsWith('V '+e[0]+' '));return l&&+l.split(' ')[2]===e[1]});
+ return[['첫 줄이 정확히 M after_load 0 1210',first],['끝 줄이 정확히 M after_segment 0 1210',last],['레코드 순서가 0..n−1',ord],['값 비교',vOk]]}
+let vm='ok';
+function drawV(){const L=mkLines(vm);
+ $('vmChips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===vm));
+ $('vmLines').innerHTML=L.map((l,i)=>`<div class="${(vm==='fake'&&(i===0||i===L.length-1))||(vm==='swap'&&(i===2||i===3))?'x':''}">${esc(l)}</div>`).join('');
+ const o=oldCheck(L),n=newCheck(L);const ov=o.every(z=>z[1]),nv=n.every(z=>z[1]);
+ $('vmOld').innerHTML=o.map(z=>`<li class="${z[1]?'ok':'bad'}">${z[0]}</li>`).join('')+`<li class="${ov?'ok':'bad'}"><b>${ov?'통과':'실패'}</b></li>`;
+ $('vmNew').innerHTML=n.map(z=>`<li class="${z[1]?'ok':'bad'}">${z[0]}</li>`).join('')+`<li class="${nv?'ok':'bad'}"><b>${nv?'통과':'실패'}</b></li>`;
+ $('vmNote').textContent=vm==='ok'?'정상 입력은 두 방식 모두 통과합니다.':(ov&&!nv?'수정 전 방식은 이 손상을 통과시키고, 엄격한 방식은 잡아냅니다.':'');}
+$('vmChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vm=b.dataset.m;drawV()});
+/* NC 필터 */
+$('ncSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ $('ncSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ let n=0;document.querySelectorAll('#ncBody tr').forEach(tr=>{const show=f==='all'||tr.dataset.fp==='1';tr.hidden=!show;if(show)n++});$('ncCount').textContent=n+'개 표시 · 전부 v2 검증기에서 실패'});
+/* S6 유도값 */
+const cyc=4489,per=10;$('derv').textContent=fmt(cyc*per/1000)+' µs';$('derc').textContent=fmt(cyc);
+
+drawRules();drawTrace();drawV();
+setTimeout(runChecks,30);
+
+</script>
+</body>
+</html>

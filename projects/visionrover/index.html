@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="STM32F411RE·FreeRTOS, ESP32-CAM, PySide6 GUI로 만든 Wi-Fi 원격 주행 로버. 제어 명령과 영상 경로를 분리하고, CRC16 프레임과 계층별 감시, 2-Link 역기구학 로봇팔을 구현했습니다.">
+<title>VisionRover — 영상을 보며 달리고, 좌표로 집어 올리는 로버</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
+(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
+var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');window.__FX=fx;})();
+</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#real"><b>·</b>실물 시연</a>
+     <p>LEVEL 02 · 구현 쇼케이스</p>
+     <a href="#s1"><b>·</b>명령의 길, 영상의 길</a>
+     <a href="#s2"><b>·</b>자체 UART 프레임과 CRC</a>
+     <a href="#s3"><b>·</b>FreeRTOS Task와 큐</a>
+     <a href="#s4"><b>·</b>모터: 기어·램프·조향</a>
+     <a href="#s5"><b>·</b>로봇팔 역기구학</a>
+     <a href="#s6"><b>·</b>끊기면 멈추는 구조</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>소스 구조와 모듈</a>
+     <a href="#d2"><b>·</b>핵심 코드</a>
+     <a href="#d3"><b>·</b>설계 판단</a>
+     <a href="#d4"><b>·</b>문제 해결 과정</a>
+     <a href="#d5"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printSum" aria-label="요약 2쪽 PDF로 저장 또는 인쇄">요약 PDF</button>
+   <button type="button" id="printBtn" aria-label="전체 문서를 PDF로 저장 또는 인쇄">전체 PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= 히어로 ================= -->
+<section class="hero" id="s0" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">STM32F411RE · ESP32-CAM · FreeRTOS · PySide6</div>
+   <h1 id="h0">영상을 보며 달리고,<br><span>좌표로 집어 올립니다.</span></h1>
+   <p class="hero-sub">Wi-Fi로 주행하고, 로봇팔 끝점 좌표를 찍으면 서보 펄스로 바꿔 팔을 움직이는 로버를 직접 만들었습니다. 제어 명령과 카메라 영상은 서로 다른 연결로 보냅니다.</p>
+   <p><small>1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성) · 본인: 로버 하드웨어 제작</small></p>
+   <div class="cta"><a class="btn pri" href="#real">실물 시연 ▶</a><a class="btn" href="#showcase">구현 쇼케이스</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="shot" aria-labelledby="shotCap">
+   <div class="ph1">
+    <img src="media/visionrover-side-view.jpg" width="1400" height="788" alt="완성된 VisionRover 측면. 4륜 섀시 위에 NUCLEO 보드와 배터리, 4축 로봇팔이 있고 팔 끝에 흰색 카메라 홀더가 달려 있습니다.">
+    <i class="scan" aria-hidden="true"></i>
+    <a class="pin v" style="left:54%;top:9%" href="#s1" aria-label="팔 끝 ESP32-CAM, 영상 경로로 이동"><i>1</i><span>ESP32-CAM</span></a>
+    <a class="pin l" style="left:51.5%;top:54%" href="#s3" aria-label="STM32 보드, FreeRTOS로 이동"><i>2</i><span>STM32 · FreeRTOS</span></a>
+    <a class="pin a" style="left:36%;top:30%" href="#s5" aria-label="로봇팔, 역기구학으로 이동"><i>3</i><span>4축 로봇팔</span></a>
+    <a class="pin a" style="left:43%;top:74%" href="#s4" aria-label="구동 바퀴, 모터 제어로 이동"><i>4</i><span>4륜 구동</span></a>
+   </div>
+   <figcaption id="shotCap"><span>실물 사진 — 번호를 누르면 해당 구현으로 이동합니다</span><span class="ev rec">기록 · 실제 제작 하드웨어</span></figcaption>
+  </figure>
+ </div>
+ <div class="wrap">
+  <dl class="stats">
+   <div><dt>제어 TCP 9000 · 영상 HTTP 81<small>연결도 Task도 분리</small></dt><dd class="num"><b>2개의 길</b></dd></div>
+   <div><dt>DRIVE 프레임 하나<small>UART 1.3 ms · CRC16으로 검증</small></dt><dd class="num"><b>15 B</b></dd></div>
+   <div><dt>FreeRTOS · STM32 100 MHz<small>수신 / 모터 / 서보</small></dt><dd class="num"><b>3 Task</b></dd></div>
+   <div><dt>명령이 끊기면 모터 정지<small>STM32 heartbeat 감시</small></dt><dd class="num"><b>500 ms</b></dd></div>
+   <div><dt>Python 단위 테스트<small>개발 기록 기준 · 프로토콜 · IK · 안전 · 영상 복구</small></dt><dd class="num"><b>49 통과</b></dd></div>
+  </dl>
+ </div>
+</section>
+
+<!-- ================= LEVEL 01 ================= -->
+<section class="scene" id="overview" aria-labelledby="hov">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b> 빠른 이해</div>
+  <h2 id="hov">끊겼을 때도 안전한, 무선 로버</h2>
+  <p class="lead">카메라 영상을 보며 원격 주행하고, 같은 화면에서 로봇팔 끝점을 지정해 물체를 다루는 로봇입니다. 기능을 늘리기보다 계층을 나누는 데 신경을 썼습니다. 실시간 제어는 MCU가, 네트워크 중계와 영상은 ESP32-CAM이, 입력과 계산은 PC가 맡습니다.</p>
+  <div class="qa">
+   <div><h3>무엇을 만들었나</h3><p><b>STM32 + ESP32-CAM + PC GUI</b>로 이루어진 통합 시스템. 4륜 주행, 4축 로봇팔, 팔 끝 카메라 영상, 한 화면 조작.</p></div>
+   <div><h3>어떤 문제를 풀었나</h3><p>무선 로봇은 정상 동작보다 <b>끊겼을 때</b>가 문제입니다. 짧고 정확해야 하는 제어와 크고 불안정한 영상을 한 연결에 섞으면 서로를 지연시킵니다.</p></div>
+   <div><h3>기술적으로 특별한 점</h3><p>제어(TCP 9000)와 영상(HTTP 81)의 <b>경로·Task 분리</b>, CRC16 자체 프레임, 계층별 감시(450 ms·500 ms·0.8 s), 보정점 기반 2-Link 역기구학.</p></div>
+   <div><h3>구현 성과</h3><p>실물 주행·로봇팔 시연 영상, STM32 빌드·링크, ESP32 컴파일, <b>Python 테스트 49개</b> 통과(개발 기록 기준). Wi-Fi 끊김 같은 장애 시험은 결과 기록이 없어 시뮬레이션으로 구분해 표시합니다.</p></div>
+  </div>
+  <table class="roles scroll" aria-label="사용 기술과 시스템에서의 역할">
+   <thead><tr><th>기술</th><th>이 시스템에서 맡은 일</th><th>소스</th></tr></thead>
+   <tbody>
+    <tr><td>STM32F411RE · HAL</td><td>모터·서보 실시간 제어, 명령 검증</td><td>main.c · freertos.c</td></tr>
+    <tr><td>FreeRTOS (CMSIS-RTOS2)</td><td>Comm · Motor · Servo Task 3개와 큐 2개로 수신·구동을 분리</td><td>freertos.c</td></tr>
+    <tr><td>USART6 + DMA</td><td>115200 8N1로 받고 ReceiveToIdle과 256 B 링 버퍼를 씁니다. 오버플로나 UART 오류가 나면 파서와 링 버퍼를 비우고 DMA 수신을 다시 시작합니다.</td><td>uart.c</td></tr>
+    <tr><td>자체 프레임 + CRC16</td><td>명령 무결성. CRC가 틀린 프레임은 폐기</td><td>protocol.c · protocol.py</td></tr>
+    <tr><td>TIM1 PWM + L298N</td><td>DC 모터 4륜(좌·우 2채널), 10 kHz</td><td>tim.c · move.c</td></tr>
+    <tr><td>TIM3 PWM</td><td>서보 4채널, 50 Hz, 1 µs 단위 펄스</td><td>tim.c</td></tr>
+    <tr><td>ESP32-CAM (OV2640)</td><td>TCP↔UART 브리지(검증된 프레임만 통과), VGA MJPEG 스트림, 카메라 복구</td><td>VisionRover_ESP32_CAM.ino</td></tr>
+    <tr><td>Python · PySide6</td><td>입력, 역기구학 계산, MJPEG 디코드(별도 QThread), PING/PONG 감시</td><td>main.py · arm_ik.py</td></tr>
+    <tr><td>unittest</td><td>프로토콜·IK·서보 한계·영상 복구 회귀 테스트 49개</td><td>tests/</td></tr>
+   </tbody>
+  </table>
+  <div class="slot" data-pending="role-scope ai-usage" aria-hidden="true"></div>
+ </div>
+</section>
+
+<!-- ================= 실물 ================= -->
+<section class="scene dim" id="real" aria-labelledby="hreal">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b> 실제 결과물</div>
+  <h2 id="hreal">실물이 움직입니다</h2>
+  <p class="lead">외부에서 촬영한 시연 영상입니다. 소리는 제거했습니다. 영상 아래 띠는 그 조작 하나가 지나가는 단계를 순서대로 짚습니다 <span class="ev con">개념 · 영상과 시각을 맞춘 것은 아님</span></p>
+  <div class="real" style="margin-top:22px">
+   <figure class="vid" style="margin:0">
+    <video id="vDrive" src="media/drive-demo.mp4" poster="media/drive-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="로버가 바닥에서 방향을 바꾸며 주행하는 영상. 위에서 내려다본 시점."></video>
+    <img class="printimg" width="700" height="912" src="media/drive-demo-poster.jpg" alt="주행 시연의 한 장면">
+    <button class="pp" type="button" data-for="vDrive">일시정지</button>
+    <ol class="chain" data-for="vDrive" aria-label="한 번의 주행 조작이 지나는 단계"><li>키·마우스 조향</li><li>DRIVE 15 B<br><small>100 ms마다</small></li><li>ESP32 CRC 검증<br><small>→ UART</small></li><li>기어 FSM·램프<br><small>차동 조향</small></li><li>PWM 10 kHz<br><small>→ L298N</small></li></ol>
+    <figcaption>원격 주행 · 27초 <span class="ev rec" style="margin-left:8px">기록</span></figcaption>
+   </figure>
+   <figure class="vid port" style="margin:0">
+    <video id="vArm" src="media/arm-control-demo.mp4" poster="media/arm-control-poster.jpg" muted loop playsinline preload="metadata" aria-label="로봇팔이 바닥의 검은 원형 물체를 집어 들어 올리는 영상."></video>
+    <img class="printimg" width="640" height="1138" src="media/arm-control-poster.jpg" alt="로봇팔 시연의 한 장면">
+    <button class="pp" type="button" data-for="vArm">일시정지</button>
+    <ol class="chain" data-for="vArm" aria-label="한 번의 팔 조작이 지나는 단계"><li>끝점 (X, Y) 지정</li><li>역기구학<br><small>→ S2·S3 µs</small></li><li>ARM_SERVO<br><small>≤80 µs/틱</small></li><li>servoQueue<br><small>≤1000 µs/s</small></li><li>PWM 50 Hz<br><small>→ 서보</small></li></ol>
+    <figcaption>로봇팔 조작 · 39초 <span class="ev rec" style="margin-left:8px">기록</span></figcaption>
+   </figure>
+  </div>
+  <div class="photos">
+   <figure><img src="media/visionrover-front-view.jpg" width="1400" height="788" loading="lazy" alt="VisionRover 전면. 팔 끝의 카메라 홀더, 배터리 홀더, 보드와 배선이 보입니다."><figcaption>전면 — 배터리·보드·배선 구성</figcaption></figure>
+   <figure><img src="media/visionrover-front-closeup.jpg" width="900" height="1600" loading="lazy" alt="팔 끝 클로즈업. 흰색 홀더에 OV2640 카메라가 고정되어 있습니다."><figcaption>팔 끝 ESP32-CAM (OV2640)</figcaption></figure>
+  </div>
+  <ul class="reallist">
+   <li><b>구성</b> NUCLEO-F411RE, AI Thinker ESP32-CAM, L298N + DC 모터 4륜, 서보 4채널(MG996R 계열). STM32·ESP32-CAM·서보 전원은 분리하고 신호 기준 접지는 공통으로 묶었습니다.</li>
+   <li><b>성격</b> 하드웨어 프로토타입. Wi-Fi 구간에 인증·암호화가 없어 격리된 시험 네트워크를 전제로 합니다.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="band" id="showcase" style="padding:44px 0 6px">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div>
+  <h2>신호가 지나가는 길을 따라갑니다</h2>
+  <p class="lead">아래 도식과 계산기는 원본 소스의 규칙을 그대로 옮겨 직접 만져 볼 수 있게 한 것입니다. 자료의 성격은 항목마다 표시합니다.</p>
+  <div class="legend small" aria-label="자료 표기 안내">
+   <span class="ev rec">기록 — 실측·기존 실험 기록</span><span class="ev code">코드 재현 — 원본 코드의 규칙을 그대로 다시 계산</span><span class="ev sim">시뮬레이션 — 규칙을 돌려 본 모의 실행</span><span class="ev con">개념 — 설명용 도식</span>
+  </div>
+ </div>
+</section>
+
+<!-- s1 두 개의 길 : 스크롤 장면 -->
+<section class="scene has-track" id="s1" aria-labelledby="h1s" style="border-top:0">
+ <div class="track" id="trk1" style="--len:300vh">
+  <div class="stick">
+   <div class="wrap">
+    <div class="head">
+     <h2 id="h1s">명령의 길, 영상의 길</h2>
+     <p class="lead">제어(TCP 9000)와 영상(HTTP 81)은 서로 다른 연결이고, 다른 Task가 처리합니다. <span class="ev con">개념 · 연결과 주기는 소스와 일치</span></p>
+    </div>
+    <div class="sysfig" id="sysfig">
+     <svg viewBox="0 0 1040 470" role="img" aria-labelledby="sysT sysD">
+      <title id="sysT">시스템 구조도</title>
+      <desc id="sysD">PC GUI에서 ESP32-CAM을 거쳐 STM32로 가는 제어 경로와, 카메라에서 ESP32-CAM을 거쳐 GUI로 가는 영상 경로가 서로 다른 선으로 그려져 있습니다. STM32는 모터 드라이버와 서보를 구동합니다.</desc>
+      <!-- 경로 -->
+      <g fill="none">
+       <path class="pth l base" d="M230 90H415M625 90H810"/>
+       <path id="pC1" class="pth l" d="M230 80H415"/><path id="pC2" class="pth l" d="M625 80H810"/>
+       <path id="pPong" class="pth l base" stroke-dasharray="4 6" d="M810 118H625M415 118H230"/>
+       <path id="pM" class="pth a base" d="M860 150V215H760V320"/><path id="pS" class="pth a base" d="M960 150V320"/>
+       <path id="pV1" class="pth v" d="M520 320V150"/><path id="pV2" class="pth v" d="M470 150V235H125V320"/>
+       <path id="pC3" class="pth l" style="opacity:0" d="M860 150V215H760V320"/>
+      </g>
+      <path class="pth l" id="pMa" d="M860 150V215H760V320" style="opacity:.55"/><path class="pth l" id="pSa" d="M960 150V320" style="opacity:.55"/>
+      <!-- 노드 -->
+      <g class="nd l"><rect x="20" y="40" width="210" height="110" rx="10"/><text class="t" x="36" y="76">PC · Python GUI</text><text class="s" x="36" y="100">PySide6 · 100 ms tick</text><text class="s" x="36" y="120">입력 · 역기구학 · PING 감시</text></g>
+      <g class="nd l"><rect x="415" y="40" width="210" height="110" rx="10"/><text class="t" x="431" y="76">ESP32-CAM</text><text class="s" x="431" y="100">TCP↔UART 브리지</text><text class="s" x="431" y="120">CRC 통과 프레임만 전달</text></g>
+      <g class="nd l"><rect x="810" y="40" width="210" height="110" rx="10"/><text class="t" x="826" y="76">STM32F411RE</text><text class="s" x="826" y="100">FreeRTOS · 100 MHz</text><text class="s" x="826" y="120">검증 · 구동 · 서보</text></g>
+      <g class="nd v"><rect x="415" y="320" width="210" height="100" rx="10"/><text class="t" x="431" y="356">OV2640</text><text class="s" x="431" y="380">VGA 640×480 · JPEG</text><text class="s" x="431" y="400">팔 끝에 장착</text></g>
+      <g class="nd v"><rect x="20" y="320" width="210" height="100" rx="10"/><text class="t" x="36" y="356">GUI 영상 스레드</text><text class="s" x="36" y="380">QThread · 디코드</text><text class="s" x="36" y="400">최신 프레임만 전달</text></g>
+      <g class="nd a"><rect x="660" y="320" width="190" height="100" rx="10"/><text class="t" x="676" y="356">L298N · DC ×4</text><text class="s" x="676" y="380">TIM1 PWM 10 kHz</text></g>
+      <g class="nd a"><rect x="870" y="320" width="150" height="100" rx="10"/><text class="t" x="886" y="356">서보 ×4</text><text class="s" x="886" y="380">TIM3 PWM 50 Hz</text></g>
+      <!-- 라벨 -->
+      <text class="lbl l" x="322" y="68" text-anchor="middle">TCP :9000 명령</text>
+      <text class="lbl l" x="718" y="68" text-anchor="middle">UART 115200</text>
+      <text class="lbl l" x="322" y="138" text-anchor="middle" style="opacity:.7">PONG</text>
+      <text class="lbl v" x="530" y="240">JPEG</text>
+      <text class="lbl v" x="300" y="228" text-anchor="middle">HTTP :81 /stream · MJPEG</text>
+      <text class="lbl a" x="770" y="190">DIR + PWM</text><text class="lbl a" x="968" y="190">펄스 µs</text>
+      <!-- 끊김 표시 -->
+      <g id="xV" style="opacity:0"><path class="pth r" d="M110 280l30 -30M110 250l30 30" transform="translate(190 -20)"/><text class="lbl" x="340" y="268" style="fill:#ff6a45!important">영상 끊김</text></g>
+      <g id="xC" style="opacity:0"><path class="pth r" d="M312 92l20 20M332 92l-20 20" transform="translate(-10 -58)"/><text class="lbl" x="322" y="170" text-anchor="middle" style="fill:#ff6a45!important">제어 끊김</text></g>
+      <g id="pkts"></g>
+     </svg>
+    </div>
+    <ul class="sys-cap" id="sysCap">
+     <li class="on" data-k="0"><b>① 명령의 길</b>GUI → TCP 9000 → ESP32-CAM(CRC가 맞는 프레임만 통과) → UART 115200 → STM32 → L298N·서보. STM32가 보낸 PONG이 같은 길로 돌아옵니다.</li>
+     <li data-k="1"><b>② 영상의 길</b>OV2640 → ESP32-CAM → HTTP 81 MJPEG → GUI의 별도 스레드. 디코드는 제어 틱과 섞이지 않습니다.</li>
+     <li data-k="2"><b>③ 서로 독립</b>한쪽이 끊겨도 다른 쪽은 계속 동작합니다. 아래에서 직접 끊어 보세요.</li>
+    </ul>
+    <div class="cut interactive" role="group" aria-label="경로 끊어 보기">
+     <div class="chips" style="margin:0"><button type="button" data-cut="ok" aria-pressed="true">정상</button><button type="button" data-cut="video" aria-pressed="false" class="dng">영상 끊기</button><button type="button" data-cut="ctrl" aria-pressed="false" class="dng">제어 끊기</button></div>
+     <span class="ev code">코드 재현 · main.py · .ino · main.c 규칙</span>
+    </div>
+    <div class="cutout interactive" id="cutOut" aria-live="polite"><b>정상</b> — 두 경로가 동시에 흐릅니다. 제어는 100 ms마다 DRIVE, 약 200 ms마다 PING, 영상은 VGA MJPEG 스트림입니다.</div>
+    <a class="skipnext" href="#s2">건너뛰기 ↓</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- s2 프레임 -->
+<section class="scene" id="s2" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="head"><h2 id="h2s">3.3 V UART 위의 자체 프레임</h2>
+  <p class="lead">GUI·ESP32·STM32가 같은 프레임을 씁니다. 값을 바꾸면 CRC를 원본과 같은 식으로 다시 계산하고, 바이트를 눌러 UART 비트 파형을 볼 수 있습니다.</p></div>
+  <div class="fb interactive">
+   <div class="panel">
+    <div class="ph"><h3>명령 만들기</h3><span class="ev code">코드 재현 · protocol.py</span></div>
+    <div class="ctrl">
+     <label class="f">명령<select id="fType"><option value="drive">DRIVE (0x01)</option><option value="arm">ARM_SERVO (0x02)</option><option value="ping">PING (0x04)</option><option value="estop">E-STOP (0x05)</option><option value="pong">PONG (0x84, STM32 응답)</option></select></label>
+     <label class="f">SEQ <b id="vSeq">5</b><input id="fSeq" type="range" min="0" max="255" value="5"></label>
+     <div id="pDrive" class="ctrl">
+      <div class="row"><label class="f">기어<select id="fGear"><option value="0">P</option><option value="1">R</option><option value="2">N</option><option value="3" selected>D</option></select></label>
+      <label class="f">조향 <b id="vSt">30</b><input id="fSt" type="range" min="-120" max="120" value="30"></label></div>
+      <div class="row"><label class="f">스로틀 <b id="vTh">1000</b><input id="fTh" type="range" min="0" max="1100" step="10" value="1000"></label>
+      <label class="f">브레이크 <b id="vBr">0</b><input id="fBr" type="range" min="0" max="1100" step="10" value="0"></label></div>
+     </div>
+     <div id="pArm" class="ctrl" hidden>
+      <div class="row"><label class="f">서보<select id="fSv"><option value="1">S1 BASE</option><option value="2">S2 SHOULDER</option><option value="3">S3 ELBOW</option><option value="4">S4 GRIPPER</option></select></label>
+      <label class="f">펄스 µs <b id="vPu">1500</b><input id="fPu" type="range" min="400" max="2600" step="10" value="1500"></label></div>
+     </div>
+    </div>
+    <dl class="kv" id="fKv"></dl>
+    <div id="fVerdict" class="verdict" aria-live="polite"></div>
+   </div>
+   <div class="panel">
+    <div class="ph"><h3>보내지는 바이트</h3><span class="ev code">코드 재현 · CRC16-CCITT-FALSE</span></div>
+    <div class="bytes" id="fBytes" role="group" aria-label="프레임 바이트. 누르면 UART 비트 파형을 봅니다"></div>
+    <div class="crcline" id="fCrc"></div>
+    <div class="ph" style="margin-top:14px"><h3 id="wvT">UART 파형</h3><span class="ev code">코드 재현 · 8N1, LSB 먼저</span></div>
+    <div class="wave"><svg id="wave" viewBox="0 0 700 150" role="img" aria-label="선택한 바이트의 UART 파형"></svg></div>
+    <div class="chips" id="fFlip" aria-label="선택한 바이트의 비트 뒤집기"></div>
+    <div class="small mute">비트를 뒤집으면 STM32 파서(protocol.c)를 그대로 옮긴 코드가 같은 바이트열을 처리합니다.</div>
+    <div class="parser" id="fParser" aria-hidden="true"></div>
+   </div>
+  </div>
+  <div class="nojs scroll"><table>
+   <caption class="small mute" style="text-align:left">원본 <code>protocol.py</code>로 만든 예시 프레임 (16진, SEQ는 표기한 값)</caption>
+   <thead><tr><th>명령</th><th>프레임</th><th>뜻</th></tr></thead><tbody>
+    <tr><td>DRIVE · SEQ 5</td><td><code>aa 55 01 08 05 00 03 e8 03 00 00 1e 00 97 a1</code></td><td>기어 D, 스로틀 1000, 브레이크 0, 조향 30 · 15 B</td></tr>
+    <tr><td>ARM_SERVO · SEQ 9</td><td><code>aa 55 02 03 09 01 dc 05 2a af</code></td><td>서보 1, 1500 µs · 10 B</td></tr>
+    <tr><td>PING · SEQ 9</td><td><code>aa 55 04 00 09 75 81</code></td><td>페이로드 없음 · 7 B</td></tr>
+    <tr><td>E-STOP · SEQ 3</td><td><code>aa 55 05 00 03 0f 17</code></td><td>MCU 리셋 전까지 래치</td></tr>
+    <tr><td>PONG · SEQ 9</td><td><code>aa 55 84 00 09 2f ba</code></td><td>STM32의 응답</td></tr>
+   </tbody></table>
+   <p class="small mute">끝 두 바이트가 CRC16(하위 바이트 먼저)입니다. 한 비트는 8.68 µs, 한 바이트는 10비트(≈86.8 µs)이므로 DRIVE 15 B는 약 1.3 ms에 전송됩니다. 바이트 하나라도 바뀌면 STM32 파서는 CRC 불일치로 프레임을 폐기합니다.</p></div>
+  <p class="small mute" style="margin-top:12px">프레임 <code>AA 55 | TYPE | LEN | SEQ | PAYLOAD(0~32 B) | CRC16(LE)</code>. CRC는 TYPE부터 PAYLOAD까지. 한 바이트는 start 1 + data 8 + stop 1 = 10 비트이고 115200 baud에서 8.68 µs/비트입니다. 숫자는 모두 입력에서 계산됩니다.</p>
+ </div>
+</section>
+
+<!-- s3 RTOS -->
+<section class="scene dim" id="s3" aria-labelledby="h3s">
+ <div class="wrap">
+  <div class="head"><h2 id="h3s">수신·검증, 구동, 서보를 Task로 나눴습니다</h2>
+  <p class="lead">UART는 DMA와 링 버퍼로 받고, Task가 파싱해 큐로 넘깁니다. 큐는 오래된 명령을 버리고 최신 명령을 남기는 쪽으로 정했습니다.</p></div>
+  <div class="rt interactive">
+   <div class="panel">
+    <div class="ph"><h3>Task 타임라인</h3><span class="ev sim">시뮬레이션 · 주기·큐 규칙은 코드 재현</span></div>
+    <div class="lanes"><svg id="lanes" viewBox="0 0 800 250" role="img" aria-label="CommTask 1 ms, MotorTask 10 ms, ServoTask 10 ms 주기와 큐 동작 타임라인"></svg></div>
+    <div class="chips"><button type="button" id="rtBurst">DRIVE 3개 연달아</button><button type="button" id="rtArm">ARM 12개 연달아</button><button type="button" id="rtPause" aria-pressed="false">일시정지</button>
+    <span class="seg" role="group" aria-label="재생 속도"><button type="button" data-sp="0.05" aria-pressed="false">느리게</button><button type="button" data-sp="0.12" aria-pressed="true">보통</button><button type="button" data-sp="0.4" aria-pressed="false">빠르게</button></span></div>
+   </div>
+   <div class="panel">
+    <div class="ph"><h3>큐 상태</h3></div>
+    <h4>driveQueue · 1 × 8 B</h4><div class="qbox" id="qD" aria-label="driveQueue 상태"></div>
+    <h4>servoQueue · 8 × 4 B</h4><div class="qbox s" id="qS" aria-label="servoQueue 상태"></div>
+    <dl class="kv" id="rtKv"></dl>
+    <div class="log" id="rtLog" aria-live="off"></div>
+   </div>
+  </div>
+  <div class="nojs"><table><thead><tr><th>상황</th><th>결과</th></tr></thead><tbody>
+    <tr><td>DRIVE 3개가 1 ms 간격으로 연달아 도착</td><td>driveQueue는 1칸이라 앞의 두 명령은 버려지고 MotorTask(10 ms)는 마지막 하나만 처리합니다.</td></tr>
+    <tr><td>ARM 12개가 연달아 도착</td><td>servoQueue 8칸이 차면 가장 오래된 명령부터 버립니다. ServoTask는 큐를 한 번에 비우고 마지막 목표만 반영합니다.</td></tr>
+    <tr><td>PING 도착</td><td>CommTask(1 ms)가 같은 SEQ로 PONG을 즉시 회신</td></tr>
+  </tbody></table></div>
+  <div class="scroll" style="margin-top:20px"><table>
+   <thead><tr><th>Task</th><th>우선순위</th><th>주기</th><th>Stack</th><th>하는 일</th></tr></thead>
+   <tbody>
+    <tr><td><code>CommTask</code></td><td>AboveNormal</td><td class="num">1 ms</td><td class="num">256 words</td><td>UART 링 버퍼 읽기 → 파싱·CRC → 명령 분배, PING → PONG</td></tr>
+    <tr><td><code>MotorTask</code></td><td>Normal</td><td class="num">10 ms</td><td class="num">256 words</td><td>DRIVE 큐 처리, 기어 FSM, 램프, 500 ms heartbeat 감시, E-STOP·UART 오류 정지</td></tr>
+    <tr><td><code>ServoTask</code></td><td>Normal</td><td class="num">10 ms</td><td class="num">256 words</td><td>서보 큐 → 목표 갱신 → 점진 이동 → TIM3 CCR (비블로킹)</td></tr>
+   </tbody></table></div>
+  <p class="small mute" style="margin-top:10px"><span class="ev code">코드 재현</span> 우선순위·주기·큐 크기는 <code>freertos.c</code>와 <code>VisionRover.ioc</code>가 같고 테스트가 일치를 검사합니다. 긴급 신호는 <code>osThreadFlagsSet</code>, 링 버퍼 접근은 PRIMASK로 보호합니다. Stack·힙 사용량은 측정하지 않았습니다.</p>
+ </div>
+</section>
+
+<!-- s4 모터 -->
+<section class="scene" id="s4" aria-labelledby="h4s">
+ <div class="wrap">
+  <div class="head"><h2 id="h4s">모터: 기어 · 램프 · 조향</h2>
+  <p class="lead">GUI는 스로틀·브레이크·조향 값만 보냅니다. 바퀴에 실제로 나가는 PWM은 STM32가 기어 FSM, 가감속 램프, 차동 조향 규칙으로 만듭니다.</p></div>
+  <div class="mt interactive">
+   <div class="panel">
+    <div class="ph"><h3>기어 FSM</h3><span class="ev sim">시뮬레이션 · drive_fsm.c</span></div>
+    <div class="gears" id="gears" role="group" aria-label="기어 선택"><button type="button" data-g="P" class="cur">P</button><button type="button" data-g="R">R</button><button type="button" data-g="N">N</button><button type="button" data-g="D">D</button></div>
+    <div class="bar" aria-hidden="true"><i id="gBar"></i></div>
+    <div class="verdict" id="gOut" aria-live="polite">P: 즉시 적용, 모터 정지.</div>
+    <p class="small mute" style="margin-top:8px">P·N은 즉시 적용하고 정지합니다. R·D는 먼저 정지한 뒤 <b>500 ms</b> 기다렸다가 전환하며, 그 사이 모터 출력은 금지됩니다.</p>
+   </div>
+   <div class="panel">
+    <div class="ph"><h3>스로틀 램프</h3><span class="ev sim">시뮬레이션 · 10 ms 주기</span></div>
+    <label class="f">목표 스로틀 <b id="vRt">1000</b><input id="fRt" type="range" min="0" max="1000" step="10" value="1000"></label>
+    <label class="f" style="margin-top:2px"><span><input type="checkbox" id="fRb"> 0.8 s에서 브레이크로 정지</span></label>
+    <div class="chart"><svg id="ramp" viewBox="0 0 400 190" role="img" aria-label="스로틀 램프 PWM 변화"></svg></div>
+    <p class="small mute" id="rampOut" style="margin-top:8px"></p>
+   </div>
+   <div class="panel">
+    <div class="ph"><h3>차동 조향</h3><span class="ev code">코드 재현 · move.c</span></div>
+    <label class="f">스로틀 <b id="vDt">800</b><input id="fDt" type="range" min="0" max="1000" step="10" value="800"></label>
+    <label class="f">조향 <b id="vDs">40</b><input id="fDs" type="range" min="-100" max="100" value="40"></label>
+    <div class="rover"><svg id="rover" viewBox="0 0 300 210" role="img" aria-label="좌우 바퀴 PWM"></svg></div>
+    <p class="small mute" id="diffOut" style="margin-top:8px"></p>
+   </div>
+  </div>
+  <div class="nojs"><table><thead><tr><th>규칙</th><th>값</th></tr></thead><tbody>
+    <tr><td>기어</td><td>P·N은 즉시 적용·정지, R·D는 정지 후 500 ms 대기(그 사이 출력 금지)</td></tr>
+    <tr><td>램프 (10 ms 주기)</td><td>정지에서 700으로 시작, +8씩 상승, −15씩 하강. 0→1000은 약 390 ms, 1000→0은 약 210 ms. 브레이크·P·N은 즉시 0</td></tr>
+    <tr><td>차동 조향 예</td><td>(스로틀 800, 조향 +40) → 좌 800 / 우 644 · (800, +100) → 좌 800 / 우 0 · (300, −50) → 좌 300 / 우 300</td></tr>
+  </tbody></table></div>
+  <div class="grid2" style="margin-top:18px">
+   <figure class="vid" style="margin:0"><img src="media/drive-gui.jpg" width="1400" height="788" loading="lazy" alt="PC 지상 제어 화면의 DRIVE 모드. 영상 패널, 스티어링 휠, P·R·N·D 기어 버튼, 스로틀·브레이크 바, E-STOP 버튼이 있습니다."><figcaption>PC Ground Control — DRIVE 화면 <span class="ev rec" style="margin-left:8px">기록 · 시연 녹화 프레임</span></figcaption></figure>
+   <div class="panel"><h3 style="margin-bottom:8px">PWM이 만들어지는 곳</h3>
+    <p class="small mute">TIM1 PSC 9, ARR 999, 타이머 클록 100 MHz → <b class="num">10 kHz</b>, CH1 = 우측 모터 · CH2 = 좌측 모터, 듀티 = 값 ÷ 1000. 방향은 GPIO 4개(PA5·PA6·PA7·PB6)가 정합니다. 안쪽 바퀴 최소 구동 PWM <code>410</code>은 PWM 400 부근에서 모터가 멈추는 실험 결과에 여유 10을 더한 값입니다.</p>
+    <p class="small mute">정지에서 출발할 때 램프는 <code>700</code>에서 시작하고 <code>+8</code> / 10 ms로 오르며, 내릴 때는 <code>−15</code> / 10 ms입니다. 브레이크나 P·N은 램프를 거치지 않고 즉시 0입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- s5 IK -->
+<section class="scene dim" id="s5" aria-labelledby="h5s">
+ <div class="wrap">
+  <div class="head"><h2 id="h5s">끝점 좌표가 서보 펄스가 되기까지</h2>
+  <p class="lead">어깨·팔꿈치 두 링크(L1 130 mm, L2 120 mm)의 평면 모델입니다. 점을 끌어 보세요. 도달할 수 없는 목표는 관절을 따로 잘라내지 않고 <b>해 없음</b>으로 처리해 목표를 바꾸지 않습니다.</p></div>
+  <div class="ik interactive">
+   <div>
+    <div class="ph"><h3>목표 끌기</h3><span class="ev code">코드 재현 · arm_ik.py</span></div>
+    <div class="ikc" id="ikBox"><svg id="ik" viewBox="-160 -150 440 340" tabindex="0" role="application" aria-label="역기구학 캔버스. 방향키로 목표를 5 mm씩 움직입니다"></svg></div>
+    <div class="small mute" style="margin-top:6px">점들은 보정 범위 안의 서보 조합 37 × 21 = 777개가 만드는 끝점입니다(테스트의 왕복 검사와 같은 격자).</div>
+   </div>
+   <div class="ctrl">
+    <div class="panel">
+     <dl class="kv" id="ikKv"></dl>
+     <div class="verdict" id="ikOut" aria-live="polite"></div>
+     <div class="pwm" style="margin-top:10px"><svg id="pwm" viewBox="0 0 400 130" role="img" aria-label="서보 PWM 펄스 폭"></svg></div>
+     <div class="small mute" style="margin-top:6px">TIM3: PSC 99, ARR 19999 → 1 MHz 틱, 20 ms 주기(50 Hz). 펄스 폭 값이 곧 CCR 값(µs)입니다.</div>
+    </div>
+    <div class="panel">
+     <div class="ph"><h3>급동작을 두 겹으로 막기</h3><span class="ev sim">시뮬레이션 · 상수는 코드 재현</span></div>
+     <div class="chart"><svg id="slew" viewBox="0 0 400 150" role="img" aria-label="명령 펄스와 실제 PWM의 시간 변화"></svg></div>
+     <div class="chips"><button type="button" id="slewGo">현재 목표로 이동 재생</button></div>
+     <p class="small mute">GUI는 명령 펄스를 100 ms 틱마다 최대 <b>80 µs</b>만 바꿔 보내고, STM32는 목표와 현재 PWM을 분리해 최대 <b>1000 µs/s</b>로 따라갑니다. 관절 각도는 추정값이며 실제 관절 피드백·충돌 감지는 없습니다.</p>
+    </div>
+   </div>
+  </div>
+  <div class="nojs"><table><thead><tr><th>목표 (X, Y) mm</th><th>S2 · S3 (µs)</th></tr></thead><tbody>
+    <tr><td>(143, 18)</td><td>1712 · 897 (58.8° · 109.7°)</td></tr><tr><td>(150, 50)</td><td>1636 · 816</td></tr>
+    <tr><td>(100, 100)</td><td>1327 · 912</td></tr><tr><td>(200, 0)</td><td>1948 · 538</td></tr>
+    <tr><td>(0, 34) · (240, 10) · (250, 0) · (10, 10)</td><td>해 없음 — 도달 불가이거나 서보 한계 밖이므로 목표를 바꾸지 않고 거부</td></tr>
+  </tbody></table>
+  <p class="small mute">두 링크 L1 130 mm · L2 120 mm. 모든 값은 <code>arm_ik.py</code> 출력입니다. GUI는 명령 펄스를 100 ms마다 최대 80 µs 바꿔 보내고, STM32는 최대 1000 µs/s로 따라갑니다.</p></div>
+  <div class="armvid">
+   <figure class="vid port" style="margin:0"><img src="media/arm-gui-ik-panel.jpg" width="1400" height="256" loading="lazy" alt="실제 GUI의 역기구학 패널. 목표 X 143 mm, Y 18 mm에서 S2 58.8°, S3 109.6°가 표시됩니다(명령 펄스 S2 1712 µs · S3 896 µs 기준)." style="width:100%;height:auto"><figcaption>GUI 역기구학 패널</figcaption></figure>
+   <div class="panel"><h3 style="margin-bottom:6px">GUI 표시와 계산기 대조</h3>
+    <p class="small mute" style="margin:0">GUI의 <b>TARGET</b>은 클릭한 점이 아니라, 지금 <b>명령 중인 펄스</b>(S2 1712 µs · S3 896 µs)를 순기구학으로 되돌린 끝점(143.2, 18.2 mm)이며 각도도 그 펄스에서 계산합니다. 그래서 S3 109.6°입니다. 정확히 (143, 18) mm를 역산하면 <span class="num" id="chk143">S2 1712 / S3 897</span> µs로 정수 반올림에서 1 µs 높고 S3는 109.7°입니다. 계산 방식은 같고, <code>arm_ik.py</code> 출력과 일치합니다. <span class="ev rec">기록 · GUI 캡처</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- s6 failsafe -->
+<section class="scene" id="s6" aria-labelledby="h6s">
+ <div class="wrap">
+  <div class="head"><h2 id="h6s">끊기면 멈추고, 복구돼도 바로 달리지 않습니다</h2>
+  <p class="lead">링크가 불안정한 무선 로봇에서는 끊겼을 때의 동작이 더 중요하다고 보고 계층마다 감시를 뒀습니다. 아래는 <code>MotorTask</code>의 규칙을 옮긴 모의 실행입니다.</p></div>
+  <div class="fs interactive">
+   <div class="panel">
+    <div class="ph"><h3>STM32 안전 정지 직접 해 보기</h3><span class="ev sim">시뮬레이션 · main.c 규칙 재현</span></div>
+    <div class="chips" role="group" aria-label="조작">
+     <button type="button" id="fsW" aria-pressed="false">스로틀 W 누름</button>
+     <button type="button" id="fsLink" aria-pressed="false" class="dng">Wi-Fi 끊기</button>
+     <button type="button" id="fsUart" class="btn dng">UART 오류 1회</button>
+     <button type="button" id="fsEs" class="btn dng">E-STOP</button>
+     <button type="button" id="fsArm" class="btn">팔 명령 (S2 +400 µs)</button>
+     <button type="button" id="fsReset" class="btn">MCU 리셋</button>
+    </div>
+    <div class="state" id="fsState"></div>
+    <div class="verdict" id="fsOut" aria-live="polite">스로틀을 누르면 기어 D 전환 500 ms 후에 출발합니다.</div>
+   </div>
+   <div class="panel">
+    <div class="ph"><h3>최근 8초</h3><span class="ev sim">시뮬레이션</span></div>
+    <div class="tl"><svg id="fsTl" viewBox="0 0 640 230" role="img" aria-label="모터 PWM과 이벤트 타임라인"></svg></div>
+    <div class="small mute">주황선: 모터 PWM(0~1000). 세로 표시: 사건. 점선: 서보 S2 현재 펄스.</div>
+   </div>
+  </div>
+  <div class="panel interactive" style="margin-top:18px">
+   <div class="ph"><h3>계층별 감시 시간</h3><span class="ev code">코드 재현 · 소스의 상수</span></div>
+   <div class="wd" id="wd"></div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table>
+   <thead><tr><th>상황</th><th>동작</th><th>상태</th></tr></thead>
+   <tbody>
+    <tr><td>유효한 DRIVE 500 ms 미수신 (STM32)</td><td>모터 정지, 재출발 인터락, ARM 대기 목표 취소(현재 PWM 유지)</td><td><span class="tag ok">코드</span> <span class="tag am">Python 모의 검증</span></td></tr>
+    <tr><td>UART 오류 · E-STOP (STM32)</td><td>모터 정지, ARM 목표 취소. E-STOP은 MCU 리셋 전까지 래치</td><td><span class="tag ok">코드</span> <span class="tag am">Python 모의 검증</span></td></tr>
+    <tr><td>TCP 종료 또는 450 ms 유효 패킷 없음 (ESP32)</td><td>중립 DRIVE(P/0)를 한 번 보내고 소켓 종료</td><td><span class="tag ok">코드</span> <span class="tag am">컴파일까지</span></td></tr>
+    <tr><td>PONG 0.8 s 미수신 (GUI)</td><td>제어 링크 재연결, 검증 전 DRIVE/ARM 송신 금지</td><td><span class="tag ok">코드</span> <span class="tag ok">단위 테스트</span></td></tr>
+    <tr><td>영상 2 s 정지 / 5 s 정지 (GUI)</td><td>DRIVE/ARM 출력 차단 · 중립 P / 스트림 재접속(1→2→4→8→10 s)</td><td><span class="tag ok">코드</span> <span class="tag ok">단위 테스트(모의 MJPEG)</span></td></tr>
+    <tr><td>GUI 창 포커스 상실</td><td>눌린 키 해제, P 기어, 조향 중앙, 중립 DRIVE 1회</td><td><span class="tag ok">코드</span> <span class="tag ok">단위 테스트</span></td></tr>
+    <tr><td>ESP32 카메라 초기화·프레임 연속 실패</td><td>카메라 재초기화, 반복 실패 시 제한적 재부팅(최대 3회). TCP/UART 제어는 유지</td><td><span class="tag ok">코드</span> <span class="tag am">컴파일까지</span></td></tr>
+   </tbody></table></div>
+  <p class="small mute" style="margin-top:10px">"Python 모의 검증"은 펌웨어 로직을 Python으로 옮겨 테스트한 것이고, 실제 펌웨어를 실행한 시험이 아닙니다. 개별 장애 시험 결과(Wi-Fi 끊김 복구, ARM 이동 중 GUI 종료, E-STOP 래치 등)는 기록으로 남아 있지 않습니다.</p>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="hdeep">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b> 기술 상세</div>
+  <h2 id="hdeep">시스템 설계와 핵심 코드</h2>
+  <p class="lead">구조 · 핵심 코드 · 설계 판단 · 문제 해결 · 검증 범위를 소스와 대조해 정리했습니다. 항목을 눌러 펼칩니다.</p>
+
+  <details class="dd" id="d1" open><summary><span class="n">D1</span><b>소스 구조와 모듈</b><span class="ev code">코드 재현</span></summary><div class="ddb">
+   <div class="scroll"><table>
+    <thead><tr><th>모듈</th><th>역할</th><th>파일</th></tr></thead>
+    <tbody>
+     <tr><td>PC Ground Control</td><td>DRIVE/ARM 입력, TCP, CameraWorker(QThread), 100 ms tick</td><td><code>GUI/main.py</code></td></tr>
+     <tr><td>IK · 패킷</td><td>목표 좌표 → 펄스 폭, CRC·프레임 생성</td><td><code>GUI/arm_ik.py</code> · <code>protocol.py</code></td></tr>
+     <tr><td>ESP32-CAM</td><td>TCP 9000 ↔ UART(GPIO14/13) 브리지, HTTP 81 MJPEG, 카메라 감시 Task</td><td><code>ESP32_CAM/…ino</code></td></tr>
+     <tr><td>STM32 제어</td><td>명령 분배, 모터·서보 제어, 안전 정책</td><td><code>main.c</code> · <code>freertos.c</code></td></tr>
+     <tr><td>수신·제어 모듈</td><td>DMA 링 버퍼, 파서, 기어 FSM, 차동 구동</td><td><code>uart.c</code> · <code>protocol.c</code> · <code>drive_fsm.c</code> · <code>move.c</code></td></tr>
+     <tr><td>주변장치</td><td>TIM1 10 kHz, TIM3 50 Hz, USART6 DMA, RTOS 계약</td><td><code>VisionRover.ioc</code> · <code>tim.c</code></td></tr>
+     <tr><td>회귀 테스트</td><td>프로토콜, IK, 서보 한계 일치, GUI 안전·영상 복구</td><td><code>GUI/tests/</code> (4파일 49개)</td></tr>
+    </tbody></table></div>
+   <p class="small mute">STM32 쪽에는 mutex나 semaphore가 없습니다. 동기화는 큐, 스레드 플래그(<code>osThreadFlagsSet</code>), 링 버퍼 접근 구간의 PRIMASK로 해결합니다. 클록은 HSE 8 MHz → PLL → 100 MHz, FreeRTOS 틱 1 kHz, HAL 시간 기준 TIM5입니다.</p>
+  </div></details>
+
+  <details class="dd" id="d2"><summary><span class="n">D2</span><b>핵심 코드</b><span class="ev code">코드 재현 · 원문 발췌</span></summary><div class="ddb">
+   <div class="grid2">
+    <div><h4>프레임 파서 — 상태 머신 (protocol.c)</h4>
+<pre class="code"><span class="k">case</span> PARSER_READ_CRC_HIGH:
+  rxPacket.crc |= (uint16_t)byte &lt;&lt; 8;
+  crcData[0] = rxPacket.type;  <span class="c">// Type + Length + Sequence</span>
+  crcData[1] = rxPacket.length;
+  crcData[2] = rxPacket.sequence;
+  <span class="c">// ... payload 복사 ...</span>
+  <span class="k">if</span> (Protocol_CalculateCRC(crcData, 3 + rxPacket.length)
+      == rxPacket.crc) {
+    completedPacket = rxPacket;  packetReady = 1;
+  } <span class="c">// 불일치: 패킷 폐기</span>
+  parserState = PARSER_WAIT_HEADER1;</pre>
+     <p class="srcnote">상태: HEADER1 → HEADER2 → TYPE → LENGTH(≤32) → SEQUENCE → PAYLOAD → CRC_LOW → CRC_HIGH</p></div>
+    <div><h4>큐 정책 — 최신 명령 우선 (main.c)</h4>
+<pre class="code"><span class="k">if</span> (osMessageQueuePut(driveQueueHandle, &amp;command, 0, 0) != osOK) {
+  DriveCommand_t oldCommand;
+  (void)osMessageQueueGet(driveQueueHandle, &amp;oldCommand, NULL, 0);
+  (void)osMessageQueuePut(driveQueueHandle, &amp;command, 0, 0);
+}</pre>
+     <p class="srcnote">driveQueue는 1칸이라 항상 마지막 DRIVE만 남습니다. servoQueue(8칸)도 가득 차면 가장 오래된 명령을 버립니다.</p></div>
+   </div>
+   <div class="grid2">
+    <div><h4>2-Link 역기구학 (arm_ik.py)</h4>
+<pre class="code">c = (x*x + y*y - L1*L1 - L2*L2) / (2*L1*L2)
+<span class="k">if not</span> -1 &lt;= c &lt;= 1: <span class="k">return None</span>   <span class="c"># 도달 불가</span>
+b = -math.acos(c)
+a = math.atan2(y, x) - math.atan2(L2*math.sin(b), L1 + L2*math.cos(b))
+p2 = (230 - degrees(a) % 360) * 10         <span class="c"># 어깨 펄스 µs</span>
+p3 = interp(-degrees(b), ((70,500),(120,1000),(165,1500)))</pre>
+     <p class="srcnote">어깨 각도 a = 230° − 0.1·p2. 팔꿈치는 보정점 (500 µs→70°, 1000 µs→120°, 1500 µs→165°)의 구간 선형 보간. 서보 한계를 벗어나면 None.</p></div>
+    <div><h4>서보 점진 이동 (main.c, ServoTask)</h4>
+<pre class="code"><span class="k">uint32_t</span> step = (SERVO_SLEW_US_PER_S * dt) / 1000U;  <span class="c">// 1000 µs/s</span>
+<span class="k">if</span> (estopActive || !armLinkOk)
+  servoTargetUs[i] = servoCurrentUs[i];   <span class="c">// 목표 = 현재, 출력은 유지</span>
+<span class="c">// ... 목표 쪽으로 step만큼 이동 후 TIM3 CCR 갱신 ...</span>
+Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
+     <p class="srcnote">dt는 최대 50 ms로 제한해, 스케줄 지연 뒤에도 큰 점프가 생기지 않게 했습니다.</p></div>
+   </div>
+   <h4>차동 조향 (move.c)</h4>
+<pre class="code"><span class="k">if</span> (amount == 100U) { <span class="c">/* 안쪽 모터 정지 */</span> }
+<span class="k">else if</span> (amount &gt; 0U) {
+  innerSpeed = throttle - ((uint32_t)(throttle - MIN_RUNNING_PWM) * amount / 100U);  <span class="c">// MIN_RUNNING_PWM = 410</span>
+}</pre>
+  </div></details>
+
+  <details class="dd" id="d3"><summary><span class="n">D3</span><b>설계 판단</b><span class="ev code">코드 재현</span></summary><div class="ddb">
+   <div class="scroll"><table>
+    <thead><tr><th>판단</th><th>이유</th><th>대가·한계</th></tr></thead>
+    <tbody>
+     <tr><td>제어와 영상을 다른 연결·Task로 분리</td><td>영상 수신이 늦어져도 제어 루프는 밀리지 않습니다. 카메라를 복구하는 동안에도 <code>loop()</code>의 조종 명령은 계속 지나갑니다.</td><td>그 대가로 GUI가 영상 상태를 확인해 조작을 직접 차단해야 합니다.</td></tr>
+     <tr><td>범위 밖 명령은 보정하지 않고 거부</td><td>서보마다 움직일 범위를 PC와 보드 양쪽에 넣었습니다. 두 값이 같은지는 시험으로 확인했습니다.</td><td>틀린 입력을 비슷한 값으로 바꿔 실행하지 않습니다.</td></tr>
+     <tr><td>IK 해가 없으면 관절을 따로 자르지 않음</td><td>관절 값을 잘라 맞추면 팔이 엉뚱한 자세가 되어 위험합니다.</td><td>이 때문에 동작 범위 경계에 가까운 목표는 거부됩니다.</td></tr>
+     <tr><td>ARM 허가 = 유효한 DRIVE heartbeat</td><td>팔을 움직이는 동안에도 GUI는 P 기어 DRIVE를 계속 보냅니다. STM32는 이 heartbeat가 살아 있을 때만 팔 명령을 받습니다.</td><td>영상 문제로 PC가 팔 조작만 막은 상황은 보드가 알지 못합니다.</td></tr>
+     <tr><td>장애 시 서보 PWM은 끊지 않고 목표 = 현재</td><td>팔이 힘을 잃고 떨어지지 않게 했습니다. 복구된 뒤에 이전 목표로 다시 가지 않습니다.</td><td>실제 관절 위치는 측정하지 않음</td></tr>
+     <tr><td>재출발 인터락</td><td>통신이 끊겼다가 돌아오면 가속과 브레이크에서 손을 뗄 때까지 움직이지 않습니다.</td><td>복구 직후 D 기어는 다시 500 ms 대기</td></tr>
+     <tr><td>전원 분리 + 공통 기준 접지</td><td>서보는 움직이기 시작하고 멈출 때 전류를 많이 씁니다.</td><td>이것 때문에 영상이 끊겼는지는 확인하지 못했습니다.</td></tr>
+    </tbody></table></div>
+  </div></details>
+
+  <details class="dd" id="d4"><summary><span class="n">D4</span><b>문제 해결 과정</b><span class="ev rec">기록 · 개발 중 관찰</span></summary><div class="ddb">
+   <details class="prob" open><summary><span class="n">01</span><b>서보를 움직이면 카메라 영상이 끊겼다</b></summary><div class="in"><div><b>증상</b>서보가 움직이는 동안 영상이 끊기는 현상이 있었고, ESP32를 리셋하면 복구됐습니다.</div><div><b>확인한 것</b>최초 원인은 확정하지 못했습니다. 전원 노이즈로 단정하지 않았고, 시리얼 로그(<code>[BOOT] reset=</code>, <code>[STAT]</code>)가 있어야 규명할 수 있습니다.</div><div><b>대응</b>일시적인 영상 장애에 대비해 카메라를 다시 초기화하고, HTTP 서버를 재시작하고, GUI가 다시 접속하도록 만들었습니다. 서보 전원 분리와 공통 접지는 그대로 유지합니다.</div></div></details>
+   <details class="prob"><summary><span class="n">02</span><b>제어는 되는데 영상만 안 나온다</b></summary><div class="in"><div><b>증상</b>TCP 제어·PONG은 정상인데 영상이 없음.</div><div><b>확인한 것</b>제어(TCP 9000)와 영상(HTTP 81)은 별개 연결. 시리얼 <code>[STAT]</code>의 <code>cam=</code>, <code>http=</code>와 <code>curl -v</code>로 구분.</div><div><b>대응</b>카메라가 준비되지 않았을 때는 연결을 거부하지 않고 HTTP 503을 반환해 상태를 구분할 수 있게 했습니다.</div></div></details>
+   <details class="prob"><summary><span class="n">03</span><b>Wi-Fi가 불안정하다</b></summary><div class="in"><div><b>증상</b>공유기·스마트폰 핫스팟에서 연결이 끊기는 경우.</div><div><b>확인한 것</b>핫스팟 RSSI는 약 −38 dBm으로 신호가 충분했습니다. 핫스팟은 2.4 GHz로 켜야 하고, IP가 바뀌면 GUI의 접속 주소를 고쳐야 합니다.</div><div><b>대응</b>Wi-Fi 이탈 시 ESP32가 제어 소켓을 닫고 중립 DRIVE를 보내며, 복구 후 TCP·HTTP 서버를 다시 만듭니다(WiFiMulti).</div></div></details>
+   <details class="prob"><summary><span class="n">04</span><b>서보가 급하게 움직인다</b></summary><div class="in"><div><b>증상</b>목표가 크게 바뀔 때 팔이 튐.</div><div><b>확인한 것</b>서보는 펄스 폭이 곧 위치 명령이어서 목표가 크게 바뀌면 한 번에 따라가려고 합니다.</div><div><b>대응</b>GUI는 100 ms에 80 µs, STM32는 초당 1000 µs로 속도를 두 번 제한합니다. 서보별 MIN/MAX도 양쪽에서 검사합니다.</div></div></details>
+   <details class="prob"><summary><span class="n">05</span><b>영상 처리 때문에 GUI가 멈춘다</b></summary><div class="in"><div><b>증상</b>영상 디코드 중 조작이 굼뜸.</div><div><b>확인한 것</b>JPEG 디코드와 크기 조정 같은 영상 처리가 100 ms 제어 틱(PING, DRIVE, ARM 송신)을 늦출 수 있는 구조였습니다.</div><div><b>대응</b>CameraWorker를 별도 QThread로 옮기고 최신 프레임만 넘겨 제어 틱에 영향을 주지 않게 했습니다.</div></div></details>
+   <details class="prob"><summary><span class="n">06</span><b>복구 뒤에도 CAMERA: STALLED 표시가 남았다</b></summary><div class="in"><div><b>증상</b>시연 녹화에서 영상이 돌아온 뒤에도 상태 표시가 STALLED로 남아 있었습니다.</div><div><b>확인한 것</b>안정성 보완 이전 빌드의 ARM 시연 녹화에서 발견.</div><div><b>대응</b>수정 후 가짜 MJPEG 서버로 정지 → 복구 → <code>LIVE</code> 복원을 테스트.</div></div></details>
+  </div></details>
+
+  <details class="dd" id="d5"><summary><span class="n">D5</span><b>검증 범위와 한계</b><span class="ev rec">기록</span></summary><div class="ddb">
+   <div class="scroll"><table>
+    <thead><tr><th>구분</th><th>항목</th><th>상태</th></tr></thead>
+    <tbody>
+     <tr><td>실물 하드웨어</td><td>휴대전화 핫스팟으로 조종하면서 실시간 영상을 받았습니다. 주행과 팔 움직임, 집게 여닫기도 확인했습니다. 최신 펌웨어는 기본 동작까지만 확인했습니다.</td><td><span class="tag ok">사진·영상 기록</span></td></tr>
+     <tr><td>빌드</td><td>STM32CubeIDE 2.2.0 / ARM GCC 14.3 clean build·링크(경고 없음, text 39,872 B · data 100 B · bss 21,852 B), ESP32 arduino-cli 컴파일</td><td><span class="tag ok">통과</span></td></tr>
+     <tr><td>소프트웨어 테스트</td><td>Python 단위 테스트 49개(개발 기록 기준): CRC 표준 벡터, 서보 한계 일치, 순/역기구학 왕복 777점, 80 µs 스텝, 모의 MJPEG 영상 복구, 포커스 상실 정지, CubeMX 설정 일치</td><td><span class="tag ok">49 통과</span></td></tr>
+     <tr><td>펌웨어 로직</td><td>서보 점진 이동·ARM 장애 정책은 Python으로 옮긴 로직을 테스트하고 C 소스의 호출 위치를 텍스트로 검사</td><td><span class="tag am">모의 검증</span></td></tr>
+     <tr><td>세부 장애 시험</td><td>아래 시험은 결과를 따로 적어 두지 않았습니다. Wi-Fi 복구, 동시 접속, 팔이 움직일 때 프로그램 끄기, 비상 정지, 창 전환 때 정지입니다.</td><td><span class="tag no">개별 결과 미기록</span></td></tr>
+     <tr><td>성능·안전</td><td>영상이 얼마나 늦는지, 무게를 얼마나 드는지, 오래 켜 두면 어떤지는 재지 않았습니다.</td><td><span class="tag no">미측정</span></td></tr>
+    </tbody></table></div>
+   <h4 style="margin-top:16px">알려진 한계</h4>
+   <ul class="small mute">
+    <li>Wi-Fi 구간에는 인증과 암호화가 없어 격리된 네트워크에서만 써야 합니다.</li>
+    <li>GUI E-STOP은 소프트웨어 명령이며 물리 비상 정지 회로를 대체하지 않습니다.</li>
+    <li>로봇팔은 관절 피드백·충돌 감지가 없고, 각도는 추정값이며 IK 보정값은 근사치입니다.</li>
+    <li>영상 장애로 GUI가 ARM 명령을 막는 상황을 STM32가 직접 구분하지 못합니다.</li>
+    <li>최초 영상 끊김의 근본 원인은 확정하지 못했습니다. 클라이언트는 GUI 1개·영상 1개를 가정합니다.</li>
+   </ul>
+   <h4 style="margin-top:16px">후속 개선</h4>
+   <ul class="small mute"><li>세부 장애 복구와 장시간 통합 구동 시험 기록</li><li>실제 관절 위치 피드백과 충돌 감지 검토</li><li>영상 지연·제어 응답·RTOS 자원 사용량 측정</li></ul>
+  </div></details>
+ </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <p>근거 자료: VisionRover 개발 저장소의 소스(STM32 · ESP32-CAM · Python GUI), 테스트, 시연 사진·영상. 사진·영상 외 수치는 소스에서 읽거나 코드와 같은 규칙으로 계산한 값입니다. <a href="../../index.html">← 포트폴리오로 돌아가기</a></p>
+</div></footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

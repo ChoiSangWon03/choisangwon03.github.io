@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<title>DevicePulse 사례 연구 | 최상원 | Engineering Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/ds.css">
+<script src="../../assets/hub/theme.js"></script>
+<link rel="stylesheet" href="dp.css">
+<style>
+/* DevicePulse case study only. 공통 토큰·컴포넌트는 assets/css/ds.css */
+.series{border-bottom:1px solid var(--rule);background:var(--paper)}
+.series .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px;align-items:center}
+.series span{font-size:var(--fs);color:var(--ink2);flex:none;margin-right:6px}
+.series a{flex:none;font-size:14px;text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--rule);color:var(--ink2)}
+.series a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hero{padding:clamp(28px,4vw,56px) 0 0}
+.hero .k{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-bottom:14px}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:var(--s6);align-items:start}
+.hero h1{max-width:20ch}
+.hero .lead{margin-top:14px}
+.hero .plate{background:#0c0d0f}
+.hero .plate img,.shots .plate img{height:auto;object-fit:contain}
+.scope{border:1px solid var(--verm);background:var(--verm-bg);border-radius:var(--r);padding:14px 18px;margin-top:var(--s5);font-size:15px}
+.scope b{color:var(--verm)}
+.spec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:var(--s6)}
+.spec div{padding:14px 14px 4px 0}
+.spec b{display:block;font:500 clamp(20px,2.4vw,26px)/1.15 var(--mono);letter-spacing:-.02em}
+.spec span{font-size:var(--fs);color:var(--ink2)}
+.spec .hl b{color:var(--cobalt)}
+.specnote{font-size:var(--fs);color:var(--ink2);margin:8px 0 0}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;max-width:var(--max);margin:0 auto;padding:0 max(4vw,16px)}
+.toc{position:sticky;top:calc(var(--top) + 24px);align-self:start;padding-top:56px;font-size:14px}
+.toc b{display:block;font-size:var(--fs);color:var(--ink2);font-weight:500;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink2);line-height:1.35}
+.toc a.on{color:var(--ink);border-left-color:var(--cobalt);font-weight:600}
+.back{display:inline-flex;margin-top:24px;font-size:14px}
+article section{padding:56px 0 8px;border-bottom:1px solid var(--rule)}
+article section:last-child{border-bottom:0}
+article h2{margin-bottom:14px}
+article h2+p{color:var(--ink2);max-width:66ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.box{background:var(--panel);border-radius:var(--r);padding:18px 20px}
+.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:1.1em;font-size:15px}.box li{margin:3px 0}
+.box.no{border-top:3px solid var(--verm)}.box.yes{border-top:3px solid var(--cobalt)}
+.simtag{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--cobalt);border:1px dashed var(--cobalt);border-radius:99px;padding:1px 9px;white-space:nowrap;vertical-align:middle}
+/* architecture explorer (설명용) */
+.arch,.calc{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.arch .hd,.calc .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.arch .seg{flex-wrap:wrap}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lay .col{border:1px dashed var(--ink2);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start}
+.lay .col>b{font-size:12px;font-weight:500;color:var(--ink2);font-family:var(--mono)}
+.lay .nd{border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--ink2);line-height:1.4;transition:background .25s,border-color .25s}
+.lay .nd small{display:block;font:11.5px var(--mono);opacity:.85}
+.lay .nd.on{background:var(--cobalt-bg);border-color:var(--cobalt);color:var(--ink);font-weight:600}
+.lay .nd.fut{border-style:dashed;opacity:.8}
+.steps{margin:16px 0 0;padding-left:1.3em;font-size:15px}
+.steps li{margin:4px 0}.steps li::marker{font:500 13px var(--mono);color:var(--cobalt)}
+/* status calculator (설명용) */
+.cin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-items:end}
+.cin label{display:grid;gap:4px;font-size:var(--fs);color:var(--ink2)}
+.cin input[type=number],.cin select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--raise);color:var(--ink)}
+.cin .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink)}
+.cin .chk input{width:20px;height:20px;accent-color:var(--cobalt)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.presets button{min-height:44px;font-size:14px;padding:6px 12px}
+.out{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.badge{font:500 20px var(--mono);padding:8px 16px;border-radius:99px;border:2px solid var(--ink2);color:var(--ink2);min-width:8.5em;text-align:center}
+.badge[data-s=NORMAL]{border-color:var(--cobalt);color:var(--cobalt)}
+.badge[data-s=WARNING]{border-color:var(--ink);color:var(--ink)}
+.badge[data-s=ERROR]{border-color:var(--verm);color:var(--verm);background:var(--verm-bg)}
+.badge[data-s=OFFLINE]{border-style:dashed}
+.why{margin:0;padding-left:1.1em;font-size:15px}.why li{margin:2px 0}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+/* screens */
+.shots{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.shots .wide{grid-column:1/-1}
+.shots .plate{background:#0c0d0f}
+.shots .m{max-width:300px}
+.ev-ex{font:13px/1.5 var(--mono);color:var(--ink2)}
+.st{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
+.st.ok{color:var(--cobalt);border-color:var(--cobalt)}
+.st.no{color:var(--ink2);border-style:dashed}
+.st.frz{color:var(--verm);border-color:var(--verm)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--rule);border-radius:var(--r);padding:20px;background:var(--raise);margin-top:20px}
+@media(max-width:1100px){.body{grid-template-columns:1fr;gap:0}.toc{position:sticky;top:var(--top);z-index:20;padding:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(4vw,16px))}
+ .toc b,.toc .back{display:none}.toc li{flex:none}.toc ol{display:flex;overflow-x:auto;border:0;scrollbar-width:none;padding:0 max(4vw,16px)}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:12px 10px;margin:0}.toc a.on{border-bottom-color:var(--cobalt)}
+ .spec{grid-template-columns:repeat(3,minmax(0,1fr))}.lay{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .hg{grid-template-columns:1fr}}
+@media(max-width:700px){.cols,.rel,.shots,.rules,.cin,.out{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.arch .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.badge{min-width:0}.shots .m{max-width:260px}}
+@media(max-width:480px){.lay{grid-template-columns:1fr}}
+@media print{.series,.toc,.arch .seg,.presets,.calc .cin{display:none!important}.body{display:block}
+ .hero .hg{grid-template-columns:1fr 1fr}.hero h1{font-size:24pt}
+ article section{padding:6mm 0;break-inside:auto}#screens,#verify{break-before:page}
+ .lay{grid-template-columns:repeat(4,1fr)}.spec{grid-template-columns:repeat(5,1fr)}.cols{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1.5fr 1fr}.rules{grid-template-columns:1fr 1fr}
+ .box,.arch,.calc,.rel,pre,.note,.scope,tr,.cols{break-inside:avoid}
+ .scope{background:#fff}.shots .plate,.hero .plate{break-inside:avoid}.shots .wide{max-width:60%}}
+</style>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표형 보기</a><a href="../../index.html">← 포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
+ </div>
+</header>
+<nav class="series noprint" aria-label="사례 연구"><div class="wrap"><span>다른 페이지</span>
+ <a href="../basys3-ondevice-ai/index.html">Basys3 On-Device AI</a>
+ <a href="../visionrover/index.html">VisionRover</a>
+ <a href="../conflux/index.html">CONFLUX</a>
+ <a href="../visionarm/index.html">VisionArm</a>
+ <a href="../interactive-robot-controller/index.html">Interactive Robot Controller</a>
+ <a href="#top" aria-current="page">DevicePulse</a>
+</div></nav>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hg">
+   <div>
+    <div class="k"><span>IoT · 임베디드 모니터링</span><span class="ev sim" title="실제 장치가 아닌 Python 가상 장치">가상 장치 시뮬레이터</span><span class="ev sw" title="소프트웨어를 실행해 확인한 기록">소프트웨어 실행</span></div>
+    <h1>장치 텔레메트리를 검증하고 상태 변화를 기록하는 모니터링 시스템</h1>
+    <p class="lead">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 전환 이벤트는 SQLite에 저장해 웹 대시보드로 보여 줍니다. Python 3.12, FastAPI, Pydantic, SQLite, Canvas로 만들었습니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   </div>
+   <figure>
+    <div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="DevicePulse 전체 장치 화면: 장치 5대의 상태 집계와 장치 카드" data-cap="전체 장치 화면. 시뮬레이션 데이터입니다. 실제 장치에서 수집한 값이 아닙니다."></div>
+    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션 데이터</span></b> 가상 장치 5대의 현재 상태. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+   </figure>
+  </div>
+  <div class="scope"><b>범위 명시.</b> 이 프로젝트에 <b>실제 하드웨어는 없습니다.</b> 장치 측은 Python이 만든 가상 장치 5대이며, ESP32·STM32 펌웨어, 실제 센서 측정, 네트워크 배포는 구현하지 않았습니다. 이 페이지의 모든 온도·전압·RSSI 값, 상태, 이벤트는 <b>시뮬레이션 데이터</b>입니다.</div>
+  <div class="spec">
+   <div class="hl"><b>5</b><span>가상 장치 (시뮬레이션)</span></div>
+   <div><b>4</b><span>서버 판정 상태</span></div>
+   <div><b>6</b><span>REST 엔드포인트</span></div>
+   <div><b>12/12</b><span>pytest 통과 (README 기록)</span></div>
+   <div><b>81%</b><span>분기 커버리지 (README 기록)</span></div>
+  </div>
+  <p class="specnote">검증 수치는 저장소 README의 기록입니다. 처리량이나 지연, 장시간 실행 같은 성능 수치는 기록이 없어 싣지 않았습니다.</p>
+ </div>
+</section>
+
+<div class="body">
+ <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 허브로 돌아가기</a></aside>
+ <article id="art">
+
+<section id="summary" data-t="요약">
+ <span class="lv">LEVEL 01 · 요약</span>
+ <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
+ <p>여러 장치를 지켜보려면 장치가 보고한 상태를 화면에 띄우는 것만으로는 부족합니다. 서버가 입력을 검증하고 같은 규칙으로 상태를 판정해야 하며, 통신이 끊긴 것도 알아채야 합니다. DevicePulse V1은 이 과정을 작은 규모로 구현했습니다.</p>
+ <div class="cols">
+  <div class="box yes"><h3>구현한 것 <span class="simtag">가상 장치 기준</span></h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
+  <div class="box no"><h3>하지 않은 것</h3><ul><li>실제 ESP32 / STM32 펌웨어와 하드웨어 연동 (로드맵 항목)</li><li>장치 인증, TLS, 대시보드 로그인·RBAC</li><li>MQTT, WebSocket 실시간 갱신, OTA</li><li>이력 보존·집계 정책, 장치별 임곗값</li><li>이상 탐지 · 온디바이스 AI</li></ul></div>
+ </div>
+ <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+  <tr><td>형태</td><td>로컬 우선 웹 시스템. 백엔드 1개 프로세스 + 시뮬레이터 프로세스 + 브라우저. 기본 주소는 loopback(127.0.0.1)</td></tr>
+  <tr><td>설계 의도</td><td>장치와 서버는 작은 JSON/HTTP 규약으로 통신합니다. 시뮬레이터를 실제 장치로 바꿔도 백엔드와 DB, 대시보드를 다시 설계하지 않는 것이 목표였습니다. <b>이는 설계 의도이며 실제 장치로 확인한 적은 없습니다.</b></td></tr>
+  <tr><td>현재 단계</td><td>시뮬레이터 기반 V1. README의 향후 작업은 모두 미체크 상태</td></tr>
+ </tbody></table>
+</section>
+
+<section id="arch" data-t="시스템 구조">
+ <span class="lv">LEVEL 02 · 구조</span>
+ <h2>샘플 한 건이 지나가는 길</h2>
+ <p>시뮬레이터는 백엔드에 특별한 모드를 요구하지 않고 일반 장치 클라이언트와 같은 API로 말합니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
+ <div class="arch">
+  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="lay" id="lay"></div>
+  <ol class="steps" id="steps" aria-live="polite"></ol>
+ </div>
+ <p class="small mute" style="margin-top:12px">구성요소 이름은 저장소의 파일 구성(<code>backend/</code>, <code>simulator/</code>, <code>frontend/</code>)과 <code>docs/architecture.md</code>를 따랐고, 도식은 README의 Mermaid 다이어그램을 이 페이지용으로 풀어 쓴 것입니다. 점선 상자는 미구현 경계입니다.</p>
+ <table class="stack" style="margin-top:16px"><thead><tr><th>파일</th><th>역할</th></tr></thead><tbody>
+  <tr><td><code>backend/config.py</code></td><td>환경 변수 기반 임곗값·시간·요청 크기·요청 제한 설정을 한 계층에서 관리</td></tr>
+  <tr><td><code>backend/models.py</code></td><td>엄격한 텔레메트리 스키마(Pydantic)와 상태 열거형</td></tr>
+  <tr><td><code>backend/service.py</code></td><td>권위 있는 상태 판정, 영속화, 상태 전환 이벤트 생성, 오프라인 처리</td></tr>
+  <tr><td><code>backend/database.py</code></td><td>스키마, WAL 연결, 매개변수 바인딩 접근, 트랜잭션</td></tr>
+  <tr><td><code>backend/main.py</code></td><td>버전 있는 API, 오프라인 모니터, 보안 미들웨어, 프런트엔드 라우트</td></tr>
+  <tr><td><code>simulator/device_simulator.py</code></td><td>스레드 5개의 센서·장애 시뮬레이션과 표준 라이브러리 HTTP 전송</td></tr>
+  <tr><td><code>frontend/</code></td><td>프레임워크·빌드 단계 없는 HTML/CSS/JS, CDN 의존성 없는 Canvas 차트</td></tr>
+ </tbody></table>
+</section>
+
+<section id="timeline" data-t="상태 전이">
+ <span class="lv">LEVEL 02 · 상태 전이</span>
+ <h2>OFFLINE에서 WARNING으로: 한 장치의 80초</h2>
+ <p>가상 장치 한 대가 정상으로 동작하다가 통신이 끊기고 다시 돌아오는 과정입니다. 슬라이더를 움직이면 그 시각의 판정과 그때까지 쌓인 이벤트가 나옵니다. 20초 동안 수신이 없으면 오프라인으로 보고, 2초마다 점검하며, 상태가 바뀔 때만 이벤트를 남깁니다. 이 값들은 소스에서 읽었습니다.</p>
+ <div class="tl">
+  <div class="hd"><b>가상 장치 1대 · 5초 간격 전송</b><span class="explain">설명용 시뮬레이션 · 시뮬레이션 값</span></div>
+  <div class="ctl">
+   <label for="tt">시각: <b id="tto">0</b> s<input type="range" id="tt" min="0" max="80" value="0" step="1"></label>
+   <div><label for="tk">복귀 첫 샘플(50초)의 값<br><select id="tk"><option value="WARNING">온도 65.7°C → WARNING</option><option value="NORMAL">온도 36.1°C → NORMAL</option><option value="ERROR">온도 84.2°C → ERROR</option></select></label>
+   <label class="chk"><input type="checkbox" id="trp" checked>장치는 status를 &ldquo;NORMAL&rdquo;로 보고함</label></div>
+  </div>
+  <div class="tlsvg"><svg id="tlsvg" viewBox="0 0 760 176" role="img" aria-label="80초 동안 정상, 통신 중단 후 오프라인, 복귀 후 서버 판정 상태가 이어지는 타임라인. 슬라이더 위치가 세로선으로 표시됩니다"></svg></div>
+  <div class="tlst"><div class="badge" id="tbadge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="tlwhy"></ul></div>
+  <ul class="evl" id="evl" style="margin-top:12px" aria-label="그 시각까지의 이벤트"></ul><div id="tlx"></div>
+  <noscript><p class="note">JavaScript가 꺼져 있어 타임라인을 표시하지 못했습니다. 요약: 마지막 수신 후 20초가 지나 다음 2초 주기 점검에서 OFFLINE(<code>device_offline</code>), 복귀하면 새 상태가 무엇이든 <code>communication_restored</code> 1건이 기록됩니다.</p></noscript>
+ </div>
+ <p class="note"><b>OFFLINE에서 복귀하면 새 상태가 WARNING이어도 <code>telemetry_warning</code>이 아니라 <code>communication_restored</code> 이벤트 1건이 남습니다</b>(메시지에 새 상태가 들어갑니다). 점검 주기의 시작 위상은 짝수 초로 가정했으며 실제로는 최대 2초 차이가 납니다. 이 시뮬레이션은 <code>service.py</code>의 규칙을 옮긴 것이며 실행 기록이 아닙니다.</p>
+</section>
+
+<section id="status" data-t="상태 판정">
+ <span class="lv">LEVEL 02 · 상태 판정</span>
+ <h2>서버가 상태를 직접 계산하는 이유</h2>
+ <p>장치가 보고한 <code>status</code>는 진단용으로 저장합니다. 최종 상태는 서버가 텔레메트리 값과 수신 시각으로 계산하며, 오류 규칙이 경고 규칙보다 우선합니다.</p>
+ <table class="stack"><thead><tr><th>계산 상태</th><th>기본 규칙</th></tr></thead><tbody>
+  <tr><td><code>ERROR</code></td><td><code>error_code</code>가 있거나, 온도 ≥ 80°C, 또는 전압 ≤ 2.90V</td></tr>
+  <tr><td><code>WARNING</code></td><td>온도 ≥ 60°C, 전압 ≤ 3.10V, 또는 RSSI ≤ −85dBm</td></tr>
+  <tr><td><code>NORMAL</code></td><td>경고·오류 조건 없음</td></tr>
+  <tr><td><code>OFFLINE</code></td><td>20초 동안 텔레메트리 미수신 (백그라운드 모니터가 2초 주기로 확인)</td></tr>
+ </tbody></table>
+ <p class="small mute" style="margin-top:10px">임곗값과 오프라인 판단 시간은 환경 변수(<code>DEVICEPULSE_*</code>)로 조정됩니다. 아래 계산기는 위 <b>기본값</b>을 그대로 옮긴 설명용 도구입니다.</p>
+ <div class="calc" id="calc">
+  <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 · 입력값은 시뮬레이션 값 · 규칙은 README 기본값</span></div>
+  <div class="presets" id="presets" role="group" aria-label="예시 입력"></div>
+  <div class="cin">
+   <label>온도 (°C)<input type="number" id="cT" step="0.1" value="36.4"></label>
+   <label>전압 (V)<input type="number" id="cV" step="0.01" value="3.31"></label>
+   <label>RSSI (dBm)<input type="number" id="cR" step="1" value="-55"></label>
+   <label>장치가 보고한 status<select id="cS"><option value="">(보내지 않음)</option><option>NORMAL</option><option>WARNING</option><option>ERROR</option></select></label>
+   <label class="chk"><input type="checkbox" id="cE">error_code 있음 (예: SENSOR_FAULT)</label>
+   <label class="chk"><input type="checkbox" id="cO">20초 이상 수신 없음</label>
+  </div>
+  <div class="out"><div class="badge" id="badge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="why"></ul></div>
+ </div>
+ <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다 (소스 읽기 기준이며 이 점을 따로 실행해 확인하지는 않았습니다).</div>
+</section>
+
+<section id="data" data-t="데이터 모델">
+ <span class="lv">LEVEL 03 · 데이터</span>
+ <h2>현재 값, 전체 이력, 상태 변화를 따로 저장</h2>
+ <p>V1은 SQLite를 써서 DB 서버를 따로 띄우지 않아도 실행됩니다. 실행 데이터는 <code>data/devicepulse.db</code>에 저장되며 프로세스를 다시 시작해도 남습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>테이블</th><th>핵심 열</th><th>역할</th></tr></thead><tbody>
+  <tr><td><code>devices</code></td><td><code>id</code> PK · <code>name</code> · <code>status</code> · <code>reported_status</code> · temperature · voltage · uptime · rssi · <code>error_code</code> · <code>last_seen</code></td><td>장치 식별 정보와 최신 스냅샷. 계산 상태와 보고 상태를 모두 보관</td></tr>
+  <tr><td><code>telemetry</code></td><td><code>device_id</code> FK · 센서 값 · <code>reported_status</code> · <code>computed_status</code> · <code>timestamp</code></td><td>추가 전용 샘플 이력</td></tr>
+  <tr><td><code>events</code></td><td><code>device_id</code> FK · <code>severity</code> · <code>event_type</code> · <code>message</code> · <code>timestamp</code></td><td>상태 전환과 통신 단절·복구 기록</td></tr>
+ </tbody></table></div>
+ <div class="cols">
+  <div class="box"><h3>설계 포인트</h3><ul><li><code>devices.status</code>는 4개 값만 허용(CHECK 제약), 이벤트 severity는 INFO/WARNING/ERROR만 허용</li><li>이력·이벤트에 <code>(device_id, timestamp DESC, id DESC)</code> 인덱스</li><li>WAL 모드로 대시보드 읽기와 텔레메트리 쓰기 경합 완화</li><li>모든 SQL 값은 매개변수 바인딩, 샘플+스냅샷+이벤트는 한 트랜잭션</li><li><code>ON DELETE CASCADE</code>로 장치 삭제 시 이력도 정리</li></ul></div>
+  <div class="box"><h3>이벤트 생성 규칙 (<code>service.py</code>)</h3><ul><li>상태가 <b>바뀔 때만</b> 이벤트 1건 생성</li><li>OFFLINE에서 복귀 → <code>communication_restored</code></li><li>ERROR 진입 → <code>device_error</code>, WARNING 진입 → <code>telemetry_warning</code></li><li>WARNING/ERROR에서 NORMAL → <code>telemetry_normalized</code></li><li>첫 수신 → <code>device_registered</code>, 타임아웃 → <code>device_offline</code></li></ul></div>
+ </div>
+</section>
+
+<section id="api" data-t="API · 시뮬레이터">
+ <span class="lv">LEVEL 03 · 계약</span>
+ <h2>작고 검증이 엄격한 계약</h2>
+ <p>텔레메트리는 C/C++에서 만들기 쉽도록 기본 JSON 값만 씁니다. 장치 식별자는 본문이 아니라 URL에 있습니다. 아래 페이로드는 README의 예시이고 값은 시뮬레이션입니다.</p>
+ <div class="cols">
+  <pre aria-label="텔레메트리 페이로드 예시">POST /api/v1/devices/device-01/telemetry
+{
+  "device_name": "Device-01",
+  "temperature": 36.4,
+  "voltage": 3.31,
+  "uptime": 3600,
+  "rssi": -55,
+  "status": "NORMAL",
+  "error_code": null,
+  "timestamp": "2026-08-24T09:30:00Z"
+}</pre>
+  <div class="box"><h3>수신 시 서버가 거부하는 것</h3><ul><li>정의되지 않은 필드 (<code>extra="forbid"</code>)</li><li>범위를 벗어난 값: 온도 −80~200°C, 전압 0~60V, RSSI −127~0, uptime 부호 없는 32비트</li><li>형식이 틀린 <code>error_code</code> (대문자·숫자·_·-, 32자 이하)</li><li>UTC 오프셋 없는 시각, 서버 시각과 5분 넘게 차이 나는 시각</li><li>16 KiB 초과 본문(413), IP별 분당 600건 초과(429)</li></ul></div>
+ </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>메서드</th><th>엔드포인트</th><th>용도</th></tr></thead><tbody>
+  <tr><td>GET</td><td><code>/health</code></td><td>API·DB 준비 상태</td></tr>
+  <tr><td>POST</td><td><code>/devices/{id}/telemetry</code></td><td>샘플 1건 검증·저장 → <code>201</code> + <code>Location</code></td></tr>
+  <tr><td>GET</td><td><code>/devices</code></td><td>현재 스냅샷 + 상태별 집계, <code>?status=</code> 필터</td></tr>
+  <tr><td>GET</td><td><code>/devices/{id}</code></td><td>장치 1대의 현재 스냅샷</td></tr>
+  <tr><td>GET</td><td><code>/devices/{id}/telemetry</code></td><td>이력 (<code>limit</code> 1–500, <code>offset</code>)</td></tr>
+  <tr><td>GET</td><td><code>/devices/{id}/events</code></td><td>상태 전환 이벤트 (<code>limit</code> 1–200)</td></tr>
+ </tbody></table></div>
+ <p class="small mute" style="margin-top:10px">응답은 <code>data</code> 봉투, 컬렉션은 <code>meta</code>·<code>links</code> 추가. 오류는 필드별 상세가 있는 표준 봉투로 <code>422</code>/<code>404</code>/<code>413</code>/<code>429</code>를 반환합니다. 전체 계약은 저장소 <code>docs/api.md</code>에 있습니다.</p>
+ <h3 style="margin:32px 0 8px">가상 장치 시뮬레이터 <span class="simtag">시뮬레이션</span></h3>
+ <p class="mute">매번 난수를 새로 뽑지 않고, 직전 값에서 목표값 쪽으로 조금씩 움직이게 해 센서처럼 보이게 했습니다(random walk). 장애는 주기마다 일정한 확률로 시작됩니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>장애 유형</th><th>주기당 시작 확률</th><th>지속</th><th>동작</th></tr></thead><tbody>
+  <tr><td>통신 중단</td><td>2.5%</td><td>5~7 주기</td><td>전송 생략 → 서버가 OFFLINE 판정</td></tr>
+  <tr><td>과열</td><td>3.0%</td><td>3~7 주기</td><td>온도가 목표 68°C 쪽으로 이동</td></tr>
+  <tr><td>저전압</td><td>2.5%</td><td>3~7 주기</td><td>전압이 목표 3.00V 쪽으로 이동</td></tr>
+  <tr><td>센서 오류</td><td>1.5%</td><td>2~5 주기</td><td><code>error_code = SENSOR_FAULT</code></td></tr>
+ </tbody></table></div>
+ <p class="small mute" style="margin-top:10px">확률과 지속 주기는 <code>simulator/device_simulator.py</code>의 값을 옮긴 것입니다. 전송 간격 기본 5초, <code>--seed</code>·<code>--interval</code>·<code>--duration</code> 옵션으로 재현 가능한 실행과 제한 시간 실행을 지원합니다.</p>
+</section>
+
+<section id="screens" data-t="대시보드 화면">
+ <span class="lv">LEVEL 03 · 화면</span>
+ <h2>실행 중인 대시보드 화면 <span class="simtag">시뮬레이션 데이터</span></h2>
+ <p>README에 첨부된 화면 캡처입니다. README는 시뮬레이터/API 데이터로 실행 중인 애플리케이션에서 촬영했다고 기록합니다. 표시된 모든 값은 가상 장치의 값입니다.</p>
+ <div class="shots">
+  <figure class="wide"><div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="전체 장치 화면: NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1" data-cap="전체 장치 화면. 상태 집계와 장치 카드. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>전체 장치.</b> 위에는 상태별 개수(NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1), 아래에는 장치 카드가 있습니다. 5초마다 API를 다시 조회합니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/device-detail.jpg" width="1140" height="1380" alt="장치 상세 화면: 현재 값, 온도·전압 차트, 최근 이벤트" data-cap="장치 상세 화면(Device-03, ERROR). 온도·전압 Canvas 차트와 상태 전환 이벤트. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>장치 상세 (Device-03).</b> 현재 값, error_code, 온도·전압 이력 차트, 최근 상태 전환 이벤트. 이벤트 목록에는 오프라인과 복구가 반복해서 기록되어 있습니다.</figcaption></figure>
+  <figure class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>모바일 1열.</b> README는 375px에서 가로 넘침이 없음을 확인했다고 기록합니다.</figcaption></figure>
+ </div>
+ <ul style="margin-top:20px">
+  <li>데스크톱 2열, 모바일 1열 반응형 레이아웃 · 로딩/빈 데이터/오류 상태를 명시적으로 표시</li>
+  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 (README 기록)</li>
+  <li>차트는 외부 라이브러리 없이 Canvas로 직접 그림 (장치 상세는 최근 샘플 120건 요청)</li>
+ </ul>
+</section>
+
+<section id="verify" data-t="검증과 한계">
+ <span class="lv">LEVEL 03 · 근거</span>
+ <h2>기록된 검증과, 확인하지 못한 것</h2>
+ <p>아래는 저장소 README에 적힌 검증 결과입니다. Windows와 Python 3.12.10에서 실행한 기록이며, 이 페이지를 만들면서 다시 실행하지는 않았습니다. 모든 시험에는 가상 장치를 썼습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>README 기록 결과</th></tr></thead><tbody>
+  <tr><td>Python 컴파일 · Ruff</td><td>통과 · 문제 0건</td></tr>
+  <tr><td>엄격한 Mypy</td><td>소스 파일 9개, 문제 0건</td></tr>
+  <tr><td>pytest</td><td>12/12 통과 (API 10건 + 시뮬레이터 2건)</td></tr>
+  <tr><td>분기 커버리지</td><td>81.00% (통과 기준 80%)</td></tr>
+  <tr><td>의존성 감사</td><td><code>pip-audit</code>에서 알려진 런타임 취약점 없음</td></tr>
+  <tr><td>데이터 경로</td><td>가상 장치 5대로 시뮬레이터 → FastAPI → SQLite → 대시보드 확인</td></tr>
+  <tr><td>상태 처리</td><td>경고 · 오류 · 오프라인 · OFFLINE→WARNING 복구 확인</td></tr>
+  <tr><td>대시보드</td><td>데스크톱, 장치 상세, 375px 모바일 화면을 스크린샷으로 확인하는 동안 콘솔 경고와 오류는 0건이었습니다</td></tr>
+ </tbody></table></div>
+ <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한 (<code>tests/</code>의 시험 이름 기준).</p>
+ <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <div class="cols">
+  <div class="box no"><h3>구현 범위의 한계</h3><ul><li><b>실제 장치로 검증하지 않음.</b> ESP32/STM32 연동은 로드맵 항목</li><li>장치 인증·TLS 없음. 실제 네트워크 배포에는 TLS, 장치별 자격 증명, 대시보드 인증이 필요하다고 README가 명시</li><li>요청 제한기는 프로세스 로컬 방식이라 분산 운영 환경의 대체가 아님</li><li>대시보드는 5초 폴링이며 실시간 푸시 없음</li><li>데이터 보존·집계 정책 없음 (SQLite 단일 파일)</li></ul></div>
+  <div class="box"><h3>확인 기록이 없는 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행</li><li>동시 장치 수가 5대를 넘는 경우</li><li>README 기록 이후의 시험 재실행</li><li>README의 보안 항목은 구현 목록이며 별도 보안 시험·침투 시험 기록은 없음</li><li>루트에 <code>LICENSE</code> 파일 없음 → 재사용 권리 미정</li></ul></div>
+ </div>
+ <div class="note">README에도 안정성과 성능, 배포 적합성은 확인하지 않았다고 적혀 있습니다.</div>
+</section>
+
+<section id="related" data-t="관련 프로젝트">
+ <h2>함께 보면 좋은 페이지</h2>
+ <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물 하드웨어</span></div><h3>Interactive Robot Controller</h3><p class="mute" style="margin:6px 0 0">Wi-Fi와 터치 입력으로 서보를 움직이는 실물 장치입니다. DevicePulse에는 없는 실제 하드웨어 작업을 볼 수 있습니다.</p></div>
+  <a class="btn" href="../interactive-robot-controller/index.html">사례 보기</a></div>
+ <div class="rel"><div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">여러 프로세스의 상태를 한 화면에서 지켜보는 Windows 작업대입니다.</p></div>
+  <a class="btn" href="../conflux/index.html">사례 보기</a></div>
+ <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
+  <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
+</section>
+ </article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">근거 자료: DevicePulse README, docs/architecture.md, docs/api.md, 소스(backend/ · simulator/ · tests/) 읽기. 화면 캡처는 README의 PNG를 잘라 JPEG로 변환했습니다. 이 페이지의 모든 장치 데이터는 시뮬레이션이며, 검증 수치는 README 기록입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* label stacked cells for narrow screens */
+const labelStack=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};
+labelStack();
+
+/* TOC + scrollspy */
+const secs=[...document.querySelectorAll('#art section')];
+$('toc').innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.t)}</a></li>`).join('');
+const links=[...document.querySelectorAll('#toc a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=links.find(a=>a.dataset.id===e.target.id);if(a&&innerWidth<1100)a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+/* architecture explorer (설명용) */
+const COLS=[['장치 측',[['sim','device_simulator.py','가상 장치 5대 · 스레드 5개 (시뮬레이션)'],['mcu','ESP32 / STM32','미구현 · 같은 API 계약을 쓰도록 설계만',1]]],
+ ['FastAPI /api/v1',[['val','models.py','Pydantic 엄격 검증'],['eng','service.py','서버 상태 판정 · 이벤트 생성'],['mon','offline monitor','main.py · 20초 무수신 → OFFLINE']]],
+ ['SQLite (WAL)',[['dev','devices','최신 스냅샷'],['tel','telemetry','추가 전용 이력'],['evt','events','상태 전환 기록']]],
+ ['브라우저',[['dash','dashboard.js','5초마다 GET /devices'],['det','detail.js','이력 120건 · 이벤트 30건 · Canvas']]]];
+const F={
+ post:{n:'텔레메트리 수신',on:['sim','val','eng','dev','tel','evt'],s:['가상 장치가 직전 값에서 목표 쪽으로 움직인 온도·전압·RSSI를 JSON으로 <code>POST</code> (기본 5초 간격)','Pydantic이 추가 필드·범위 밖 값·잘못된 식별자·허용 시간 밖 타임스탬프를 거부 (<code>422</code>)','service.py가 보고 상태와 별개로 계산 상태를 결정','한 트랜잭션으로 devices 갱신 + telemetry 추가 + (상태가 바뀌었다면) events 1건 기록','<code>201 Created</code>와 <code>Location</code> 헤더 반환']},
+ off:{n:'오프라인 감지·복구',on:['sim','mon','dev','evt','val','eng'],s:['시뮬레이터의 통신 중단 구간에서 샘플이 오지 않음','백그라운드 모니터가 2초 주기로 <code>last_seen</code>을 확인해 20초 넘게 조용한 장치를 OFFLINE으로 변경하고 <code>device_offline</code> 이벤트 기록','조회 API(<code>/devices</code>, <code>/devices/{id}</code>)도 응답 전에 같은 확인을 수행','새 샘플이 도착하면 즉시 재판정하고 <code>communication_restored</code> 이벤트 기록']},
+ view:{n:'대시보드 조회',on:['dash','det','dev','tel','evt'],s:['브라우저가 5초마다 REST <code>GET</code>으로 현재 스냅샷과 상태별 집계를 조회','장치 상세는 이력(최근 120건)과 이벤트(30건)를 함께 요청','값은 <code>textContent</code>로만 DOM에 쓰고, 차트는 Canvas로 그림','로딩·빈 데이터·오류 상태를 명시적으로 표시']}};
+let flow='post';
+$('flowSeg').innerHTML=Object.entries(F).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k===flow}">${v.n}</button>`).join('');
+$('lay').innerHTML=COLS.map(([t,ns])=>`<div class="col"><b>${esc(t)}</b>${ns.map(n=>`<div class="nd${n[3]?' fut':''}" data-n="${n[0]}">${esc(n[1])}<small>${esc(n[2])}</small></div>`).join('')}</div>`).join('');
+const drawFlow=()=>{const on=new Set(F[flow].on);document.querySelectorAll('.lay .nd').forEach(e=>e.classList.toggle('on',on.has(e.dataset.n)));
+ $('steps').innerHTML=F[flow].s.map(s=>`<li>${s}</li>`).join('');
+ document.querySelectorAll('#flowSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flow))};
+$('flowSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flow=b.dataset.f;drawFlow()}});drawFlow();
+
+/* status calculator (설명용, README 기본 임곗값) */
+const T={wt:60,et:80,wv:3.10,ev:2.90,wr:-85};
+const P=[['Device-01 · 정상',36.4,3.31,-55,0,0],['Device-02 · 과열 경고',65.7,3.27,-62,0,0],['Device-03 · 오류',84.2,3.22,-68,1,0],['Device-05 · 약한 신호',38.1,3.29,-88,0,0],['Device-04 · 무수신',35.7,3.29,-68,0,1]];
+$('presets').innerHTML=P.map((p,i)=>`<button type="button" class="btn" data-i="${i}">${esc(p[0])}</button>`).join('');
+const calc=()=>{const t=parseFloat($('cT').value),v=parseFloat($('cV').value),r=parseFloat($('cR').value),e=$('cE').checked,o=$('cO').checked;
+ let s='NORMAL';const w=[];
+ if(o){s='OFFLINE';w.push('20초 이상 텔레메트리를 받지 못함')}
+ else if([t,v,r].some(Number.isNaN)){s='NORMAL';w.push('값을 입력하세요')}
+ else{
+  const er=[],wr=[];
+  if(e)er.push('error_code가 있음');
+  if(t>=T.et)er.push(`온도 ${t}°C ≥ ${T.et}°C`);
+  if(v<=T.ev)er.push(`전압 ${v}V ≤ ${T.ev.toFixed(2)}V`);
+  if(t>=T.wt)wr.push(`온도 ${t}°C ≥ ${T.wt}°C`);
+  if(v<=T.wv)wr.push(`전압 ${v}V ≤ ${T.wv.toFixed(2)}V`);
+  if(r<=T.wr)wr.push(`RSSI ${r}dBm ≤ ${T.wr}dBm`);
+  if(er.length){s='ERROR';w.push(...er);if(wr.length)w.push('경고 조건도 있으나 오류가 우선')}
+  else if(wr.length){s='WARNING';w.push(...wr)}
+  else w.push('경고·오류 조건 없음')}
+ const rep=$('cS').value;
+ if(rep)w.push(`장치가 보고한 status(${rep})는 저장만 하고 판정에는 쓰지 않음`);
+ $('badge').dataset.s=s;$('badge').textContent=s;$('why').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('')};
+['cT','cV','cR','cS','cE','cO'].forEach(id=>$(id).addEventListener('input',calc));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];$('cT').value=p[1];$('cV').value=p[2];$('cR').value=p[3];$('cE').checked=!!p[4];$('cO').checked=!!p[5];calc()});
+calc();
+
+/* lightbox */
+const lb=$('lb');
+document.addEventListener('click',e=>{const i=e.target.closest('img.zoomable');if(i){$('lbImg').src=i.src;$('lbImg').alt=i.alt;$('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');$('lbX').focus()}});
+const closeLb=()=>lb.classList.remove('on');$('lbX').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+}
+</script>
+<script src="dp.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* 상세 페이지의 화면 기본값은 검정. 밝은 화면을 고른 경우에만 밝게. media="screen"으로만 연결해 인쇄는 흰 배경. */
+:root:not([data-theme=light]){color-scheme:dark}
+
+/* 검정 화면에서 흐려 보이던 글자 (흐리게 둔 비활성 단계·작은 표시) */
+:root:not([data-theme=light]) .chain li:not(.on){opacity:.85}
+:root:not([data-theme=light]) #tsteps .tstep:not(.on){opacity:.85}
+:root:not([data-theme=light]) .mxt td.n{opacity:.85}
+:root:not([data-theme=light]) .lay .nd small{opacity:1}
+:root:not([data-theme=light]) .pbar div:nth-child(1),:root:not([data-theme=light]) .pbar div:nth-child(3){color:#000}
+.lab-svg .dim{fill:#666}
+:root:not([data-theme=light]) .bits .u{opacity:.7}
+:root:not([data-theme=light]) .lsteps li:not(.on){opacity:.85}
+:root:not([data-theme=light]) .bytes{row-gap:20px}
+
+/* 공통 어두운 색 기준 (쇼룸과 같음). 강조색은 프로젝트별로 그대로 둔다. */
+:root:not([data-theme=light]){
+--bg:#000;--stage:#000;--bg2:#0d0d0f;--panel:#161618;--card:#161618;--raise:#1d1d1f;
+--rule:#323236;--line:#323236;--ink:#f5f5f7;--ink2:#a1a1a8}
+:root:not([data-theme=light]) .hero,:root:not([data-theme=light]) .gate,:root:not([data-theme=light]) .sshow .dark{--bg:#000;--bg2:#0d0d0f;--panel:#161618;--rule:#323236}
+/* --paper는 ds.css에서는 바탕색, VisionArm(.sshow)에서는 밝은 글자색이라 VisionArm은 제외한다 */
+:root:not([data-theme=light]):not(:has(.sshow)){--paper:#000}
+
+/* ---------- 상세 페이지 공통 형식 (쇼룸과 맞춤, 화면 전용) ---------- */
+header.top{background:color-mix(in srgb,var(--bg,var(--paper)) 80%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+main .btn{border-radius:99px}
+main .panel,main figure.panel,main .card{border-radius:18px}
+main h1,main h2{letter-spacing:-.035em}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="일정 계획, 절대 종료 시각 기반 Focus Timer, 집중 통계를 한 화면에 모은 풀스택 생산성 앱. React + FastAPI + SQLite, 서버 측 세션 인증과 사용자별 리소스 격리.">
+<title>FocusFlow — 흔들리지 않는 타이머와 세션 기반 인증</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 장면</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#decisions"><b>·</b>설계 판단 4가지</a>
+     <p>LEVEL 02 · 구현 장면</p>
+     <a href="#s1"><b>·</b>실제 앱 화면</a>
+     <a href="#s2"><b>·</b>타이머 드리프트 비교</a>
+     <a href="#s3"><b>·</b>인증 흐름</a>
+     <a href="#s4"><b>·</b>리소스 격리와 API 표</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>시스템 구조와 DB</a>
+     <a href="#d2"><b>·</b>타이머 상태 관리</a>
+     <a href="#d3"><b>·</b>보안 계층</a>
+     <a href="#d4"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">React 19 · TypeScript · FastAPI · SQLite</div>
+   <h1 id="h0">탭이 멈춰도<br><span>시간은 흐릅니다.</span></h1>
+   <p class="hero-sub">하루 일정과 집중 타이머, 집중 통계를 한 화면에서 보는 개인용 앱입니다. 타이머는 <b>절대 종료 시각</b>으로 남은 시간을 계산하고, 인증은 JWT 대신 <b>서버 측 세션</b>과 CSRF 토큰으로 구성했습니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   <p class="hero-not">Calendar 연동·팀 기능·결제·AI 기능은 V1 범위에서 의도적으로 제외했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="shot" aria-labelledby="heroCap">
+   <img src="media/dashboard.jpg" width="1920" height="1065" alt="FocusFlow 대시보드. 상단에 오늘의 집중 시간·완료 Task·Focus Block 요약 카드, 아래에 일정 목록과 Focus Timer가 나란히 있습니다.">
+   <figcaption id="heroCap">실제 앱 대시보드 화면. 표시된 Task와 계정은 검증용 데이터입니다.<i class="ev rec">실제 앱 화면</i></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="h1o">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="h1o">한눈에 보기</h2>
+  <p class="lead">웹 앱 하나를 화면부터 DB까지 구성했습니다. 기능 수보다 <b>왜 그렇게 설계했는지</b>를 중심으로 정리했습니다.</p>
+  <dl class="stats">
+   <div><dd class="num"><b>10</b></dd><dt>Backend 테스트<small>96% 커버리지 · 개발 기록 기준</small></dt></div>
+   <div><dd class="num"><b>9</b></dd><dt>Frontend 테스트<small>100% 라인 커버리지 · 개발 기록 기준</small></dt></div>
+   <div><dd class="num"><b>15</b></dd><dt>REST 메서드 라우트<small><code>/api/v1</code> 아래 5개 라우터</small></dt></div>
+   <div><dd class="num"><b>5</b></dd><dt>SQLite 테이블<small>모든 데이터 테이블이 <code>user_id</code>로 연결</small></dt></div>
+  </dl>
+  <div class="grid2 facts">
+   <div class="panel">
+    <h3>구성</h3>
+    <table><tbody>
+     <tr><th scope="row">Frontend</th><td>React 19, TypeScript, Vite. 타이머 상태를 <code>TimerProvider</code> 하나가 소유</td></tr>
+     <tr><th scope="row">Backend</th><td>FastAPI, Pydantic 검증, 명시적 SQL(bound parameter), 구조화된 오류 응답</td></tr>
+     <tr><th scope="row">저장소</th><td>SQLite. 계정·세션·Task·Focus Session·설정 5개 테이블</td></tr>
+     <tr><th scope="row">코드 규모</th><td>Python 파일 19개 약 790줄(테스트 포함), TS/TSX 약 440줄(테스트 포함)</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>주요 기능</h3>
+    <ul class="tick">
+     <li>가입·로그인·인증 상태 복구·로그아웃</li>
+     <li>날짜별 Task 생성·수정·완료·삭제</li>
+     <li>Focus / Short Break / Long Break와 사용자별 시간 설정</li>
+     <li>Task에 연결하거나 독립 실행하는 Focus Session</li>
+     <li>새로고침 후 실행 중 타이머 복구, 완료 Session 중복 저장 방지</li>
+     <li>오늘 요약과 최근 7일 Focus 차트</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 class="sub" id="decisions">설계 판단 4가지</h3>
+  <div class="grid4 decide">
+   <article class="panel"><span class="no">1</span><h4>절대 종료 시각</h4><p>남은 시간을 <code>targetEnd − Date.now()</code>로 매번 계산합니다. 탭이 느려져도 오차가 쌓이지 않습니다.</p><a href="#s2">드리프트 비교 →</a></article>
+   <article class="panel"><span class="no">2</span><h4>서버 측 세션</h4><p>브라우저에 JWT를 두지 않습니다. 무작위 토큰은 HttpOnly 쿠키에만 담고 DB에는 SHA-256 해시만 저장합니다.</p><a href="#s3">인증 흐름 →</a></article>
+   <article class="panel"><span class="no">3</span><h4>모든 쿼리에 <code>user_id</code></h4><p>리소스 ID만으로 찾지 않습니다. 소유자가 아니면 <code>404</code>를 돌려 존재 여부도 숨깁니다.</p><a href="#s4">격리 시연 →</a></article>
+   <article class="panel"><span class="no">4</span><h4>상태 범위 분리</h4><p>250 ms마다 바뀌는 시계 상태를 타이머 컴포넌트 안에 가두어 일정·통계 화면이 다시 그려지지 않게 했습니다.</p><a href="#d2">상태 관리 →</a></article>
+  </div>
+
+  <div class="legend panel" aria-label="자료 종류 표시 안내">
+   <b>자료 종류 표시</b>
+   <span><i class="ev rec">기록</i> 실제 앱 화면과 개발 기록의 수치</span>
+   <span><i class="ev cr">코드 재현</i> 실제 소스의 로직을 그대로 옮겨 실행</span>
+   <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
+   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="scene dim" id="showcase" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+  <h2 id="h2s">직접 만져 보는 설계</h2>
+  <p class="lead">아래 시연은 이 페이지 안에서 실행됩니다. 서버가 없어도 움직이도록 소스의 판단 로직만 옮겼습니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s1" aria-labelledby="h-s1">
+ <div class="wrap">
+  <div class="eyebrow">장면 1</div>
+  <h2 id="h-s1">실제 앱 화면</h2>
+  <p class="lead">로그인, 대시보드, 실행 중 타이머, 모바일 화면입니다. 데스크톱에서는 요약 카드 3개가 한 줄에 놓이고, 모바일 폭에서는 세로로 쌓입니다.</p>
+  <div class="chips tabs" role="group" aria-label="화면 선택">
+   <button type="button" data-shot="0" aria-pressed="true">대시보드</button>
+   <button type="button" data-shot="1" aria-pressed="false">실행 중 타이머</button>
+   <button type="button" data-shot="2" aria-pressed="false">로그인</button>
+   <button type="button" data-shot="3" aria-pressed="false">모바일</button>
+  </div>
+  <div class="gallery" id="gallery">
+   <figure class="g on" data-i="0"><img src="media/dashboard.jpg" width="1920" height="1065" loading="lazy" alt="대시보드 전체 화면. 요약 카드 3개, Today's Plan 일정, Focus Timer가 10:00으로 대기 중인 모습."><figcaption>대시보드입니다. 왼쪽에 Task 목록, 오른쪽에 타이머를 두어 할 일과 집중 시간을 같이 볼 수 있습니다.<i class="ev rec">실제 앱 화면</i></figcaption></figure>
+   <figure class="g" data-i="1"><img src="media/focus-timer.jpg" width="1905" height="1056" loading="lazy" alt="Task를 선택하고 Pause 버튼이 활성화된 실행 중 타이머와 아래쪽 최근 7일 Weekly Focus 막대 차트."><figcaption>타이머 실행 중. 선택한 Task에 연결되고, 아래에 최근 7일 집중 시간 막대가 이어집니다.<i class="ev rec">실제 앱 화면</i></figcaption></figure>
+   <figure class="g" data-i="2"><img src="media/login.jpg" width="1920" height="1080" loading="lazy" alt="왼쪽 초록 소개 패널과 오른쪽 이메일·비밀번호 로그인 폼."><figcaption>로그인 화면. 비밀번호는 최소 10자(서버 검증과 동일한 기준)로 안내합니다.<i class="ev rec">실제 앱 화면</i></figcaption></figure>
+   <figure class="g mob" data-i="3"><img src="media/mobile-dashboard.jpg" width="375" height="811" loading="lazy" alt="모바일 폭의 대시보드. 요약 카드가 두 열로 줄어들고 일정 카드가 아래로 내려갑니다."><figcaption>모바일 폭(375 px). 요약 카드와 일정이 세로로 쌓입니다.<i class="ev rec">실제 앱 화면</i></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="s2" aria-labelledby="h-s2">
+ <div class="wrap">
+  <div class="eyebrow">장면 2</div>
+  <h2 id="h-s2">단순 tick 감소 vs 절대 종료 시각</h2>
+  <p class="lead">25분 타이머를 두 방식으로 구현하고, 브라우저가 타이머 호출을 늦추거나 기기가 잠든 상황을 가정해 비교합니다.</p>
+  <div class="grid2 live">
+   <div class="panel ctlbox">
+    <div class="row"><label for="tdE">경과한 실제 시간 <output id="tdEo" class="num">10:00</output></label>
+     <input id="tdE" type="range" min="0" max="1500" step="5" value="600"></div>
+    <div class="row"><label for="tdP">타이머 호출 간격(브라우저 지연)</label>
+     <select id="tdP"><option value="1">정상 — 1초마다</option><option value="5">지연 — 5초마다</option><option value="60" selected>크게 지연 — 1분마다</option></select></div>
+    <div class="row"><label for="tdS">기기 절전 시간 <output id="tdSo" class="num">0:00</output></label>
+     <input id="tdS" type="range" min="0" max="600" step="10" value="0"></div>
+    <div class="btns"><button type="button" class="btn" id="tdPlay">▶ 25분을 빠르게 재생</button><button type="button" class="btn" id="tdReset">되돌리기</button></div>
+    <p class="small mute">절전 중에는 타이머가 호출되지 않고, 깨어난 뒤에는 정해진 간격마다 한 번씩 갱신된다고 가정했습니다. 실제로 얼마나 늦어지는지는 환경마다 다릅니다.<i class="ev sim">시뮬레이션</i></p>
+   </div>
+   <div class="panel readout" aria-live="polite">
+    <div class="clk truth"><span>실제 남은 시간</span><b class="num" id="tdTruth">15:00</b></div>
+    <div class="clk bad"><span>단순 tick 감소<small><code>remaining -= 1</code></small></span><b class="num" id="tdNaive">24:50</b><em id="tdNaiveD" class="num">+9:50 어긋남</em></div>
+    <div class="clk good"><span>절대 종료 시각<small><code>ceil((targetEnd − now)/1000)</code></small></span><b class="num" id="tdTarget">15:00</b><em id="tdTargetD" class="num">±0:00</em></div>
+    <p class="small mute" id="tdWhy">호출이 늦어져도 단순 감소는 놓친 호출만큼 영구히 틀어지지만, 종료 시각 방식은 다음 갱신에서 바로 정확한 값이 됩니다.</p>
+   </div>
+  </div>
+  <div class="nojs panel">
+   <b>정적 요약 (경과 10분 기준)</b>
+   <div class="scroll"><table><thead><tr><th>상황</th><th>단순 감소</th><th>절대 종료 시각</th><th>실제</th></tr></thead><tbody>
+    <tr><td>정상(1초마다)</td><td class="num">15:00</td><td class="num">15:00</td><td class="num">15:00</td></tr>
+    <tr><td>1분마다 지연</td><td class="num">24:50</td><td class="num">15:00</td><td class="num">15:00</td></tr>
+    <tr><td>절전 3분 + 정상</td><td class="num">18:00</td><td class="num">15:00</td><td class="num">15:00</td></tr>
+   </tbody></table></div>
+  </div>
+  <details class="dd" open>
+   <summary>이 시연이 옮겨 온 실제 코드 <i class="ev cr">코드 재현</i></summary>
+   <pre><code>// frontend/src/utils/timer.ts
+export function remainingFromTarget(targetEnd: number, now = Date.now()): number {
+  return Math.max(0, Math.ceil((targetEnd - now) / 1000))
+}
+
+// TimerProvider.tsx — 시작(재개) 시 종료 시각을 한 번만 기록
+return { ...current, status: 'running',
+  targetEnd: Date.now() + current.remaining * 1000,
+  startedAt: current.startedAt ?? new Date().toISOString() }
+
+// 250 ms마다 tick, 값은 시각에서 다시 계산
+const tick = () =&gt; setRuntime((c) =&gt; c.status === 'running' &amp;&amp; c.targetEnd
+  ? { ...c, remaining: remainingFromTarget(c.targetEnd) } : c)</code></pre>
+   <p class="small mute">이 계산을 검증하는 단위 테스트(<code>remainingFromTarget(26_000, 1_000) === 25</code> 등)는 프런트엔드 테스트 9개에 포함됩니다.</p>
+  </details>
+ </div>
+</section>
+
+<section class="scene" id="s3" aria-labelledby="h-s3">
+ <div class="wrap">
+  <div class="eyebrow">장면 3</div>
+  <h2 id="h-s3">인증 흐름: 토큰은 브라우저가 읽을 수 없는 곳에</h2>
+  <p class="lead">단계를 눌러 어느 구간에서 무엇이 오가는지 확인하세요. 모든 단계는 <code>security.py</code>, <code>dependencies.py</code>, <code>routers/auth.py</code>에서 확인한 동작입니다.</p>
+  <div class="grid2 authgrid">
+   <figure class="panel flow">
+    <svg id="authSvg" viewBox="0 0 560 330" role="img" aria-labelledby="authT authD">
+     <title id="authT">인증 흐름도</title>
+     <desc id="authD">브라우저, API, SQLite 사이에서 로그인 후 세션 쿠키와 CSRF 쿠키가 발급되고, 이후 요청에서 세션 조회와 CSRF 검사를 거치는 순서도.</desc>
+     <g class="lane"><rect x="10" y="10" width="140" height="310" rx="10"/><text x="80" y="34">브라우저</text></g>
+     <g class="lane"><rect x="210" y="10" width="140" height="310" rx="10"/><text x="280" y="34">FastAPI</text></g>
+     <g class="lane"><rect x="410" y="10" width="140" height="310" rx="10"/><text x="480" y="34">SQLite</text></g>
+     <g id="a1" class="st"><path d="M150 62H210"/><path class="ah" d="M204 57l6 5-6 5"/><text x="180" y="54">로그인</text></g>
+     <g id="a2" class="st"><rect x="224" y="76" width="112" height="30" rx="6"/><text x="280" y="96">Argon2id 검증</text></g>
+     <g id="a3" class="st"><path d="M350 128H410"/><path class="ah" d="M404 123l6 5-6 5"/><text x="380" y="120">해시만 저장</text></g>
+     <g id="a4" class="st"><path d="M210 168H150"/><path class="ah" d="M156 163l-6 5 6 5"/><text x="180" y="160">쿠키 2개</text></g>
+     <g id="a5" class="st"><path d="M150 214H210"/><path class="ah" d="M204 209l6 5-6 5"/><text x="180" y="206">요청+쿠키</text><path d="M350 214H410"/><path class="ah" d="M404 209l6 5-6 5"/><text x="380" y="206">해시 조회</text></g>
+     <g id="a6" class="st"><path d="M150 270H210"/><path class="ah" d="M204 265l6 5-6 5"/><text x="180" y="262">+CSRF</text><rect x="224" y="280" width="112" height="28" rx="6"/><text x="280" y="299">쿠키·헤더·DB 일치?</text></g>
+    </svg>
+    <figcaption>개념 그림 — 요청 순서만 표현합니다.<i class="ev con">개념</i></figcaption>
+   </figure>
+   <div class="panel steps-box">
+    <ol class="authsteps" id="authSteps">
+     <li><button type="button" data-a="a1,a2"><b>1</b><span>비밀번호 검증</span><small>로그인 시 <code>verify_password</code>. 비밀번호는 Argon2id(time 3, memory 64 MiB, parallelism 4)로 해시합니다. 가입할 때 해시만 저장하고 평문은 남기지 않습니다.</small></button></li>
+     <li><button type="button" data-a="a3"><b>2</b><span>세션 생성·저장</span><small><code>token_urlsafe(32)</code>와 CSRF <code>token_urlsafe(24)</code>를 만들고, DB에는 토큰의 <b>SHA-256 해시</b>, CSRF 값, 만료 시각(기본 7일)을 저장합니다.</small></button></li>
+     <li><button type="button" data-a="a4"><b>3</b><span>쿠키 2개 발급</span><small><code>focusflow_session</code>은 <b>HttpOnly</b>·SameSite=Lax. <code>focusflow_csrf</code>는 JS가 읽어 헤더로 보낼 수 있게 HttpOnly 아님. 운영에서는 <code>COOKIE_SECURE=true</code>로 Secure 활성화.</small></button></li>
+     <li><button type="button" data-a="a5"><b>4</b><span>요청마다 세션 조회</span><small>쿠키 값을 해시해 <code>auth_sessions</code>와 <code>users</code>를 조인하고 만료를 확인. 없거나 만료면 <code>401</code>.</small></button></li>
+     <li><button type="button" data-a="a6"><b>5</b><span>상태 변경은 CSRF 검사</span><small>POST·PATCH·DELETE는 <code>X-CSRF-Token</code> 헤더와 CSRF 쿠키가 둘 다 <b>세션에 저장된 값</b>과 같아야 함(<code>compare_digest</code>). 아니면 <code>403</code>.</small></button></li>
+     <li><button type="button" data-a="a1"><b>6</b><span>로그아웃</span><small>세션 행을 삭제하고 두 쿠키를 지웁니다. 토큰을 빼앗겼더라도 서버에서 바로 무효가 되는 점이 JWT와 다릅니다.</small></button></li>
+    </ol>
+   </div>
+  </div>
+  <div class="grid3 why">
+   <div class="panel"><h4>왜 JWT가 아닌가</h4><p>이 앱은 서버 한 대와 쿠키를 쓰는 웹 앱입니다. 서버가 세션을 저장하므로 로그아웃하면 바로 무효가 되고, 토큰은 JS에 노출되지 않습니다.</p></div>
+   <div class="panel"><h4>왜 해시만 저장하나</h4><p>DB가 유출되어도 해시로는 쿠키 값을 만들 수 없습니다. 무작위 32바이트 토큰이라 빠른 SHA-256으로 충분합니다. 비밀번호와 달리 추측 공격 대상이 아닙니다.</p></div>
+   <div class="panel"><h4>왜 CSRF 값을 세션에 묶나</h4><p>쿠키만 비교하는 단순 방식과 달리 서버가 저장한 값과도 대조하므로, 쿠키를 덮어쓰는 공격으로는 통과할 수 없습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="s4" aria-labelledby="h-s4">
+ <div class="wrap">
+  <div class="eyebrow">장면 4</div>
+  <h2 id="h-s4">리소스 격리와 API 구조</h2>
+  <p class="lead">다른 사용자의 Task ID를 알고 있어도 접근할 수 없습니다. 요청을 바꿔 가며 서버가 거치는 검사 순서를 확인해 보세요.</p>
+  <div class="grid2 live">
+   <div class="panel ctlbox">
+    <fieldset><legend>요청하는 사용자</legend>
+     <label><input type="radio" name="isoU" value="A" checked> 사용자 A</label>
+     <label><input type="radio" name="isoU" value="B"> 사용자 B</label></fieldset>
+    <div class="row"><label for="isoM">메서드</label><select id="isoM"><option>GET</option><option>PATCH</option><option>DELETE</option></select></div>
+    <div class="row"><label for="isoId">Task ID</label>
+     <select id="isoId"><option value="1">1 — A의 Task</option><option value="2">2 — A의 Task</option><option value="3" selected>3 — B의 Task</option><option value="9">9 — 존재하지 않음</option></select></div>
+    <label class="chk"><input type="checkbox" id="isoS" checked> 로그인 세션 쿠키 포함</label>
+    <label class="chk"><input type="checkbox" id="isoC" checked> <code>X-CSRF-Token</code> 포함</label>
+    <p class="small mute">데이터: Task 1·2는 사용자 A, 3은 사용자 B 소유로 가정한 예시입니다.<i class="ev sim">시뮬레이션</i></p>
+   </div>
+   <div class="panel readout" aria-live="polite">
+    <ol class="chain" id="isoChain"></ol>
+    <div class="verdict" id="isoV"></div>
+    <pre class="sql"><code>SELECT * FROM tasks WHERE id = ? AND user_id = ?</code></pre>
+    <p class="small mute">검사 순서와 쿼리는 <code>dependencies.py</code>·<code>routers/tasks.py</code>의 동작을 옮긴 것입니다.<i class="ev cr">코드 재현</i></p>
+   </div>
+  </div>
+  <div class="nojs panel"><b>정적 요약</b><p>세션이 없으면 401, 상태 변경인데 CSRF가 없거나 다르면 403, <code>id</code>와 <code>user_id</code>가 함께 맞는 행이 없으면(남의 Task든 없는 Task든) 404를 반환합니다.</p></div>
+
+  <h3 class="sub">API 구조 <span class="mute small">— 모든 엔드포인트는 <code>/api/v1</code> 아래</span></h3>
+  <div class="scroll"><table class="api">
+   <thead><tr><th>Method</th><th>경로</th><th>세션</th><th>CSRF</th><th>설명</th></tr></thead>
+   <tbody>
+    <tr><td><code>POST</code></td><td><code>/auth/register</code></td><td>–</td><td>–</td><td>계정 생성 후 세션 발급 (중복 이메일 409)</td></tr>
+    <tr><td><code>POST</code></td><td><code>/auth/login</code></td><td>–</td><td>–</td><td>세션 발급. 분당 8회 제한</td></tr>
+    <tr><td><code>POST</code></td><td><code>/auth/logout</code></td><td>필요</td><td>필요</td><td>현재 세션 삭제, 204</td></tr>
+    <tr><td><code>GET</code></td><td><code>/auth/me</code></td><td>필요</td><td>–</td><td>현재 사용자</td></tr>
+    <tr><td><code>GET</code> <code>POST</code></td><td><code>/tasks</code></td><td>필요</td><td>POST만</td><td>날짜별 목록(limit 최대 100) · 생성</td></tr>
+    <tr><td><code>PATCH</code> <code>DELETE</code></td><td><code>/tasks/{id}</code></td><td>필요</td><td>필요</td><td>소유한 Task만 수정·삭제, 아니면 404</td></tr>
+    <tr><td><code>GET</code> <code>POST</code></td><td><code>/focus-sessions</code></td><td>필요</td><td>POST만</td><td>조회 · 저장 (남의 Task 연결 시 404)</td></tr>
+    <tr><td><code>GET</code></td><td><code>/stats/today</code></td><td>필요</td><td>–</td><td>일일 Task·Focus 통계</td></tr>
+    <tr><td><code>GET</code></td><td><code>/stats/weekly</code></td><td>필요</td><td>–</td><td>최근 7일 Focus 통계</td></tr>
+    <tr><td><code>GET</code> <code>PATCH</code></td><td><code>/settings</code></td><td>필요</td><td>PATCH만</td><td>Timer 기본값 (범위 검증)</td></tr>
+   </tbody></table></div>
+  <p class="small mute">오류 응답은 <code>{"error": {"code", "message", "details"}}</code> 형태로 통일하고, 내부 예외 내용은 클라이언트에 보내지 않습니다.<i class="ev rec">기록</i></p>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="h3d">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="h3d">구조, 상태, 보안, 검증</h2>
+
+  <article class="dsec" id="d1">
+   <h3>시스템 구조와 DB</h3>
+   <p>React 대시보드가 <code>/api/v1</code>로 요청하면 FastAPI 미들웨어가 요율 제한·본문 크기·보안 헤더를 처리하고, 라우터가 <code>auth · tasks · focus-sessions · settings · stats</code>로 나뉩니다. SQLite는 요청마다 연결을 열고 닫는 의존성(<code>get_db</code>)으로 접근합니다.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>테이블</th><th>역할</th><th>소유·연결</th></tr></thead>
+    <tbody>
+     <tr><td><code>users</code></td><td>이메일(대소문자 무시 unique), 표시 이름, Argon2id 해시</td><td>사용자 레코드</td></tr>
+     <tr><td><code>auth_sessions</code></td><td>토큰 SHA-256 해시, CSRF 값, 만료 시각</td><td><code>user_id</code> · ON DELETE CASCADE</td></tr>
+     <tr><td><code>tasks</code></td><td>제목, 설명, 예정 날짜·시각, 예상 시간, 완료 여부</td><td><code>user_id</code> · (user_id, 날짜) 인덱스</td></tr>
+     <tr><td><code>focus_sessions</code></td><td>시작·종료, 계획·실제 시간, 종류(focus/short/long)</td><td><code>user_id</code> · <code>task_id</code>는 삭제 시 SET NULL</td></tr>
+     <tr><td><code>user_settings</code></td><td>Focus·Break 시간, Long Break 간격</td><td><code>user_id</code> · CHECK 범위 제약</td></tr>
+    </tbody></table></div>
+   <p class="small mute">값의 범위는 API(Pydantic)와 DB(SQLite CHECK) 양쪽에서 같은 숫자로 막습니다. 예를 들어 Focus는 10–120분, Long Break 간격은 2–8회입니다.<i class="ev cr">코드 재현</i></p>
+   <figure class="panel arch">
+    <svg viewBox="0 0 720 200" role="img" aria-labelledby="arT"><title id="arT">계층 구조</title>
+     <g class="bx"><rect x="10" y="60" width="140" height="80" rx="10"/><text x="80" y="95">React</text><text x="80" y="116" class="s">Dashboard · Timer</text></g>
+     <g class="bx"><rect x="200" y="30" width="170" height="140" rx="10"/><text x="285" y="62">FastAPI 미들웨어</text><text x="285" y="86" class="s">요율 제한 180/분</text><text x="285" y="106" class="s">본문 1 MiB 제한</text><text x="285" y="126" class="s">보안 헤더 5종</text><text x="285" y="146" class="s">CORS 단일 origin</text></g>
+     <g class="bx"><rect x="420" y="30" width="130" height="140" rx="10"/><text x="485" y="62">라우터 5개</text><text x="485" y="88" class="s">auth · tasks</text><text x="485" y="108" class="s">focus-sessions</text><text x="485" y="128" class="s">settings · stats</text></g>
+     <g class="bx"><rect x="600" y="60" width="110" height="80" rx="10"/><text x="655" y="95">SQLite</text><text x="655" y="116" class="s">5 tables</text></g>
+     <path class="ln" d="M150 100H200"/><path class="ln" d="M370 100H420"/><path class="ln" d="M550 100H600"/>
+    </svg>
+    <figcaption>개념 그림 — 계층만 표현.<i class="ev con">개념</i></figcaption>
+   </figure>
+  </article>
+
+  <article class="dsec" id="d2">
+   <h3>타이머 상태 관리</h3>
+   <div class="grid2">
+    <div>
+     <p><code>TimerProvider</code>가 타이머 상태(모드·진행 상태·남은 시간·<code>targetEnd</code>·완료한 Focus 횟수)를 소유합니다. 250 ms마다 갱신되는 값이 이 Provider 아래 타이머 컴포넌트에만 전달되므로 일정·요약·주간 차트는 다시 그려지지 않습니다. 대시보드의 서로 독립적인 요청(Task·설정·오늘 통계·주간 통계)은 <code>Promise.all</code>로 병렬 처리합니다.</p>
+     <ul class="tick">
+      <li><b>사용자별 저장</b> — 키 <code>focusflow:timer:v1:{userId}</code>. 타이머 상태와 선택한 Task ID만 저장하고 계정·프로필 정보는 두지 않습니다.</li>
+      <li><b>복구</b> — 새로고침하면 저장된 <code>targetEnd</code>로 남은 시간을 다시 계산합니다. 저장값이 깨졌으면 초기 상태로 대체합니다.</li>
+      <li><b>일시정지</b> — 그 시점의 남은 시간을 확정하고 <code>targetEnd</code>를 비웁니다. 재개하면 새 종료 시각을 만듭니다.</li>
+      <li><b>모드 전환</b> : Focus를 끝낸 횟수가 설정한 간격의 배수면 Long Break, 아니면 Short Break로 가고 Break 뒤에는 Focus로 돌아옵니다.</li>
+     </ul>
+    </div>
+    <div>
+     <h4>완료 시점 새로고침 중복 방지 <i class="ev cr">코드 재현</i></h4>
+     <pre><code>// 다음 상태를 요청보다 먼저 localStorage에 기록
+try { localStorage.setItem(timerStorageKey(userId),
+  JSON.stringify({ runtime: nextRuntime, selectedTaskId })) }
+catch { /* Storage can be unavailable. */ }
+setRuntime(nextRuntime)
+void onComplete({ ... }).finally(() =&gt;
+  { completionPending.current = false })</code></pre>
+     <p class="small">완료 전환을 저장한 뒤 서버에 보내므로, 요청 도중 새로고침해도 “이미 끝난 Session”이 다시 실행 상태로 복구되어 한 번 더 제출되는 일이 없습니다. <code>useRef</code> 플래그는 같은 렌더링 안의 중복 제출을 막습니다. 이 동작은 <code>TimerProvider.test.tsx</code>의 테스트로 다루고 있습니다.</p>
+    </div>
+   </div>
+  </article>
+
+  <article class="dsec" id="d3">
+   <h3>보안 계층</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>위협</th><th>적용한 방어</th><th>코드 위치</th></tr></thead>
+    <tbody>
+     <tr><td>비밀번호 유출</td><td>Argon2id 해시(평문 저장 없음)</td><td><code>security.py</code></td></tr>
+     <tr><td>토큰 탈취(XSS)</td><td>세션 토큰은 HttpOnly 쿠키에만 존재</td><td><code>routers/auth.py</code></td></tr>
+     <tr><td>DB 유출</td><td>세션 토큰은 SHA-256 해시로만 저장</td><td><code>security.py</code></td></tr>
+     <tr><td>CSRF</td><td>상태 변경 시 헤더·쿠키·세션 저장값 3자 일치</td><td><code>dependencies.py</code></td></tr>
+     <tr><td>남의 데이터 접근</td><td>모든 쿼리에 <code>user_id</code> 조건, 없으면 404</td><td><code>routers/*</code></td></tr>
+     <tr><td>무차별 대입·과다 요청</td><td>로그인 분당 8회, 전체 API 분당 180회 제한(클라이언트 주소별, 메모리)</td><td><code>rate_limit.py</code></td></tr>
+     <tr><td>SQL 삽입</td><td>명시적 SQL과 bound parameter, Pydantic 입력 검증</td><td><code>routers/*</code>, <code>schemas.py</code></td></tr>
+     <tr><td>대용량·브라우저 악용</td><td>본문 1 MiB 제한, CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy</td><td><code>main.py</code></td></tr>
+    </tbody></table></div>
+   <p class="small mute">요율 제한은 한 프로세스의 메모리에 저장합니다. 서버를 여러 대로 늘리려면 Redis 같은 공유 저장소로 바꿔야 하며, 개발 기록에도 V1의 한계로 적어 두었습니다.<i class="ev rec">기록</i></p>
+  </article>
+
+  <article class="dsec" id="d4">
+   <h3>검증 범위와 한계</h3>
+   <div class="grid2">
+    <div class="panel">
+     <h4>검증 항목</h4>
+     <ul class="tick">
+      <li><b>Backend 10개 테스트</b> — 가입·로그인·로그아웃과 비밀번호 해시, 중복 계정과 비인증 접근, CSRF 필수, 로그인 제한, Task CRUD, 사용자 간 Task 격리, 설정 변경, Focus Session과 통계, 남의 Task 연결 거부, 설정·통계 격리</li>
+      <li><b>Frontend 9개 테스트</b> — 절대 시각 계산, 시계 표기, 모드 전환, 사용자별 저장 키, 모드별 시간, 설정 범위 검증, 손상된 저장값 대체, 완료 전환의 선저장</li>
+      <li>정적 검사: Ruff · Mypy · TypeScript · ESLint · 프로덕션 빌드</li>
+     </ul>
+     <p class="small mute">테스트 수치(10개·96%, 9개·100% 라인)와 정적 검사 통과는 개발 기록에서 가져왔습니다. 테스트 개수는 소스의 테스트 함수 수와 같습니다.<i class="ev rec">기록</i></p>
+    </div>
+    <div class="panel">
+     <h4>한계와 다음 단계</h4>
+     <ul class="tick">
+      <li>여러 기기 사이의 실행 중 타이머 동기화 없음</li>
+      <li>비밀번호 재설정, 이메일 인증 없음</li>
+      <li>요율 제한이 단일 프로세스용</li>
+      <li>배포 환경 검증과 성능 측정은 이 사례의 범위 밖</li>
+      <li>V2 후보: Calendar 가져오기·내보내기, 브라우저 알림, 추세 상세 보기와 CSV 내보내기</li>
+     </ul>
+    </div>
+   </div>
+   <p class="small mute src">근거 소스: <code>backend/app/{main,security,dependencies,rate_limit,database,schemas}.py</code>, <code>backend/app/routers/*.py</code>, <code>backend/tests/*.py</code>, <code>frontend/src/{components/timer,utils,api}</code>, 프로젝트 README와 화면 캡처 4장.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

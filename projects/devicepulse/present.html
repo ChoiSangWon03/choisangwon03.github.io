@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevicePulse — 발표형 상세 | 최상원</title>
+<meta name="description" content="가상 장치의 텔레메트리를 서버가 검증해 상태를 판정하고 변화를 기록하는 모니터링 시스템.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#72c6ff;--a2:#7ee0b0;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>DevicePulse</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">IoT · FASTAPI · SQLITE · 가상 장치</p><h1>장치의 말을<br>그대로 믿지 않습니다.</h1><p class="lead">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 변화는 계속 저장합니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>대상</b>가상 장치 5대 (Python)</li><li data-step="2"><b>상태</b>NORMAL · WARNING · ERROR · OFFLINE</li><li data-step="3"><b>범위</b>실제 하드웨어 없음</li></ul></div>
+ <figure class="ofig"><img src="media/fleet-overview.jpg" alt="DevicePulse 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="판정 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">판정 규칙</p><h2>상태는 서버가 계산합니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">ERROR</th><td>error_code, 온도 80°C 이상, 또는 전압 2.90V 이하</td></tr><tr><th scope="row">WARNING</th><td>온도 60°C 이상, 전압 3.10V 이하, 또는 RSSI −85dBm 이하</td></tr><tr><th scope="row">NORMAL</th><td>경고·오류 조건 없음</td></tr><tr><th scope="row">OFFLINE</th><td>20초 동안 미수신 (2초 주기 확인)</td></tr></tbody></table>
+ <p class="verdict">장치가 스스로 보고한 status는 진단용으로만 저장합니다. 오류 규칙과 경고 규칙에 모두 걸리면 오류로 판정합니다.</p>
+</div></div></section>
+<section class="scene" id="b1" data-title="데이터 흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조 · 가상 장치 · 설명용 도식</p><h2>장치가 보낸 값을 서버가 다시 판정합니다</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">장치</b><ol><li><strong>시뮬레이터</strong><span>가상 장치 5대, 스레드 5개</span></li><li><strong>HTTP/JSON</strong><span>실제 장치와 같은 API</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">서버</b><ol><li><strong>검증</strong><span>Pydantic 스키마</span></li><li><strong>상태 판정</strong><span>값과 수신 시각으로 계산</span></li><li><strong>오프라인 감시</strong><span>20초 미수신, 2초마다 확인</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">저장</b><ol><li><strong>현재 값</strong><span>devices</span></li><li><strong>이력</strong><span>추가 전용</span></li><li><strong>이벤트</strong><span>상태가 바뀔 때만</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="b2" data-title="복귀 판정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">상태 전이 · 설명용</p><h2>끊겼다 돌아온 장치</h2></header>
+ <ol class="steps" style="--n:4"><li><b>정상</b><p>5초 간격으로 전송</p></li><li><b>통신 중단</b><p>마지막 수신 후 20초 경과</p></li><li><b>OFFLINE</b><p>점검 주기에서 device_offline 기록</p></li><li><b>복귀</b><p>새 상태가 경고여도 communication_restored 1건</p></li></ol>
+ <p class="verdict">소스의 규칙을 옮긴 설명이며 실제 장치로 확인한 적은 없습니다.</p>
+</div></div></section>
+<section class="scene" id="s2" data-title="화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">화면</p><h2>시뮬레이션 데이터 대시보드</h2></header>
+ <div class="gal" style="--n:3;--h:420px"><figure><img src="media/fleet-overview.jpg" alt="전체 장치" loading="lazy"><figcaption>전체 장치</figcaption></figure><figure><img src="media/device-detail.jpg" alt="장치 상세" loading="lazy"><figcaption>장치 상세</figcaption></figure><figure><img src="media/mobile-375.jpg" alt="375px 화면" loading="lazy"><figcaption>375px 화면</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="s3" data-title="설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계</p><h2>현재 값, 이력, 변화를 따로 저장</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>SQLite</h3><p>외부 DB 서버 없이 같은 환경을 재현합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>이벤트</h3><p>상태가 바뀔 때만 1건을 만듭니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>제약</h3><p>상태 4개 값과 severity 3개 값만 허용합니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>Ruff 0건, 엄격한 Mypy 소스 9개 0건 (README 기록)</li><li>모든 시험은 가상 장치 기준</li><li>이 페이지에서 다시 실행하지 않은 기록</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>ESP32·STM32 펌웨어와 실물 연동 없음</li><li>장치 인증·TLS 없음</li><li>부하 시험이나 장시간 실행 기록은 없습니다. 대시보드는 5초마다 다시 조회합니다</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

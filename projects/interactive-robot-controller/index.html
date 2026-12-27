@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ATmega128A 하나로 TFT 로봇 얼굴, 터치 키오스크, Wi-Fi 통신, 서보 PWM을 직접 제어해 벽 조명 스위치를 누르는 임베디드 시스템. 터치와 PC GUI 두 경로가 같은 서보에 합류합니다.">
+<title>Interactive Robot Controller — 화면으로 누르는 조명 스위치</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
+(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
+var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');
+window.__FX=fx;window.__REDUCED=r;})();
+</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#eng"><b>·</b>해결한 엔지니어링 문제</a>
+     <p>LEVEL 02 · 구현 쇼케이스</p>
+     <a href="#s1"><b>1</b>직접 그린 로봇 얼굴</a>
+     <a href="#s2"><b>2</b>터치에서 서보까지</a>
+     <a href="#s3"><b>3</b>두 입력 경로, 하나의 서보</a>
+     <a href="#s4"><b>4</b>명령 하나의 길 (UART·TCP)</a>
+     <a href="#s5"><b>5</b>서보 PWM 파형</a>
+     <a href="#s6"><b>6</b>터치 좌표 보정</a>
+     <a href="#s7"><b>7</b>한 개의 루프와 상태 기계</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>펌웨어 구조</a>
+     <a href="#d2"><b>·</b>초기화와 네트워크 시퀀스</a>
+     <a href="#d3"><b>·</b>통신 프로토콜</a>
+     <a href="#d4"><b>·</b>시간 기준과 타이밍</a>
+     <a href="#d5"><b>·</b>문제 해결 과정</a>
+     <a href="#d6"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 · 빠른 이해 ================= -->
+<section class="hero" id="s0" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">ATmega128A · AVR C · 레지스터 직접 제어</div>
+   <h1 id="h0">화면을 누르면<br><span>벽 스위치가 눌립니다.</span></h1>
+   <p class="hero-sub">8비트 MCU 하나가 TFT 로봇 얼굴, 터치 키오스크, Wi-Fi 통신, 서보 PWM을 한 루프에서 처리합니다. 로봇 얼굴을 터치해도, 노트북 GUI에서 명령을 보내도 같은 서보가 같은 스위치를 누릅니다.</p>
+   <div class="cta"><a class="btn pri" href="#s2">직접 눌러 보기 ↓</a><a class="btn" href="#eng">해결한 문제</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="stage" aria-labelledby="stageCap">
+   <div class="sbox">
+    <div class="stage-main">
+     <video id="vHero" src="media/gui-and-robot.mp4" poster="media/gui-and-robot-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="왼쪽은 로봇과 벽 스위치 옆 서보, 오른쪽은 노트북 GUI. GUI 버튼을 누르면 로봇 표정이 바뀌고 서보가 스위치를 누릅니다."></video>
+     <i class="pin p1" aria-hidden="true">1</i><i class="pin p2" aria-hidden="true">2</i>
+    </div>
+    <div class="stage-pip">
+     <video id="vPip" src="media/touch-servo-demo.mp4" poster="media/touch-servo-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="로봇의 TFT 화면을 손으로 누르면 서보가 벽 스위치를 누릅니다."></video>
+     <i class="pin p3" aria-hidden="true">3</i>
+    </div>
+   </div>
+   <figcaption id="stageCap"><ol>
+    <li><b>1</b> 노트북 GUI → Wi-Fi(TCP) → 로봇</li>
+    <li><b>2</b> ATmega128A 보드의 표정 · 서보 동작</li>
+    <li><b>3</b> TFT 터치 → 서보 (로컬 경로)</li></ol>
+    <span>실제 하드웨어 시연 기록 · 소리 없음 · GUI의 접속 주소는 가렸습니다</span></figcaption>
+  </figure>
+ </div>
+ <div class="wrap">
+  <dl class="stats">
+   <div><dd><b>14</b></dd><dt>PC → 로봇 문자열 명령<small>표정 7 · 조명 3 · 설정 4</small></dt></div>
+   <div><dd><b>7</b></dd><dt>직접 그린 로봇 표정<small>프레임버퍼 없이 사각형·원·선으로</small></dt></div>
+   <div><dd><b>50 Hz</b></dd><dt>서보 PWM 주기 20 ms<small>펄스 1.0 · 1.5 · 2.0 ms</small></dt></div>
+   <div><dd><b>2 → 1</b></dd><dt>입력 경로 → 같은 서보<small>로컬 터치 · PC GUI(Wi-Fi)</small></dt></div>
+  </dl>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="hOv">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>빠른 이해</div>
+  <h2 id="hOv">8비트 MCU 하나로 만든 통합 제어 시스템</h2>
+  <p class="lead">터치와 Wi-Fi라는 서로 다른 입력이 같은 표정과 서보 상태를 바꾸도록 펌웨어 하나로 설계했습니다.</p>
+  <div class="ov">
+   <dl class="facts">
+    <dt>팀 구성</dt><dd>3인 팀 프로젝트 · 본인 담당: 소프트웨어 및 하드웨어 작업 (최종 발표 자료 기준)</dd>
+    <dt>만든 것</dt><dd>ATmega128A 기반 인터랙티브 로봇 컨트롤러. 240×320 TFT에 로봇 표정을 직접 그리고, 터치 키오스크와 PC GUI 두 경로로 기존 벽면 조명 스위치를 서보로 눌러 켜고 끕니다.</dd>
+    <dt>푼 문제</dt><dd>스위치 배선을 건드리지 않고 조명을 원격과 현장에서 켜고 끄는 것이 목표였습니다. LCD와 터치가 SPI 버스 하나를 나눠 쓰는 점과, 느린 Wi-Fi 통신 중에도 터치가 끊기지 않게 하는 점이 어려웠습니다.</dd>
+    <dt>기술적으로 특별한 점</dt><dd>Arduino 추상화 없이 SPI·UART·Timer0·Timer1 레지스터를 직접 설정했습니다. LCD는 8 MHz, 터치는 1 MHz로 같은 SPI를 전환해 쓰고, 터치 값은 유효 샘플 5개의 중앙값으로 안정화합니다.</dd>
+    <dt>구현 성과</dt><dd>표정 7종과 FACE, KIOSK, SETTINGS 화면을 만들었고, 서보는 ON/OFF 뒤 스스로 중앙에 돌아옵니다. ESP-01S가 TCP 클라이언트로 PC 서버와 ACK/STATE를 주고받으며, 실물에서 문제 3건의 원인을 좁혔습니다.</dd>
+   </dl>
+   <figure class="photo">
+    <img class="zoomable" src="media/hardware-overview.jpg" width="1338" height="1175" alt="브레드보드 위의 ATmega128A 보드, TFT 터치 화면(KIOSK 화면), 왼쪽의 ESP-01S, 위쪽 강압 모듈과 18650 배터리 팩, 오른쪽의 서보." loading="lazy">
+    <figcaption>실제 하드웨어. 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">기록</em></figcaption>
+   </figure>
+  </div>
+  <h3 class="sub">사용 기술과 선택 이유</h3>
+  <div class="scroll"><table class="roles"><thead><tr><th>기술 · 설정</th><th>어떻게 썼고, 왜 그렇게 했나</th></tr></thead><tbody><tr><td>ATmega128A <span class="mute">· 16 MHz 전제</span></td><td>모든 입출력을 RTOS 없이 협력형 메인 루프 하나로 처리합니다. 인터럽트는 Timer0 tick과 UART1 수신 두 곳뿐이고, 나머지는 시간 비교로 상태를 넘깁니다.</td></tr><tr><td>ILI9341 TFT <span class="mute">· SPI 8 MHz</span></td><td>240×320 RGB565 한 화면은 153.6 KB인데 ATmega128A의 SRAM은 4 KB라 프레임버퍼를 둘 수 없습니다. 그래서 표정을 사각형·원·선으로 매번 칠하고, 바뀐 영역만 다시 그립니다.</td></tr><tr><td>XPT2046 터치 <span class="mute">· SPI 1 MHz</span></td><td>같은 SPI 버스를 LCD와 나눠 쓰기 때문에 터치를 읽는 동안만 속도를 낮춥니다. 접점 노이즈는 유효 샘플 5개의 중앙값을 써서 걸렀습니다. 평균은 튀는 값 하나에 끌려가기 때문입니다(장면 6).</td></tr><tr><td>MG996R 서보 · Timer1 <span class="mute">· 50 Hz</span></td><td>소프트웨어 지연 대신 하드웨어 PWM(OC1A)을 써서 루프가 잠시 멈춰도 펄스가 흔들리지 않습니다. 명령마다 OCR1A 하나만 바꿉니다.</td></tr><tr><td>ESP-01S <span class="mute">· UART1 · 포트 5000</span></td><td>AT 명령으로 Wi-Fi에 접속해 PC 서버에 TCP 클라이언트로 붙습니다. 수신은 +IPD 머리를 한 글자씩 검증하는 상태 기계로 받습니다.</td></tr><tr><td>Python · Tkinter <span class="mute">· 0.0.0.0:5000</span></td><td>PC가 서버, 로봇이 클라이언트입니다. 창과 소켓 수신을 스레드로 나눠 GUI가 멈추지 않습니다.</td></tr><tr><td>Timer0 <span class="mute">· CTC · OCR0 = 249</span></td><td>32비트 tick 하나로 서보 복귀(500), 터치 디바운스(40), 깜빡임(5,000)을 모두 시간 비교로 처리합니다.</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="scene dim" id="eng" aria-labelledby="hEng">
+ <div class="wrap">
+  <h2 id="hEng">해결한 엔지니어링 문제</h2>
+  <p class="lead">세 건은 실물에서 원인을 좁혔고, 한 건은 소스와 데이터시트를 대조하다 찾은 시간 기준 불일치입니다. 과정은 <a href="#d5">기술 상세</a>에 있습니다.</p>
+  <ol class="eng">
+   <li><span class="n">01</span><div><h3>터치 RAW 값이 계속 0 <em class="ev k-rec">기록</em></h3><p>LCD의 SDO와 터치의 T_DO가 같은 MISO(PB3) 선을 동시에 구동하고 있었습니다. LCD는 쓰기 전용이라 SDO를 떼어 해결했습니다. 마감 배선은 LCD SDO를 연결하지 않고 터치 T_DO만 MISO(PB3)에 둡니다.</p></div></li>
+   <li><span class="n">02</span><div><h3>서보가 움직이면 MCU 리셋 <em class="ev k-rec">기록</em></h3><p>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋됐습니다. 서보 3선을 분리하면 사라졌고, 외부 전원을 쓰자 동작 중 연결이 유지됐습니다. 공통 GND 등 전원 회로 전체는 검증하지 않았습니다.</p></div></li>
+   <li><span class="n">03</span><div><h3>재연결이 터치를 굼뜨게 함 <em class="ev k-rec">기록</em></h3><p>AT 명령이 blocking이라 재연결이 루프를 오래 잡았습니다. 기능 수보다 터치 반응성을 우선해 재연결 호출을 의도적으로 껐습니다.</p></div></li>
+   <li><span class="n">04</span><div><h3>시간 기준이 주석의 절반 <em class="ev k-code">코드 재현</em></h3><p>Timer0 주석은 1 ms인데 레지스터 값(CS02:0 = 011)은 /32라 16 MHz에서 0.5 ms입니다. 데이터시트와 대조해 모든 tick 임계값의 실제 시간을 다시 계산했습니다.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 · 몰입형 쇼케이스 ================= -->
+<section class="band" id="showcase">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스</div>
+  <p>아래 화면은 펌웨어 소스의 규칙(그리기 함수, 상태 기계, 보정식, 레지스터 값)을 그대로 다시 계산한 것입니다. 직접 눌러 보세요.</p>
+  <ul class="legend" aria-label="자료 표기 안내">
+   <li><em class="ev k-rec">기록</em> 실측·기존 실험 기록</li>
+   <li><em class="ev k-code">코드 재현</em> 원본 코드의 규칙을 그대로 다시 계산</li>
+   <li><em class="ev k-sim">시뮬레이션</em> 입력을 가정해 돌린 모의 실행</li>
+   <li><em class="ev k-con">개념</em> 이해를 돕는 설명용 도식</li>
+  </ul>
+ </div>
+</section>
+
+<!-- S1 얼굴 -->
+<section class="scene" id="s1" aria-labelledby="h1a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">01 · ROBOT FACE</div>
+   <h2 id="h1a">프레임버퍼 없이, 사각형과 원으로 그린 표정</h2>
+   <p class="lead">화면 메모리가 없는 ATmega128A는 얼굴을 매번 사각형·원·선으로 칠합니다. 표정을 바꿀 때는 얼굴 영역만, 눈 깜빡임에는 눈 영역만 다시 칠해 SPI 전송량을 줄입니다.</p></div>
+  <div class="face-grid">
+   <div class="lcdcol">
+    <div class="lcdwrap"><div class="bezel"><canvas id="cvFace" width="480" height="640" aria-label="코드 재현 로봇 얼굴 화면. 버튼으로 7가지 표정을 바꿀 수 있습니다."></canvas>
+     <noscript><img src="media/lcd-face.png" width="240" height="320" alt="로봇 얼굴 IDLE 표정의 코드 재현 화면"></noscript></div></div>
+    <div class="ev-line"><em class="ev k-code">코드 재현</em> app/robot_face.c의 좌표·색(RGB565)을 그대로 사용</div>
+   </div>
+   <div class="panel ctl">
+    <h3>표정과 설정</h3>
+    <div class="chips" id="faceChips" role="group" aria-label="표정 선택"></div>
+    <div class="tgl">
+     <button type="button" id="tBlink" aria-pressed="true">자동 깜빡임 ON</button>
+     <button type="button" id="tIdle" aria-pressed="true">대기 눈동자 이동 ON</button>
+    </div>
+    <p class="mute small">깜빡임은 5,000 tick마다 150 tick 동안, 눈동자 이동은 IDLE 표정에서 7,000 tick마다 650 tick 동안 일어납니다. tick을 0.5 ms로 계산하면 깜빡임은 약 2.5 s마다 75 ms, 눈동자 이동은 3.5 s마다 325 ms입니다.</p>
+    <dl class="read" id="faceRead" aria-live="polite"></dl>
+    <p class="mute small">SPI 전송 시간은 픽셀당 2바이트를 8 MHz로 보낸 <b>이론 하한</b>입니다(명령·루프 오버헤드 제외). 한 표정을 통째로 다시 칠할 때와 눈만 칠할 때의 차이가 부분 갱신의 이유입니다.</p>
+   </div>
+   <figure class="real">
+    <video src="media/wifi-servo-demo.mp4" poster="media/wifi-servo-poster.jpg" muted loop playsinline preload="none" controls aria-label="노트북에서 표정 명령을 보내면 로봇 얼굴이 바뀌고 서보가 스위치를 누르는 실물 시연"></video>
+    <figcaption>실물: 노트북 Wi-Fi 명령으로 표정이 바뀌고 서보가 스위치를 누름, 10초 <em class="ev k-rec">기록</em></figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<!-- S2 터치 → 서보 (고정 스크롤) -->
+<section class="scene has-track" id="s2" aria-labelledby="h2a">
+ <div class="track" id="trk2" style="--len:620vh">
+  <div class="stick">
+   <div class="wrap">
+    <div class="head"><div class="eyebrow">02 · TOUCH → SERVO</div>
+     <h2 id="h2a">터치 한 번이 서보 펄스가 되기까지</h2>
+     <p class="lead" id="s2lead">스크롤하면 한 번의 터치가 단계별로 재생됩니다. 화면을 직접 눌러도 같은 경로로 계산됩니다.</p></div>
+    <div class="lab">
+     <div class="lcdcol">
+      <div class="lcdwrap"><div class="bezel"><canvas id="cvLab" width="480" height="640" aria-label="코드 재현 로봇 화면. 눌러서 FACE, KIOSK, SETTINGS 사이를 이동하고 ON/OFF로 서보를 움직입니다." tabindex="0"></canvas><i class="finger" id="finger" aria-hidden="true"></i></div></div>
+      <div class="ev-line"><em class="ev k-code">코드 재현</em> 화면 · 상태 기계 <em class="ev k-sim">시뮬레이션</em> 터치 원시값</div>
+     </div>
+     <div class="chainwrap">
+      <ol class="chain" id="chain">
+       <li data-k="irq"><b>PENIRQ</b><span>PA3가 LOW → 눌림. GPIO 폴링이며 터치 인터럽트는 없음</span><code></code></li>
+       <li data-k="adc"><b>ADC 읽기</b><span>SPI 1 MHz로 읽고 첫 변환은 버립니다. 둘째 값 12비트 가운데 유효한 5개를 모읍니다</span><code></code></li>
+       <li data-k="med"><b>중앙값</b><span>축마다 5개를 정렬해 가운데 값. 이상치는 버려짐</span><code></code></li>
+       <li data-k="cal"><b>보정</b><span>선형 보정 후 0–239 × 0–319로 자름</span><code></code></li>
+       <li data-k="hit"><b>히트 테스트</b><span>현재 화면의 버튼 영역과 비교</span><code></code></li>
+       <li data-k="cmd"><b>Light API</b><span>lightControlOn/Off → servoSetAngle → OCR1A</span><code></code></li>
+       <li data-k="pwm"><b>PWM 출력</b><span>OC1A(PB5)의 HIGH 폭이 바뀜. 500 tick 뒤 중앙으로 복귀</span><code></code></li>
+      </ol>
+     </div>
+     <div class="scopecol">
+      <div class="scope" id="scopeBox"><div class="sc-h"><span>OC1A · PB5</span><b id="scVal" class="num">1.50 ms</b></div><svg id="scope" viewBox="0 0 400 120" role="img" aria-label="서보 PWM 파형. 20 ms 주기 안에서 HIGH 폭이 명령에 따라 달라집니다."></svg>
+       <div class="sc-f"><span>한 칸 = 20 ms 주기</span><span class="ev k-code">코드 재현</span></div></div>
+      <div class="servo" id="servoBox"><svg id="servoSvg" viewBox="0 0 400 190" role="img" aria-label="벽 스위치와 서보 도식. 서보 혼이 스위치 위쪽 또는 아래쪽을 누릅니다."></svg>
+       <div class="sc-f"><span>도식 — 실제 기구 각도는 측정하지 않음</span><span class="ev k-con">개념</span></div></div>
+      <div class="badges" id="badges" aria-live="polite"></div>
+     </div>
+    </div>
+    <div class="stepbar"><ol class="steps" id="s2steps" aria-label="재생 단계"></ol>
+     <div class="step-cap" id="s2cap" aria-live="polite"></div>
+     <div class="step-btns"><button type="button" class="btn" id="s2play">▶ 자동 시연</button><button type="button" class="btn" id="s2reset">처음으로</button></div></div>
+    <a class="skipnext" href="#s3">다음 장면으로 건너뛰기 ↓</a>
+   </div>
+  </div>
+ </div>
+ <div class="wrap nofx-note"><p class="mute small">실물 영상: <a href="media/touch-servo-demo.mp4">LCD 터치 → 서보 시연(17초)</a> · 같은 동작을 위 화면이 소스의 규칙으로 다시 계산한 것입니다.</p></div>
+</section>
+
+<!-- S3 두 경로 -->
+<section class="scene dim" id="s3" aria-labelledby="h3a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">03 · TWO PATHS</div>
+   <h2 id="h3a">두 입력 경로, 하나의 서보</h2>
+   <p class="lead">터치는 명령 파서를 거치지 않고 UI가 Light·Face 함수를 직접 부릅니다. PC 입력만 UART 수신 → 파서 → 핸들러를 지납니다. 두 경로는 같은 함수에서 합류합니다.</p></div>
+  <div class="seg" role="group" aria-label="경로 선택"><button type="button" data-p="loc" aria-pressed="true">로컬: 터치</button><button type="button" data-p="rem" aria-pressed="false">원격: PC GUI</button><button type="button" id="pathPlay" class="play">▶ 재생</button></div>
+  <div class="arch"><svg id="arch" viewBox="0 0 1040 440" role="img" aria-label="두 입력 경로가 Light·Face API에서 합류하는 구조도"></svg></div>
+  <div class="archstep panel" id="archStep" aria-live="polite"></div>
+  <div class="ev-line"><em class="ev k-con">개념</em> 구조도 · 호출 이름은 소스(app.c, kiosk_ui.c, command.c) 기준</div>
+ </div>
+</section>
+
+<!-- S4 패킷 -->
+<section class="scene" id="s4" aria-labelledby="h4a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">04 · ONE COMMAND</div>
+   <h2 id="h4a">명령 하나가 비트가 되어 도착하는 길</h2>
+   <p class="lead">GUI 버튼은 줄바꿈 없는 문자열 하나(<code>LIGHT:ON</code>)를 TCP로 보냅니다. ESP-01S가 <code>+IPD,&lt;길이&gt;:</code> 머리를 붙여 UART1(8N1)로 전달하고, AVR은 한 글자씩 상태 기계로 조립해 정확히 일치하는 명령만 실행합니다.</p></div>
+  <div class="pk">
+   <div class="panel">
+    <h3>명령 선택</h3>
+    <div class="chips cmds" id="cmdChips" role="group" aria-label="전송할 명령"></div>
+    <label class="mute small" for="cmdFree">직접 입력(대소문자·공백 구분)</label>
+    <div class="free"><input id="cmdFree" type="text" value="LIGHT:ON" spellcheck="false" autocomplete="off" aria-describedby="cmdRes"><button type="button" class="btn" id="cmdSend">보내기</button></div>
+    <div id="cmdRes" class="cmdres" aria-live="polite"></div>
+   </div>
+   <div class="panel wavep">
+    <div class="sc-h"><span>UART1 RX · 한 글자의 8N1 프레임</span><b class="num" id="uartInfo"></b></div>
+    <div class="chars" id="uartChars" role="group" aria-label="글자 선택"></div>
+    <svg id="uartWave" viewBox="0 0 560 130" role="img" aria-label="선택한 글자의 UART 파형"></svg>
+    <div class="sc-f"><span>시작 비트 0 → 데이터 LSB부터 8비트 → 정지 비트 1</span><span class="ev k-code">코드 재현</span></div>
+   </div>
+  </div>
+  <div class="parser panel"><div class="sc-h"><span>esp01sRxFeed() 상태 전이</span><span class="ev k-code">코드 재현</span></div>
+   <div class="pchars" id="pChars" aria-label="수신 문자와 파서 상태"></div>
+   <div class="pnote mute small" id="pNote"></div></div>
+  <div class="ack">
+   <div class="panel"><h3>로봇의 응답 <span class="ev k-code">코드 재현</span></h3>
+    <pre id="ackBox" class="out" aria-live="polite"></pre>
+    <p class="mute small" id="ackNote"></p></div>
+   <figure class="real gui">
+    <img class="zoomable" src="media/pc-gui.jpg" width="718" height="720" alt="PC GUI. 조명 버튼 3개, 표정 버튼 7개, 설정 버튼 4개와 컨트롤러 상태 패널이 있습니다." loading="lazy">
+    <figcaption>PC GUI(Python · Tkinter). 연결 주소는 가렸습니다. <em class="ev k-rec">기록</em></figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<!-- S5 PWM -->
+<section class="scene dim" id="s5" aria-labelledby="h5a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">05 · SERVO PWM</div>
+   <h2 id="h5a">Timer1이 만드는 50 Hz 펄스</h2>
+   <p class="lead">16 MHz를 64로 나누면 카운트 하나가 4 µs입니다. <code>ICR1 = 4999</code>가 주기 20 ms를 정하고, 명령마다 <code>OCR1A</code>만 바뀌어 HIGH 폭이 1.0 / 1.5 / 2.0 ms가 됩니다.</p></div>
+  <div class="pwm">
+   <div class="panel wavep">
+    <div class="seg" id="svSeg" role="group" aria-label="서보 명령"><button type="button" data-a="0" aria-pressed="false">LIGHT:OFF</button><button type="button" data-a="90" aria-pressed="true">LIGHT:CENTER</button><button type="button" data-a="180" aria-pressed="false">LIGHT:ON</button></div>
+    <label class="rng"><span>논리 각도 <b class="num" id="angV">90°</b></span><input type="range" id="angR" min="0" max="180" value="90" step="1" aria-describedby="svOut"></label>
+    <svg id="pwmWave" viewBox="0 0 640 220" role="img" aria-label="Timer1 카운터와 OC1A 출력 파형"></svg>
+    <div class="sc-f"><span>위: TCNT1(0 → 4999 톱니) · 비교값 OCR1A · 아래: OC1A 출력</span><span class="ev k-code">코드 재현</span></div>
+   </div>
+   <dl class="read" id="svOut" aria-live="polite"></dl>
+  </div>
+  <div class="two">
+   <div class="panel"><h3>명령에서 펄스까지의 식</h3>
+    <p class="mono eq">OCR1A = 250 + 각도 × 250 / 180<br>펄스 = OCR1A × 4 µs<br>주기 = (4999 + 1) × 4 µs = 20 ms</p>
+    <p class="mute small">비반전 Fast PWM(모드 14)에서 실제 HIGH 폭은 카운트 하나(4 µs) 이내에서 위 식과 다를 수 있습니다. 각도 0° / 90° / 180°는 소스의 논리 이름이며 기구의 실제 회전각을 측정한 값이 아닙니다.</p></div>
+   <div class="panel"><h3>자동 중앙 복귀</h3>
+    <svg id="retWave" viewBox="0 0 400 130" role="img" aria-label="ON 명령 후 500 tick 뒤 펄스 폭이 중앙으로 돌아오는 그래프"></svg>
+    <p class="mute small">ON/OFF 명령은 <code>pressStartTime</code>을 기록하고, 메인 루프의 <code>lightControlUpdate()</code>가 500 tick 이후 CENTER로 되돌립니다. tick을 0.5 ms로 계산하면 약 250 ms입니다. <span class="ev k-code">코드 재현</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- S6 터치 보정 -->
+<section class="scene" id="s6" aria-labelledby="h6a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">06 · TOUCH CALIBRATION</div>
+   <h2 id="h6a">흔들리는 ADC 값을 화면 좌표로</h2>
+   <p class="lead">저항막 터치는 접점 노이즈가 큽니다. 펌웨어는 최대 15번 시도해 유효한 샘플 5개를 모으고, 축마다 중앙값을 취한 뒤 선형 보정으로 화면 좌표를 얻습니다. 값을 바꿔 평균과 비교해 보세요.</p></div>
+  <div class="cal">
+   <div class="panel">
+    <h3>RAW 샘플 5개 <span class="ev k-sim">시뮬레이션</span></h3>
+    <div class="axis"><b>X</b><div class="raws" id="rawX"></div></div>
+    <div class="axis"><b>Y</b><div class="raws" id="rawY"></div></div>
+    <div class="btns"><button type="button" class="btn" id="calNoise">샘플 새로 뽑기</button><button type="button" class="btn" id="calOut">이상치 1개 넣기</button></div>
+    <p class="mute small">샘플은 선택한 화면 좌표에서 역산한 값에 잡음을 더한 가상 값이며 실제 측정 로그가 아닙니다. 100 이하·4000 이상은 원본처럼 버려집니다.</p>
+   </div>
+   <div class="panel calout"><h3>계산 순서 <span class="ev k-code">코드 재현</span></h3><dl class="read" id="calRead" aria-live="polite"></dl>
+    <div class="bits" id="calBits" aria-label="12비트 ADC 값을 SPI 바이트에서 꺼내는 과정"></div></div>
+   <div class="panel mini"><h3>화면 위치</h3>
+    <div class="lcdwrap small"><div class="bezel"><canvas id="cvCal" width="240" height="320" aria-label="보정된 좌표가 KIOSK 화면의 어느 버튼에 해당하는지 보여 주는 화면"></canvas><i class="finger" id="calDot" aria-hidden="true"></i></div></div>
+    <p class="mute small">화면을 눌러 좌표를 고를 수 있습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- S7 루프 -->
+<section class="scene dim" id="s7" aria-labelledby="h7a">
+ <div class="wrap">
+  <div class="head"><div class="eyebrow">07 · COOPERATIVE LOOP</div>
+   <h2 id="h7a">RTOS 없이, 한 개의 루프와 세 개의 상태 기계</h2>
+   <p class="lead">appMain()은 무한 루프 안에서 서보 복귀 → 표정 갱신 → ESP 수신 → 터치 폴링을 차례로 돌립니다. 각 기능은 시간 비교로 스스로 상태를 넘기는 비동기 상태 기계라 서로를 기다리지 않습니다. 다만 AT 응답 대기와 LCD 그리기는 blocking이라 그 사이 루프가 멈춥니다.</p></div>
+  <div class="loopg">
+   <div class="panel"><svg id="loopSvg" viewBox="0 0 440 330" role="img" aria-label="메인 루프의 네 단계와 blocking 구간 도식"></svg>
+    <div class="ev-line"><em class="ev k-con">개념</em> 단계 순서는 appMain() 소스 기준 · 각 단계의 소요 시간은 비례하지 않음</div></div>
+   <div class="panel"><h3>세 개의 상태 기계 <span class="ev k-code">코드 재현</span></h3>
+    <p class="mute small">위 S2의 화면을 누르면 이 상태가 함께 움직입니다.</p>
+    <div class="fsms" id="fsms"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 · 기술 상세 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="hDeep">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="hDeep">시스템 설계와 구현 방식</h2>
+  <p class="lead">기술 면접관이 확인할 수 있도록 구조·프로토콜·타이밍·문제 해결·검증 범위를 구분해 정리했습니다.</p>
+
+  <article id="d1" class="dsec"><h3>펌웨어 구조</h3>
+   <p>별도 HAL이나 RTOS 없이 <code>driver/</code>가 AVR 레지스터를 직접 다루고, <code>app/</code>이 기능을 조립합니다. 진입점은 <code>interactiveRobotControllerMain()</code> → <code>appInit()</code> → <code>appMain()</code>입니다.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>모듈</th><th>역할</th><th>요점</th></tr></thead><tbody>
+    <tr><td><code>app/app.c</code></td><td>초기화, 메인 루프, 명령 처리, 네트워크 조율</td><td>handleCommand · appendControllerState</td></tr>
+    <tr><td><code>app/command.c</code></td><td>문자열 → 명령 코드</td><td>정확 일치 strcmp 14개</td></tr>
+    <tr><td><code>app/kiosk_ui.c</code></td><td>FACE/KIOSK/SETTINGS 화면, 버튼 히트 테스트, 5×7 글꼴</td><td>화면 3종 · 버튼 영역</td></tr>
+    <tr><td><code>app/light_control.c</code></td><td>서보 명령과 자동 복귀 상태 기계</td><td>IDLE / PRESS_ON / PRESS_OFF</td></tr>
+    <tr><td><code>app/robot_face.c</code></td><td>표정 렌더링, 깜빡임·눈동자 타이머, 부분 갱신</td><td>7종 · 얼굴/눈 영역 분리</td></tr>
+    <tr><td><code>driver/ili9341.c</code></td><td>LCD 초기화, 사각형·원·둥근 사각형(프레임버퍼 없음)</td><td>RGB565 · 쓰기 전용</td></tr>
+    <tr><td><code>driver/xpt2046.c</code></td><td>터치 RAW 읽기, 중앙값, 보정</td><td>PA2(CS)·PA3(IRQ)</td></tr>
+    <tr><td><code>driver/servo.c</code></td><td>Timer1 Fast PWM 설정, 각도 → OCR1A</td><td>ICR1 = 4999</td></tr>
+    <tr><td><code>driver/esp01s.c</code></td><td>AT 명령, Wi-Fi/TCP 상태 추적, +IPD 수신 조립</td><td>수신 큐 3칸 × 24바이트</td></tr>
+    <tr><td><code>driver/uart.c</code></td><td>UART0(디버그)·UART1(ESP). UART1 수신 링 버퍼</td><td>U2X=1, UBRR=16, 링 128바이트</td></tr>
+    <tr><td><code>driver/system_tick.c</code></td><td>Timer0 CTC 인터럽트로 32비트 tick</td><td>SREG 보호 읽기</td></tr>
+    <tr><td><code>server.py</code></td><td>PC TCP 서버와 Tkinter GUI</td><td>accept·수신 스레드, 줄 단위 상태 파싱</td></tr>
+   </tbody></table></div>
+   <p class="mute small">핀: TFT CS = PB0, SCK = PB1, MOSI = PB2, 터치 T_DO → MISO = PB3, TFT DC = PA0, RESET = PA1, 터치 CS = PA2, IRQ = PA3(풀업 입력), 서보 = PB5(OC1A). 한 SPI 버스를 두 장치가 나눠 쓰므로 터치를 읽는 동안 LCD CS를 먼저 HIGH로 둡니다.</p>
+  </article>
+
+  <article id="d2" class="dsec"><h3>초기화와 네트워크 시퀀스</h3>
+   <ol class="seq">
+    <li><b>1</b>UART → SPI → LCD → 터치 → 서보 → Timer0 + <code>sei()</code> → Light → Face → Kiosk 순으로 초기화합니다.</li>
+    <li><b>2</b>ESP-01S: <code>AT</code>(최대 5회 재시도) → <code>ATE0</code> → <code>AT+CWMODE=1</code> → <code>AT+CWAUTOCONN=1</code> → <code>AT+RST</code> 후 <code>ready</code> 대기 → <code>ATE0</code> 재설정. 에코를 꺼 두어 Wi-Fi 비밀번호가 디버그 로그에 남지 않게 합니다.</li>
+    <li><b>3</b>접속된 SSID를 읽어(<code>AT+CWJAP?</code>) 서버 주소를 고르고, <code>AT+CIPMUX=0</code> → <code>AT+CIPSTART="TCP",&lt;서버&gt;,5000</code>으로 PC 서버에 연결합니다.</li>
+    <li><b>4</b>송신은 <code>AT+CIPSEND=&lt;길이&gt;</code> → <code>&gt;</code> 프롬프트 대기 → 데이터 → <code>SEND OK</code> 대기 순서입니다.</li>
+    <li><b>5</b>수신은 <code>esp01sRxFeed()</code>가 모든 UART1 바이트를 한 곳에서 받아 <code>+IPD,&lt;길이&gt;:</code>(길이 1–32)를 검증하고, 페이로드를 3칸 프레임 큐에 담습니다. 큐가 차면 새 프레임을 버리고 센 뒤 계속 진행합니다.</li>
+   </ol>
+   <p>수신 쪽에는 128바이트 링 버퍼가 있어 UART1 인터럽트가 바이트를 쌓고, 메인 루프가 꺼내 씁니다. 오버런·프레임 오류·링 가득 참 횟수를 세는 진단 카운터가 있습니다.</p>
+  </article>
+
+  <article id="d3" class="dsec"><h3>통신 프로토콜</h3>
+   <div class="grid2">
+    <div class="scroll"><table><thead><tr><th>PC → 로봇</th><th>동작</th></tr></thead><tbody>
+     <tr><td><code>FACE:IDLE · HAPPY · SAD · ANGRY · SURPRISED · SLEEPY · LOVE</code></td><td>표정 변경(7개)</td></tr>
+     <tr><td><code>LIGHT:ON</code> / <code>LIGHT:OFF</code></td><td>서보 방향 지정 + 복귀 타이머 시작</td></tr>
+     <tr><td><code>LIGHT:CENTER</code></td><td>중앙 복귀(마지막 명령 상태는 유지)</td></tr>
+     <tr><td><code>SETTING:BLINK:ON/OFF</code></td><td>자동 깜빡임</td></tr>
+     <tr><td><code>SETTING:IDLE:ON/OFF</code></td><td>대기 눈동자 이동</td></tr></tbody></table></div>
+    <div>
+     <p>명령은 줄바꿈 없는 문자열이고 <code>strcmp</code> 정확 일치만 인정합니다. 정상 명령은 <code>ACK:&lt;명령&gt;</code>과 6줄의 <code>STATE:*</code>(FACE · LIGHT · BLINK · IDLE_ANIM · WIFI · TCP)를 줄바꿈으로 돌려보냅니다. 모르는 문자열은 <code>ACK:ERROR:UNKNOWN</code>입니다. 한 번에 보내는 응답은 최대 128바이트로 송신 버퍼(192바이트)에 들어갑니다.</p>
+     <p>터치로 바뀐 상태도 동작 직후 STATE로 GUI에 동기화됩니다. <code>STATE:LIGHT</code>는 마지막 ON/OFF <b>명령</b>이며 광센서 값이 아니고, ACK는 핸들러 실행 확인이지 서보가 움직였다는 확인이 아닙니다.</p>
+    </div>
+   </div>
+  </article>
+
+  <article id="d4" class="dsec"><h3>시간 기준과 타이밍</h3>
+   <p>Timer0는 <code>OCR0 = 249</code>, CTC, <code>CS02:0 = 011</code>입니다. ATmega128A Timer0에서 011은 /32이므로 16 MHz에서 인터럽트 주기는 (249+1) × 32 / 16 MHz = <b>0.5 ms</b>입니다. 소스 주석의 "/64, 1 ms"와 다르며 Timer1의 011(/64)과 혼동하기 쉬운 지점입니다. 아래 표는 소스의 tick 임계값을 0.5 ms로 환산한 이론값입니다.</p>
+   <div class="scroll"><table id="tickTbl"><thead><tr><th>용도</th><th class="r">소스 임계값(tick)</th><th class="r">환산(0.5 ms)</th><th>파일</th></tr></thead><tbody></tbody></table></div>
+   <p class="mute small">루프의 blocking 구간이 실제 동작을 늦출 수 있어 위 값은 지연 보장값이 아닙니다. 실제 보드에서 주기를 측정한 기록은 없습니다. UART는 U2X=1, UBRR=16으로 16 MHz / (8 × 17) ≈ 117.6 kbps(115,200 대비 약 +2.1%)입니다.</p>
+  </article>
+
+  <article id="d5" class="dsec"><h3>문제 해결 과정</h3>
+   <div id="probs"></div>
+  </article>
+
+  <article id="d6" class="dsec"><h3>검증 범위와 한계</h3>
+   <div class="grid2">
+    <div><h4>확인된 범위</h4><div class="scroll"><table id="vt"><thead><tr><th>기능</th><th>상태</th></tr></thead><tbody></tbody></table></div></div>
+    <div><h4>한계와 후속 개선</h4>
+     <ul class="plain">
+      <li>시연 영상은 과거 촬영본이며 현재 소스(UART1 수신 링 버퍼 128 B 포함)와 같은 펌웨어라는 기록이 없습니다. 링 버퍼는 소스에만 구현했고 실물 검증 전입니다.</li>
+      <li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li>
+      <li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li>
+      <li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li>
+      <li>평문 TCP이며 인증·암호화가 없는 신뢰된 시연 LAN 전제입니다.</li>
+      <li>서보의 실제 위치·조명 상태를 되먹임하는 센서가 없습니다.</li>
+      <li>자동 TCP 재연결은 구현돼 있으나 메인 루프에서 호출하지 않아 비활성입니다.</li>
+      <li>LCD 밝기 제어와 설정 저장(EEPROM)은 구현하지 않았습니다.</li>
+     </ul></div>
+   </div>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <p>근거: 펌웨어·PC 프로그램 소스, 부품 데이터시트, 실제 하드웨어 시연 영상·사진.</p>
+ <p><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX" aria-label="닫기">닫기</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

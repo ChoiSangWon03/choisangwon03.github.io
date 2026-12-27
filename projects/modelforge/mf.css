@@ -1,0 +1,29 @@
+/* ModelForge 추가 스타일 (ds.css 위에 얹음) */
+.lv{display:inline-block;font:500 12px var(--mono);letter-spacing:.04em;color:var(--cobalt);margin-bottom:6px}
+.runs-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 4px}
+.runs-sum div{border-top:2px solid var(--ink);padding-top:8px}
+.runs-sum b{display:block;font:500 clamp(22px,2.6vw,30px)/1.1 var(--mono);letter-spacing:-.02em}
+.runs-sum span{font-size:var(--fs);color:var(--ink2)}
+.runs-sum .f b{color:var(--verm)}
+.stbar{display:flex;height:30px;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin:14px 0 6px}
+.stbar i{display:flex;align-items:center;padding:0 8px;font:500 12px var(--mono);font-style:normal;white-space:nowrap;overflow:hidden;color:var(--paper)}
+.stbar .ok{background:var(--cobalt)}.stbar .rv{background:var(--ink2)}.stbar .fl{background:var(--verm)}.stbar .wt{background:repeating-linear-gradient(135deg,var(--rule) 0 1px,transparent 1px 7px),var(--panel);color:var(--ink2)}
+.dot{width:100%;height:auto;display:block}
+.dot .ax{stroke:var(--rule);stroke-width:1}
+.dot .tk{font:11px var(--mono);fill:var(--ink2)}
+.dot circle{fill:var(--cobalt);fill-opacity:.75;stroke:var(--paper);stroke-width:1.5;cursor:pointer;transition:r .15s}
+.dot circle:hover,.dot circle:focus{r:8;fill-opacity:1;outline:none}
+.dot circle.cite{fill:var(--paper);stroke:var(--cobalt);stroke-width:2.5}
+.dot .med{stroke:var(--verm);stroke-width:1.5;stroke-dasharray:4 3}
+.dot .ml{font:500 11px var(--mono);fill:var(--verm)}
+.dotout{font:500 13px var(--mono);min-height:1.5em;margin-top:8px;color:var(--ink)}
+.viewer{position:relative;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.viewer canvas{display:block;width:100%;height:clamp(260px,42vw,400px);touch-action:none;cursor:grab}
+.viewer canvas:active{cursor:grabbing}
+.viewer .fb{padding:40px 20px;font-size:14px;color:var(--ink2)}
+.viewer .tag{position:absolute;left:10px;top:10px;font:500 11.5px var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--ink2);pointer-events:none}
+.logbox{font:12.5px/1.65 var(--mono);background:var(--panel);border-radius:var(--r);padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink2);margin-top:14px}
+.logbox b{color:var(--cobalt);font-weight:500}
+@media(max-width:700px){.runs-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dot circle{transition:none}}
+@media print{.viewer canvas{height:220px}}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KiCad Netlist Inspector — 발표형 상세 | 최상원</title>
+<meta name="description" content="ERC가 통과해도 남는 설계 의도 위반을 wiring contract로 잡는 정적 검증 도구.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#72c6ff;--a2:#7ee0b0;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>KiCad Netlist Inspector</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">EDA · PYTHON 3.12 · 합성 회로 기준</p><h1>ERC는 0건,<br>Inspector는 8건.</h1><p class="lead">UART 채널 두 개가 통째로 바뀐 배선처럼 전기 규칙에는 걸리지 않는 설계 의도 위반을 잡습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>판정</b>PASS / FAIL / UNKNOWN</li><li data-step="2"><b>합성 fixture 10개</b>PASS 1 · FAIL 7 · UNKNOWN 2</li><li data-step="3"><b>범위</b>정적 연결 일치 검사</li></ul></div>
+ <figure class="ofig"><img src="../../assets/hub/thumbs/kicad-netlist-inspector.jpg" alt="KiCad Netlist Inspector 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="구조" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">구조</p><h2>비교 엔진과 ERC 비교</h2></header>
+ <div class="gal" style="--n:2;--h:440px"><figure class="paper"><img src="media/architecture.svg" alt="도구 구조" loading="lazy"><figcaption>도구 구조</figcaption></figure><figure class="paper"><img src="media/erc-vs-inspector.svg" alt="ERC와 Inspector 비교" loading="lazy"><figcaption>ERC와 Inspector 비교</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="e1" data-title="계약 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">입력 형식 문서 (계약 v1)</p><h2>사람이 의도를 네 가지로 적습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">required_components</th><td>있어야 하는 부품</td></tr><tr><th scope="row">pin_nets</th><td>핀이 붙어야 하는 net</td></tr><tr><th scope="row">connected · isolated</th><td>서로 이어져야 하는 핀, 떨어져야 하는 핀</td></tr><tr><th scope="row">규칙 없음</th><td>PASS가 아니라 UNKNOWN</td></tr><tr><th scope="row">집계</th><td>FAIL을 UNKNOWN보다 우선하며, 모르는 핀은 추측하지 않습니다</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s2" data-title="합성 회로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">합성 회로</p><h2>일부러 틀린 회로로 확인</h2></header>
+ <div class="gal" style="--n:2;--h:440px"><figure class="paper"><img src="media/m03-circuit-cases.svg" alt="2-UART 케이스 3개" loading="lazy"><figcaption>2-UART 케이스 3개</figcaption></figure><figure class="paper"><img src="media/schematic-crops.jpg" alt="회로도 일부" loading="lazy"><figcaption>회로도 일부</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="e2" data-title="정답 먼저" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M03 실행 계약</p><h2>내보내기 전에 정답표를 잠갔습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">설계</th><td>시트 2장 · 부품 4개 · 핀 16개 · net 6개의 가상 회로</td></tr><tr><th scope="row">순서</th><td>정답 연결표와 계약을 먼저 쓰고 해시로 잠근 뒤에 KiCad를 실행했습니다</td></tr><tr><th scope="row">분리</th><td>정답표는 검사기를 부르지 않고 만듦</td></tr><tr><th scope="row">대조</th><td>내보낸 XML의 전체 연결을 정답표와 따로 비교</td></tr><tr><th scope="row">한계</th><td>만든 사람과 평가한 사람이 같음</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b1" data-title="대조 결과" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">KiCad 10.0.7 합성 회로</p><h2>ERC가 통과시킨 배선을 잡아냅니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">정상 회로</th><td>ERC 0건 · Inspector PASS</td></tr><tr><th scope="row">UART 포트 교환</th><td>ERC는 0건이었고 Inspector는 8건을 FAIL로 판정했습니다. 전기 규칙에는 맞지만 설계 의도와 다른 배선입니다</td></tr><tr><th scope="row">핀 방향 오류</th><td>ERC는 2건, Inspector는 4건을 FAIL로 검출했습니다. 두 도구는 서로 다른 것을 봅니다</td></tr></tbody></table>
+ <p class="verdict">사전에 정의한 합성 회로 결과이며 현장 검출률이 아닙니다.</p>
+</div></div></section>
+<section class="scene" id="e3" data-title="버전 호환" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M02 결과 기록</p><h2>진짜 내보내기를 넣자 먼저 막혔습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">증상</th><td>KiCad 10.0.7의 XML 버전 E를 두 회로 모두 UNKNOWN 처리</td></tr><tr><th scope="row">원인</th><td>검사기가 버전 D만 지원한다고 정해 둠</td></tr><tr><th scope="row">재현</th><td>고치기 전에 실패하는 시험을 먼저 추가</td></tr><tr><th scope="row">수정 뒤</th><td>버전 E 지원, M02 시험 43개 통과</td></tr><tr><th scope="row">유지</th><td>그보다 새로운 버전은 계속 UNKNOWN</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="원칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">원칙</p><h2>근거 없는 추측을 하지 않습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>계약</h3><p>작성자가 정한 핀↔넷 관계를 넷리스트와 비교합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>UNKNOWN</h3><p>근거가 부족한 규칙은 추측하지 않고 UNKNOWN으로 남깁니다. FAIL이 하나라도 있으면 FAIL입니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>결정적 보고서</h3><p>보고서에는 입력의 SHA-256과 기대값, 실제값을 남깁니다. 같은 입력을 넣으면 같은 보고서가 나옵니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="e4" data-title="남긴 실패" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">M03 수리 기록 · 결과 문서</p><h2>통과로 보이게 고치지 않았습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">ERC 경고</th><td>정상 회로에서 라이브러리 경고 4건이 나왔고, 원인은 빠진 프로젝트 파일이었습니다</td></tr><tr><th scope="row">수정 범위</th><td>빈 프로젝트 파일만 추가했고 회로와 정답, ERC 규칙은 바꾸지 않았습니다</td></tr><tr><th scope="row">공개용 사본</th><td>경로 정리 뒤 시험 2건 실패 (49/51)</td></tr><tr><th scope="row">처리</th><td>실패를 그대로 보고하고 원본 판정으로 올리지 않음</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b2" data-title="시험 묶음" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">합성 시험 10개</p><h2>모르는 것은 UNKNOWN으로 남깁니다</h2></header>
+ <ul class="cards" style="--n:3"><li><strong>1</strong><b>PASS</b><p>정상 배선. 오탐이 없는지 보는 대조군</p></li><li><strong>7</strong><b>FAIL</b><p>UART 교환, 전원 누락, GND 오류, 부품 누락, 핀 중복, 깨진 XML·계약</p></li><li><strong>2</strong><b>UNKNOWN</b><p>지원하지 않는 형식 버전, 핀 정보 부족</p></li></ul>
+ <p class="verdict">판정과 코드가 미리 적어 둔 정답과 일치했습니다.</p>
+</div></div></section>
+<section class="scene" id="e5" data-title="입력 한도" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">입력 형식 문서</p><h2>파일을 믿지 않고 읽습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">크기</th><td>XML 2 MiB · 계약 256 KiB</td></tr><tr><th scope="row">구조</th><td>깊이 32 · 요소 50,000개 · 규칙 2,000개</td></tr><tr><th scope="row">거부</th><td>DTD·엔티티 선언</td></tr><tr><th scope="row">부수 효과</th><td>네트워크·외부 프로그램 실행 없음, 결과를 덮어쓰지 않음</td></tr><tr><th scope="row">종료 코드</th><td>PASS 0 · FAIL 1 · UNKNOWN 2</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>합성 회로 판정이 미리 적은 정답과 일치</li><li>원본 개발 환경 시험 51/51 (기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>ERC 대체·제조 검증·전기 안전 인증이 아님</li><li>GitHub용 사본의 별도 실행은 49/51, 2건 실패 (기록)</li><li>검증한 회로는 가상(합성) 설계</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

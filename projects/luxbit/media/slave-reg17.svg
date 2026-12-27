@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="REG17  MOTOR_STATUS" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>REG17  MOTOR_STATUS</title>
+<rect width="1000" height="250" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">REG17  MOTOR_STATUS</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">오프셋 0x44 · 리셋 값 0x0000_0000</text>
+<rect x="36" y="100" width="928" height="30" rx="0" fill="#e6eaee" stroke="#9aa8b5" stroke-width="1.2"/>
+<text x="500.0" y="120" font-size="13" fill="#5b6b7b" text-anchor="middle">Reserved</text>
+<text x="65.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">31</text>
+<text x="123.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">30</text>
+<text x="181.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">29</text>
+<text x="239.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">28</text>
+<text x="297.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">27</text>
+<text x="355.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">26</text>
+<text x="413.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">25</text>
+<text x="471.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">24</text>
+<text x="529.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">23</text>
+<text x="587.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">22</text>
+<text x="645.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">21</text>
+<text x="703.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">20</text>
+<text x="761.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">19</text>
+<text x="819.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">18</text>
+<text x="877.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">17</text>
+<text x="935.0" y="94" font-size="11.5" fill="#5b6b7b" text-anchor="middle">16</text>
+<text x="500.0" y="146" font-size="11.5" fill="#5b6b7b" text-anchor="middle">-</text>
+<rect x="36" y="176" width="696" height="30" rx="0" fill="#e6eaee" stroke="#9aa8b5" stroke-width="1.2"/>
+<text x="384.0" y="196" font-size="13" fill="#5b6b7b" text-anchor="middle">Reserved</text>
+<text x="65.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">15</text>
+<text x="123.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">14</text>
+<text x="181.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">13</text>
+<text x="239.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">12</text>
+<text x="297.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">11</text>
+<text x="355.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">10</text>
+<text x="413.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">9</text>
+<text x="471.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">8</text>
+<text x="529.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">7</text>
+<text x="587.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">6</text>
+<text x="645.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">5</text>
+<text x="703.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">4</text>
+<text x="384.0" y="222" font-size="11.5" fill="#5b6b7b" text-anchor="middle">-</text>
+<rect x="732" y="176" width="58" height="30" rx="0" fill="#e3f4f1" stroke="#12355b" stroke-width="1.5"/>
+<text x="761.0" y="196" font-size="13" fill="#12355b" text-anchor="middle" font-weight="700">WAIT</text>
+<text x="761.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">3</text>
+<text x="761.0" y="222" font-size="11.5" fill="#5b6b7b" text-anchor="middle">RO</text>
+<rect x="790" y="176" width="58" height="30" rx="0" fill="#e3f4f1" stroke="#12355b" stroke-width="1.5"/>
+<text x="819.0" y="196" font-size="13" fill="#12355b" text-anchor="middle" font-weight="700">TRIP</text>
+<text x="819.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">2</text>
+<text x="819.0" y="222" font-size="11.5" fill="#5b6b7b" text-anchor="middle">RO</text>
+<rect x="848" y="176" width="116" height="30" rx="0" fill="#e3f4f1" stroke="#12355b" stroke-width="1.5"/>
+<text x="906.0" y="196" font-size="13" fill="#12355b" text-anchor="middle" font-weight="700">ACTIVE[1:0]</text>
+<text x="877.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">1</text>
+<text x="935.0" y="170" font-size="11.5" fill="#5b6b7b" text-anchor="middle">0</text>
+<text x="906.0" y="222" font-size="11.5" fill="#5b6b7b" text-anchor="middle">RO</text>
+</svg>

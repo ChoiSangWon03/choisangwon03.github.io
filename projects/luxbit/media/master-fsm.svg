@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Master 송신 상태 머신" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>Master 송신 상태 머신</title>
+<rect width="1200" height="500" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">Master 송신 상태 머신</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">main.c의 MasterState. ACK 대기는 각각 최대 3초다.</text>
+<rect x="28" y="96" width="200" height="66" rx="7" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="128.0" y="126.25" font-size="13.5" fill="#b45f06" text-anchor="middle" font-weight="700">IDLE</text>
+<text x="128.0" y="143.25" font-size="12" fill="#1b2733" text-anchor="middle">0xFF 출력</text>
+<rect x="264" y="96" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="364.0" y="126.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">SEND_START</text>
+<text x="364.0" y="143.25" font-size="12" fill="#1b2733" text-anchor="middle">0x00 출력</text>
+<rect x="500" y="96" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="600.0" y="126.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">WAIT_START_ACK_HIGH</text>
+<text x="600.0" y="143.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 1 대기</text>
+<rect x="736" y="96" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="836.0" y="126.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">HOLD_START_ACK</text>
+<text x="836.0" y="143.25" font-size="12" fill="#1b2733" text-anchor="middle">500 ms 유지</text>
+<rect x="972" y="96" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="1072.0" y="126.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">WAIT_START_ACK_LOW</text>
+<text x="1072.0" y="143.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 0 대기</text>
+<rect x="972" y="246" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="1072.0" y="276.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">SEND_DATA</text>
+<text x="1072.0" y="293.25" font-size="12" fill="#1b2733" text-anchor="middle">글자마다 500 ms</text>
+<rect x="736" y="246" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="836.0" y="276.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">SEND_STOP</text>
+<text x="836.0" y="293.25" font-size="12" fill="#1b2733" text-anchor="middle">0x00 출력</text>
+<rect x="500" y="246" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="600.0" y="276.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">WAIT_STOP_ACK_HIGH</text>
+<text x="600.0" y="293.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 1 대기</text>
+<rect x="264" y="246" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="364.0" y="276.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">HOLD_STOP_ACK</text>
+<text x="364.0" y="293.25" font-size="12" fill="#1b2733" text-anchor="middle">500 ms 유지</text>
+<rect x="28" y="246" width="200" height="66" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="128.0" y="276.25" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">WAIT_STOP_ACK_LOW</text>
+<text x="128.0" y="293.25" font-size="12" fill="#1b2733" text-anchor="middle">ACK 0 대기</text>
+<polyline points="228,129 264,129" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="264.0,129.0 254.9,133.1 254.9,124.9" fill="#5b6b7b"/>
+<polyline points="972,279 936,279" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="936.0,279.0 945.1,274.9 945.1,283.1" fill="#5b6b7b"/>
+<polyline points="464,129 500,129" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="500.0,129.0 490.9,133.1 490.9,124.9" fill="#5b6b7b"/>
+<polyline points="736,279 700,279" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="700.0,279.0 709.1,274.9 709.1,283.1" fill="#5b6b7b"/>
+<polyline points="700,129 736,129" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="736.0,129.0 726.9,133.1 726.9,124.9" fill="#5b6b7b"/>
+<polyline points="500,279 464,279" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="464.0,279.0 473.1,274.9 473.1,283.1" fill="#5b6b7b"/>
+<polyline points="936,129 972,129" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="972.0,129.0 962.9,133.1 962.9,124.9" fill="#5b6b7b"/>
+<polyline points="264,279 228,279" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="228.0,279.0 237.1,274.9 237.1,283.1" fill="#5b6b7b"/>
+<text x="246" y="119" font-size="11" fill="#5b6b7b" text-anchor="middle" font-weight="700">Enter</text>
+<polyline points="1072,162 1072,246" fill="none" stroke="#5b6b7b" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1072.0,246.0 1067.9,236.9 1076.1,236.9" fill="#5b6b7b"/>
+<text x="1084" y="209" font-size="12.5" fill="#5b6b7b" text-anchor="start" font-weight="700">ACK 0</text>
+<polyline points="128,246 128,162" fill="none" stroke="#0b6b64" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="128.0,162.0 132.1,171.1 123.9,171.1" fill="#0b6b64"/>
+<text x="140" y="209" font-size="12.5" fill="#0b6b64" text-anchor="start" font-weight="700">ACK 0 → 완료</text>
+<rect x="500" y="376" width="200" height="66" rx="7" fill="#fdecea" stroke="#b3261e" stroke-width="1.6"/>
+<text x="600.0" y="406.25" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">ERROR</text>
+<text x="600.0" y="423.25" font-size="12" fill="#1b2733" text-anchor="middle">송신 중단, 0xFF</text>
+<polyline points="600,312 600,376" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="600.0,376.0 595.9,366.9 604.1,366.9" fill="#b3261e"/>
+<polyline points="650,162 650,206 718,206 718,395 700,395" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="700.0,395.0 709.1,390.9 709.1,399.1" fill="#b3261e"/>
+<polyline points="1150,162 1150,206 1186,206 1186,409 700,409" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="700.0,409.0 709.1,404.9 709.1,413.1" fill="#b3261e"/>
+<polyline points="40,312 40,340 16,340 16,423 500,423" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="500.0,423.0 490.9,427.1 490.9,418.9" fill="#b3261e"/>
+<polyline points="500,392 246,392 246,190 200,190 200,162" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="200.0,162.0 204.1,171.1 195.9,171.1" fill="#b3261e"/>
+<text x="330" y="384" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">IDLE 복귀</text>
+<text x="960" y="401" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">3초 시간 초과</text>
+<text x="28" y="480" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: master main.c의 StartHandshake(), SendData(), StopHandshake(), AbortTransmission()</text>
+</svg>

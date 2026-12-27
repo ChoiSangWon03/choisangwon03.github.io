@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Slave 데이터 수신 경로" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>Slave 데이터 수신 경로</title>
+<rect width="1200" height="300" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">Slave 데이터 수신 경로</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">빛의 세기가 문자열과 명령으로 바뀌기까지</text>
+<rect x="28.0" y="95" width="134.28571428571428" height="120" rx="7" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="95.14285714285714" y="143.75" font-size="14.5" fill="#b45f06" text-anchor="middle" font-weight="700">CdS 회로</text>
+<text x="95.14285714285714" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">밝음 → 핀 LOW</text>
+<text x="95.14285714285714" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">2N7000 반전</text>
+<rect x="196.28571428571428" y="95" width="134.28571428571428" height="120" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="263.42857142857144" y="143.75" font-size="14.5" fill="#0b6b64" text-anchor="middle" font-weight="700">2단 동기화</text>
+<text x="263.42857142857144" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">sync_a → sync_b</text>
+<text x="263.42857142857144" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">100 MHz</text>
+<polyline points="163.28571428571428,155 193.28571428571428,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="193.3,155.0 184.2,159.1 184.2,150.9" fill="#5b6b7b"/>
+<rect x="364.57142857142856" y="95" width="134.28571428571428" height="120" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="431.71428571428567" y="143.75" font-size="14.5" fill="#0b6b64" text-anchor="middle" font-weight="700">극성 보정</text>
+<text x="431.71428571428567" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">ACTIVE_LOW=1</text>
+<text x="431.71428571428567" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">빛 → 1</text>
+<polyline points="331.57142857142856,155 361.57142857142856,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="361.6,155.0 352.4,159.1 352.4,150.9" fill="#5b6b7b"/>
+<rect x="532.8571428571429" y="95" width="134.28571428571428" height="120" rx="7" fill="#e3f4f1" stroke="#0b6b64" stroke-width="1.6"/>
+<text x="600.0" y="143.75" font-size="14.5" fill="#0b6b64" text-anchor="middle" font-weight="700">2회 일치 필터</text>
+<text x="600.0" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">10 ms마다 샘플</text>
+<text x="600.0" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">같으면 갱신</text>
+<polyline points="499.8571428571429,155 529.8571428571429,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="529.9,155.0 520.7,159.1 520.7,150.9" fill="#5b6b7b"/>
+<rect x="701.1428571428571" y="95" width="134.28571428571428" height="120" rx="7" fill="#fff4dc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="768.2857142857142" y="143.75" font-size="14.5" fill="#b45f06" text-anchor="middle" font-weight="700">REG16</text>
+<text x="768.2857142857142" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">0x44A0_0040</text>
+<text x="768.2857142857142" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">RX_DATA[7:0]</text>
+<polyline points="668.1428571428571,155 698.1428571428571,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="698.1,155.0 689.0,159.1 689.0,150.9" fill="#5b6b7b"/>
+<rect x="869.4285714285713" y="95" width="134.28571428571428" height="120" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="936.5714285714284" y="143.75" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">ServiceSlave()</text>
+<text x="936.5714285714284" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">250 ms + 500n ms</text>
+<text x="936.5714285714284" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">시점에 저장</text>
+<polyline points="836.4285714285713,155 866.4285714285713,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="866.4,155.0 857.3,159.1 857.3,150.9" fill="#5b6b7b"/>
+<rect x="1037.7142857142858" y="95" width="134.28571428571428" height="120" rx="7" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="1104.857142857143" y="143.75" font-size="14.5" fill="#12355b" text-anchor="middle" font-weight="700">명령 실행</text>
+<text x="1104.857142857143" y="161.25" font-size="12.5" fill="#1b2733" text-anchor="middle">STOP ACK 이후</text>
+<text x="1104.857142857143" y="178.75" font-size="12.5" fill="#1b2733" text-anchor="middle">FAN … 해석</text>
+<polyline points="1004.7142857142858,155 1034.7142857142858,155" fill="none" stroke="#5b6b7b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="1034.7,155.0 1025.6,159.1 1025.6,150.9" fill="#5b6b7b"/>
+<text x="28" y="254" font-size="13.5" fill="#1b2733" text-anchor="start">RTL은 값이 안정됐는지를, 펌웨어는 언제 읽을지와 무엇을 뜻하는지를 맡는다.</text>
+<text x="28" y="278" font-size="12.5" fill="#5b6b7b" text-anchor="start">근거: cds_rx.v, luxbit_slave_top.v, slave main.c</text>
+</svg>

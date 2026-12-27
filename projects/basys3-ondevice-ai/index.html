@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Basys 3 FPGA 안에서 신경망 학습(순전파·역전파·가중치 갱신)을 직접 수행하는 온디바이스 AI 프로젝트. 시험 정확도 93.0%, 학습 파라미터 1,210개, 100 MHz 타이밍 충족.">
+<title>Basys3 On-Device AI — FPGA가 직접 배웁니다</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
+(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
+var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');
+window.__FX=fx;})();
+</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     
+     <p>LEVEL 02 · 구현 쇼케이스</p>
+     <a href="#s1"><b>·</b>PC와 FPGA의 역할</a>
+     <a href="#s2"><b>·</b>명령 하나의 길 (UART)</a>
+     <a href="#s3"><b>·</b>FPGA 안의 학습 한 스텝</a>
+     <a href="#s4"><b>·</b>Q8.8 고정소수점</a>
+     <a href="#s5"><b>·</b>100 MHz 타이밍</a>
+     <a href="#s6"><b>·</b>온디바이스 추가 학습</a>
+     <a href="#s7"><b>·</b>학습 결과와 설계 판단</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>RTL 아키텍처</a>
+     <a href="#d2"><b>·</b>알고리즘과 연산 원리</a>
+     <a href="#d3"><b>·</b>설계 판단과 실험</a>
+     <a href="#d4"><b>·</b>개발 과정과 문제 해결</a>
+     <a href="#d5"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 · Executive Overview ================= -->
+<section class="hero" id="s0" aria-labelledby="h0">
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <div class="eyebrow">Basys 3 · Artix-7 · Verilog RTL</div>
+   <h1 id="h0">FPGA가<br><span>직접 배웁니다.</span></h1>
+   <p class="hero-sub">순전파·역전파·가중치 갱신까지, 신경망 학습 전체를 보드 안의 Verilog 로직이 수행합니다. PC는 데이터와 화면만 맡습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 쇼케이스 ↓</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="stage" id="stage" aria-labelledby="stageCap">
+   <div class="sbox">
+   <div class="stage-board">
+    <img src="media/board-landscape.jpg" width="1101" height="620" alt="PC와 USB로 연결된 Basys 3 FPGA 보드. 중앙에 Artix-7 FPGA 칩과 7세그먼트 표시기, 아래쪽에 스위치 16개가 있습니다.">
+    <i class="pin p1" aria-hidden="true">1</i><i class="pin p2" aria-hidden="true">2</i><i class="pin p3" aria-hidden="true">3</i>
+   </div>
+   <div class="stage-gui">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>PC · Python GUI</span></div>
+    <video id="vGui" src="media/gui-training-demo-16x.mp4" poster="media/gui-final.jpg" muted loop playsinline autoplay preload="metadata" aria-label="FPGA 학습 GUI 화면 녹화. 학습 진행, 시험 정확도, 손글씨 예측을 보여 줍니다."></video>
+    <img class="printimg" src="media/gui-final.jpg" alt="학습을 마친 GUI 화면">
+   </div>
+   <svg class="trace" viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true">
+    <path class="t0" d="M360 332V214H548"/><path class="t1" d="M360 332V214H548"/>
+    <text x="346" y="262" text-anchor="end">USB-UART · 115200 baud</text>
+   </svg>
+   </div>
+   <figcaption id="stageCap"><ol>
+    <li><b>1</b> Artix-7 XC7A35T — 신경망 학습 로직(Verilog RTL)</li>
+    <li><b>2</b> USB-UART — PC와 명령·데이터 교환</li>
+    <li><b>3</b> 100 MHz 클럭 — 한 클럭 10 ns</li>
+   </ol><span>실제 보드 사진 · GUI는 실제 시연 녹화(16배속)</span></figcaption>
+  </figure>
+ </div>
+ <div class="wrap">
+  <dl class="stats">
+   <div><dt>시험 정확도<small>8×8 손글씨 숫자 100장</small></dt><dd class="num"><b id="acc1">93.0%</b></dd></div>
+   <div><dt>FPGA가 직접 고치는 파라미터<small>가중치·바이어스</small></dt><dd class="num"><b>1,210</b></dd></div>
+   <div><dt>타이밍 제약 충족<small>WNS +0.311 ns (Vivado)</small></dt><dd class="num"><b>100 MHz</b></dd></div>
+   <div><dt>신경망 구조<small>Q8.8 고정소수점</small></dt><dd class="num"><b>64→16→10</b></dd></div>
+  </dl>
+  <p class="hero-fn">학습 1,697장 · 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값) · 실제 Basys 3 보드에서 학습</p>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="hov">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b> 10~20초 요약</div>
+  <h2 id="hov">FPGA 안에서 학습이 끝나는 시스템</h2>
+  <div class="ov">
+   <div class="ov-w">
+    <h3>무엇을 만들었나</h3>
+    <p class="lead">Basys 3 보드 위에 64→16→10 신경망의 <b>순전파·손실·역전파·SGD 갱신</b>을 Verilog로 구현했습니다. PC의 Python은 데이터 전달, 통신, 화면 표시만 맡고, 가중치와 바이어스 1,210개는 FPGA가 직접 고칩니다.</p>
+    <p><b>담당</b> · 3인 팀 프로젝트 · 구현은 혼자 맡았고, AI 코딩 도구를 많이 썼습니다.</p>
+   </div>
+   <div class="ov-d">
+    <h3>무엇이 다른가</h3>
+    <table class="cmp"><thead><tr><th></th><th>일반적인 FPGA 추론 구조</th><th class="us">이 프로젝트</th></tr></thead><tbody>
+     <tr><th>학습</th><td>PC·GPU에서 학습</td><td class="us">FPGA 안의 RTL이 학습</td></tr>
+     <tr><th>FPGA의 일</th><td>받은 가중치로 추론</td><td class="us">기울기 계산 후 가중치 갱신까지</td></tr>
+     <tr><th>틀린 답</th><td>PC에서 다시 학습해 재적재</td><td class="us">정답을 알려 주면 보드가 바로 추가 학습</td></tr>
+    </tbody></table>
+   </div>
+   <div class="ov-r" id="achieve">
+    <h3>달성한 것</h3>
+    <ul class="ach">
+     <li><b class="num">93.0%</b><span>FPGA 학습 후 시험 정확도 <i class="ev">학습 실험 결과</i></span></li>
+     <li><b class="num">−5.090 → +0.311 ns</b><span>100 MHz 타이밍 위반을 해결 <i class="ev">구현 타이밍 결과</i></span></li>
+     <li><b class="num">62015 → 62024</b><span>3을 4로 읽은 보드가 9 step 추가 학습으로 교정 <i class="ev">실제 FPGA 시연</i></span></li>
+     <li><b class="num">≈ 117 µs</b><span>학습 한 스텝의 계산 시간 (11,730클럭 @100 MHz) <i class="ev">RTL 기반 분석</i></span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 · Cinematic Engineering Showcase ================= -->
+<div class="band" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div><p>스크롤하면 시스템이 움직입니다. 바로 근거를 보려면 <a href="#deep">기술 상세</a>로 이동하세요.</p></div></div>
+
+<!-- 1 · 시스템 -->
+<section class="scene" id="s1" aria-labelledby="h1">
+ <div class="wrap">
+  <div class="eyebrow">01 · 시스템 구조</div>
+  <h2 id="h1">PC는 보내고, FPGA가 배웁니다</h2>
+  <p class="lead">Python은 입력과 정답 라벨을 보내고 응답을 화면에 그립니다. 순전파부터 가중치 갱신까지는 모두 FPGA 안의 RTL이 합니다.</p>
+  <figure class="sysfig">
+   <svg viewBox="0 0 1100 340" role="img" aria-labelledby="sysT sysD">
+    <title id="sysT">PC와 FPGA의 시스템 구조</title>
+    <desc id="sysD">PC의 Python이 UART로 66바이트 명령을 보내면 FPGA의 uart_rx, 명령 해석 top 모듈, 학습 코어, uart_tx를 거쳐 110바이트 응답이 돌아옵니다.</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g class="pc"><rect x="6" y="20" width="290" height="300" rx="10"/><text class="h" x="24" y="52">PC · Python</text>
+     <rect class="m" x="24" y="74" width="254" height="62" rx="6"/><text x="38" y="100">데이터셋·손글씨 → 8×8</text><text class="s" x="38" y="122">입력 64개 + 정답 라벨</text>
+     <rect class="m" x="24" y="152" width="254" height="62" rx="6"/><text x="38" y="178">UART 클라이언트</text><text class="s" x="38" y="200">패킷 만들기 · 응답 읽기</text>
+     <rect class="m" x="24" y="230" width="254" height="62" rx="6"/><text x="38" y="256">GUI · 평가</text><text class="s" x="38" y="278">예측·점수 표시, 정확도 집계</text></g>
+    <g class="io"><path d="M296 118H430" marker-end="url(#ah)"/><text x="304" y="106">Train/Infer 66 B</text>
+     <path d="M430 238H296" marker-end="url(#ah)"/><text x="304" y="262">응답 110 B</text>
+     <text class="s" x="304" y="170">USB-UART</text><text class="s" x="304" y="188">115200 · 8N1</text></g>
+    <g class="fp"><rect x="430" y="20" width="664" height="300" rx="10"/><text class="h" x="448" y="52">Basys 3 · Artix-7 XC7A35T · 100 MHz</text>
+     <rect class="m" x="448" y="88" width="104" height="52" rx="6"/><text x="462" y="120">uart_rx</text>
+     <rect class="m" x="448" y="204" width="104" height="52" rx="6"/><text x="462" y="236">uart_tx</text>
+     <rect class="m" x="590" y="74" width="196" height="200" rx="6"/><text x="604" y="102">train_top</text><text class="s" x="604" y="126">명령 해석</text><text class="s" x="604" y="146">0x01 Load · 0x02 Train</text><text class="s" x="604" y="166">0x03 Infer · 0x04 LR</text><text class="s" x="604" y="196">패킷 조립</text><text class="s" x="604" y="216">응답 110 B + 0xE3</text>
+     <rect class="m core" x="830" y="74" width="248" height="200" rx="6"/><text x="846" y="102">train_core</text><text class="s" x="846" y="128">FSM 36상태</text><text class="s" x="846" y="150">곱셈기 1개를 모든 단계가 공유</text><text class="s" x="846" y="172">순전파 · 손실 · 역전파</text><text class="s" x="846" y="194">SGD 갱신</text><text class="s" x="846" y="222">가중치·바이어스 메모리 1,210개</text><text class="s" x="846" y="244">W₁ 1,024 · b₁ 16 · W₂ 160 · b₂ 10</text>
+     <path d="M552 114H590" marker-end="url(#ah)"/><path d="M590 230H552" marker-end="url(#ah)"/><path d="M786 150H830" marker-end="url(#ah)"/><path d="M830 200H786" marker-end="url(#ah)"/></g>
+    <path class="io" d="M430 118H448" /><path class="io" d="M448 238H430"/>
+   </svg>
+   <ul class="syslist" aria-hidden="false">
+    <li><b>PC · Python</b>데이터셋·손글씨를 8×8 입력과 정답 라벨로 바꾸고, UART 패킷을 만들고, 예측과 정확도를 화면에 보여 줍니다.</li>
+    <li><b>USB-UART 115200 · 8N1</b>PC → FPGA 66바이트(명령 1 + 라벨 1 + 입력 64), FPGA → PC 응답 110바이트.</li>
+    <li><b>FPGA · Verilog</b><code>uart_rx</code> → <code>train_top</code> → <code>train_core</code> → <code>uart_tx</code>. 코어는 36상태 FSM과 공유 곱셈기 1개로 순전파·손실·역전파·SGD 갱신을 수행합니다.</li>
+   </ul>
+   <figcaption><i class="ev">설계 구조도</i> 모듈 이름은 RTL 파일명(<code>uart_rx.v</code> · <code>uart_mlp64x16x10_train_top.v</code> · <code>mlp64x16x10_train_core.v</code> · <code>uart_tx.v</code>)과 같습니다.</figcaption>
+  </figure>
+  <h3 style="margin-top:40px">보드가 직접 고치는 1,210개: 1,024 + 16 + 160 + 10</h3>
+  <div class="pbar" id="pbar" role="img" aria-label="파라미터 구성: 은닉 가중치 1,024, 은닉 바이어스 16, 출력 가중치 160, 출력 바이어스 10"><!--b--><div style="flex:1024 1 0;background:var(--cy)" title="은닉 가중치 1024">1,024</div><div style="flex:28 1 0;background:#6b7fd9" title="은닉 바이어스 16"></div><div style="flex:160 1 0;background:#1f8a70" title="출력 가중치 160">160</div><div style="flex:28 1 0;background:#c63c17" title="출력 바이어스 10"></div><!--/b--></div>
+  <div class="plg" id="plg"><!--b--><span><i style="background:var(--cy)"></i>은닉 가중치 <span class="num">64×16 = 1,024</span></span><span><i style="background:#6b7fd9"></i>은닉 바이어스 <span class="num">16 = 16</span></span><span><i style="background:#1f8a70"></i>출력 가중치 <span class="num">16×10 = 160</span></span><span><i style="background:#c63c17"></i>출력 바이어스 <span class="num">10 = 10</span></span><span><b class="num">합계 1,210</b></span><!--/b--></div>
+ </div>
+</section>
+<section class="scene" id="role" hidden aria-label="역할과 협업 범위"><div class="wrap"><!-- 확인된 역할·협업 정보가 정해지면 여기에 채웁니다 --></div></section>
+
+<!-- 2 · UART -->
+<section class="scene has-track dim" id="s2" aria-labelledby="h2">
+ <div class="track" data-track="uart" data-len="230vh">
+  <div class="stick"><div class="wrap">
+   <div class="head">
+    <div class="eyebrow">02 · 명령 하나의 길</div>
+    <h2 id="h2">한 바이트가 보드에 닿는 과정</h2>
+    <p class="lead">100 MHz ÷ 115,200 baud ≈ 868클럭이 1비트입니다. 수신기는 IDLE → START → DATA → STOP으로 움직이며 비트의 한가운데에서 값을 읽고, 하위 비트부터 받습니다.</p>
+   </div>
+   <div class="waves" id="waves"><!--b--><div class="wv panel" id="w0"><header><b>0x02</b><span>PC → FPGA · 명령 Train</span><i class="ev">RTL 기반 분석</i><span class="small mute">0000 0010 · 보내는 순서(하위 비트부터) 시작 0 · 0 1 0 0 0 0 0 0 · 정지 1</span></header>
+  <div class="svgw"><svg viewBox="0 0 960 124" role="img" aria-label="0x02 바이트의 UART 파형"><defs><clipPath id="cp0"><rect x="0" y="0" width="960" height="124"></rect></clipPath></defs><line x1="80" x2="80" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="160" x2="160" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="240" x2="240" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="320" x2="320" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="400" x2="400" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="480" x2="480" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="560" x2="560" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="640" x2="640" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="720" x2="720" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="800" x2="800" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="880" x2="880" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><text x="40" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><text x="120" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">시작</text><text x="200" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b0</text><text x="280" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b1</text><text x="360" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b2</text><text x="440" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b3</text><text x="520" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b4</text><text x="600" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b5</text><text x="680" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b6</text><text x="760" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b7</text><text x="840" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">정지</text><text x="920" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><path d="M0 30H80V78H160H240V30H320V78H400H480H560H640H720H800V30H880H960" fill="none" stroke="var(--ink2)" stroke-opacity="0.45" stroke-width="2.5"></path><path d="M0 30H80V78H160H240V30H320V78H400H480H560H640H720H800V30H880H960" fill="none" stroke="var(--cy)" stroke-width="3" clip-path="url(#cp0)"></path><circle cx="120" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="120" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="200" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="200" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="280" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="280" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="360" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="360" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="440" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="440" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="520" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="520" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="600" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="600" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="680" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="680" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="760" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="760" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="840" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="840" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><line x1="960" x2="960" y1="20" y2="96" stroke="var(--mg)" stroke-width="2" opacity="0"></line></svg></div>
+  <div class="fsm"><span class="small mute">uart_rx</span><span class="st" data-s="IDLE">IDLE</span><span class="st" data-s="START">START</span><span class="st" data-s="DATA">DATA</span><span class="st" data-s="STOP">STOP</span><span class="ctr num" data-ctr="">완료</span>
+  <span class="reg" aria-hidden="true"><small>data[7:0] ←</small><b data-r="7" class="f">0</b><b data-r="6" class="f">0</b><b data-r="5" class="f">0</b><b data-r="4" class="f">0</b><b data-r="3" class="f">0</b><b data-r="2" class="f">0</b><b data-r="1" class="f">1</b><b data-r="0" class="f">0</b></span></div></div><div class="wv panel" id="w1"><header><b>0x03</b><span>PC → FPGA · 정답 라벨 (숫자 3)</span><i class="ev">RTL 기반 분석</i><span class="small mute">0000 0011 · 보내는 순서(하위 비트부터) 시작 0 · 1 1 0 0 0 0 0 0 · 정지 1</span></header>
+  <div class="svgw"><svg viewBox="0 0 960 124" role="img" aria-label="0x03 바이트의 UART 파형"><defs><clipPath id="cp1"><rect x="0" y="0" width="960" height="124"></rect></clipPath></defs><line x1="80" x2="80" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="160" x2="160" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="240" x2="240" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="320" x2="320" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="400" x2="400" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="480" x2="480" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="560" x2="560" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="640" x2="640" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="720" x2="720" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="800" x2="800" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="880" x2="880" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><text x="40" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><text x="120" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">시작</text><text x="200" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b0</text><text x="280" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b1</text><text x="360" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b2</text><text x="440" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b3</text><text x="520" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b4</text><text x="600" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b5</text><text x="680" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b6</text><text x="760" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b7</text><text x="840" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">정지</text><text x="920" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><path d="M0 30H80V78H160V30H240H320V78H400H480H560H640H720H800V30H880H960" fill="none" stroke="var(--ink2)" stroke-opacity="0.45" stroke-width="2.5"></path><path d="M0 30H80V78H160V30H240H320V78H400H480H560H640H720H800V30H880H960" fill="none" stroke="var(--cy)" stroke-width="3" clip-path="url(#cp1)"></path><circle cx="120" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="120" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="200" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="200" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="280" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="280" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="360" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="360" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="440" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="440" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="520" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="520" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="600" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="600" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="680" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="680" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="760" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="760" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="840" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="840" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><line x1="960" x2="960" y1="20" y2="96" stroke="var(--mg)" stroke-width="2" opacity="0"></line></svg></div>
+  <div class="fsm"><span class="small mute">uart_rx</span><span class="st" data-s="IDLE">IDLE</span><span class="st" data-s="START">START</span><span class="st" data-s="DATA">DATA</span><span class="st" data-s="STOP">STOP</span><span class="ctr num" data-ctr="">완료</span>
+  <span class="reg" aria-hidden="true"><small>data[7:0] ←</small><b data-r="7" class="f">0</b><b data-r="6" class="f">0</b><b data-r="5" class="f">0</b><b data-r="4" class="f">0</b><b data-r="3" class="f">0</b><b data-r="2" class="f">0</b><b data-r="1" class="f">1</b><b data-r="0" class="f">1</b></span></div></div><div class="wv panel" id="w2"><header><b>0xE3</b><span>FPGA → PC · 응답의 마지막 바이트</span><i class="ev">RTL 기반 분석</i><span class="small mute">1110 0011 · 보내는 순서(하위 비트부터) 시작 0 · 1 1 0 0 0 1 1 1 · 정지 1</span></header>
+  <div class="svgw"><svg viewBox="0 0 960 124" role="img" aria-label="0xE3 바이트의 UART 파형"><defs><clipPath id="cp2"><rect x="0" y="0" width="960" height="124"></rect></clipPath></defs><line x1="80" x2="80" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="160" x2="160" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="240" x2="240" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="320" x2="320" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="400" x2="400" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="480" x2="480" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="560" x2="560" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="640" x2="640" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="720" x2="720" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="800" x2="800" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><line x1="880" x2="880" y1="20" y2="96" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"></line><text x="40" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><text x="120" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">시작</text><text x="200" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b0</text><text x="280" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b1</text><text x="360" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b2</text><text x="440" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b3</text><text x="520" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b4</text><text x="600" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b5</text><text x="680" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b6</text><text x="760" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">b7</text><text x="840" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">정지</text><text x="920" y="13" text-anchor="middle" font-size="13" fill="var(--ink2)">대기</text><path d="M0 30H80V78H160V30H240H320V78H400H480H560V30H640H720H800H880H960" fill="none" stroke="var(--ink2)" stroke-opacity="0.45" stroke-width="2.5"></path><path d="M0 30H80V78H160V30H240H320V78H400H480H560V30H640H720H800H880H960" fill="none" stroke="var(--cy)" stroke-width="3" clip-path="url(#cp2)"></path><circle cx="120" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="120" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="200" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="200" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="280" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="280" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="360" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="360" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="440" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="440" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="520" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="520" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">0</text><circle cx="600" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="600" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="680" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="680" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="760" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="760" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><circle cx="840" cy="101" r="4" fill="var(--am)" opacity="1"></circle><text x="840" y="119" text-anchor="middle" font-size="12" fill="var(--am)" opacity="1" font-weight="700">1</text><line x1="960" x2="960" y1="20" y2="96" stroke="var(--mg)" stroke-width="2" opacity="0"></line></svg></div>
+  <div class="fsm"><span class="small mute">uart_tx</span><span class="st" data-s="IDLE">IDLE</span><span class="st" data-s="START">START</span><span class="st" data-s="DATA">DATA</span><span class="st" data-s="STOP">STOP</span><span class="ctr num" data-ctr="">완료</span>
+  <span class="reg" aria-hidden="true"><small>data_reg →</small><b data-r="7" class="f">1</b><b data-r="6" class="f">1</b><b data-r="5" class="f">1</b><b data-r="4" class="f">0</b><b data-r="3" class="f">0</b><b data-r="2" class="f">0</b><b data-r="1" class="f">1</b><b data-r="0" class="f">1</b></span></div></div><!--/b--></div>
+   <a class="skipnext" href="#s3">다음 장면으로 ↓</a>
+  </div></div>
+ </div>
+ <div class="wrap" style="margin-top:28px">
+  <p class="mute"><b>통신이 계산보다 깁니다.</b> Train 명령 66바이트는 약 5.7 ms, 응답 110바이트는 약 9.6 ms인데, 보드 안의 학습 계산은 한 스텝에 약 117 µs입니다(10비트 프레임 기준 계산). <i class="ev">RTL 기반 분석</i></p>
+ </div>
+</section>
+
+<!-- 3 · 학습 한 스텝 -->
+<section class="scene has-track" id="s3" aria-labelledby="h3">
+ <div class="track" data-track="learn" data-len="620vh">
+  <div class="stick"><div class="wrap wide">
+   <div class="head">
+    <div class="eyebrow">03 · FPGA 안의 학습 한 스텝</div>
+    <h2 id="h3">샘플 하나가 들어와 1,210개 값이 바뀌기까지</h2>
+   </div>
+   <ol class="phases" id="phases">
+    <li class="fw" data-ph="0"><b>HF · 은닉 순전파</b><span class="d">은닉 뉴런 16개를 하나씩 계산합니다. 입력 64개에 가중치를 곱해 더하고 ReLU를 거칩니다.</span><small>HF_INIT → SET_ADDR → WAIT → MULT → ACC ×64 → EMIT · 뉴런 16개</small></li>
+    <li class="fw" data-ph="1"><b>OF · 출력과 손실</b><span class="d">출력 점수 10개를 만듭니다. 은닉값 16개에 가중치를 곱해 더하고, 정답(256=1.0)과의 차이로 손실(½·오차²의 합)을 구합니다.</span><small>OF_INIT → MULT → ACC ×16 → EMIT → LOSS_MULT → LOSS_ACC · 출력 10개</small></li>
+    <li class="bk" data-ph="2"><b>HD · 은닉 오차</b><span class="d">출력 오차를 출력 가중치로 거꾸로 곱해 은닉 뉴런마다 모읍니다. 꺼진(ReLU) 뉴런은 0, 가중치는 아직 갱신 전 값입니다.</span><small>HD_INIT → MULT → ACC ×10 → EMIT · 은닉 16개</small></li>
+    <li class="up" data-ph="3"><b>OU · 출력층 갱신</b><span class="d">출력 가중치 160개와 바이어스 10개를 고칩니다. 기울기 = 출력 오차 × 은닉값.</span><small>OU_MULT → STEP → CALC → WRITE ×16, 바이어스 3단계 · 뉴런 10개</small></li>
+    <li class="up" data-ph="4"><b>HU · 은닉층 갱신</b><span class="d">은닉 가중치 1,024개와 바이어스 16개를 고칩니다. 기울기 = 은닉 오차 × 입력.</span><small>HU_SET_ADDR → WAIT → MULT → STEP → CALC → WRITE ×64, 바이어스 3단계 · 뉴런 16개</small></li>
+    <li class="fw" data-ph="5"><b>DONE · 응답</b><span class="d">갱신 카운터가 160 · 10 · 1,024 · 16으로 끝나고 train step이 1 늘며 응답 110바이트를 보냅니다.</span></li>
+   </ol>
+   <div class="viewer" id="viewer">
+    <div class="vlegend" aria-hidden="true"><span class="lf">순전파</span><span class="lb">오차 전달</span><span class="lu">파라미터 갱신</span></div>
+    <div class="vclk" id="vclk" aria-hidden="true">
+     <div class="vt"><span id="clkTxt">클럭 0 / 11,730</span><span id="clkTime">≈ 0 µs</span></div>
+     <div class="vb" id="clkBar"><i class="s0" style="flex:4128"></i><i class="s1" style="flex:360"></i><i class="s2" style="flex:352"></i><i class="s3" style="flex:680"></i><i class="s4" style="flex:6208"></i><b id="clkHead"></b></div>
+     <div class="vl"><span style="flex:4128">HF 순전파</span><span style="flex:1392">OF·HD·OU</span><span style="flex:6208">HU 은닉층 갱신</span></div>
+    </div>
+    <svg class="stfig" id="stfig" viewBox="0 0 640 360" role="img" aria-label="64개 입력, 16개 은닉, 10개 출력 신경망. 순전파는 오른쪽, 오차는 왼쪽으로 흐르고 갱신은 두 층 모두에서 일어납니다."><!--b--><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--cy)"></path></marker></defs><line x1="40" y1="100" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="54" y1="114" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="68" y1="128" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="82" y1="142" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="96" y1="156" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="110" y1="170" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="124" y1="184" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="138" y1="198" x2="285" y2="110" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="40" y1="100" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="54" y1="114" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="68" y1="128" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="82" y1="142" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="96" y1="156" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="110" y1="170" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="124" y1="184" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="138" y1="198" x2="307" y2="132" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="40" y1="100" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="54" y1="114" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="68" y1="128" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="82" y1="142" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="96" y1="156" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="110" y1="170" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="124" y1="184" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="138" y1="198" x2="329" y2="154" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="40" y1="100" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="54" y1="114" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="68" y1="128" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="82" y1="142" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="96" y1="156" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="110" y1="170" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="124" y1="184" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="138" y1="198" x2="351" y2="176" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="62" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="112" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="137" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="187" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="237" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="110" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="110" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="307" y1="132" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="329" y1="154" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="285" y1="176" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><line x1="351" y1="176" x2="560" y2="287" stroke="var(--cy)" stroke-opacity="0.28" stroke-width="1"></line><circle cx="40" cy="100" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="100" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="100" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="82" cy="100" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="96" cy="100" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="110" cy="100" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="100" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="138" cy="100" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="114" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="114" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="68" cy="114" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="82" cy="114" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="96" cy="114" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="110" cy="114" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="124" cy="114" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="138" cy="114" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="40" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="82" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="96" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="110" cy="128" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="128" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="138" cy="128" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="142" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="142" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="142" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="82" cy="142" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="96" cy="142" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="110" cy="142" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="142" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="138" cy="142" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="82" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="96" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="110" cy="156" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="156" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="138" cy="156" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="170" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="170" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="68" cy="170" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="82" cy="170" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="96" cy="170" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="110" cy="170" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="170" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="138" cy="170" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="184" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="184" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="184" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="82" cy="184" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="96" cy="184" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="110" cy="184" r="3.4" fill="var(--cy)" opacity="1"></circle><circle cx="124" cy="184" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="138" cy="184" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="40" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="54" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="68" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="82" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="96" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="110" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="124" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="138" cy="198" r="3.4" fill="var(--cy)" opacity="0.3"></circle><circle cx="285" cy="110" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="307" cy="110" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="329" cy="110" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="351" cy="110" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="285" cy="132" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="307" cy="132" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="329" cy="132" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="351" cy="132" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="285" cy="154" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="307" cy="154" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="329" cy="154" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="351" cy="154" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="285" cy="176" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="307" cy="176" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="329" cy="176" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="351" cy="176" r="7" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><circle cx="560" cy="62" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="66" text-anchor="middle" font-size="11" fill="var(--ink2)">0</text><circle cx="560" cy="87" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="91" text-anchor="middle" font-size="11" fill="var(--ink2)">1</text><circle cx="560" cy="112" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="116" text-anchor="middle" font-size="11" fill="var(--ink2)">2</text><circle cx="560" cy="137" r="9" fill="var(--mg2)" stroke="var(--mg)" stroke-width="2"></circle><text x="560" y="141" text-anchor="middle" font-size="11" fill="var(--ink2)">3</text><circle cx="560" cy="162" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="166" text-anchor="middle" font-size="11" fill="var(--ink2)">4</text><circle cx="560" cy="187" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="191" text-anchor="middle" font-size="11" fill="var(--ink2)">5</text><circle cx="560" cy="212" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="216" text-anchor="middle" font-size="11" fill="var(--ink2)">6</text><circle cx="560" cy="237" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="241" text-anchor="middle" font-size="11" fill="var(--ink2)">7</text><circle cx="560" cy="262" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="266" text-anchor="middle" font-size="11" fill="var(--ink2)">8</text><circle cx="560" cy="287" r="9" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"></circle><text x="560" y="291" text-anchor="middle" font-size="11" fill="var(--ink2)">9</text><text x="89" y="240" text-anchor="middle" font-size="17" fill="var(--ink2)" font-weight="600">입력 64 (8×8)</text><text x="318" y="240" text-anchor="middle" font-size="17" fill="var(--ink2)" font-weight="600">은닉 16 · ReLU</text><text x="620" y="346" text-anchor="end" font-size="17" fill="var(--ink2)" font-weight="600">출력 10 (클래스 0–9)</text><path d="M90 44H540" stroke="var(--cy)" stroke-width="2.5" fill="none" marker-end="url(#ar)"></path><text x="315" y="32" text-anchor="middle" font-size="17" fill="var(--cy)" font-weight="600">순전파 → 점수 · 손실</text><path d="M540 282H110" stroke="var(--mg)" stroke-width="2.5" fill="none" stroke-dasharray="7 5"></path><text x="315" y="276" text-anchor="middle" font-size="17" fill="var(--mg)" font-weight="600">← 오차를 거꾸로 전달 (은닉 오차)</text><text x="318" y="300" text-anchor="middle" font-size="17" fill="var(--am)" font-weight="600">갱신: 출력층 160+10 → 은닉층 1,024+16</text><!--/b--></svg>
+    <canvas id="gl" aria-hidden="true" hidden></canvas>
+    <div class="lab" id="lab0">입력 64</div><div class="lab" id="lab1">은닉 16 · ReLU</div><div class="lab" id="lab2">출력 10</div>
+    <div class="lab pt" id="lab3"></div><div class="lab pt" id="lab4"></div>
+    <div class="cap" id="cap" aria-live="off"><b id="capT"></b><span id="capD"></span><code id="capQ"></code><em id="capR"></em><button type="button" id="rtlBtn" aria-pressed="false">RTL 상태 보기</button></div>
+    <div class="mac" id="mac" aria-hidden="true">
+     <svg viewBox="0 0 300 118">
+      <text class="k" x="0" y="12">곱셈기 입력</text>
+      <rect class="o a" x="0" y="20" width="128" height="26" rx="4"/><text class="ta" id="macA" x="8" y="38"></text>
+      <rect class="o b" x="0" y="64" width="128" height="26" rx="4"/><text class="tb" id="macB" x="8" y="82"></text>
+      <path class="w" d="M128 33H160V54M128 77H160V64"/>
+      <rect class="mul" id="macX" x="146" y="48" width="30" height="30" rx="6"/><text class="x" x="161" y="69">×</text>
+      <path class="w" d="M176 63H204" marker-end="url(#mh)"/>
+      <rect class="o r" id="macR" x="204" y="46" width="96" height="34" rx="4"/><text class="tr" id="macO" x="212" y="62"></text><text class="trs" id="macO2" x="212" y="75"></text>
+      <text class="k" x="0" y="112">곱셈기 1개 · 모든 단계가 공유</text>
+      <defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa1b6"/></marker></defs>
+     </svg>
+    </div>
+    <div class="hud" aria-hidden="true">
+     <div class="sc10" id="sc10" title="출력 점수(개념 시각화) · 마젠타는 정답 클래스"></div>
+     <div class="cnt" id="cnt"><div><span>출력 W</span><b id="c1">0</b>/160</div><div><span>출력 b</span><b id="c2">0</b>/10</div><div><span>은닉 W</span><b id="c3">0</b>/1,024</div><div><span>은닉 b</span><b id="c4">0</b>/16</div><div><span>갱신 합계</span><b class="tot" id="c5">0</b>/1,210</div></div>
+     <div class="tick" id="tick">대기<small id="tickSub"></small></div>
+    </div>
+   </div>
+   <p class="vnote"><i class="ev">학습 과정 시각화</i> 단계 순서·반복 횟수·곱셈기 입력은 RTL 그대로이고, 선 밝기·점수는 개념 표현입니다(실제 가중치 값 아님). 117 µs는 스크롤로 늘려 보여 줍니다.</p>
+   <a class="skipnext" href="#s4">다음 장면으로 ↓</a>
+  </div></div>
+ </div>
+</section>
+
+<!-- 4 · Q8.8 -->
+<section class="scene dim" id="s4" aria-labelledby="h4">
+ <div class="wrap">
+  <div class="eyebrow">04 · 정수로 소수 담기</div>
+  <h2 id="h4">1.0은 256, 0.5는 128</h2>
+  <p class="lead">부동소수점 대신 16비트 정수에 소수 8자리를 담는 Q8.8을 씁니다. 표현 범위는 −128.0 ~ +127.996(정수 −32768 ~ 32767), 최소 단위는 1/256입니다.</p>
+  <figure class="mulfig" aria-label="곱셈 후 비트 폭 변화">
+   <div class="mf"><b>Q8.8</b><span>16비트</span></div><i>×</i><div class="mf"><b>Q8.8</b><span>16비트</span></div><i>=</i><div class="mf w"><b>Q16.16</b><span>32비트 곱</span></div><i>→</i><div class="mf"><b>누적</b><span>48비트 acc</span></div><i>≫ 8</i><div class="mf"><b>Q8.8</b><span>16비트</span></div><i>→</i><div class="mf s"><b>포화</b><span>−32768 ~ 32767</span></div>
+   <figcaption><i class="ev">RTL 기반 분석</i> 곱은 Q16.16이 되므로 누적한 뒤 8비트 시프트로 Q8.8로 되돌리고, 16비트 범위를 넘으면 경계 값으로 자릅니다.</figcaption>
+  </figure>
+  <div class="grid2" style="margin-top:22px">
+   <div class="panel"><h3>비트 격자 <i class="ev">RTL 기반 분석</i></h3>
+    <p class="small mute" style="margin:4px 0 0">칸을 눌러 비트를 뒤집어 보세요. 맨 왼쪽은 부호(−128)입니다.</p>
+    <div class="bits" id="bits"><!--b--><button type="button" class=" sg" data-k="15" aria-pressed="false" aria-label="비트 15 값 0">0</button><button type="button" class=" " data-k="14" aria-pressed="false" aria-label="비트 14 값 0">0</button><button type="button" class=" " data-k="13" aria-pressed="false" aria-label="비트 13 값 0">0</button><button type="button" class=" " data-k="12" aria-pressed="false" aria-label="비트 12 값 0">0</button><button type="button" class=" " data-k="11" aria-pressed="false" aria-label="비트 11 값 0">0</button><button type="button" class=" " data-k="10" aria-pressed="false" aria-label="비트 10 값 0">0</button><button type="button" class=" " data-k="9" aria-pressed="false" aria-label="비트 9 값 0">0</button><button type="button" class=" " data-k="8" aria-pressed="false" aria-label="비트 8 값 0">0</button><span class="sp"></span><button type="button" class="one " data-k="7" aria-pressed="true" aria-label="비트 7 값 1">1</button><button type="button" class="one " data-k="6" aria-pressed="true" aria-label="비트 6 값 1">1</button><button type="button" class=" " data-k="5" aria-pressed="false" aria-label="비트 5 값 0">0</button><button type="button" class="one " data-k="4" aria-pressed="true" aria-label="비트 4 값 1">1</button><button type="button" class=" " data-k="3" aria-pressed="false" aria-label="비트 3 값 0">0</button><button type="button" class="one " data-k="2" aria-pressed="true" aria-label="비트 2 값 1">1</button><button type="button" class="one " data-k="1" aria-pressed="true" aria-label="비트 1 값 1">1</button><button type="button" class="one " data-k="0" aria-pressed="true" aria-label="비트 0 값 1">1</button><!--/b--></div><div class="wts" id="wts" aria-hidden="true"><!--b--><span>−128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span><span class="sp"></span><span>½</span><span>¼</span><span>⅛</span><span>1/16</span><span>1/32</span><span>1/64</span><span>1/128</span><span>1/256</span><!--/b--></div>
+    <div class="eq num" id="qeq" aria-live="polite"><!--b-->켜진 비트의 값을 더하면 0.5 + 0.25 + 0.0625 + 0.015625 + 0.0078125 + 0.00390625 = <b>0.83984375</b> (정수 215 ÷ 256)<!--/b--></div>
+    <div class="chips" id="qpre" role="group" aria-label="예시 값"><!--b--><button type="button" data-v="256" aria-pressed="false">1.0</button><button type="button" data-v="128" aria-pressed="false">0.5</button><button type="button" data-v="215" aria-pressed="true">0.8398 (클래스 3 점수)</button><button type="button" data-v="-256" aria-pressed="false">−1.0</button><button type="button" data-v="1" aria-pressed="false">1/256</button><!--/b--></div>
+    <dl class="out" id="qout"><!--b--><dt>16비트 정수</dt><dd>215</dd><dt>16진수</dt><dd>0x00D7</dd><dt>실수 값 (÷256)</dt><dd>0.83984375</dd><!--/b--></dl>
+   </div>
+   <div class="panel"><h3>왜 대칭 반올림이 필요했나 <i class="ev">RTL 기반 분석</i></h3>
+    <p class="small mute" style="margin:4px 0 0">작은 기울기를 학습률(시프트)로 줄일 때, 시프트만 하면 음수 쪽이 한 칸 더 내려갑니다. 양수와 음수 결과의 합이 0이어야 균형입니다.</p>
+    <div class="chips" id="shSel" role="group" aria-label="학습률 시프트"><button type="button" data-s="4" aria-pressed="true">1/16 (≫4) · 채택값</button><button type="button" data-s="5" aria-pressed="false">1/32 (≫5)</button><button type="button" data-s="6" aria-pressed="false">1/64 (≫6)</button></div>
+    <label class="small mute" for="gv">기울기 크기 <b class="num" id="gvl">15</b></label>
+    <input type="range" id="gv" min="1" max="70" value="15">
+    <svg class="nline" id="nline" viewBox="0 0 640 124" role="img" aria-label="기울기를 나눈 값이 정수로 떨어지는 위치"><!--b--><line x1="30" x2="610" y1="60" y2="60" stroke="var(--rule)" stroke-width="2"></line><line x1="140" x2="140" y1="52" y2="68" stroke="var(--ink2)" stroke-width="2"></line><text x="140" y="86" text-anchor="middle" font-size="14" fill="var(--ink2)">-1</text><line x1="320" x2="320" y1="52" y2="68" stroke="var(--ink2)" stroke-width="2"></line><text x="320" y="86" text-anchor="middle" font-size="14" fill="var(--ink2)">0</text><line x1="500" x2="500" y1="52" y2="68" stroke="var(--ink2)" stroke-width="2"></line><text x="500" y="86" text-anchor="middle" font-size="14" fill="var(--ink2)">1</text><circle cx="488.75" cy="60" r="6" fill="var(--cy)"></circle><text x="488.75" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--cy)">+15/16 = +0.94</text><text x="488.75" y="104" text-anchor="middle" font-size="13" fill="var(--ink2)">시프트만 → 0</text><text x="488.75" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--am)">대칭 반올림 → 1</text><circle cx="151.25" cy="60" r="6" fill="var(--mg)"></circle><text x="151.25" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mg)">−15/16 = −0.94</text><text x="151.25" y="104" text-anchor="middle" font-size="13" fill="var(--ink2)">시프트만 → -1</text><text x="151.25" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--am)">대칭 반올림 → -1</text><!--/b--></svg>
+    <div class="rnd" id="rnd"><!--b--><div class="h l"></div><div class="h">시프트만 (≫4)</div><div class="h">절반 더하고 시프트</div><div class="h">대칭 반올림 (RTL)</div><div class="l">+15 / 16</div><div class="num">0</div><div class="num">1</div><div class="num">1</div><div class="l">−15 / 16</div><div class="num">-1</div><div class="num">-1</div><div class="num">-1</div><div class="l">합 (0이면 균형)</div><div class="num bad">-1 ✗</div><div class="num good">0 ✓</div><div class="num good">0 ✓</div><!--/b--></div>
+    <p class="small mute" style="margin:10px 0 0">RTL의 <code>symmetric_lr_shift</code>: 절댓값에 절반(오프셋)을 더해 시프트한 뒤 부호를 되돌립니다. 기본 학습률은 1/16(≫4)이고, 이 계산기는 세 설정을 비교하기 위한 것입니다.</p>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>고친 뒤의 차이 <i class="ev">학습 실험 결과</i></h3>
+   <p class="mute" style="margin:4px 0 8px">학습률별 최고 정확도 (64→8→10, 학습 400장, 시험 100장). 대칭 반올림 이전에는 학습률이 작을수록 거의 배우지 못했습니다.</p>
+   <div class="sweep" id="sweep"><!--b--><div><b>1/16</b>58% → 69%<div class="bar2" title="이전 58%"><i style="width:58%"></i></div><div class="bar2" title="대칭 반올림 후 69%"><i class="n" style="width:69%"></i></div></div><div><b>1/32</b>10% → 60%<div class="bar2" title="이전 10%"><i style="width:10%"></i></div><div class="bar2" title="대칭 반올림 후 60%"><i class="n" style="width:60%"></i></div></div><div><b>1/64</b>11% → 24%<div class="bar2" title="이전 11%"><i style="width:11%"></i></div><div class="bar2" title="대칭 반올림 후 24%"><i class="n" style="width:24%"></i></div></div><!--/b--></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · 100 MHz -->
+<section class="scene has-track" id="s5" aria-labelledby="h5">
+ <div class="track" data-track="timing" data-len="320vh">
+  <div class="stick"><div class="wrap wide">
+   <div class="head">
+    <div class="eyebrow">05 · 100 MHz 타이밍</div>
+    <h2 id="h5">한 클럭 안의 일을 나눠 담았습니다</h2>
+    <p class="lead">100 MHz는 한 클럭이 10 ns입니다. 레지스터와 레지스터 사이의 연산이 10 ns 안에 끝나야 합니다. 갱신 경로의 연산을 상태로 쪼개 레지스터 경계를 늘렸습니다.</p>
+   </div>
+   <div class="timing">
+    <div class="tl sch" aria-live="polite">
+     <div class="tl-h"><div class="paths" id="paths" role="group" aria-label="갱신 경로"><!--b--><button type="button" data-k="hw" aria-pressed="false">은닉 가중치<span class="mute"> 1,024</span></button><button type="button" data-k="hb" aria-pressed="false">은닉 바이어스<span class="mute"> 16</span></button><button type="button" data-k="ow" aria-pressed="true">출력 가중치<span class="mute"> 160</span></button><button type="button" data-k="ob" aria-pressed="false">출력 바이어스<span class="mute"> 10</span></button><!--/b--></div><span class="small mute"><i class="ev">RTL 기반 분석</i> 연산 순서는 RTL, 칸 높이는 이어진 연산 수 (지연 시간이 아님)</span></div>
+     <div class="lane" id="lane"><!--b--><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_MULT</div><div class="chain"><div class="op mul">곱셈</div></div><div class="ft">곱셈기 1개</div></div><div class="rg" title="레지스터"></div><div class="st fresh"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_STEP</div><span class="nw">NEW</span><div class="chain"><div class="op step">학습률 반올림·시프트</div></div><div class="ft"></div></div><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_CALC</div><div class="chain"><div class="op sub">뺄셈 w−Δ</div><div class="op sat">16비트 포화</div></div><div class="ft">연산 2개</div></div><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_WRITE</div><div class="chain"><div class="op wr">메모리 쓰기</div></div><div class="ft"></div></div><div class="rg" title="레지스터"></div><!--/b--></div>
+     <p class="wns"><span><small>초기 설계</small><b class="num bad">−5.090 ns</b><small>실패 경로 693</small></span><em>→</em><span><small>최종</small><b class="num good">+0.311 ns</b><small>실패 경로 0 · TNS 0</small></span><i class="ev">구현 타이밍 결과</i></p>
+    </div>
+    <div class="ts">
+     <h3>timingfix <span id="fixName">최종 (fix9)</span></h3>
+     <div class="steps" id="steps" role="group" aria-label="timingfix 단계"><!--b--><button type="button" data-n="1" aria-label="timingfix 1단계" class="done" aria-pressed="false"><span>1</span><small>1차</small></button><button type="button" data-n="2" aria-label="timingfix 2단계" class="done" aria-pressed="false"><span>2</span><small>fix2</small></button><button type="button" data-n="3" aria-label="timingfix 3단계" class="done" aria-pressed="false"><span>3</span><small>fix3</small></button><button type="button" data-n="4" aria-label="timingfix 4단계" class="done" aria-pressed="false"><span>4</span><small>fix4</small></button><button type="button" data-n="5" aria-label="timingfix 5단계" class="done" aria-pressed="false"><span>5</span><small>fix5</small></button><button type="button" data-n="6" aria-label="timingfix 6단계" class="done" aria-pressed="false"><span>6</span><small>fix6</small></button><button type="button" data-n="7" aria-label="timingfix 7단계" class="done" aria-pressed="false"><span>7</span><small>fix7</small></button><button type="button" data-n="8" aria-label="timingfix 8단계" class="done" aria-pressed="false"><span>8</span><small>fix8</small></button><button type="button" data-n="9" aria-label="timingfix 9단계" class="cur" aria-pressed="true"><span>9</span><small>최종</small></button><!--/b--></div>
+     <p class="mute" id="fixNote" style="margin:6px 0 0"><!--b--><b class="num">OU_STEP</b> — 출력 가중치의 학습률 단계(STEP)까지 분리 — 최종 구조(timingfix9 = 현재 core).<!--/b--></p>
+     <div class="trade">
+      <div><small>학습 한 스텝</small><b class="num" id="fixClk">11,730</b><small>클럭 · 상태 <span id="fixSt">36</span>개</small></div>
+      <div class="tb"><i id="fixBar" style="width:100%"></i></div>
+      <p class="small mute">1차 대비 <b id="fixDelta">+2,420</b>클럭. 상태를 늘려 얻은 레지스터 경계의 대가로, 학습 한 스텝이 최종 11,730클럭(+26%, 약 +24 µs)이 되었습니다.</p>
+     </div>
+    </div>
+   </div>
+   <a class="skipnext" href="#s6">다음 장면으로 ↓</a>
+  </div></div>
+ </div>
+</section>
+
+<!-- 6 · 틀린 답 -->
+<section class="scene has-track dim" id="s6" aria-labelledby="h6">
+ <div class="track" data-track="teach" data-len="210vh">
+  <div class="stick"><div class="wrap">
+   <div class="head">
+    <div class="eyebrow">06 · 온디바이스 추가 학습</div>
+    <h2 id="h6">3을 4로 읽은 보드가 바로 다시 배웁니다</h2>
+   </div>
+   <ol class="tflow" id="tflow">
+    <li data-i="0"><b>① 잘못된 예측</b><span>사용자가 그린 3을 보드가 <em>4</em>로 읽음</span></li>
+    <li data-i="1"><b>② 정답 입력</b><span>정답 <em>3</em>을 알려 줌</span></li>
+    <li data-i="2"><b>③ 추가 학습</b><span>원본과 한 칸씩 옮긴 8방향, 입력 9개를 Train 명령으로 전송</span></li>
+    <li data-i="3"><b>④ 예측 수정</b><span>같은 그림을 <em>3</em>으로 읽음</span></li>
+   </ol>
+   <div class="grid2" style="align-items:center;margin-top:14px">
+    <div>
+     <div class="t9" id="t9" aria-label="원본과 8방향 이동 입력 9개"><!--b--><span class="on">↖</span><span class="on">↑</span><span class="on">↗</span><span class="on">←</span><span class="c on">원본</span><span class="on">→</span><span class="on">↙</span><span class="on">↓</span><span class="on">↘</span><!--/b--></div>
+     <button type="button" class="btn" id="tPlay" style="margin-top:12px">▶ 다시 재생</button>
+    </div>
+    <div>
+     <div class="tcounter num" id="tstep">62,015<small>train step</small></div>
+     <div class="flowline"><span>Prediction <b id="tpred">4</b></span><em>→</em><span>Prediction <b id="tpred2">?</b></span></div>
+     <div id="tbars" style="margin-top:6px">
+      <div class="sbar"><span>클래스 3</span><div class="t"><i id="b3"></i></div><span class="num">0.8398</span></div>
+      <div class="sbar"><span>클래스 4</span><div class="t"><i class="o" id="b4"></i></div><span class="num">0.1211</span></div>
+     </div>
+     <p class="small mute"><i class="ev">실제 FPGA 시연</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 당시 시험 기록이며 이후 재측정하지 않았습니다.</p>
+     <p class="small mute">이 장면은 README에 기록된 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)을 재구성한 연출이며, 진행 과정의 녹화는 없습니다.</p>
+    </div>
+   </div>
+   <a class="skipnext" href="#s7">다음 장면으로 ↓</a>
+  </div></div>
+ </div>
+</section>
+
+<!-- 7 · 학습 결과와 설계 판단 -->
+<section class="scene" id="s7" aria-labelledby="h7">
+ <div class="wrap">
+  <div class="eyebrow">07 · 학습 결과와 설계 판단</div>
+  <h2 id="h7">8 epoch 중 5번째를 기본값으로 정했습니다</h2>
+  <div class="grid2 curve" style="margin-top:20px">
+   <div class="panel chart">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" id="mSeg" role="group" aria-label="지표"><button type="button" data-m="acc" aria-pressed="true">정확도</button><button type="button" data-m="loss" aria-pressed="false">Loss</button></div><span class="small mute"><i class="ev">학습 실험 결과</i> 시험 100장 · 1장 = 1%p</span></div>
+    <svg id="chart" role="img" aria-label="epoch별 학습 곡선" viewBox="0 0 640 330"><!--b--><defs><clipPath id="cc"><rect x="0" y="0" width="640" height="330"></rect></clipPath></defs><line x1="48" x2="622" y1="294" y2="294" stroke="var(--rule)"></line><text x="40" y="299" text-anchor="end" font-size="13" fill="var(--ink2)">50%</text><line x1="48" x2="622" y1="242" y2="242" stroke="var(--rule)"></line><text x="40" y="247" text-anchor="end" font-size="13" fill="var(--ink2)">60%</text><line x1="48" x2="622" y1="190.00000000000003" y2="190.00000000000003" stroke="var(--rule)"></line><text x="40" y="195.00000000000003" text-anchor="end" font-size="13" fill="var(--ink2)">70%</text><line x1="48" x2="622" y1="137.99999999999997" y2="137.99999999999997" stroke="var(--rule)"></line><text x="40" y="142.99999999999997" text-anchor="end" font-size="13" fill="var(--ink2)">80%</text><line x1="48" x2="622" y1="85.99999999999999" y2="85.99999999999999" stroke="var(--rule)"></line><text x="40" y="90.99999999999999" text-anchor="end" font-size="13" fill="var(--ink2)">90%</text><line x1="48" x2="622" y1="34" y2="34" stroke="var(--rule)"></line><text x="40" y="39" text-anchor="end" font-size="13" fill="var(--ink2)">100%</text><text x="48" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">1</text><text x="130" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">2</text><text x="212" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">3</text><text x="294" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">4</text><text x="376" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">5</text><text x="458" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">6</text><text x="540" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">7</text><text x="622" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">8</text><text x="622" y="329" text-anchor="end" font-size="11" fill="var(--ink2)">epoch</text><rect x="360" y="26" width="32" height="268" fill="var(--cy2)"></rect><text x="376" y="22" text-anchor="middle" font-size="13" fill="var(--cy)" font-weight="700">채택</text><g clip-path="url(#cc)"><polyline fill="none" stroke="var(--ink2)" stroke-width="2.6" stroke-dasharray="6 5" points="48,242.367707719505 130,104.17088980553922 212,89.76900412492631 294,85.47908073070126 376,82.41484973482618 458,79.65704183853859 540,78.12492634060106 622,74.44784914555099"></polyline><circle cx="48" cy="242.367707719505" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 1 학습 중 정확도 59.9%</title></circle><circle cx="130" cy="104.17088980553922" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 2 학습 중 정확도 86.5%</title></circle><circle cx="212" cy="89.76900412492631" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 3 학습 중 정확도 89.3%</title></circle><circle cx="294" cy="85.47908073070126" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 4 학습 중 정확도 90.1%</title></circle><circle cx="376" cy="82.41484973482618" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 5 학습 중 정확도 90.7%</title></circle><circle cx="458" cy="79.65704183853859" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 6 학습 중 정확도 91.2%</title></circle><circle cx="540" cy="78.12492634060106" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 7 학습 중 정확도 91.5%</title></circle><circle cx="622" cy="74.44784914555099" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 8 학습 중 정확도 92.2%</title></circle><polyline fill="none" stroke="var(--cy)" stroke-width="2.6" points="48,137.99999999999997 130,96.4 212,101.60000000000001 294,80.79999999999998 376,70.39999999999998 458,75.59999999999998 540,70.39999999999998 622,91.19999999999999"></polyline><circle cx="48" cy="137.99999999999997" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 1 시험 정확도 80.0%</title></circle><circle cx="130" cy="96.4" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 2 시험 정확도 88.0%</title></circle><circle cx="212" cy="101.60000000000001" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 3 시험 정확도 87.0%</title></circle><circle cx="294" cy="80.79999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 4 시험 정확도 91.0%</title></circle><circle cx="376" cy="70.39999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 5 시험 정확도 93.0%</title></circle><circle cx="458" cy="75.59999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 6 시험 정확도 92.0%</title></circle><circle cx="540" cy="70.39999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 7 시험 정확도 93.0%</title></circle><circle cx="622" cy="91.19999999999999" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 8 시험 정확도 89.0%</title></circle></g><text x="396" y="62.39999999999998" font-size="16" font-weight="700" fill="var(--ink)" opacity="1">93%</text><text x="618" y="113.19999999999999" text-anchor="end" font-size="14" fill="var(--ink2)" opacity="1">89%</text><g font-size="13"><line x1="48" x2="68" y1="12" y2="12" stroke="var(--cy)" stroke-width="2.6"></line><text x="74" y="16" fill="var(--ink)">시험 정확도</text><line x1="178" x2="198" y1="12" y2="12" stroke="var(--ink2)" stroke-width="2.6" stroke-dasharray="6 5"></line><text x="204" y="16" fill="var(--ink)">학습 중 정확도</text></g><!--/b--></svg>
+   </div>
+   <div class="decs">
+    <div class="dec"><b class="num">epoch 5 채택</b><span>시험 정확도는 epoch 5와 7이 93%로 같았고, 시험 loss가 가장 낮은(0.0883) 5를 택했습니다. 마지막 epoch 8은 89%였습니다.</span></div>
+    <div class="dec"><b class="num">400 → 1,697장</b><span>학습 데이터를 늘리자 87%가 93%가 됐습니다.</span></div>
+    <div class="dec"><b class="num">이동 증강은 제외</b><span>1칸 이동 입력의 정확도는 38.8%에서 45.7%로 올랐지만 깨끗한 입력의 정확도가 93%에서 81%로 떨어져 쓰지 않았습니다.</span></div>
+    <p class="small mute caveat">epoch 선택에 쓴 시험 100장이 곧 보고한 정확도의 기준이라 93%는 다소 낙관적일 수 있습니다. 별도 검증 세트를 두는 것이 남은 과제입니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 · Engineering Deep Dive ================= -->
+<section class="scene deep" id="deep" aria-labelledby="hdeep">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b> 기술 상세</div>
+  <h2 id="hdeep">설계와 검증의 세부</h2>
+  <p class="lead">RTL 구조, 연산 원리, 설계 판단, 문제 해결, 검증 범위를 항목별로 펼쳐 볼 수 있습니다.</p>
+
+  <details class="dd" id="d1" open><summary><b>RTL 아키텍처</b><span>곱셈기 공유, 상태 머신, UART 프로토콜, timingfix 9단계</span></summary>
+   <div class="ddb">
+    <p>학습 코어(<code>mlp64x16x10_train_core.v</code>)는 곱셈기 하나를 모든 단계가 나눠 쓰는 순차 구조입니다. 곱셈기에 들어가는 두 값은 상태마다 아래처럼 바뀝니다. <i class="ev">RTL 기반 분석</i></p>
+    <div class="scroll"><table class="mux"><thead><tr><th>단계</th><th>입력 A</th><th>입력 B</th><th>곱의 쓰임</th></tr></thead><tbody>
+     <tr><td class="num">HF</td><td><code>hidden_weight_q</code> · W₁[j][i]</td><td><code>input_mem</code> · x[i]</td><td>은닉 뉴런 j의 합 → ReLU</td></tr>
+     <tr><td class="num">OF</td><td><code>output_weight_mem</code> · W₂[k][j]</td><td><code>hidden_act_mem</code> · h[j]</td><td>출력 점수 s[k]</td></tr>
+     <tr><td class="num">HD</td><td><code>output_delta_mem</code> · δo[k]</td><td><code>output_weight_mem</code> · W₂[k][j]</td><td>은닉 오차 δh[j] (갱신 전 W₂)</td></tr>
+     <tr><td class="num">OU</td><td><code>output_delta_mem</code> · δo[k]</td><td><code>hidden_act_mem</code> · h[j]</td><td>W₂[k][j]의 기울기</td></tr>
+     <tr><td class="num">HU</td><td><code>hidden_delta_mem</code> · δh[j]</td><td><code>input_mem</code> · x[i]</td><td>W₁[j][i]의 기울기</td></tr>
+    </tbody></table></div>
+    <p class="mute" style="margin-top:12px">최종 코어는 36개 상태를 가지며, 학습 한 스텝은 아래 순서로 한 번에 한 연결씩 진행됩니다.</p>
+    <div class="scroll"><table><thead><tr><th>단계</th><th>하는 일</th><th>반복</th><th class="r">클럭</th></tr></thead><tbody>
+     <tr><td class="num">HF</td><td>은닉 순전파 (ACC×64) → ReLU</td><td>뉴런 16</td><td class="r num">4,128</td></tr>
+     <tr><td class="num">OF</td><td>출력 순전파(ACC×16) + 손실</td><td>출력 10</td><td class="r num">360</td></tr>
+     <tr><td class="num">HD</td><td>은닉 오차 (ACC×10), 갱신 전 출력 가중치 사용</td><td>뉴런 16</td><td class="r num">352</td></tr>
+     <tr><td class="num">OU</td><td>출력 가중치 160 + 바이어스 10 갱신 (STEP→CALC→WRITE)</td><td>출력 10</td><td class="r num">680</td></tr>
+     <tr><td class="num">HU</td><td>은닉 가중치 1,024 + 바이어스 16 갱신</td><td>뉴런 16</td><td class="r num">6,208</td></tr>
+     <tr><td class="num">합계</td><td>시작·완료 상태 각 1클럭 포함</td><td></td><td class="r num"><b>11,730</b> ≈ 117 µs</td></tr>
+    </tbody></table></div>
+    <div class="cyc" id="cyc" role="img" aria-label="단계별 클럭 비중"><!--b--><div style="flex:4128 1 0;background:#0a7ea8" title="HF 4,128클럭">HF 4,128</div><div style="flex:360 1 0;background:#0a7ea8" title="OF·LOSS 360클럭"></div><div style="flex:352 1 0;background:#b81d73" title="HD 352클럭"></div><div style="flex:680 1 0;background:#9a5f00" title="OU 680클럭">OU 680</div><div style="flex:6208 1 0;background:#9a5f00" title="HU 6,208클럭">HU 6,208</div><!--/b--></div>
+    <h4 style="margin-top:22px">UART 프로토콜 (115200 baud, 8N1, 하위 비트 먼저)</h4>
+    <div class="grid2" style="margin-top:8px">
+     <div><div class="scroll"><table class="cmds"><thead><tr><th>코드</th><th>이름</th><th>보내는 것</th><th>돌아오는 것</th></tr></thead><tbody>
+      <tr><td>0x01</td><td>Load</td><td>가중치·바이어스 2,420바이트</td><td>ACK 0xA5</td></tr>
+      <tr><td>0x02</td><td>Train</td><td>라벨 1 + 입력 64</td><td>응답 110바이트</td></tr>
+      <tr><td>0x03</td><td>Inference</td><td>라벨 1 + 입력 64</td><td>응답 110바이트, 파라미터 불변</td></tr>
+      <tr><td>0x04</td><td>Set LR</td><td>1바이트(4/5/6 = 1/16·1/32·1/64)</td><td>ACK 0xA6</td></tr>
+     </tbody></table></div></div>
+     <div>
+      <p class="small mute" style="margin:0">PC → 보드 Train 명령 66바이트</p><div class="pk" id="pkTrain" aria-label="Train 패킷 구성"><!--b--><div class="a" style="flex:5 1 0" title="0x02 · 1바이트">0x02</div><div class="b" style="flex:5 1 0" title="라벨 · 1바이트">라벨</div><div class="" style="flex:64 1 0" title="입력 64바이트 (int8) · 64바이트">입력 64바이트 (int8)</div><!--/b--></div>
+      <p class="small mute" style="margin:10px 0 0">보드 → PC 응답 110바이트 (다중 바이트 값은 하위 바이트부터)</p><div class="pk" id="pkResp" aria-label="응답 구성"><!--b--><div class="a" style="flex:5 1 0" title="예측 · 1바이트">예측</div><div class="" style="flex:5 1 0" title="손실 · 4바이트">손실</div><div class="a" style="flex:5 1 0" title="step · 4바이트">step</div><div class="b" style="flex:20 1 0" title="점수 ×10 · 20바이트">점수 ×10</div><div class="a" style="flex:16 1 0" title="갱신 카운터 4 · 16바이트">갱신 카운터 4</div><div class="" style="flex:32 1 0" title="은닉 활성 ×16 · 32바이트">은닉 활성 ×16</div><div class="b" style="flex:32 1 0" title="은닉 오차 ×16 · 32바이트">은닉 오차 ×16</div><div class="a" style="flex:5 1 0" title="E3 · 1바이트">E3</div><!--/b--></div>
+     </div>
+    </div>
+    <h4 style="margin-top:22px">timingfix 1 → 9</h4>
+    <div class="scroll"><table id="fixT"><thead><tr><th>단계</th><th>새로 생긴 상태</th><th class="r">상태 수</th><th class="r">1스텝 클럭</th></tr></thead><tbody><!--b--><tr data-n="1" style="opacity: 1; font-weight: 400;"><td class="num">timingfix</td><td class="num">(기준)</td><td class="r num">28</td><td class="r num">9,310</td></tr><tr data-n="2" style="opacity: 1; font-weight: 400;"><td class="num">timingfix2</td><td class="num">HU_CALC</td><td class="r num">29</td><td class="r num">10,334</td></tr><tr data-n="3" style="opacity: 1; font-weight: 400;"><td class="num">timingfix3</td><td class="num">HU_BIAS_WRITE</td><td class="r num">30</td><td class="r num">10,350</td></tr><tr data-n="4" style="opacity: 1; font-weight: 400;"><td class="num">timingfix4</td><td class="num">OU_CALC</td><td class="r num">31</td><td class="r num">10,510</td></tr><tr data-n="5" style="opacity: 1; font-weight: 400;"><td class="num">timingfix5</td><td class="num">OU_BIAS_WRITE</td><td class="r num">32</td><td class="r num">10,520</td></tr><tr data-n="6" style="opacity: 1; font-weight: 400;"><td class="num">timingfix6</td><td class="num">OU_BIAS_CALC</td><td class="r num">33</td><td class="r num">10,530</td></tr><tr data-n="7" style="opacity: 1; font-weight: 400;"><td class="num">timingfix7</td><td class="num">HU_STEP</td><td class="r num">34</td><td class="r num">11,554</td></tr><tr data-n="8" style="opacity: 1; font-weight: 400;"><td class="num">timingfix8</td><td class="num">HU_BIAS_CALC</td><td class="r num">35</td><td class="r num">11,570</td></tr><tr data-n="9" style="opacity: 1; font-weight: 700;"><td class="num">timingfix9</td><td class="num">OU_STEP</td><td class="r num">36</td><td class="r num">11,730</td></tr><!--/b--></tbody></table></div>
+    <p class="small mute" style="margin:8px 0 0">모델 전체를 보내는 Load 패킷은 1 + 2×1,210 = 2,421바이트입니다. 단계별 WNS는 기록하지 않아 처음(−5.090 ns)과 최종(+0.311 ns)만 보여 줍니다. Vivado 타이밍 리포트 캡처 이미지는 없습니다. 상태 28 → 36은 timingfix 1단계 기준 값입니다.</p>
+   </div>
+  </details>
+
+  <details class="dd" id="d2"><summary><b>알고리즘과 연산 원리</b><span>순전파, 손실, 역전파, 갱신, 고정소수점</span></summary>
+   <div class="ddb">
+    <ul class="fm">
+     <li><b>순전파</b><span class="num">h = ReLU(W₁·x + b₁), s = W₂·h + b₂</span></li>
+     <li><b>손실</b><span class="num">L = ½ Σ (sₖ − tₖ)², t = 정답 클래스 256(=1.0), 나머지 0 (Q16.16)</span></li>
+     <li><b>출력 오차</b><span class="num">δo = s − t</span></li>
+     <li><b>은닉 오차</b><span class="num">δh = (W₂ᵀ·δo) ⊙ [h &gt; 0], 갱신 전 W₂ 사용</span></li>
+     <li><b>갱신</b><span class="num">w ← w − symround(grad ≫ lr), 출력 grad = δo·h, 은닉 grad = δh·x</span></li>
+     <li><b>고정소수점</b><span class="num">Q8.8 × Q8.8 = Q16.16, 점수는 acc ≫ 8, 16비트(−32768 ~ 32767)로 포화</span></li>
+    </ul>
+    <p class="mute">데이터는 sklearn <code>load_digits()</code>의 8×8 숫자(학습 1,697장 / 시험 100장)이고, 입력은 픽셀 ≥ 4를 1로 바꾼 BINARY_T4입니다. 구현과 타이밍 분석은 Vivado 2024.2로 했습니다. 학습률은 시프트로 적용(1/16 채택)하고, 시프트의 부호 비대칭은 대칭 반올림으로 해결했습니다. 대칭 반올림은 위 장면의 계산기에서 직접 확인할 수 있습니다.</p>
+   </div>
+  </details>
+
+  <details class="dd" id="d3"><summary><b>설계 판단과 실험</b><span>대안 비교, epoch, 입력 표현, 은닉 뉴런, 학습 데이터, 이동 증강</span></summary>
+   <div class="ddb">
+    <div class="grid2">
+     <div class="scroll"><table><thead><tr><th class="r">epoch</th><th class="r">시험 정확도</th><th class="r">시험 loss</th></tr></thead><tbody id="ctab"><!--b--><tr><td class="r num">1</td><td class="r num">80%</td><td class="r num">0.1739</td></tr><tr><td class="r num">2</td><td class="r num">88%</td><td class="r num">0.1285</td></tr><tr><td class="r num">3</td><td class="r num">87%</td><td class="r num">0.1172</td></tr><tr><td class="r num">4</td><td class="r num">91%</td><td class="r num">0.1071</td></tr><tr style="font-weight:700"><td class="r num">5 ◀ 채택</td><td class="r num">93%</td><td class="r num">0.0883</td></tr><tr><td class="r num">6</td><td class="r num">92%</td><td class="r num">0.1037</td></tr><tr><td class="r num">7</td><td class="r num">93%</td><td class="r num">0.0987</td></tr><tr><td class="r num">8</td><td class="r num">89%</td><td class="r num">0.1161</td></tr><!--/b--></tbody></table></div>
+     <div>
+      <div class="scroll"><table><thead><tr><th>비교</th><th>결과</th><th>선택</th></tr></thead><tbody>
+       <tr><td>입력 표현</td><td class="num">T8 46% · T4 58% · 3값 47%</td><td>BINARY_T4</td></tr>
+       <tr><td>은닉 뉴런</td><td class="num">8개 69% → 16개 87%</td><td>16개</td></tr>
+       <tr><td>학습 데이터</td><td class="num">400장 87% → 1,697장 93%</td><td>1,697장</td></tr>
+       <tr><td>학습률 (대칭 반올림 후)</td><td class="num">1/16 69% · 1/32 60% · 1/64 24%</td><td>1/16</td></tr>
+      </tbody></table></div>
+      <h4 style="margin:18px 0 6px">위치 이동 증강</h4>
+      <div class="scroll"><table><thead><tr><th>방식</th><th class="r">Clean accuracy</th><th class="r">1칸 이동 입력 정확도<sup>*</sup></th></tr></thead><tbody>
+       <tr><td><b>증강 없음 (채택)</b></td><td class="r num">93.0%</td><td class="r num">38.8%</td></tr>
+       <tr><td>50% 무작위 1칸 이동</td><td class="r num">81.0%</td><td class="r num">45.7%</td></tr>
+       <tr><td>93% 뒤 20% 이동 fine-tune</td><td class="r num">92.0%</td><td class="r num">36.6%</td></tr>
+      </tbody></table></div>
+     </div>
+    </div>
+    <p class="small mute" style="margin:10px 0 0"><i class="ev">학습 실험 결과</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다(프로젝트 README 기록).</p>
+   </div>
+  </details>
+
+  <details class="dd" id="d4"><summary><b>개발 과정과 문제 해결</b><span>UART 두 숫자 전송에서 온디바이스 학습까지</span></summary>
+   <div class="ddb">
+    <p class="mute">처음부터 전체 MLP를 만들지 않고, 단계마다 Python 기준값과 FPGA 결과를 비교하며 키웠습니다.</p>
+    <ol class="path" id="pathList"><!--b--><li class=""><span>UART 통신</span></li><li class=""><span>두 수 전송</span></li><li class=""><span>곱셈</span></li><li class=""><span>MAC</span></li><li class=""><span>단일 뉴런</span></li><li class=""><span>단일 뉴런 학습</span></li><li class=""><span>2입력 학습</span></li><li class=""><span>ReLU 순·역방향</span></li><li class=""><span>2→2→1 XOR</span></li><li class="m"><span>XOR FPGA 역전파</span></li><li class=""><span>Streaming MAC</span></li><li class=""><span>64→8 FC</span></li><li class=""><span>64→8→10 MLP</span></li><li class=""><span>64→8→10 FPGA 학습</span></li><li class="m"><span>64→16→10 FPGA 학습</span></li><li class=""><span>실제 8×8 숫자 학습</span></li><li class="m"><span>100 MHz 타이밍</span></li><li class=""><span>Python GUI</span></li><li class="m"><span>온디바이스 추가 학습</span></li><!--/b--></ol>
+    <h4 style="margin:22px 0 6px">막혔던 다섯 지점</h4>
+    <div id="probs"><!--b--><details class="prob" open=""><summary><span class="n">01</span><b>고정소수점 반올림이 부호마다 달랐다</b><span>학습이 한쪽으로 치우칠 위험</span></summary><div class="in"><div><h4>증상</h4>학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1</div><div><h4>원인</h4>산술 시프트는 음수를 아래로 내림</div><div><h4>해결</h4>절댓값 → 오프셋 → 시프트 → 부호 복원의 대칭 반올림을 직접 구현</div></div></details><details class="prob"><summary><span class="n">02</span><b>100 MHz 타이밍 위반</b><span>WNS −5.090 ns, 실패 경로 693</span></summary><div class="in"><div><h4>증상</h4>한 클럭에 기울기·학습률·반올림·갱신·포화·메모리 쓰기가 모두 있음</div><div><h4>원인</h4>10 ns 안에 끝나지 않는 긴 조합 경로</div><div><h4>해결</h4>Loss와 각 가중치·바이어스 갱신 경로를 파이프라인으로 분리 → WNS +0.311 ns</div></div></details><details class="prob"><summary><span class="n">03</span><b>파이프라인을 넣어도 타이밍이 그대로</b><span>추가한 레지스터가 효과 없음</span></summary><div class="in"><div><h4>증상</h4>합성 결과에 중간 레지스터가 없음</div><div><h4>원인</h4>Vivado가 결과가 같다고 보고 레지스터를 제거</div><div><h4>해결</h4>중요 레지스터에 (* keep = "true" *), 피연산자·주소·중간값을 먼저 레지스터에 저장</div></div></details><details class="prob"><summary><span class="n">04</span><b>코드를 고쳐도 리포트가 바뀌지 않음</b><span>수정이 반영되지 않은 것처럼 보임</span></summary><div class="in"><div><h4>증상</h4>이전 합성·구현 결과가 계속 표시</div><div><h4>원인</h4>Vivado의 오래된(stale) 실행 결과</div><div><h4>해결</h4>RTL을 고칠 때마다 reset_run synth_1과 impl_1을 실행한 뒤 다시 합성하고 구현했고, 마지막에는 보드 시험까지 했습니다.</div></div></details><details class="prob"><summary><span class="n">05</span><b>E2E 시험에서 train_step = 3201, 기대 1</b><span>FPGA 학습 오류처럼 보임</span></summary><div class="in"><div><h4>증상</h4>Model Load 후에도 step 카운터가 이전 값에서 이어짐</div><div><h4>원인</h4>Load는 가중치와 바이어스만 초기화하므로 원인은 시험 스크립트에 있었습니다.</div><div><h4>해결</h4>현재 step을 읽고 1회 학습 뒤 +1인지 확인하도록 스크립트 수정 → 전 항목 통과</div></div></details><!--/b--></div>
+   </div>
+  </details>
+
+  <details class="dd" id="d5"><summary><b>검증 범위와 한계</b><span>확인된 항목, 한계, 후속 작업, 관련 소스</span></summary>
+   <div class="ddb">
+    <p class="mute">64→16→10 구조에서 결정론적 End-to-End 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
+    <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
+    <div class="grid2" style="margin-top:20px">
+     <div class="panel"><h3>검증 범위와 한계</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고를 때와 정확도를 보고할 때 같은 시험 100장을 사용했습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산입니다. 온도나 전원을 바꿔 가며 한 시험은 아닙니다.</li><li>신호 모양과 클럭 수는 코드로 계산했고 보드에서 잰 값이 아닙니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>timingfix 단계별 WNS는 기록하지 않았습니다.</li><li>이 페이지의 수치는 만들 때 적어 둔 기록입니다. 그 뒤에 다시 재지 않았고, 타이밍 결과 화면은 남아 있지 않습니다.</li></ul></div>
+     <div class="panel rel"><div><span class="ev">후속 작업</span><h3 style="margin-top:8px">Q8.8 MLP Cross-Target Verification</h3><p class="mute small" style="margin:6px 0 0">최종 64→16→10 RTL 코어를 재사용해 Python 정수 기준 ↔ C ↔ RTL/XSim의 추론 산술 일치를 검증했습니다. 12,271레코드 × 2세션, 불일치 0. 물리 FPGA 실행은 없으며 목적과 가중치가 달라 이 페이지의 93%와 섞지 않습니다.</p></div>
+      <a class="btn pri" href="../q88-mlp-verification/index.html">검증 사례 보기</a></div>
+    </div>
+    <h4 style="margin:22px 0 6px">관련 소스</h4>
+    <p class="small mute" style="margin:0"><code>uart_rx.v</code> · <code>uart_tx.v</code> · <code>uart_mlp64x16x10_train_top.v</code> · <code>mlp64x16x10_train_core.v</code> · Python 학습 GUI · 학습 결과 CSV</p>
+   </div>
+  </details>
+ </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">3D 장면은 three.js(MIT, <code>assets/vendor/three/three-LICENSE.txt</code>)로 그렸습니다. <a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

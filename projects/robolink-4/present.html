@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboLink-4 — 발표형 상세 | 최상원</title>
+<meta name="description" content="USB-C 전원, CAN 2채널, RS-485를 얹은 4층 제어 기판 설계 연구. 제작하지 않음.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#7ee0b0;--a2:#ffd166;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>RoboLink-4</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">KICAD · 4층 PCB 설계</p><h1>USB-C로 전원을 받는<br>제어 기판 설계</h1><p class="lead">STM32L496에 USB-C 전원, CAN 트랜시버 2개, RS-485를 얹은 96 × 76 mm 4층 기판을 설계했습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>규모</b>부품 82 · net 92 · 연결 293</li><li data-step="2"><b>ERC · DRC</b>위반 0 (KiCad 10.0.7 기록)</li><li data-step="3"><b>범위</b>설계 연구. 제작·실측 없음</li></ul></div>
+ <figure class="ofig"><img src="media/pcb-isometric.jpg" alt="RoboLink-4 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="기판" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">기판</p><h2>3D 렌더 (실물 사진 아님)</h2></header>
+ <div class="gal" style="--n:4;--h:260px"><figure><img src="media/pcb-top.jpg" alt="윗면" loading="lazy"><figcaption>윗면</figcaption></figure><figure><img src="media/pcb-bottom.jpg" alt="아랫면" loading="lazy"><figcaption>아랫면</figcaption></figure><figure><img src="media/detail-usbc-mcu.jpg" alt="USB-C와 MCU" loading="lazy"><figcaption>USB-C와 MCU</figcaption></figure><figure><img src="media/detail-buck.jpg" alt="Buck 전원부" loading="lazy"><figcaption>Buck 전원부</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="a1" data-title="블록도" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구성 · 설명용 도식</p><h2>전원, 통신, 제어의 구성</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">전원</b><ol><li><strong>USB-C 5 V</strong><span>GCT USB4085</span></li><li><strong>퓨즈·이상 다이오드</strong><span>LM66100</span></li><li><strong>전류 제한</strong><span>TPS2553</span></li><li><strong>벅 3.3 V</strong><span>TPS62902</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">통신</b><ol><li><strong>CAN 1·2</strong><span>SN65HVD230 ×2, TVS, 종단 점퍼</span></li><li><strong>RS-485</strong><span>THVD1450, DE와 ~RE 분리</span></li><li><strong>USB 데이터</strong><span>USBLC6-2SC6 ESD 보호</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">제어</b><ol><li><strong>MCU</strong><span>STM32L496RGT6, 12 MHz</span></li><li><strong>디버그</strong><span>SWD · UART · LED · BOOT0</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="s2" data-title="전원 경로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">전원 경로</p><h2>전원은 네 단계로 나눴습니다</h2></header>
+ <ol class="steps" style="--n:4"><li><b>퓨즈</b><p>입력 과전류 보호</p></li><li><b>이상 다이오드</b><p>LM66100으로 역전류 차단</p></li><li><b>전류 제한</b><p>TPS2553 스위치</p></li><li><b>벅 변환</b><p>TPS62902로 +5V를 +3V3로</p></li></ol>
+</div></div></section>
+<section class="scene" id="s3" data-title="설계 판단" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 판단</p><h2>검사 규칙에 맞춰 설계를 고쳤습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>커넥터 교체</h3><p>DRC 위반이 나면 간격 규칙을 완화하지 않고 커넥터를 바꿨습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>배치만 수정</h3><p>Buck 주변은 회로·부품값을 두고 배치와 구리만 고쳤습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>모르면 UNKNOWN</h3><p>유효 용량을 확인할 자료가 없어 UNKNOWN으로 남겼고 부품을 임의로 키우지 않았습니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="b1" data-title="커넥터 문제" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결 · 설계 기록</p><h2>DRC 규칙은 그대로 두고 부품을 바꿨습니다</h2></header>
+ <ol class="steps" style="--n:5"><li><b>증상</b><p>USB-C 주변 hole_clearance 위반 4건</p></li><li><b>조사</b><p>대체 커넥터들을 land 치수로 비교</p></li><li><b>원인</b><p>부품의 공식 land와 프로젝트 간격 규칙이 맞지 않음</p></li><li><b>조치</b><p>GCT USB4085 footprint를 도면대로 만들어 J1만 교체</p></li><li><b>검증</b><p>check-09에서 DRC 위반 0 · 미연결 0 · parity 0</p></li></ol>
+ <p class="verdict">남은 한계: 구리 간격 여유 0.000 mm. 제조 공차 통과와 신호 무결성은 주장하지 않습니다.</p>
+</div></div></section>
+<section class="scene" id="b2" data-title="Buck 배치" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">저장된 PCB에서 추출한 구리 경로</p><h2>부품은 두고 전류 경로만 줄였습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">C1 → VIN</th><td>5.500 → 2.525 mm (비아 0)</td></tr><tr><th scope="row">SW → L1</th><td>4.690 → 2.751 mm</td></tr><tr><th scope="row">L1 → C2</th><td>5.335 → 3.988 mm</td></tr><tr><th scope="row">C2 → VOS</th><td>7.843 (비아 2) → 6.075 mm (비아 0)</td></tr><tr><th scope="row">C1 GND → U2</th><td>평면 경유(길이 미확정) → 3.275 mm 명시 경로</td></tr></tbody></table>
+ <p class="verdict">리플과 전원 안정성은 실측·시뮬레이션하지 않았습니다.</p>
+</div></div></section>
+<section class="scene" id="a2" data-title="실패와 수정" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결</p><h2>실제로 막힌 다섯 지점</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">USB-C 구멍 간격</th><td>DRC 4건 (0.194 mm < 0.25 mm) → 규칙은 두고 커넥터 교체. 구리 간격 여유는 0.000 mm</td></tr><tr><th scope="row">Buck 입력 루프</th><td>배치와 구리만 고쳤습니다. SW→L1은 4.690 → 2.751 mm, C1→U2는 5.500 → 2.525 mm가 됐습니다</td></tr><tr><th scope="row">세라믹 유효 용량</th><td>자료가 없어 UNKNOWN으로 두었고 부품을 키우지 않았습니다</td></tr><tr><th scope="row">검증 도구 오류</th><td>KiCad Python API 3곳 → CAD는 두고 도구를 수정</td></tr><tr><th scope="row">USB 전송과 저전력</th><td>CDC 전송이 끝나지 않으면 Stop 진입 보류</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="a3" data-title="전원 잠금" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">펌웨어 · rl_power</p><h2>허가 전에는 출력이 켜지지 않습니다</h2></header>
+ <ol class="steps" style="--n:4"><li><b>연결</b><p>USB가 연결돼도 CAN·RS-485·LED는 안전 상태</p></li><li><b>열거</b><p>호스트가 장치를 설정</p></li><li><b>CONFIGURED_HIGH</b><p>이 상태에서만 출력 허용</p></li><li><b>이상</b><p>비정상 이벤트면 다시 안전 상태</p></li></ol>
+ <p class="verdict">기본 100 mA 설정에서는 출력 단계에 도달하지 않습니다. 실제 칩에서 실행하지 않았습니다.</p>
+</div></div></section>
+<section class="scene" id="b3" data-title="검증 기록" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">KiCad 10.0.7 · 저장소 기록</p><h2>무엇을 어떻게 확인했는가</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">ERC</th><td>6개 시트 위반 0</td></tr><tr><th scope="row">DRC + parity</th><td>위반 0 / 미연결 0 / parity 0 (설정상 무시 5종 있음)</td></tr><tr><th scope="row">Netlist</th><td>82 부품 · 92 net · 293 핀-net</td></tr><tr><th scope="row">연결 계약</th><td>257/257 (이전 단계 기록)</td></tr><tr><th scope="row">검증 안 함</th><td>SPICE, 실물 USB 열거, C1·C2 유효 용량(UNKNOWN)</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>KiCad ERC·DRC 위반 0</li><li>설계 계약 대조: net 257/257, MCU 64/64</li><li>호스트 mock 펌웨어 시험</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>기판 제작과 실측 없음</li><li>SPICE 유효 실행 0회</li><li>상태는 조건부 동결, 제작 보류(FAB HOLD)</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

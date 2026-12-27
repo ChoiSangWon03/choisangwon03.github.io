@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspberry Pi LED Web — 발표형 상세 | 최상원</title>
+<meta name="description" content="Flask 웹 화면에서 GPIO 17의 LED를 켜고 끄는 기초 IoT 프로젝트.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#7ee0b0;--a2:#ff9075;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Raspberry Pi LED Web</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="../../index.html#index">프로젝트 목록</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. 인쇄용 문서는 아직 없습니다.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">RASPBERRY PI · FLASK · GPIO</p><h1>브라우저에서<br>LED 하나를.</h1><p class="lead">같은 로컬 네트워크의 PC나 휴대전화가 보낸 요청을 Flask가 받아 BCM GPIO 17의 LED를 켜고 끕니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 도구 도움을 받아 만들었습니다</li><li data-step="1"><b>입력</b>로컬 네트워크 웹 브라우저</li><li data-step="2"><b>출력</b>BCM GPIO 17 LED</li><li data-step="3"><b>용도</b>학습용</li></ul></div>
+ <figure class="ofig"><img src="../../assets/hub/thumbs/rpi.jpg" alt="Raspberry Pi LED Web 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">흐름</p><h2>버튼에서 LED까지</h2></header>
+ <ol class="steps" style="--n:4"><li><b>브라우저</b><p>ON / OFF 버튼</p></li><li><b>Flask</b><p>POST 요청 처리</p></li><li><b>gpiozero</b><p>GPIO 17 출력 변경</p></li><li><b>LED</b><p>220~330Ω 저항과 직렬</p></li></ol>
+</div></div></section>
+<section class="scene" id="b1" data-title="배선과 안전" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">하드웨어</p><h2>LED에는 저항이 필요합니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">제어 경로</th><td>브라우저 → Flask POST → gpiozero → BCM GPIO 17 → LED</td></tr><tr><th scope="row">저항</th><td>220~330 Ω를 직렬로</td></tr><tr><th scope="row">화면의 상태</th><td>GPIO 출력 상태이며 빛을 측정한 값이 아님</td></tr><tr><th scope="row">사용 범위</th><td>신뢰할 수 있는 로컬 네트워크 학습용</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="s3" data-title="주의" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">주의</p><h2>범위를 분명히</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>로컬 전용</h3><p>Flask 개발 서버를 쓰므로 인터넷에는 직접 공개하지 않습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>표시 상태</h3><p>화면의 ON/OFF는 GPIO 출력 상태이며 빛을 측정한 값이 아닙니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>GPIO 오류</h3><p>GPIO를 사용할 수 없으면 503으로 알립니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>저장소 README의 구성과 배선 설명</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>이번에 실물·소프트웨어를 새로 실행하지 않음</li><li>실물 사진과 시험 수치 없음</li><li>LICENSE 파일 없음</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

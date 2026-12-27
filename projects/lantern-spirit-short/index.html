@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Blender Python과 FFmpeg, numpy로 캐릭터·숲·조명·카메라·사운드를 모두 스크립트로 만든 14초 7컷 3D 단편. 빛의 파동 하나로 재질·꽃·조명을 구동하고, 접촉 지점은 solver로 mm 단위로 맞췄습니다.">
+<title>Lantern Spirit Short — 마지막 등불 · 14초 3D 단편</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav aria-label="페이지 이동">
+   <a class="hide-s" href="#overview">요약</a>
+   <a class="hide-s" href="#showcase">구현 장면</a>
+   <a class="hide-s" href="#deep">기술 상세</a>
+   <details class="menu"><summary>바로가기 ▾</summary>
+    <div class="list">
+     <p>LEVEL 01 · 요약</p>
+     <a href="#overview"><b>01</b>한눈에 보기</a>
+     <a href="#decisions"><b>·</b>설계 판단 4가지</a>
+     <p>LEVEL 02 · 구현 장면</p>
+     <a href="#s1"><b>·</b>컷별 대표 프레임</a>
+     <a href="#s2"><b>·</b>표정 트랙</a>
+     <a href="#s3"><b>·</b>빛의 파동 반경</a>
+     <a href="#s4"><b>·</b>M00 → M01 개선</a>
+     <p>LEVEL 03 · 기술 상세</p>
+     <a href="#d1"><b>·</b>제작 파이프라인</a>
+     <a href="#d2"><b>·</b>사운드 합성</a>
+     <a href="#d3"><b>·</b>렌더·성능</a>
+     <a href="#d4"><b>·</b>검증 범위와 한계</a>
+    </div></details>
+   <a href="present.html">발표형 보기</a>
+   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= LEVEL 01 ================= -->
+<section class="hero" aria-labelledby="h0">
+ <div class="wrap">
+  <div class="hero-txt">
+   <div class="eyebrow">Blender 5.2 (Python) · FFmpeg · numpy/scipy · 3D 애니메이션 단편</div>
+   <h1 id="h0">손을 대자,<br><span>숲이 깨어납니다.</span></h1>
+   <p class="hero-sub">「마지막 등불 / The Last Lantern」은 빛이 사라진 숲에서 등불을 든 작은 정령이 죽은 나무의 뿌리에 손을 대자 그 빛이 뿌리를 따라 번져 가는 <b>14초, 7컷</b> 단편입니다. 캐릭터와 뼈대, 숲, 조명, 카메라, 애니메이션, 소리를 모두 스크립트로 만들었습니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+   <p class="hero-not">제목과 세계관은 가제(초안)입니다. 60–90초 전체 단편과 음악은 아직 없습니다. 소리 품질은 아직 평가받지 않았습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+  </div>
+  <figure class="stage">
+   <div class="frame"><video id="vid" src="media/lantern-m01-14s.mp4" poster="media/poster.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="Lantern Spirit Short M01 14초 영상(소리 포함)"></video></div>
+   <img class="poster-print" src="media/poster.jpg" width="1280" height="720" alt="">
+   <figcaption><b>M01 최종 영상(14초, 합성 사운드 포함).</b> 이 페이지에는 1280×720 파일을 실었습니다(원본 렌더 출력은 1920×1080). 재생하면 소리가 함께 나옵니다.<i class="ev rec">실제 렌더 영상</i></figcaption>
+   <div class="tl" id="tl" aria-label="컷 이동">
+    <p class="small mute" style="margin:14px 0 8px">컷을 눌러 해당 지점으로 이동 <span class="mute">(시각은 프레임/24 ≈, 24 fps)</span></p>
+    <div class="tl-bar" id="tlbar">
+     <button type="button" data-f="1" style="flex:82"><b>S1</b><span>0:00</span></button>
+     <button type="button" data-f="83" style="flex:46"><b>S2</b><span>0:03.5</span></button>
+     <button type="button" data-f="129" style="flex:48"><b>S3</b><span>0:05.4</span></button>
+     <button type="button" data-f="177" style="flex:52"><b>S4</b><span>0:07.4</span></button>
+     <button type="button" data-f="229" style="flex:40"><b>S5</b><span>0:09.5</span></button>
+     <button type="button" data-f="269" style="flex:28"><b>S5b</b><span>0:11.2</span></button>
+     <button type="button" data-f="297" style="flex:39"><b>S6</b><span>0:12.4</span></button>
+    </div>
+    <p class="small mute" style="margin-top:8px">컷 경계 프레임 83·129·177·229·269·297, 손끝 접촉 프레임 214(≈8.9초). 기록된 프레임 번호이며 이동 위치는 ±1프레임 오차가 있을 수 있습니다.</p>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="h1o">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="h1o">한눈에 보기</h2>
+  <p class="lead">감정은 고독에서 두려움과 용기를 지나 경이로움과 희망으로 바뀝니다. 손으로 그리는 대신 <b>코드로 연기와 빛과 소리를 한 시간축에 묶는 방식</b>이 이 작업에서 가장 중요하게 본 부분입니다.</p>
+  <dl class="stats">
+   <div><dd class="num"><b>14<small>s · 7컷</small></b></dd><dt>336프레임, 24 fps<small>1920×1080, H.264 + AAC 스테레오</small></dt></div>
+   <div><dd class="num"><b>3.9<small>mm</small></b></dd><dt>접촉 프레임 손끝 오차<small>solver로 맞춘 뒤 검증 스크립트가 측정</small></dt></div>
+   <div><dd class="num"><b>3.97<small>s/프레임</small></b></dd><dt>Eevee 1080p 96샘플 평균<small>336프레임 총 22.2분 · 원본 기록</small></dt></div>
+   <div><dd class="num"><b>0</b></dd><dt>외부 이미지·음악·3D 모델<small>.blend 안에 외부 데이터블록 없음</small></dt></div>
+  </dl>
+  <p class="small mute">수치는 프로젝트 문서의 작업 기록과 2026-12-04에 빌드·검증·오디오를 다시 실행한 기록에서 가져왔습니다. 전체 렌더는 다시 하지 않았고 새로 잰 값은 없습니다.<i class="ev rec">기록</i></p>
+
+  <div class="grid2 facts" style="margin-top:22px">
+   <div class="panel">
+    <h3>구성</h3>
+    <table><tbody>
+     <tr><th scope="row">도구</th><td>Blender 5.2.1 LTS(Eevee 렌더), FFmpeg, Python 3.12(오디오는 numpy/scipy)</td></tr>
+     <tr><th scope="row">제작</th><td>장면 생성 스크립트 6개 모듈(<code>a_core … f_grass</code>)과 오디오·인코딩·검증 스크립트</td></tr>
+     <tr><th scope="row">규모</th><td>검증 기록 기준 객체 485개, 조명 73개</td></tr>
+     <tr><th scope="row">재현</th><td>스크립트 실행으로 .blend 생성 → 렌더 → 오디오 합성 → 인코딩</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>보여 주는 기술</h3>
+    <ul class="tick">
+     <li>모델·뼈대 리그·재질·표정을 코드로 구성</li>
+     <li>걸음에 따라 발이 미끄러지지 않는 보행(이동 거리 적분)</li>
+     <li>프레임 키로 컷을 정확히 나누는 단일 카메라</li>
+     <li>이벤트 JSON에서 소리를 합성해 영상 프레임에 맞춤</li>
+     <li>검증 스크립트로 동선·발·손끝·파동을 수치 확인</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 class="sub" id="decisions">설계 판단 4가지</h3>
+  <div class="grid4 decide">
+   <article class="panel"><span class="no">1</span><h4>빛의 파동 하나로 통일</h4><p>빛과 재질 변화, 꽃이 피는 것, 나무 조명이 모두 같은 노드 그룹의 반경 R을 씁니다. 그래서 손이 닿기 전에 빛이 먼저 번지는 오류가 생기지 않습니다.</p><a href="#s3">반경 계산 →</a></article>
+   <article class="panel"><span class="no">2</span><h4>접촉은 solver로</h4><p>손끝이 목표에서 벗어난 만큼 몸의 위치를 고치는 일을 최대 8번 반복하고, 오차가 4 mm보다 작아지면 멈춥니다. 접촉은 눈대중 대신 수치로 맞췄습니다.</p><a href="#d4">검증 보기 →</a></article>
+   <article class="panel"><span class="no">3</span><h4>연기는 감정 트랙으로</h4><p>두려움·결심·놀람·기쁨을 키프레임 곡선으로 두고, 표정·시선·자세가 그 값에서 파생되게 했습니다.</p><a href="#s2">트랙 보기 →</a></article>
+   <article class="panel"><span class="no">4</span><h4>소리는 이벤트로</h4><p>발자국 소리와 꽃이 피는 소리 142개, 접촉음은 렌더할 때 내보낸 프레임 정보에 맞춰 만듭니다. 그래서 소리와 화면이 어긋나지 않습니다.</p><a href="#d2">사운드 →</a></article>
+  </div>
+
+  <div class="legend panel" aria-label="자료 종류 표시 안내">
+   <b>자료 종류 표시</b>
+   <span><i class="ev rec">기록</i> 실제 렌더 결과와 작업 기록의 수치</span>
+   <span><i class="ev cr">코드 재현</i> 실제 스크립트의 값·식을 그대로 옮김</span>
+   <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
+   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 02 ================= -->
+<section class="scene dim" id="showcase" aria-labelledby="h2s">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+  <h2 id="h2s">장면으로 보는 제작</h2>
+  <p class="lead">영상 속 장면, 연기 데이터, 빛의 계산, 개선 과정을 차례로 봅니다.</p>
+ </div>
+</section>
+
+<section class="scene" id="s1" aria-labelledby="h-s1">
+ <div class="wrap">
+  <div class="eyebrow">장면 1</div>
+  <h2 id="h-s1">컷별 대표 프레임</h2>
+  <p class="lead">모두 최종 영상에서 추출한 실제 렌더 프레임입니다. 누르면 크게 봅니다.</p>
+  <div class="gal">
+   <figure><img class="zoomable" src="media/m01_f040_s1_lonely_forest.jpg" width="1280" height="720" loading="lazy" alt="숲을 걷는 등불 달린 작은 정령" data-cap="S1 외로운 숲(f040): 정령이 등불에 의지해 걷는다."><figcaption><b>S1</b>외로운 숲(f040). 등불에 의지해 걷습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/m01_f105_s2_the_tree.jpg" width="1280" height="720" loading="lazy" alt="죽은 거목을 올려다보는 정령" data-cap="S2 거목(f105): 멈춰 서서 죽은 나무를 올려다봄."><figcaption><b>S2</b>거목(f105). 멈춰 서서 죽은 나무를 올려다봅니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/m01_f148_s3_decision_face.jpg" width="1280" height="720" loading="lazy" alt="걱정에서 결심으로 바뀌는 정령의 얼굴 클로즈업" data-cap="S3 결심(f148): 걱정에서 결심으로 바뀌는 표정."><figcaption><b>S3</b>결심(f148). 걱정에서 결심으로 바뀌는 표정.</figcaption></figure>
+   <figure><img class="zoomable" src="media/m01_f216_s4_touch_light_born.jpg" width="1280" height="720" loading="lazy" alt="정령이 뿌리에 손을 대자 손끝에서 빛이 생기는 장면" data-cap="S4 접촉(f216): 손끝에서 빛이 태어남."><figcaption><b>S4</b>접촉(f216). 손끝에서 빛이 태어납니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/m01_f250_s5_light_runs_to_tree.jpg" width="1280" height="720" loading="lazy" alt="빛이 뿌리를 따라 거목으로 달려가는 장면" data-cap="S5 깨어남(f250): 빛이 뿌리를 따라 나무로 달려감."><figcaption><b>S5</b>깨어남(f250). 빛이 뿌리를 따라 나무로 달려갑니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/m01_f320_s6_new_beginning.jpg" width="1280" height="720" loading="lazy" alt="되살아난 나무와 꽃이 있는 숲" data-cap="S6 새로운 시작(f320): 되살아난 나무·꽃."><figcaption><b>S6</b>새로운 시작(f320). 되살아난 나무와 꽃.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="scene dim" id="s2" aria-labelledby="h-s2">
+ <div class="wrap">
+  <div class="eyebrow">장면 2</div>
+  <h2 id="h-s2">표정은 감정 트랙에서 나옵니다</h2>
+  <p class="lead">두려움과 결심, 놀람, 기쁨의 값을 시간에 따라 정해 두면 눈꺼풀과 눈썹, 입, 시선이 그 값을 따라 움직입니다. 아래 곡선은 스크립트의 키프레임 값을 같은 식(smoothstep)으로 그린 것입니다.</p>
+  <figure class="chart">
+   <svg viewBox="0 0 660 190" role="img" aria-labelledby="emoT"><title id="emoT">프레임 1부터 336까지 두려움, 결심, 놀람, 기쁨 채널의 변화 곡선</title>
+    <g class="gr"><path d="M40 12H620M40 72H620M40 132H620"/></g>
+    <g class="ax"><text x="34" y="16" text-anchor="end">1.0</text><text x="34" y="76" text-anchor="end">0.5</text><text x="34" y="136" text-anchor="end">0</text></g>
+    <g class="cutl"><path d="M182.0 6V138M261.6 6V138M344.7 6V138M434.7 6V138M504.0 6V138M552.5 6V138"/></g>
+    <path class="touch" d="M408.8 0V138"/>
+    <polyline class="c-fear" points="40.0,102.0 45.2,101.9 50.4,101.7 55.6,101.2 60.8,100.7 66.0,100.1 71.2,99.3 76.4,98.5 81.6,97.7 86.7,96.8 91.9,95.8 97.1,94.9 102.3,94.0 107.5,93.2 112.7,92.4 117.9,91.7 123.1,91.1 128.3,90.6 133.5,90.2 138.7,90.0 143.9,89.9 149.1,88.8 154.3,86.6 159.5,84.0 164.7,81.4 169.9,79.2 175.0,78.1 180.2,76.5 185.4,69.6 190.6,59.0 195.8,47.0 201.0,35.7 206.2,27.3 211.4,24.0 216.6,23.6 221.8,22.6 227.0,21.1 232.2,19.3 237.4,17.4 242.6,15.5 247.8,13.9 253.0,12.7 258.1,12.0 263.3,12.4 268.5,14.3 273.7,17.0 278.9,20.0 284.1,22.5 289.3,23.9 294.5,26.3 299.7,36.2 304.9,49.5 310.1,61.0 315.3,66.0 320.5,70.4 325.7,81.2 330.9,94.5 336.1,106.5 341.3,113.5 346.4,113.5 351.6,111.3 356.8,107.8 362.0,103.5 367.2,99.0 372.4,94.9 377.6,91.8 382.8,90.1 388.0,88.2 393.2,81.0 398.4,72.2 403.6,66.5 408.8,85.0 414.0,120.0 419.2,123.1 424.4,128.9 429.6,132.0 434.7,132.0 439.9,132.0 445.1,132.0 450.3,132.0 455.5,132.0 460.7,132.0 465.9,132.0 471.1,132.0 476.3,132.0 481.5,132.0 486.7,132.0 491.9,132.0 497.1,132.0 502.3,132.0 507.5,132.0 512.7,132.0 517.9,132.0 523.0,132.0 528.2,132.0 533.4,132.0 538.6,132.0 543.8,132.0 549.0,132.0 554.2,132.0 559.4,132.0 564.6,132.0 569.8,132.0 575.0,132.0 580.2,132.0 585.4,132.0 590.6,132.0 595.8,132.0 601.0,132.0 606.1,132.0 611.3,132.0 616.5,132.0"/>
+    <polyline class="c-resolve" points="40.0,132.0 45.2,132.0 50.4,132.0 55.6,132.0 60.8,132.0 66.0,132.0 71.2,132.0 76.4,132.0 81.6,132.0 86.7,132.0 91.9,132.0 97.1,132.0 102.3,132.0 107.5,132.0 112.7,132.0 117.9,132.0 123.1,132.0 128.3,132.0 133.5,132.0 138.7,132.0 143.9,132.0 149.1,132.0 154.3,132.0 159.5,132.0 164.7,132.0 169.9,132.0 175.0,132.0 180.2,132.0 185.4,132.0 190.6,132.0 195.8,132.0 201.0,132.0 206.2,132.0 211.4,132.0 216.6,132.0 221.8,132.0 227.0,132.0 232.2,132.0 237.4,132.0 242.6,132.0 247.8,132.0 253.0,132.0 258.1,132.0 263.3,132.0 268.5,132.0 273.7,132.0 278.9,132.0 284.1,132.0 289.3,132.0 294.5,132.0 299.7,130.8 304.9,115.1 310.1,88.1 315.3,58.2 320.5,34.0 325.7,24.0 330.9,23.9 336.1,23.4 341.3,22.8 346.4,22.0 351.6,21.0 356.8,19.9 362.0,18.8 367.2,17.6 372.4,16.5 377.6,15.3 382.8,14.3 388.0,13.5 393.2,12.7 398.4,12.3 403.6,12.0 408.8,36.9 414.0,100.9 419.2,110.5 424.4,120.0 429.6,129.5 434.7,132.0 439.9,132.0 445.1,132.0 450.3,132.0 455.5,132.0 460.7,132.0 465.9,132.0 471.1,132.0 476.3,132.0 481.5,132.0 486.7,132.0 491.9,132.0 497.1,132.0 502.3,132.0 507.5,132.0 512.7,132.0 517.9,132.0 523.0,132.0 528.2,132.0 533.4,132.0 538.6,132.0 543.8,132.0 549.0,132.0 554.2,132.0 559.4,132.0 564.6,132.0 569.8,132.0 575.0,132.0 580.2,132.0 585.4,132.0 590.6,132.0 595.8,132.0 601.0,132.0 606.1,132.0 611.3,132.0 616.5,132.0"/>
+    <polyline class="c-surprise" points="40.0,132.0 45.2,132.0 50.4,132.0 55.6,132.0 60.8,132.0 66.0,132.0 71.2,132.0 76.4,132.0 81.6,132.0 86.7,132.0 91.9,132.0 97.1,132.0 102.3,132.0 107.5,132.0 112.7,132.0 117.9,132.0 123.1,132.0 128.3,132.0 133.5,132.0 138.7,132.0 143.9,132.0 149.1,132.0 154.3,132.0 159.5,132.0 164.7,132.0 169.9,132.0 175.0,132.0 180.2,132.0 185.4,132.0 190.6,132.0 195.8,132.0 201.0,132.0 206.2,132.0 211.4,132.0 216.6,132.0 221.8,132.0 227.0,132.0 232.2,132.0 237.4,132.0 242.6,132.0 247.8,132.0 253.0,132.0 258.1,132.0 263.3,132.0 268.5,132.0 273.7,132.0 278.9,132.0 284.1,132.0 289.3,132.0 294.5,132.0 299.7,132.0 304.9,132.0 310.1,132.0 315.3,132.0 320.5,132.0 325.7,132.0 330.9,132.0 336.1,132.0 341.3,132.0 346.4,132.0 351.6,132.0 356.8,132.0 362.0,132.0 367.2,132.0 372.4,132.0 377.6,132.0 382.8,132.0 388.0,132.0 393.2,132.0 398.4,132.0 403.6,132.0 408.8,100.9 414.0,12.0 419.2,12.5 424.4,13.5 429.6,14.8 434.7,16.3 439.9,18.0 445.1,19.7 450.3,21.2 455.5,22.5 460.7,23.5 465.9,24.0 471.1,26.0 476.3,35.2 481.5,49.3 486.7,65.4 491.9,80.4 497.1,91.6 502.3,96.0 507.5,99.3 512.7,107.4 517.9,117.4 523.0,126.4 528.2,131.6 533.4,132.0 538.6,132.0 543.8,132.0 549.0,132.0 554.2,132.0 559.4,132.0 564.6,132.0 569.8,132.0 575.0,132.0 580.2,132.0 585.4,132.0 590.6,132.0 595.8,132.0 601.0,132.0 606.1,132.0 611.3,132.0 616.5,132.0"/>
+    <polyline class="c-joy" points="40.0,132.0 45.2,132.0 50.4,132.0 55.6,132.0 60.8,132.0 66.0,132.0 71.2,132.0 76.4,132.0 81.6,132.0 86.7,132.0 91.9,132.0 97.1,132.0 102.3,132.0 107.5,132.0 112.7,132.0 117.9,132.0 123.1,132.0 128.3,132.0 133.5,132.0 138.7,132.0 143.9,132.0 149.1,132.0 154.3,132.0 159.5,132.0 164.7,132.0 169.9,132.0 175.0,132.0 180.2,132.0 185.4,132.0 190.6,132.0 195.8,132.0 201.0,132.0 206.2,132.0 211.4,132.0 216.6,132.0 221.8,132.0 227.0,132.0 232.2,132.0 237.4,132.0 242.6,132.0 247.8,132.0 253.0,132.0 258.1,132.0 263.3,132.0 268.5,132.0 273.7,132.0 278.9,132.0 284.1,132.0 289.3,132.0 294.5,132.0 299.7,132.0 304.9,132.0 310.1,132.0 315.3,132.0 320.5,132.0 325.7,132.0 330.9,132.0 336.1,132.0 341.3,132.0 346.4,132.0 351.6,132.0 356.8,132.0 362.0,132.0 367.2,132.0 372.4,132.0 377.6,132.0 382.8,132.0 388.0,132.0 393.2,132.0 398.4,132.0 403.6,132.0 408.8,132.0 414.0,132.0 419.2,132.0 424.4,132.0 429.6,132.0 434.7,132.0 439.9,132.0 445.1,132.0 450.3,132.0 455.5,132.0 460.7,132.0 465.9,132.0 471.1,132.0 476.3,127.4 481.5,115.6 486.7,99.1 491.9,80.9 497.1,63.5 502.3,49.8 507.5,42.5 512.7,41.3 517.9,38.1 523.0,33.0 528.2,27.0 533.4,21.0 538.6,15.9 543.8,12.7 549.0,12.0 554.2,12.0 559.4,12.0 564.6,12.0 569.8,12.0 575.0,12.0 580.2,12.0 585.4,12.0 590.6,12.0 595.8,12.0 601.0,12.0 606.1,12.0 611.3,12.0 616.5,12.0"/>
+    <g class="ax"><text x="40" y="154">f1</text><text x="408.8" y="154" text-anchor="middle">접촉 f214</text><text x="620" y="154" text-anchor="end">f336</text></g>
+    <g class="lg" transform="translate(40,172)"><rect class="k-fear" width="14" height="4" y="-2"/><text x="20" y="3">두려움</text><rect class="k-resolve" x="90" width="14" height="4" y="-2"/><text x="110" y="3">결심</text><rect class="k-surprise" x="170" width="14" height="4" y="-2"/><text x="190" y="3">놀람</text><rect class="k-joy" x="250" width="14" height="4" y="-2"/><text x="270" y="3">기쁨</text><text x="360" y="3" class="mut">세로선: 컷 경계</text></g>
+   </svg>
+   <figcaption>키프레임은 <code>d_anim.py</code>의 fear·resolve·surprise·joy 트랙 값입니다. 접촉 프레임 214를 기준으로 놀람이 솟고, 이후 기쁨이 올라옵니다.<i class="ev cr">코드 재현</i></figcaption>
+  </figure>
+  <div class="grid2" style="margin-top:20px">
+   <div class="panel"><h4>S3 · 걱정 → 결심</h4><p class="small mute" style="margin:0">두려움은 f128 부근에서 최대(1.0)였다가 f176에서 0.15로 내려가고, 결심은 f150 이후 올라 f166에 0.9, f212에 1.0이 됩니다. 영상의 S3(f129–176) 표정 변화가 이 구간입니다.</p></div>
+   <div class="panel"><h4>접촉 직후 · 놀람 → 미소</h4><p class="small mute" style="margin:0">놀람은 f213에서 시작해 f216에 1.0, 이후 서서히 내려가고 기쁨이 f250부터 올라 f294에 1.0이 됩니다. 영상의 S5b(f269–296) 놀람→미소 구간과 대응합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="s3" aria-labelledby="h-s3">
+ <div class="wrap">
+  <div class="eyebrow">장면 3</div>
+  <h2 id="h-s3">빛의 파동 반경</h2>
+  <p class="lead">손이 닿는 순간 퍼지기 시작한 파동의 반경 R 하나가 나무껍질과 이끼, 땅, 풀, 꽃의 색과 나무 조명을 함께 바꿉니다. 프레임을 움직여 확인해 보세요.</p>
+  <div class="grid2">
+   <div class="panel ctlbox live">
+    <h3>R = (프레임 − 214) × 0.12 m <i class="ev cr">코드 재현</i></h3>
+    <label for="wf">프레임 <output id="wfV" for="wf"></output></label>
+    <input id="wf" type="range" min="1" max="336" value="230">
+    <div class="meter" aria-hidden="true"><i id="wbar"></i></div>
+    <p class="out" id="wo" aria-live="polite" style="margin-top:12px"></p>
+   </div>
+   <div class="panel">
+    <h4>문서에 기록된 확인값</h4>
+    <table><tbody>
+     <tr><th scope="row">접촉 전</th><td class="num">0 m</td></tr>
+     <tr><th scope="row">f230</th><td class="num">1.92 m</td></tr>
+     <tr><th scope="row">f249</th><td class="num">4.20 m (나무 밑동 도착)</td></tr>
+     <tr><th scope="row">f336</th><td class="num">14.64 m</td></tr>
+    </tbody></table>
+    <p class="small mute" style="margin-top:10px">상수 <code>CONTACT_F = 214</code>, <code>WAVE_SPEED = 0.12</code>(프레임당 m, 약 2.9 m/s — 눈으로 따라갈 수 있는 속도)는 <code>a_core.py</code>의 값입니다.<i class="ev rec">기록</i></p>
+   </div>
+  </div>
+  <div class="nojs panel"><p class="small mute">시연 없이 식만: R = (프레임 − 214) × 0.12 m. 접촉 전(프레임 ≤ 214)에는 0 m입니다.</p></div>
+ </div>
+</section>
+
+<section class="scene dim" id="s4" aria-labelledby="h-s4">
+ <div class="wrap">
+  <div class="eyebrow">장면 4</div>
+  <h2 id="h-s4">M00 → M01: 부족한 점을 하나씩 고치기</h2>
+  <p class="lead">먼저 5초짜리 M00을 만들고, 눈으로 보고 부족했던 점을 고쳐 14초 7컷의 M01을 만들었습니다.</p>
+  <div class="gal two">
+   <figure><img class="zoomable" src="media/compare_touch.jpg" width="1280" height="720" loading="lazy" alt="M00와 M01의 접촉 장면 비교" data-cap="접촉 장면: 왼쪽 M00(5초 원테이크)은 어둡고 뿌리가 전경을 가리고, 오른쪽 M01은 손·뿌리·얼굴이 한 화면에 들어옵니다."><figcaption><b>접촉 비교</b>왼쪽 M00은 어둡고 뿌리가 전경을 가리고, 오른쪽 M01은 손·뿌리·얼굴이 한 화면에 들어옵니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/compare_final.jpg" width="1280" height="720" loading="lazy" alt="M00와 M01의 마지막 프레임 비교" data-cap="마지막 프레임: M00의 빛은 번개·균열처럼 보였고, M01은 뿌리 능선을 따라 달리는 빛과 되살아난 숲으로 바꿨습니다."><figcaption><b>마지막 프레임</b>M00의 빛은 번개·균열처럼 보였고, M01은 뿌리 능선을 따라 달리는 빛과 되살아난 숲입니다.</figcaption></figure>
+  </div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>M00의 문제</th><th>M01의 조치</th></tr></thead>
+   <tbody>
+    <tr><td data-l="M00의 문제">초반이 어둡고 캐릭터가 작음</td><td data-l="M01의 조치">달빛·역광·보조광 재설계, 카메라를 정령 가까이(화면 높이의 약 45%), 렌즈 32–40 mm</td></tr>
+    <tr><td data-l="M00의 문제">접촉 장면에서 뿌리가 전경을 가림</td><td data-l="M01의 조치">접촉점을 얇은 외곽 뿌리(반지름 약 0.14 m)로 옮기고 높은 3/4 카메라, 해당 구역 풀 제거</td></tr>
+    <tr><td data-l="M00의 문제">표정이 고정</td><td data-l="M01의 조치">눈꺼풀, 시선, 눈썹, 입, 귀, 볼의 변화를 추가했습니다(S3는 걱정에서 결심, S5b는 놀람에서 미소)</td></tr>
+    <tr><td data-l="M00의 문제">균열·번개 같은 빛 무늬</td><td data-l="M01의 조치">빛이 뿌리 능선을 따라 달리고 줄기에는 세로 맥으로 표현, 지나간 뒤 껍질색이 회색에서 따뜻한 갈색으로</td></tr>
+    <tr><td data-l="M00의 문제">등불 안의 광원이 유리 구에 막힘</td><td data-l="M01의 조치">등불 코어·케이지 메시의 그림자 가시성을 해제</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<!-- ================= LEVEL 03 ================= -->
+<section class="scene deep" id="deep" aria-labelledby="h3d">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+  <h2 id="h3d">파이프라인, 사운드, 성능, 검증</h2>
+
+  <article class="dsec" id="d1">
+   <h3>제작 파이프라인</h3>
+   <p class="lead">장면을 만드는 스크립트가 렌더에 쓰일 프레임 이벤트(<code>events.json</code>)도 함께 내보내고, 오디오 합성이 그 파일을 읽어 소리를 프레임에 맞춥니다.</p>
+   <figure class="arch">
+    <svg viewBox="0 0 780 300" role="img" aria-labelledby="pipeT"><title id="pipeT">장면 생성 스크립트, 렌더, 오디오 합성, FFmpeg 합성으로 이어지는 제작 흐름</title>
+     <g class="bx g2"><rect x="6" y="14" width="228" height="82" rx="10"/><text x="120" y="40">build_m01.py</text><text class="s" x="120" y="60">a_core · b_env · c_char</text><text class="s" x="120" y="76">d_anim · e_shots · f_grass</text></g>
+     <g class="bx"><rect x="276" y="14" width="228" height="82" rx="10"/><text x="390" y="40">lantern_m01.blend</text><text class="s" x="390" y="60">리그·애니메이션·조명·카메라</text><text class="s" x="390" y="76">+ cache/m01/events.json</text></g>
+     <g class="bx"><rect x="546" y="14" width="228" height="82" rx="10"/><text x="660" y="40">render_sequence.py</text><text class="s" x="660" y="60">Eevee 1920×1080 · 96샘플</text><text class="s" x="660" y="76">PNG 336장</text></g>
+     <path class="ln" d="M234 55h42M504 55h42"/>
+     <g class="bx"><rect x="276" y="168" width="228" height="82" rx="10"/><text x="390" y="194">make_audio_m01.py</text><text class="s" x="390" y="214">numpy/scipy 합성, 고정 시드</text><text class="s" x="390" y="230">→ audio/m01_audio.wav</text></g>
+     <path class="ln" d="M390 96V168"/><text class="cap" x="398" y="136" text-anchor="start">events.json</text>
+     <g class="bx g2"><rect x="546" y="168" width="228" height="82" rx="10"/><text x="660" y="194">encode_m01.sh (FFmpeg)</text><text class="s" x="660" y="214">약한 블룸·비네트·그레인·페이드</text><text class="s" x="660" y="230">영상 + 오디오 → MP4</text></g>
+     <path class="ln" d="M660 96V168M504 209h42"/>
+     <g class="bx dash"><rect x="6" y="168" width="228" height="82" rx="10"/><text x="120" y="194">verify_m01.py</text><text class="s" x="120" y="214">.blend 재열기 · 객체·컷·발·손끝</text><text class="s" x="120" y="230">· 파동 반경을 수치로 확인</text></g>
+     <path class="ln d" d="M300 96L180 168"/>
+     <text class="cap" x="390" y="284">스크립트 실행만으로 같은 구성의 장면을 다시 만들 수 있음(재생성 .blend는 바이트 단위로 같지는 않음)</text>
+    </svg>
+    <figcaption>파일명은 실제 스크립트 이름이며, 연결선은 데이터 흐름을 단순화한 그림입니다.<i class="ev con">개념</i></figcaption>
+   </figure>
+   <div class="scroll"><table class="stack" style="margin-top:20px">
+    <thead><tr><th>단계</th><th>내용</th></tr></thead>
+    <tbody>
+     <tr><td data-l="단계">a_core</td><td data-l="내용">상수(접촉 프레임 214, 파동 속도 0.12), 재질, <code>LivingWave</code> 노드 그룹, 월드</td></tr>
+     <tr><td data-l="단계">b_env</td><td data-l="내용">땅·거목·뿌리·숲·꽃, 절차적 나무껍질과 흙/이끼 재질</td></tr>
+     <tr><td data-l="단계">c_char</td><td data-l="내용">정령 모델, 뼈대 리그, 표정 컨트롤, 캐릭터 조명</td></tr>
+     <tr><td data-l="단계">d_anim</td><td data-l="내용">걷기·표정·스프링 후속 동작(스카프·망토·등불), 접촉 solver</td></tr>
+     <tr><td data-l="단계">e_shots</td><td data-l="내용">7컷의 조명·카메라(단일 카메라, 프레임별 키)</td></tr>
+     <tr><td data-l="단계">f_grass</td><td data-l="내용">풀 배치와 <code>events.json</code> 출력</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="dsec" id="d2">
+   <h3>사운드 합성</h3>
+   <p>외부 샘플 없이 numpy/scipy로 합성하며, 발자국·꽃 개화음·접촉음은 <code>events.json</code>의 프레임에 맞춰 배치합니다.</p>
+   <div class="grid2">
+    <div class="panel"><h4>레이어</h4><ul class="tick"><li>어둠의 바닥음(드론)·바람·심장 박동·숨·정적</li><li>발자국: 애니메이션에서 발이 실제로 닿는 시각</li><li>접촉 종소리, 파동을 따라 이동하는 소리</li><li>꽃 개화음 142개(위치 패닝), 뒤로 갈수록 곤충/새, 열린 화음 패드, 합성 잔향</li></ul></div>
+    <div class="panel"><h4>측정 기록</h4><table><tbody>
+     <tr><th scope="row">형식</th><td>AAC 48 kHz 스테레오, 14.000 s</td></tr>
+     <tr><th scope="row">통합 음량</th><td class="num">−17.5 LUFS (LRA 7.3 LU)</td></tr>
+     <tr><th scope="row">피크</th><td class="num">−2.3 dBFS, 클리핑 없음</td></tr>
+     <tr><th scope="row">재현성</th><td>합성 WAV가 원본과 SHA-256 동일</td></tr>
+    </tbody></table></div>
+   </div>
+   <p class="small mute src">소리의 느낌과 완성도는 사람이 아직 평가하지 않았습니다(꽃 소리가 과한지, 접촉 직후 약 +7 dB 상승이 과한지가 확인 대상).</p>
+  </article>
+
+  <article class="dsec" id="d3">
+   <h3>렌더·성능</h3>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>기록</th></tr></thead>
+    <tbody>
+     <tr><td data-l="항목">엔진·설정</td><td data-l="기록">Eevee(Blender 5.2.1 LTS), 내부 렌더 = 출력 1920×1080, 96샘플, 레이트레이싱·체적 안개 사용. 후처리는 FFmpeg</td></tr>
+     <tr><td data-l="항목">프레임 시간</td><td data-l="기록">평균 3.97 s, 최대 5.77 s, 336프레임 총 1,334.5 s(22.2분)</td></tr>
+     <tr><td data-l="항목">메모리</td><td data-l="기록">VRAM 최대 2,943 MiB / 8,188 MiB(RTX 4060 Laptop), 실패·OOM 없음</td></tr>
+     <tr><td data-l="항목">샘플 수 선택</td><td data-l="기록">64샘플은 어두운 광택 면에 미세한 격자 노이즈가 보여 96샘플 선택(64 spp 3.0–5.1 s, 128 spp 5.5 s)</td></tr>
+     <tr><td data-l="항목">Cycles</td><td data-l="기록">쓰지 않음(M00에서 훨씬 느리고 화면 차이가 작았다는 기록). M01에서는 재측정하지 않음</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="dsec" id="d4">
+   <h3>검증 범위와 한계</h3>
+   <div class="grid2">
+    <div class="panel">
+     <h4>확인된 기록</h4>
+     <ul class="tick">
+      <li>.blend 재열기와 필수 객체(리그·카메라·조명·나무·땅·풀·스카프·손 목표 등): <span class="ok">통과</span></li>
+      <li>영상 디코딩 오류 없음, 336프레임, 중복 프레임 쌍 0, 컷 6곳이 예상 위치에서만 큰 변화</li>
+      <li>동선 연속성: 정령 최대 1.01 m/s, 컷 안 카메라 최대 0.96 m/s</li>
+      <li>손끝-뿌리 접촉 3.9 mm, 발-지면 최저 −1.3 cm(허용 범위)</li>
+      <li>접촉 전 파동 반경 0, 밑동 도착 f249 확인</li>
+      <li>2026-12-04 재실행: 빌드 종료 코드 0, 검증 스크립트 통과</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>알려진 한계</h4>
+     <ul class="tick no">
+      <li>영상의 부드러운 재생·소리의 느낌·정령의 매력·이야기 전달은 사람이 아직 평가하지 않음</li>
+      <li>접촉 샷에서 얼굴이 작게 보이고 접촉 직후 뿌리가 과노출, 마지막 컷에서 정령이 작음(화면 높이의 약 14–18%)</li>
+      <li>손·발 형태 단순, 일부 나무 껍질 무늬가 규칙적, 먼 나무가 평면적</li>
+      <li>눈 반짝임이 커서 일부 컷에서 눈물처럼 읽힐 수 있음</li>
+      <li>마지막 0.5초는 페이드 아웃으로 거의 검정</li>
+      <li>60–90초 전체 단편과 음악은 미구현</li>
+     </ul>
+    </div>
+   </div>
+   <div class="panel" style="margin-top:18px"><h4>출처·에셋</h4><p class="small mute" style="margin:0">밖에서 가져온 이미지나 텍스처, 폰트, 3D 모델, 소리는 없고 .blend 파일 안에도 외부 데이터가 없습니다. 모델과 재질, 소리는 모두 스크립트로 만들었습니다. Blender와 FFmpeg는 제작에 쓴 도구이며 이 페이지에는 넣지 않았습니다.</p></div>
+   <p class="small mute src">근거: 프로젝트 README와 M01 결과 문서, 장면 생성·오디오·검증 스크립트(<code>scripts/m01/*.py</code> 등), 최종 영상에서 추출한 프레임.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="app.js"></script>
+</body>
+</html>

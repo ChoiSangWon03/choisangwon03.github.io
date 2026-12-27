@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="CdS 수신 회로 변경 전후 비교" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',Arial,sans-serif">
+<title>CdS 수신 회로 변경 전후 비교</title>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1b2733" text-anchor="start" font-weight="700">CdS 수신 회로 변경 전후 비교</text>
+<text x="28" y="62" font-size="13.5" fill="#5b6b7b" text-anchor="start">바뀐 부품은 R2 하나다.</text>
+<rect x="24" y="84" width="566" height="372" rx="6" fill="#ffffff" stroke="#9aa8b5" stroke-width="1.4"/>
+<rect x="610" y="84" width="566" height="372" rx="6" fill="#ffffff" stroke="#b45f06" stroke-width="2"/>
+<text x="44" y="112" font-size="16" fill="#1b2733" text-anchor="start" font-weight="700">초기  R2 = 10 kΩ</text>
+<text x="630" y="112" font-size="16" fill="#b45f06" text-anchor="start" font-weight="700">최종  R2 = 100 kΩ</text>
+<polyline points="110,194 110,178" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="99,178 121,178" fill="none" stroke="#1b2733" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="110" y="171" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">3.3 V</text>
+<polyline points="110,194 110,208" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="100" y="208" width="20" height="56" rx="1" fill="#e3f4f1" stroke="#0b6b64" stroke-width="2.2"/>
+<polyline points="70,212 95,224" fill="none" stroke="#b45f06" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="95.0,224.0 85.0,223.7 88.5,216.4" fill="#b45f06"/>
+<polyline points="70,226 95,238" fill="none" stroke="#b45f06" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="95.0,238.0 85.0,237.7 88.5,230.4" fill="#b45f06"/>
+<text x="130" y="234.0" font-size="14.5" fill="#0b6b64" text-anchor="start" font-weight="700">R1</text>
+<text x="130" y="253.0" font-size="14" fill="#1b2733" text-anchor="start">CdS</text>
+<polyline points="110,264 110,328" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="110" cy="296" r="4" fill="#1b2733"/>
+<rect x="100" y="328" width="20" height="56" rx="1" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="130" y="354.0" font-size="14.5" fill="#1b2733" text-anchor="start" font-weight="700">R2</text>
+<text x="130" y="373.0" font-size="14.5" fill="#1b2733" text-anchor="start">10 kΩ</text>
+<polyline points="110,384 110,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,296 220,296" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="250" cy="296" r="29" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<polyline points="220,296 236,296" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="236,281 236,311" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="242,278 242,288" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="242,292 242,300" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="242,304 242,314" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="242,283 264,283 264,262" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="242,309 264,309 264,330" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="264,309 264,296 244,296" fill="none" stroke="#1b2733" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="244.0,296.0 253.1,291.9 253.1,300.1" fill="#1b2733"/>
+<text x="288" y="301" font-size="14.5" fill="#12355b" text-anchor="start" font-weight="700">Q1  2N7000</text>
+<text x="224" y="288" font-size="11.5" fill="#5b6b7b" text-anchor="start">G</text>
+<text x="270" y="272" font-size="11.5" fill="#5b6b7b" text-anchor="start">D</text>
+<text x="270" y="328" font-size="11.5" fill="#5b6b7b" text-anchor="start">S</text>
+<polyline points="264,262 264,244" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="264,138 264,122" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="253,122 275,122" fill="none" stroke="#1b2733" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="264" y="115" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">3.3 V</text>
+<polyline points="264,138 264,150" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="254" y="150" width="20" height="56" rx="1" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="244" y="176.0" font-size="14.5" fill="#1b2733" text-anchor="end" font-weight="700">R3</text>
+<text x="244" y="195.0" font-size="14.5" fill="#1b2733" text-anchor="end">10 kΩ</text>
+<polyline points="264,206 264,262" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="264" cy="234" r="4" fill="#1b2733"/>
+<polyline points="264,234 334,234" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="334" y="224" width="56" height="20" rx="1" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="362.0" y="216" font-size="14" fill="#1b2733" text-anchor="middle" font-weight="700">R4  220 Ω</text>
+<polyline points="390,234 424,234" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="424,234 436,219.0 544,219.0 544,249.0 436,249.0" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="488.0" y="239" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">FPGA 입력</text>
+<polyline points="264,330 264,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,422 264,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="264" cy="422" r="4" fill="#1b2733"/>
+<polyline points="264,422 264,432" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="250,432 278,432" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="255,437 273,437" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,442 268,442" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="696,194 696,178" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="685,178 707,178" fill="none" stroke="#1b2733" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="696" y="171" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">3.3 V</text>
+<polyline points="696,194 696,208" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="686" y="208" width="20" height="56" rx="1" fill="#e3f4f1" stroke="#0b6b64" stroke-width="2.2"/>
+<polyline points="656,212 681,224" fill="none" stroke="#b45f06" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="681.0,224.0 671.0,223.7 674.5,216.4" fill="#b45f06"/>
+<polyline points="656,226 681,238" fill="none" stroke="#b45f06" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="681.0,238.0 671.0,237.7 674.5,230.4" fill="#b45f06"/>
+<text x="716" y="234.0" font-size="14.5" fill="#0b6b64" text-anchor="start" font-weight="700">R1</text>
+<text x="716" y="253.0" font-size="14" fill="#1b2733" text-anchor="start">CdS</text>
+<polyline points="696,264 696,328" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="696" cy="296" r="4" fill="#1b2733"/>
+<rect x="686" y="328" width="20" height="56" rx="1" fill="#fff4dc" stroke="#b45f06" stroke-width="2.6"/>
+<text x="716" y="354.0" font-size="14.5" fill="#b45f06" text-anchor="start" font-weight="700">R2</text>
+<text x="716" y="373.0" font-size="14.5" fill="#b45f06" text-anchor="start" font-weight="700">100 kΩ</text>
+<polyline points="696,384 696,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="696,296 806,296" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="836" cy="296" r="29" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<polyline points="806,296 822,296" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="822,281 822,311" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="828,278 828,288" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="828,292 828,300" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="828,304 828,314" fill="none" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="828,283 850,283 850,262" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="828,309 850,309 850,330" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="850,309 850,296 830,296" fill="none" stroke="#1b2733" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="830.0,296.0 839.1,291.9 839.1,300.1" fill="#1b2733"/>
+<text x="874" y="301" font-size="14.5" fill="#12355b" text-anchor="start" font-weight="700">Q1  2N7000</text>
+<text x="810" y="288" font-size="11.5" fill="#5b6b7b" text-anchor="start">G</text>
+<text x="856" y="272" font-size="11.5" fill="#5b6b7b" text-anchor="start">D</text>
+<text x="856" y="328" font-size="11.5" fill="#5b6b7b" text-anchor="start">S</text>
+<polyline points="850,262 850,244" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="850,138 850,122" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="839,122 861,122" fill="none" stroke="#1b2733" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="850" y="115" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">3.3 V</text>
+<polyline points="850,138 850,150" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="840" y="150" width="20" height="56" rx="1" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="830" y="176.0" font-size="14.5" fill="#1b2733" text-anchor="end" font-weight="700">R3</text>
+<text x="830" y="195.0" font-size="14.5" fill="#1b2733" text-anchor="end">10 kΩ</text>
+<polyline points="850,206 850,262" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="850" cy="234" r="4" fill="#1b2733"/>
+<polyline points="850,234 920,234" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="920" y="224" width="56" height="20" rx="1" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="948.0" y="216" font-size="14" fill="#1b2733" text-anchor="middle" font-weight="700">R4  220 Ω</text>
+<polyline points="976,234 1010,234" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1010,234 1022,219.0 1130,219.0 1130,249.0 1022,249.0" fill="#e6eff9" stroke="#12355b" stroke-width="1.6"/>
+<text x="1074.0" y="239" font-size="13.5" fill="#12355b" text-anchor="middle" font-weight="700">FPGA 입력</text>
+<polyline points="850,330 850,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="696,422 850,422" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="850" cy="422" r="4" fill="#1b2733"/>
+<polyline points="850,422 850,432" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="836,432 864,432" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="841,437 859,437" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="846,442 854,442" fill="none" stroke="#1b2733" stroke-width="2" stroke-linejoin="round"/>
+<rect x="24" y="470" width="566" height="38.5" rx="6" fill="#f5f8fb" stroke="#9aa8b5" stroke-width="1.2"/>
+<text x="38" y="492.0" font-size="13.5" fill="#1b2733" text-anchor="start">CdS가 50 kΩ일 때 Gate 0.55 V (계산값). 2N7000이 켜지기 어렵다.</text>
+<rect x="610" y="470" width="566" height="38.5" rx="6" fill="#fff4dc" stroke="#b45f06" stroke-width="1.2"/>
+<text x="624" y="492.0" font-size="13.5" fill="#1b2733" text-anchor="start">CdS가 50 kΩ일 때 Gate 2.20 V (계산값). 약한 빛에도 켜지기 쉽다.</text>
+<text x="28" y="536" font-size="12.5" fill="#5b6b7b" text-anchor="start">CdS 50 kΩ은 계산을 위한 예시이며 측정값이 아니다.</text>
+</svg>

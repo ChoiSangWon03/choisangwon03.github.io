@@ -1,0 +1,29 @@
+/* 생성 발표형 공통 (deck.css 위에 얹는다) */
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}.open h1{font-size:2.8em;line-height:1.15}
+.open figure,.fig1{margin:0}.open img,.open video,.fig1 img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:18px}
+.fig1{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px}.fig1 img{width:auto;max-width:100%;min-height:0;max-height:640px}
+.fig1 video{display:block;max-width:100%;min-height:0;max-height:620px;border-radius:18px}
+.fig1.paper img{background:#fff;padding:14px}
+.hold{display:grid;place-content:center;text-align:center;min-height:360px;border:2px dashed var(--line);border-radius:18px;color:var(--mute);padding:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:30px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:22px 24px}
+.steps li::before{content:"0" counter(s);display:block;font:700 .72em var(--mono);color:var(--a2)}
+.steps b{display:block;margin:.3em 0}.steps p{margin:0;color:var(--mute);font-size:.82em}
+.kv{width:100%;border-collapse:collapse}.kv th,.kv td{text-align:left;padding:.55em .8em;border-top:1px solid var(--line);vertical-align:top}.kv th{color:var(--a1);width:26%;font-weight:700}
+.list{margin:0;padding-left:1.1em}.list li{margin:.35em 0}
+html.flow .open,html.flow .half{grid-template-columns:minmax(0,1fr)}html.flow .open h1{font-size:clamp(32px,10vw,46px)}
+html.flow .steps,html.flow .trio,html.flow .cards{grid-template-columns:minmax(0,1fr)}
+html.flow .kv th{width:34%}
+.flowd{display:flex;flex-direction:column;gap:22px;width:100%}
+.fr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:stretch}
+.fl{display:flex;align-items:center;color:var(--c);font-size:.9em}
+.fr ol{list-style:none;margin:0;padding:0;display:flex;gap:38px}
+.fr li{flex:1;min-width:0;position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px 18px;overflow-wrap:anywhere}
+.fr li+li::before{content:"→";position:absolute;left:-31px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.fr strong{display:block;font-size:.88em}.fr span{display:block;color:var(--mute);font-size:.74em;margin-top:4px}
+.fig1.wide img{width:100%;height:auto;max-height:640px;object-fit:contain;box-sizing:border-box}
+.code{margin:0;width:100%;box-sizing:border-box;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px 26px;font:400 .72em/1.55 var(--mono);white-space:pre;overflow-x:auto;text-align:left}
+html.flow .fr{grid-template-columns:minmax(0,1fr);gap:8px}
+html.flow .fr ol{flex-direction:column;gap:30px}
+html.flow .fr li+li::before{content:"↓";left:50%;top:-27px;transform:translateX(-50%)}
+html.flow .code{font-size:11px;white-space:pre-wrap;padding:14px}

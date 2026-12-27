@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datasheet Copilot — 발표형 상세 | 최상원</title>
+<meta name="description" content="근거를 먼저 확보하고 인용 페이지를 서버가 통제하는 로컬 데이터시트 검색의 동작, benchmark, 한계를 조작하며 보는 발표형 화면.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="present.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>Datasheet Copilot</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html" title="A4 인쇄용 기술 문서">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="2"><div class="wrap"><div class="stage open">
+ <div class="otxt">
+  <p class="eyebrow">PYTHON · FASTAPI · SQLITE FTS5 · OLLAMA(선택)</p>
+  <h1>답한 쪽이 어딘지<br>확인할 수 있게.</h1>
+  <p class="lead">PDF 데이터시트에서 값과 핀 기능을 찾아 주는 로컬 검색 도구입니다. 답의 근거가 되는 페이지는 서버가 정합니다.</p>
+  <ul class="facts"><li data-step="1"><b>시험</b>자동 시험 104개 통과(기능 동결 시점 기록)</li><li data-step="2"><b>범위</b>서버는 인용 페이지와 발췌문을 통제하지만 답 문장이 정확하다고 보증하지는 않습니다.</li><li><b>제작</b>1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성)</li></ul>
+ </div>
+ <figure><img src="media/s1-supported.jpg" alt="실행 화면: 최대 공급 전압 질문에 2페이지 근거와 후보값 6.0V를 표시"><figcaption><span class="ev rec">실제 앱 화면</span> 가상 부품(ACME AX100) 합성 PDF</figcaption></figure>
+</div></div></section>
+
+<section class="scene" id="search" data-title="문서에서 답까지" data-steps="2"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검색 과정</p><h2>문서에서 답까지</h2><p class="lead">→ 키로 질문 단계와 결과 갈래를 차례로 봅니다. <span class="ev concept">docs/ARCHITECTURE.md의 요청 흐름</span></p></header>
+ <div class="flowrow"><b>문서를 올릴 때</b><ol><li><strong>PDF 업로드</strong><span>형식·크기 확인 후 로컬 저장</span></li><li><strong>페이지별 추출</strong><span>PyMuPDF, 반복 머리글 제거, 페이지 번호 유지</span></li><li><strong>나눠 담기</strong><span>약 1,200자 겹치는 chunk</span></li><li><strong>FTS5 색인</strong><span>SQLite에 저장</span></li></ol></div>
+ <div class="flowrow" data-step="1"><b>질문할 때</b><ol><li><strong>질문 토큰</strong><span>불용어 제외</span></li><li><strong>1차 exact</strong><span>모든 토큰이 함께 있는 chunk</span></li><li><strong>없으면 fallback</strong><span>맞는 토큰 수가 많은 순</span></li><li><strong>검색 결과</strong><span>페이지 번호가 붙은 발췌</span></li></ol></div>
+ <div class="flowrow" data-step="2"><b>결과에 따라</b><ol><li class="no"><strong>결과 없음</strong><span>unsupported, 인용 0개</span></li><li><strong>결과 있음</strong><span>선택한 방식이 발췌로 답을 만듦</span></li><li class="yes"><strong>인용</strong><span>서버가 가진 페이지·발췌. LLM 방식은 모델이 고른 id를 대조</span></li><li><strong>원문 보기</strong><span>인용을 누르면 그 페이지 전체</span></li></ol></div>
+</div></div></section>
+
+<section class="scene" id="journey" data-title="질문의 여정" data-steps="3"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">따라가기</p><h2>질문 하나를 따라가 보면</h2><p class="lead">합성 문서에서 관찰한 세 가지 결과. → 키로 단계를 넘깁니다.</p></header>
+ <div class="tabs js-only" role="group" aria-label="보기 선택"><button type="button" data-tab="0" aria-pressed="true">1 · 근거 있음</button><button type="button" data-tab="1" aria-pressed="false">2 · 문서에 없음</button><button type="button" data-tab="2" aria-pressed="false">3 · 검색이 놓침</button></div>
+ <div class="panes">
+  <div class="pane" data-pane="0"><p class="q">What is the maximum supply voltage?</p><ul class="cards" style="--n:4"><li><b><small>01</small>질문</b><p>불용어를 제거하고 maximum, supply, voltage를 검색어로 씁니다.</p></li><li data-step="1"><b><small>02</small>검색</b><p>세 단어가 모두 들어간 chunk를 찾습니다(exact, 점수 2.054).</p></li><li data-step="2"><b><small>03</small>근거</b><p class="chunk">page 2
+Supply Voltage VCC:
+6.0V maximum</p></li><li data-step="3" class="yes"><b><small>04</small>서버 검증</b><p>서버가 보관한 페이지와 발췌만 인용합니다. 후보값 6.0V.</p></li></ul><p class="verdict" data-step="3">SUPPORTED · 인용 page 2</p></div>
+  <div class="pane" data-pane="1" data-off><p class="q">What is the I2C address of this device?</p><ul class="cards" style="--n:4"><li><b><small>01</small>질문</b><p>i2c, address, device로 검색어를 만듭니다.</p></li><li data-step="1"><b><small>02</small>검색</b><p>인정할 만한 일치가 없습니다.</p></li><li data-step="2"><b><small>03</small>근거</b><p>근거 후보가 없으면 모델에게 답을 쓰게 하지 않습니다.</p></li><li data-step="3" class="no"><b><small>04</small>서버 검증</b><p>"이 문서에서 확인되지 않았다"고 응답합니다.</p></li></ul><p class="verdict bad" data-step="3">UNSUPPORTED · 인용 0개</p></div>
+  <div class="pane" data-pane="2" data-off><p class="q">What is the function of pin 3?</p><ul class="cards" style="--n:4"><li><b><small>01</small>질문</b><p>문서 3페이지에는 "Pin 3: USART1_TX"가 있습니다.</p></li><li data-step="1"><b><small>02</small>검색</b><p>질문이 너무 짧아 lexical 검색이 그 chunk를 찾지 못했습니다.</p></li><li data-step="2"><b><small>03</small>근거</b><p>근거 후보 0개라 답을 만들지 않습니다.</p></li><li data-step="3" class="no"><b><small>04</small>서버 검증</b><p>지어낸 답은 막았지만 <b>찾지 못하는 한계</b>가 남습니다.</p></li></ul><p class="verdict bad" data-step="3">UNSUPPORTED · 답은 있었는데 놓친 사례</p></div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="app" data-title="실제 앱 화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실행 화면</p><h2>합성 문서로 실행한 화면</h2></header>
+ <div class="tabs js-only" role="group" aria-label="보기 선택"><button type="button" data-tab="0" aria-pressed="true">근거 있음</button><button type="button" data-tab="1" aria-pressed="false">확인되지 않음</button><button type="button" data-tab="2" aria-pressed="false">Ollama 없는 Hybrid</button></div>
+ <div class="panes">
+  <div class="pane" data-pane="0"><figure class="shot"><button type="button" class="zoom" aria-label="근거 있음 화면 크게 보기"><img src="media/s1-supported.jpg" alt="근거 있음 실행 화면"></button><figcaption><span class="ev rec">실제 앱 화면</span> 질문, 답, 근거 페이지, 원문 페이지 보기가 한 화면에 있습니다. 누르면 크게 봅니다.</figcaption></figure></div>
+  <div class="pane" data-pane="1" data-off><figure class="shot"><button type="button" class="zoom" aria-label="확인되지 않음 화면 크게 보기"><img src="media/s2-unsupported.jpg" alt="확인되지 않음 실행 화면"></button><figcaption><span class="ev rec">실제 앱 화면</span> 근거가 없으면 "문서에서 확인되지 않음"이라고 답합니다. 화면을 누르면 크게 볼 수 있습니다.</figcaption></figure></div>
+  <div class="pane" data-pane="2" data-off><figure class="shot"><button type="button" class="zoom" aria-label="Ollama 없는 Hybrid 화면 크게 보기"><img src="media/s3-hybrid.jpg" alt="Ollama 없는 Hybrid 실행 화면"></button><figcaption><span class="ev rec">실제 앱 화면</span> 로컬 모델이 없으면 extractive 방식으로 바꿔 동작합니다. 화면을 누르면 크게 볼 수 있습니다.</figcaption></figure></div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="cite" data-title="인용 통제" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">직접 조작</p><h2>모델이 무엇을 돌려줘도</h2><p class="lead">모델 응답 사례를 고르면 서버 판정이 보입니다. <span class="ev concept">README 규칙을 옮긴 도식</span></p></header>
+ <div class="tabs js-only" role="group" aria-label="보기 선택"><button type="button" data-tab="0" aria-pressed="true">유효한 id</button><button type="button" data-tab="1" aria-pressed="false">없는 id · 가짜 페이지</button><button type="button" data-tab="2" aria-pressed="false">잘못된 형식</button><button type="button" data-tab="3" aria-pressed="false">검색 결과 없음</button></div>
+ <div class="panes">
+  <div class="pane" data-pane="0"><div class="exhibit"><div><p class="res">SUPPORTED</p><p>서버가 보관한 그 근거의 페이지·발췌가 첫 번째 인용이 됩니다.</p></div></div></div>
+  <div class="pane" data-pane="1" data-off><div class="exhibit"><div><p class="res w">EVIDENCE_FOUND_UNRESOLVED</p><p>서버는 목록에 없는 id를 버립니다. 모델이 본문에 "page 999"라고 써도 인용이 되지 않습니다.</p></div></div></div>
+  <div class="pane" data-pane="2" data-off><div class="exhibit"><div><p class="res w">EVIDENCE_FOUND_UNRESOLVED</p><p>"아무것도 고르지 않음"으로 처리합니다. 요청은 실패하지 않습니다.</p></div></div></div>
+  <div class="pane" data-pane="3" data-off><div class="exhibit"><div><p class="res w">UNSUPPORTED</p><p>모델에게 묻지 않고 멈춥니다. 인용은 0개입니다.</p></div></div></div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="arch" data-appendix data-title="provider 4종의 경로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">구조</p><h2>네 가지 방식, 같은 검증</h2></header>
+ <div class="tabs js-only" role="group" aria-label="보기 선택"><button type="button" data-tab="0" aria-pressed="true">Extractive</button><button type="button" data-tab="1" aria-pressed="false">Ollama</button><button type="button" data-tab="2" aria-pressed="false">Hybrid</button><button type="button" data-tab="3" aria-pressed="false">Hybrid + Embedding</button></div>
+ <div class="panes">
+  <div class="pane" data-pane="0"><ol class="paths"><li>PDF를 페이지 단위로 추출·색인</li><li>질문 토큰으로 FTS5 검색(exact → fallback)</li><li>근거 발췌에서 가까운 수치를 후보로 제시</li><li>검색된 페이지·발췌를 그대로 인용</li></ol></div>
+  <div class="pane" data-pane="1" data-off><ol class="paths"><li>원문 질문으로 lexical 검색</li><li>부족할 때만 재작성 용어로 빈 자리를 채움</li><li>모델은 근거 id만 골라 반환</li><li>서버가 id를 목록과 대조</li></ol></div>
+  <div class="pane" data-pane="2" data-off><ol class="paths"><li>lexical 검색을 항상 우선</li><li>Ollama가 없으면 extractive로 내려감</li><li>모델이 unsupported라 해도 원문 exact 근거가 있으면 페이지를 보여 줌</li><li>약한 매치만 있으면 unsupported 유지</li></ol></div>
+  <div class="pane" data-pane="3" data-off><ol class="paths"><li>Hybrid 검색 결과를 먼저 확보</li><li>부족할 때만 임베딩(bge-m3)으로 보완</li><li>두 순위를 reciprocal-rank fusion으로 합침</li><li>답변 단계는 Hybrid와 동일</li></ol></div>
+ </div>
+</div></div></section>
+
+<section class="scene" id="bench" data-title="benchmark" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">측정</p><h2>모델 혼자보다 원문 검색이 먼저</h2><p class="lead">TI LM358 공개 데이터시트, 답 있는 질문 11개와 답 없는 질문 2개. <span class="ev meas">기록된 1회 실행</span></p></header>
+ <table><thead><tr><th>방식</th><th>인용 페이지 정확</th><th>Recall@5</th><th>답 없음 거절</th><th>잘못된 unsupported</th><th>평균 지연</th></tr></thead><tbody><tr><td>Extractive</td><td><span class="only-flow">인용 페이지 정확 </span>6/11</td><td><span class="only-flow">Recall@5 </span>9/11</td><td><span class="only-flow">답 없음 거절 </span>2/2</td><td><span class="only-flow">잘못된 unsupported </span>0/11</td><td><span class="only-flow">평균 지연 </span>0.03 s</td></tr><tr><td>Ollama</td><td><span class="only-flow">인용 페이지 정확 </span>2/11</td><td><span class="only-flow">Recall@5 </span>9/11</td><td><span class="only-flow">답 없음 거절 </span>2/2</td><td><span class="only-flow">잘못된 unsupported </span>4/11</td><td><span class="only-flow">평균 지연 </span>5.33 s</td></tr><tr><td>Hybrid</td><td><span class="only-flow">인용 페이지 정확 </span>7/11</td><td><span class="only-flow">Recall@5 </span>9/11</td><td><span class="only-flow">답 없음 거절 </span>2/2</td><td><span class="only-flow">잘못된 unsupported </span>0/11</td><td><span class="only-flow">평균 지연 </span>3.83 s</td></tr><tr><td>Hybrid + Embedding</td><td><span class="only-flow">인용 페이지 정확 </span>7/11</td><td><span class="only-flow">Recall@5 </span>9/11</td><td><span class="only-flow">답 없음 거절 </span>2/2</td><td><span class="only-flow">잘못된 unsupported </span>0/11</td><td><span class="only-flow">평균 지연 </span>4.82 s</td></tr></tbody></table>
+ <p class="small">네 방식 모두 Recall@5가 9/11이었고, 차이는 근거를 고르는 단계에서 났습니다. 문서 1개와 질문 11개로 잰 결과라 일반 성능은 아닙니다.</p>
+</div></div></section>
+
+<section class="scene" id="regress" data-appendix data-title="회귀 기록" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 판단</p><h2>검색 결과를 섞었더니 더 나빠졌습니다</h2></header>
+ <ul class="cards" style="--n:3">
+  <li><strong>6/11</strong><b>Extractive 기준선</b><p>인용 페이지 정확도(Recall@5는 9/11).</p></li>
+  <li class="no"><strong>1/11</strong><b>검색 결과를 합친 뒤</b><p>인용 정확도가 크게 떨어졌습니다. "pin", "function" 같은 일반적인 재작성 용어가 정확한 원문 일치를 밀어냈기 때문입니다.</p></li>
+  <li class="yes"><strong>9/11</strong><b>원문 lexical 우선</b><p>검색 결과가 부족할 때만 재작성 용어를 쓰도록 바꿔 Recall@5를 기준선 수준으로 되돌렸습니다.</p></li>
+ </ul>
+</div></div></section>
+
+<section class="scene" id="verify" data-title="검증 범위" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">Evidence</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <ul class="cards" style="--n:3">
+  <li><b>자동 시험</b><p>104 passed, 1 warning (저장소의 기능 동결 기록)</p></li>
+  <li><b>실행 확인</b><p>합성 PDF 업로드 → 질의 → 근거 페이지 → 원문 보기, unsupported, Ollama 없는 동작</p></li>
+  <li><b>미확인</b><p>macOS·Linux 시험, 동결 이후 benchmark 재실행, 실제 벤더 PDF 화면</p></li>
+ </ul>
+ <div><h3>알려진 한계</h3><ul class="plain limits"><li>복잡한 표는 PDF 텍스트 추출 한계로 어렵습니다.</li><li>semantic 유사도는 직접적인 근거와 다릅니다.</li><li>근거 선택 품질은 로컬 모델 판단과 표본 변동에 의존합니다.</li><li>semantic 경로는 질문당 약 2초가 더 걸립니다(캐시 기준).</li><li>같은 태그의 모델이 바뀌어도 임베딩 캐시가 자동 무효화되지 않습니다.</li><li>프롬프트 인젝션이 완전히 해결됐다고 주장하지 않습니다.</li></ul></div>
+</div></div></section>
+
+<section class="scene" id="end" data-title="다음" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">마무리</p><h2>정리</h2></header>
+ <div class="cols half">
+  <div><h3>현재 상태</h3><p>기능 개발은 동결했습니다. 여러 문서 검색, 표 구조 추출, 계정과 배포 기능은 구현하지 않았습니다.</p></div>
+ </div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<dialog id="zoom" data-keys aria-label="화면 크게 보기"><form method="dialog"><button>닫기 (Esc)</button></form><div><img alt=""></div></dialog>
+<script src="../../assets/deck/deck.js"></script><script>
+Deck.start();
+const dlg = document.getElementById('zoom');
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.zoom'); if (!b || dlg.open) return;
+  const src = b.querySelector('img'), img = dlg.querySelector('img'); img.src = src.src; img.alt = src.alt; dlg.showModal();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body></html>

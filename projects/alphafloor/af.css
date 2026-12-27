@@ -1,0 +1,28 @@
+/* AlphaFloor 추가 스타일 */
+.lv{display:inline-block;font:500 12px var(--mono);letter-spacing:.04em;color:var(--cobalt);margin-bottom:6px}
+.qs{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.qs .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.qs .ctl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px}
+.qs label{display:block;font-size:var(--fs);color:var(--ink2)}
+.qs input[type=range]{width:100%}
+.qs select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+.gantt{overflow-x:auto}.gantt svg{min-width:620px;width:100%;height:auto;display:block}
+.gantt .lane{font:11px var(--mono);fill:var(--ink2)}
+.gantt .tk{stroke:var(--rule);stroke-width:1}
+.gantt .tkt{font:11px var(--mono);fill:var(--ink2)}
+.gantt rect.ok{fill:var(--cobalt)}
+.gantt rect.rt{fill:var(--ink2)}
+.gantt rect.bad{fill:var(--verm)}
+.gantt rect.at{fill:var(--ink)}
+.gantt rect.hold{fill:none;stroke:var(--verm);stroke-dasharray:4 3;stroke-width:1.5}
+.gantt .bt{font:500 11px var(--mono);fill:var(--paper);pointer-events:none}
+.gantt .bt.d{fill:var(--verm)}
+.qsum{margin-top:12px;font-size:15px;border-left:3px solid var(--cobalt);padding:6px 0 6px 14px}
+.qsum.no{border-color:var(--verm)}
+.qleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs);color:var(--ink2);margin-top:8px}
+.shot{max-width:900px}
+.omit{margin-top:16px;border:1px dashed var(--rule);border-radius:var(--r);padding:14px 16px;font-size:15px;color:var(--ink2)}
+.uimap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.uimap div{background:var(--panel);border-radius:var(--r);padding:14px 16px;font-size:14px}
+.uimap b{display:block;font:500 12px var(--mono);color:var(--cobalt);margin-bottom:4px}
+@media(max-width:700px){.qs .ctl,.uimap{grid-template-columns:1fr}}

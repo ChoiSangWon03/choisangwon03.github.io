@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaFloor — 발표형 상세 | 최상원</title>
+<meta name="description" content="시장 데이터와 로컬 LLM 에이전트를 결합한 개인용 주식 리서치 도구. 투자 자문이 아님.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#7ee0b0;--a2:#c3a6ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>AlphaFloor</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="index.html">기술 문서·PDF</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. A4 인쇄는 <b>기술 문서·PDF</b> 페이지에서 해 주세요.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">REACT · TYPESCRIPT · EXPRESS · OLLAMA</p><h1>근거가 있는 말만<br>남깁니다.</h1><p class="lead">티커를 넣으면 시세와 공시, 뉴스를 출처가 붙은 근거 묶음으로 만듭니다. 로컬 모델 에이전트들은 그 근거만 보고 의견을 냅니다.</p><ul class="facts"><li data-step="1"><b>에이전트</b>전문 9 + 종합 ATLAS</li><li data-step="2"><b>동시 실행</b>로컬 LLM 2개</li><li data-step="3"><b>주의</b>투자 자문·자동매매가 아님</li></ul></div>
+ <figure class="ofig"><img src="media/dashboard.jpg" alt="AlphaFloor 대표 화면" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="s1" data-title="흐름" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">흐름</p><h2>요청 한 번이 지나가는 길</h2></header>
+ <ol class="steps" style="--n:4"><li><b>수집</b><p>Alpaca IEX 시세, SEC EDGAR, 뉴스</p></li><li><b>Evidence</b><p>출처가 붙은 근거 묶음</p></li><li><b>에이전트</b><p>같은 근거를 각 관점에서 검토</p></li><li><b>검증</b><p>근거에 없는 숫자·출처를 서버가 거릅니다.</p></li></ol>
+</div></div></section>
+<section class="scene" id="b1" data-title="근거 규칙" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">설계 판단</p><h2>근거가 있는 말만 남깁니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">근거 묶음</th><td>URL·시각·해시를 가진 Evidence Package (시세·일봉·SEC 공시)</td></tr><tr><th scope="row">VERIFY</th><td>없는 Evidence ID를 쓴 finding은 서버가 뺍니다. 이 검사는 AI가 아니라 코드가 합니다</td></tr><tr><th scope="row">Live 실패</th><td>시세를 못 가져오면 분석을 멈추며, 가짜 데이터로 대신하지 않습니다</td></tr><tr><th scope="row">근거 부족</th><td>INSUFFICIENT_DATA로 표시</td></tr><tr><th scope="row">외부 문서</th><td>공시 본문에 있는 지시문은 데이터로만 취급합니다(효과를 따로 시험한 기록은 없습니다)</td></tr></tbody></table>
+</div></div></section>
+<section class="scene" id="b2" data-title="로컬 모델 큐" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실행 구조 · 설명용 도식</p><h2>아홉 역할이 두 칸을 나눠 씁니다</h2></header>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">요청</b><ol><li><strong>9개 전문 역할</strong><span>같은 근거, 다른 관점</span></li><li><strong>큐</strong><span>동시 실행 2개</span></li><li><strong>제한</strong><span>90초 · 최대 2회</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">결과</b><ol><li><strong>VERIFY</strong><span>Evidence ID 검사</span></li><li><strong>ATLAS</strong><span>통과한 결과만 종합</span></li><li><strong>기록</strong><span>분석 1건 = JSON 1개</span></li></ol></div></div>
+</div></div></section>
+<section class="scene" id="s2" data-title="화면" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">화면</p><h2>저장소에 기록된 캡처</h2></header>
+ <div class="gal" style="--n:3;--h:340px"><figure><img src="media/agents.jpg" alt="에이전트" loading="lazy"><figcaption>에이전트</figcaption></figure><figure><img src="media/analysis.jpg" alt="분석 화면" loading="lazy"><figcaption>분석 화면</figcaption></figure><figure><img src="media/final-result.jpg" alt="종합 결과" loading="lazy"><figcaption>종합 결과</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="s3" data-title="안전 장치" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">안전 장치</p><h2>모르면 결론을 만들지 않습니다</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>부족하면</h3><p>INSUFFICIENT_DATA를 반환합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>키 보호</h3><p>브라우저는 비밀키를 모르고 /api만 호출합니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>시간 제한</h3><p>요청당 90초, 최대 2회 시도합니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>저장소의 구현·시험 기록과 소스 읽기</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>IEX는 미국 전체 통합 시장이 아님</li><li>자동 시험 묶음 없음</li><li>주장과 근거의 내용 일치, 출력 정확도·수익성은 미검사</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

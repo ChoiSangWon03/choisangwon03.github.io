@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko" class="flow"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuxBit — 발표형 상세 | 최상원</title>
+<meta name="description" content="Basys 3 두 대가 LED와 조도 센서의 빛으로 문자열을 주고받고 모터를 제어하는 8비트 병렬 가시광 통신. 3인 팀 프로젝트.">
+<link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
+<link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
+<style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#ffd166;--a2:#72c6ff;--a3:#ff9075;--on:#0b0b0d}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<header class="hud">
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <b>LuxBit</b>
+ <span class="sp"></span>
+ <a class="btnlike" data-doc href="../../index.html#index">프로젝트 목록</a>
+</header>
+<p class="printnote">이 화면은 발표용입니다. 인쇄용 문서는 아직 없습니다.</p>
+<main>
+
+<section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
+ <div class="otxt"><p class="eyebrow">BASYS 3 · VERILOG · MICROBLAZE V · 3인 팀</p><h1>보드 두 대가<br>빛으로 글자를 주고받습니다.</h1><p class="lead">FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다.</p><ul class="facts"><li data-step="1"><b>팀</b>3인 팀 프로젝트</li><li data-step="2"><b>본인 담당</b>Slave · 회로 · 발표</li><li data-step="3"><b>광 채널</b>DATA 8개 + ACK 1개</li></ul></div>
+ <figure class="ofig"><img src="media/luxbit-system.jpg" alt="Basys 3 보드 두 대와 LED·조도 센서 회로로 구성한 LuxBit 실물" loading="lazy"></figure>
+</div></div></section>
+<section class="scene" id="goal" data-title="목표" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">목표</p><h2>문자열을 빛으로 주고받기</h2></header>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>문자열 송수신</h3><p>PC에서 입력한 글자를 빛으로 보냅니다. 받은 보드가 다시 글자로 바꿉니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>RTL과 펌웨어 분담</h3><p>신호 처리와 모터 구동은 RTL이 맡고, 통신 순서와 명령 해석은 MicroBlaze V 펌웨어가 맡습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>응용: 모터 제어</h3><p>받은 글자를 명령으로 읽어 모터를 돌립니다.</p></li></ul>
+</div></div></section>
+<section class="scene" id="arch" data-title="시스템 구조" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 구조</p><h2>PC에서 PC까지</h2><p class="lead">Master 보드가 보냅니다. Slave 보드가 빛을 읽어 글자로 되돌립니다.</p></header>
+ <figure class="fig1"><img src="media/system-architecture.svg" alt="Master와 Slave 보드, 광 링크 9채널, 모터 구동부의 연결도" loading="lazy"><figcaption>설계 도식</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a1" data-title="Master SoC" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">팀 결과 · Master 블록 설계</p><h2>MicroBlaze V와 사용자 RTL</h2><p class="lead">보내는 쪽 보드의 구성도입니다. Vivado에 있던 그림을 그대로 실었습니다.</p></header>
+ <figure class="fig1 paper wide"><img src="media/master-bd.png" alt="Master Vivado Block Design" loading="lazy"><figcaption>Master Vivado Block Design</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a2" data-title="Slave SoC" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · Slave 블록 설계</p><h2>수신 SoC와 사용자 AXI IP</h2><p class="lead">펌웨어는 수신 RTL이 만든 값을 레지스터로 읽고, 모터 명령을 레지스터에 써서 모터 RTL로 넘깁니다.</p></header>
+ <figure class="fig1 paper wide"><img src="media/slave-bd.png" alt="Slave Vivado Block Design" loading="lazy"><figcaption>Slave Vivado Block Design</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a3" data-title="AXI IP와 주소" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">AXI IP와 주소</p><h2>CPU와 RTL이 만나는 곳</h2></header>
+ <div class="gal" style="--n:2;--h:460px"><figure class="paper"><img src="media/ip-block.svg" alt="p2_axi_regs: 32비트 레지스터 32개" loading="lazy"><figcaption>p2_axi_regs: 32비트 레지스터 32개</figcaption></figure><figure class="paper"><img src="media/slave-address-map.svg" alt="Slave 주소 공간" loading="lazy"><figcaption>Slave 주소 공간</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="boards" data-title="실물 구성" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실물</p><h2>두 보드와 구동부</h2></header>
+ <div class="gal" style="--n:3;--h:230px"><figure><img src="media/photo-system.jpg" alt="전체 시스템" loading="lazy"><figcaption>전체 시스템</figcaption></figure><figure><img src="media/photo-slave.jpg" alt="Slave 보드와 모터" loading="lazy"><figcaption>Slave 보드와 모터</figcaption></figure><figure><img src="media/photo-system-top.jpg" alt="위에서 본 배치" loading="lazy"><figcaption>위에서 본 배치</figcaption></figure><figure><img src="media/photo-master.jpg" alt="Master 보드와 LED" loading="lazy"><figcaption>Master 보드와 LED</figcaption></figure><figure><img src="media/photo-motor.jpg" alt="L298N과 모터" loading="lazy"><figcaption>L298N과 모터</figcaption></figure><figure><img src="media/photo-receiver.jpg" alt="CdS 수신 회로" loading="lazy"><figcaption>CdS 수신 회로</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="link" data-title="광 링크" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실물</p><h2>LED 8개와 조도 센서 8개</h2></header>
+ <div class="gal" style="--n:3;--h:380px"><figure><img src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy"><figcaption>DATA 광 링크</figcaption></figure><figure><img src="media/photo-link-full.jpg" alt="DATA와 ACK 링크" loading="lazy"><figcaption>DATA와 ACK 링크</figcaption></figure><figure><img src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy"><figcaption>골판지 차광 구조</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="timing" data-title="프로토콜" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">통신 프로토콜</p><h2>한 글자를 보내고 ACK를 기다립니다</h2><p class="lead">한 번에 한 글자를 500 ms 동안 보냅니다. 받았다는 답은 3초까지 기다립니다.</p></header>
+ <figure class="fig1"><img src="media/protocol-timing.svg" alt="DATA와 ACK 신호의 시간 순서 파형" loading="lazy"><figcaption>설명용 파형</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a4" data-title="실측 타이밍" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">실물 근거</p><h2>영상 프레임으로 잰 “HELLO”</h2><p class="lead">30 fps 시연 영상을 한 장씩 넘기며 한 번 잰 값입니다. 약 33 ms까지 어긋날 수 있습니다.</p></header>
+ <figure class="fig1 paper wide"><img src="media/handshake-timing-measured.svg" alt="DATA·ACK LED의 실제 순서. Slave 샘플 시점은 코드 기준 계산" loading="lazy"><figcaption>DATA·ACK LED의 실제 순서. Slave 샘플 시점은 코드 기준 계산</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a5" data-title="송신 경로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">팀 결과 · Master 데이터 경로</p><h2>키보드 한 글자가 LED가 되기까지</h2></header>
+ <figure class="fig1 paper wide"><img src="media/master-tx-path.svg" alt="PC 터미널 → UART → 펌웨어 → AXI GPIO → LED" loading="lazy"><figcaption>PC 터미널 → UART → 펌웨어 → AXI GPIO → LED</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a6" data-title="Master 상태도" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">팀 결과 · main.c MasterState</p><h2>보내는 쪽의 상태 머신</h2><p class="lead">답이 3초 안에 오지 않으면 보내기를 그만둡니다. 그리고 처음 상태로 돌아갑니다.</p></header>
+ <figure class="fig1 paper wide"><img src="media/master-fsm.svg" alt="Master 송신 상태 머신" loading="lazy"><figcaption>Master 송신 상태 머신</figcaption></figure>
+</div></div></section>
+<section class="scene" id="circuit" data-title="수신 회로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · 회로</p><h2>빛을 0과 1로</h2><p class="lead">빛을 받으면 센서의 저항이 바뀝니다. 2N7000 소자로 그 변화를 0과 1 신호로 바꿉니다. FPGA에서 이 신호를 반전해 사용합니다.</p></header>
+ <figure class="fig1"><img src="media/cds-receiver-comparison.svg" alt="CdS 수신 회로의 개선 전후 비교" loading="lazy"><figcaption>회로 도식 (개선 전후)</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a7" data-title="수신 경로" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · Slave 신호 경로</p><h2>받은 빛을 글자로 바꾸는 과정</h2></header>
+ <figure class="fig1 paper wide"><img src="media/slave-rx-path.svg" alt="CdS → 2N7000 → 동기화 → 필터 → REG16 → 펌웨어" loading="lazy"><figcaption>CdS → 2N7000 → 동기화 → 필터 → REG16 → 펌웨어</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a8" data-title="수신 RTL" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · cds_rx.v</p><h2>흔들리는 입력을 두 번 확인합니다</h2><p class="lead">RTL은 입력이 안정됐는지만 확인하고, 문자를 읽는 시점은 펌웨어가 정합니다.</p></header>
+ <pre class="code"><code>// ① 비동기 센서 입력을 2단 플립플롭으로 동기화
+(* ASYNC_REG = "TRUE" *) reg [7:0] sync_a;
+(* ASYNC_REG = "TRUE" *) reg [7:0] sync_b;
+
+// ② 극성 보정: 빛 감지 = 1
+assign sensor_data = ACTIVE_LOW ? ~sync_b : sync_b;
+
+// ③ 10 ms마다 샘플, 두 번 연속 같을 때만 갱신
+parameter integer SAMPLE_CYCLES = 1000000;  // 100 MHz</code></pre>
+ <p class="verdict">RTL 시뮬레이션 cds_rx 7개 항목 통과</p>
+</div></div></section>
+<section class="scene" id="slave" data-title="Slave 설계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · Slave</p><h2>기다리지 않는 수신 루프</h2></header>
+ <div class="cols half"><div><h3>펌웨어</h3><ul class="list"><li>1 ms 타이머 인터럽트는 시각 값만 1 올리고 끝납니다.</li><li>메인 루프는 멈춰 기다리지 않고, 한 바퀴마다 정해진 시각이 됐는지 확인합니다.</li><li>받은 문자열을 명령으로 해석합니다.</li></ul></div><div><h3>RTL (사용자 AXI IP)</h3><ul class="list"><li>수신 신호 처리(cds_rx)</li><li>레지스터 인터페이스(p2_axi_regs)</li><li>모터 구동과 방향 전환 시 100 ms Dead Time(motor_drive)</li></ul></div></div>
+</div></div></section>
+<section class="scene" id="a9" data-title="Slave 상태도" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">본인 담당 · main.c ServiceSlave()</p><h2>받는 쪽의 상태 머신</h2><p class="lead">1 ms 타이머로 시간을 잽니다. 기다리는 동안에도 다른 일을 합니다.</p></header>
+ <figure class="fig1 paper wide"><img src="media/slave-fsm.svg" alt="Slave 수신 상태 머신" loading="lazy"><figcaption>Slave 수신 상태 머신</figcaption></figure>
+</div></div></section>
+<section class="scene" id="flow" data-title="HW/SW 연동" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">HW / SW 연동</p><h2>글자 명령으로 모터 돌리기</h2><p class="lead">펌웨어가 REG3에 명령을 쓰면 RTL이 REG17에 상태를 씁니다.</p></header>
+ <figure class="fig1"><img src="media/hw-sw-dataflow.svg" alt="PC 입력에서 레지스터 쓰기, L298N, 모터까지의 처리 흐름" loading="lazy"><figcaption>설계 도식</figcaption></figure>
+</div></div></section>
+<section class="scene" id="a10" data-title="레지스터" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">AXI 레지스터</p><h2>명령 레지스터와 상태 레지스터</h2></header>
+ <div class="gal" style="--n:2;--h:300px"><figure class="paper"><img src="media/slave-reg3.svg" alt="REG3 MOTOR_CMD · 펌웨어가 씀" loading="lazy"><figcaption>REG3 MOTOR_CMD · 펌웨어가 씀</figcaption></figure><figure class="paper"><img src="media/slave-reg17.svg" alt="REG17 MOTOR_STATUS · RTL이 씀" loading="lazy"><figcaption>REG17 MOTOR_STATUS · RTL이 씀</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="a11" data-title="방향 전환" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">motor_drive.v 시뮬레이션</p><h2>방향을 바꿀 때는 100 ms 쉽니다</h2></header>
+ <figure class="fig1 paper wide"><img src="media/motor-direction-timing.svg" alt="70%로 정방향으로 돌다가 70% 역방향으로 바꾸는 순서입니다. 신호 간격은 보이도록 넓게 그렸습니다." loading="lazy"><figcaption>70%로 정방향으로 돌다가 70% 역방향으로 바꾸는 순서입니다. 신호 간격은 보이도록 넓게 그렸습니다.</figcaption></figure>
+</div></div></section>
+<section class="scene" id="fix" data-title="문제 해결" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">문제 해결</p><h2>멀어지면 0으로 읽혔습니다</h2></header>
+ <div class="cols half"><div><h3>수신 감도</h3><ul class="list"><li>LED와 센서가 멀어지면 빛이 있어도 0으로 읽혔습니다.</li><li>계산해 보니 10 kΩ 저항에서는 전압이 너무 낮게 걸렸습니다.</li><li>저항을 100 kΩ으로 바꿨습니다.</li><li>바꾼 뒤에는 더 먼 거리에서도 읽혔습니다.</li></ul></div><div><h3>채널 간 간섭</h3><ul class="list"><li>옆 LED의 빛이 옆 센서에도 들어갔습니다.</li><li>꺼진 채널이 켜진 것으로 읽힐 수 있는 문제였습니다.</li><li>골판지로 센서 사이와 바깥을 막았습니다.</li></ul></div></div>
+</div></div></section>
+<section class="scene" id="demo" data-title="시연 · 통신" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 시연</p><h2>실제로 주고받는 영상</h2></header>
+ <div class="gal" style="--n:3;--h:300px"><figure><video src="media/demo-text.mp4" poster="media/demo-text.jpg" controls muted playsinline preload="none" aria-label="문자열 송수신 실물 영상"></video><figcaption>문자열 송수신</figcaption></figure><figure><video src="media/demo-handshake.mp4" poster="media/demo-handshake.jpg" controls muted playsinline preload="none" aria-label="START·STOP 핸드셰이크 실물 영상"></video><figcaption>START·STOP 핸드셰이크</figcaption></figure><figure><video src="media/demo-fnd.mp4" poster="media/demo-fnd.jpg" controls muted playsinline preload="none" aria-label="FND 실시간 표시 실물 영상"></video><figcaption>FND 실시간 표시</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="demo2" data-title="시연 · 모터" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">시스템 시연</p><h2>받은 글자가 모터를 돌립니다</h2></header>
+ <div class="gal" style="--n:3;--h:300px"><figure><video src="media/demo-onoff.mp4" poster="media/demo-onoff.jpg" controls muted playsinline preload="none" aria-label="모터 ON / OFF 실물 영상"></video><figcaption>모터 ON / OFF</figcaption></figure><figure><video src="media/demo-speed.mp4" poster="media/demo-speed.jpg" controls muted playsinline preload="none" aria-label="PWM 듀티 변경 실물 영상"></video><figcaption>PWM 듀티 변경</figcaption></figure><figure><video src="media/demo-direction.mp4" poster="media/demo-direction.jpg" controls muted playsinline preload="none" aria-label="회전 방향 전환 실물 영상"></video><figcaption>회전 방향 전환</figcaption></figure></div>
+</div></div></section>
+<section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
+ <header><p class="eyebrow">검증</p><h2>확인한 것과 재지 않은 것</h2></header>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div><h3>한계와 다음</h3><ul class="list"><li>얼마나 멀리 가는지, 얼마나 틀리는지, 모터가 몇 바퀴 도는지는 재지 않았습니다.</li><li>이론 전송률 16 bit/s</li><li>답 신호의 높낮음이 설계와 같은지는 더 확인해야 합니다.</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div>
+ <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a></div>
+</div></div></section>
+
+</main>
+<script src="../../assets/deck/deck.js"></script><script>Deck.start();</script>
+</body></html>

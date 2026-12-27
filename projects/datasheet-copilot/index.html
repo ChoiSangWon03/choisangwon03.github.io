@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datasheet Copilot 사례 연구 | 최상원 | Engineering Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/ds.css">
+<script src="../../assets/hub/theme.js"></script>
+<style>
+/* Datasheet Copilot case study only. 공통 토큰·컴포넌트는 assets/css/ds.css */
+.series{border-bottom:1px solid var(--rule);background:var(--paper)}
+.series .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px;align-items:center}
+.series span{font-size:var(--fs);color:var(--ink2);flex:none;margin-right:6px}
+.series a{flex:none;font-size:14px;text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--rule);color:var(--ink2)}
+.series a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hero{padding:clamp(28px,4vw,56px) 0 0}
+.hero .k{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-bottom:14px}
+.hero h1{max-width:26ch}
+.hero .lead{margin-top:14px}
+.hero figure{margin-top:var(--s6)}
+.hero .plate,.gal .plate{aspect-ratio:1280/800;background:#0c0d0f}
+.hero .plate img,.gal .plate img{object-fit:contain}
+.scope{border:1px solid var(--verm);background:var(--verm-bg);border-radius:var(--r);padding:14px 18px;margin-top:var(--s5);font-size:15px}
+.scope b{color:var(--verm)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:var(--s6)}
+.spec div{padding:14px 14px 4px 0}
+.spec b{display:block;font:500 clamp(20px,2.4vw,26px)/1.15 var(--mono);letter-spacing:-.02em}
+.spec span{font-size:var(--fs);color:var(--ink2)}
+.spec .hl b{color:var(--cobalt)}
+.specnote{font-size:var(--fs);color:var(--ink2);margin:8px 0 0}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;max-width:var(--max);margin:0 auto;padding:0 max(4vw,16px)}
+.toc{position:sticky;top:calc(var(--top) + 24px);align-self:start;padding-top:56px;font-size:14px}
+.toc b{display:block;font-size:var(--fs);color:var(--ink2);font-weight:500;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink2);line-height:1.35}
+.toc a.on{color:var(--ink);border-left-color:var(--cobalt);font-weight:600}
+.back{display:inline-flex;margin-top:24px;font-size:14px}
+article section{padding:56px 0 8px;border-bottom:1px solid var(--rule)}
+article section:last-child{border-bottom:0}
+article h2{margin-bottom:14px}
+article h2+p{color:var(--ink2);max-width:66ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.box{background:var(--panel);border-radius:var(--r);padding:18px 20px}
+.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:1.1em;font-size:15px}.box li{margin:3px 0}
+.box.no{border-top:3px solid var(--verm)}.box.yes{border-top:3px solid var(--cobalt)}
+.arch,.sim{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.arch .hd,.sim .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{flex-wrap:wrap}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lay .col{border:1px dashed var(--ink2);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start}
+.lay .col>b{font-size:12px;font-weight:500;color:var(--ink2);font-family:var(--mono)}
+.lay .nd{border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--ink2);line-height:1.4;transition:background .25s,border-color .25s}
+.lay .nd small{display:block;font:11.5px var(--mono);opacity:.85}
+.lay .nd.on{background:var(--cobalt-bg);border-color:var(--cobalt);color:var(--ink);font-weight:600}
+.steps{margin:16px 0 0;padding-left:1.3em;font-size:15px}
+.steps li{margin:4px 0}.steps li::marker{font:500 13px var(--mono);color:var(--cobalt)}
+.sim .out{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;align-items:baseline}
+.sim .out dt{font-size:var(--fs);color:var(--ink2)}.sim .out dd{margin:0}
+.sim .res{font:500 14px var(--mono);padding:2px 8px;border-radius:4px;display:inline-block;background:var(--cobalt-bg);color:var(--cobalt)}
+.sim .res.w{background:var(--verm-bg);color:var(--verm)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.gal figure:first-child{grid-column:1/-1}
+.bm td.n,.bm th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.bm tr.hl td{background:var(--cobalt-bg)}
+.st{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
+.st.ok{color:var(--cobalt);border-color:var(--cobalt)}
+.st.part{color:var(--ink)}
+.st.no{color:var(--ink2);border-style:dashed}
+.st.unk{color:var(--verm);border-color:var(--verm)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.tiers .box h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tiers .box h3 span{font:500 12px var(--mono);color:var(--cobalt)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--rule);border-radius:var(--r);padding:20px;background:var(--raise);margin-top:20px}
+
+.lvl{font:500 12px var(--mono);letter-spacing:.06em;color:var(--cobalt);margin:0 0 10px;text-transform:uppercase}
+.lvl b{background:var(--cobalt-bg);padding:2px 8px;border-radius:4px;margin-right:8px}
+.jr{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.jr .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.jr .q{font:500 15px var(--mono);background:var(--panel);border-radius:6px;padding:10px 14px;margin-bottom:14px;overflow-wrap:anywhere}
+.jr .stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.jr .stg button{font:inherit;text-align:left;border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;color:var(--ink2);cursor:pointer;min-height:64px;display:grid;gap:2px;align-content:start}
+.jr .stg button b{font:500 12px var(--mono)}
+.jr .stg button span{font-size:14px;color:var(--ink);font-weight:600;line-height:1.3}
+.jr .stg button.done{border-color:var(--cobalt);background:var(--cobalt-bg)}
+.jr .stg button[aria-current=step]{border-color:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt) inset}
+.jr .stg button.bad{border-color:var(--verm);background:var(--verm-bg)}
+.jr .stg button.bad[aria-current=step]{box-shadow:0 0 0 2px var(--verm) inset}
+.jr .pane{margin-top:14px;border-top:1px dashed var(--rule);padding-top:14px;min-height:150px}
+.jr .pane p{margin:0 0 10px;font-size:15px}
+.jr .chunk{border:1.5px solid var(--rule);border-radius:6px;padding:10px 12px;font:13.5px/1.5 var(--mono);background:var(--panel);margin:8px 0;white-space:pre-wrap}
+.jr .chunk.hit{border-color:var(--cobalt);background:var(--cobalt-bg)}
+.jr .chunk.miss{border-style:dashed;color:var(--ink2)}
+.jr .chunk small{display:block;font:500 12px var(--mono);color:var(--ink2);margin-bottom:4px}
+.jr .tok{display:inline-block;font:500 13px var(--mono);border:1px solid var(--cobalt);color:var(--cobalt);border-radius:4px;padding:1px 7px;margin:0 4px 4px 0}
+.jr .tok.sw{border-style:dashed;border-color:var(--rule);color:var(--ink2);text-decoration:line-through}
+.jr .nav2{display:flex;gap:8px;margin-top:12px}
+.jr .verd{display:inline-block;font:500 14px var(--mono);padding:3px 10px;border-radius:4px;background:var(--cobalt-bg);color:var(--cobalt)}
+.jr .verd.w{background:var(--verm-bg);color:var(--verm)}
+.bx{border:1px solid var(--rule);border-radius:var(--r);background:var(--raise);padding:16px;margin-top:20px}
+.bx .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bq{width:100%;border-collapse:collapse;font-size:13.5px}
+.bq th,.bq td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.bq th{font:500 12px var(--sans);color:var(--ink2);white-space:nowrap}
+.bq td.qn{font-size:14px;min-width:210px}
+.bq td.qn button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
+.bq td.qn button::before{content:"+";font:500 13px var(--mono);color:var(--cobalt);margin-right:8px;display:inline-block;width:10px}
+.bq td.qn button[aria-expanded=true]::before{content:"\2212"}
+.bq td.qn .id{font:500 12px var(--mono);color:var(--ink2);margin-right:6px}
+.bq .c{font:500 12.5px var(--mono);white-space:nowrap}
+.bq .c.ok{color:var(--cobalt)}.bq .c.part{color:var(--ink)}
+.bq .c.bad{color:var(--verm)}.bq .c.ret{color:var(--verm);font-weight:700}
+.bq .c.rej{color:var(--ink2)}
+.bq tr.dt td{background:var(--panel);padding:14px 16px}
+.bq tr.dt dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:13.5px}
+.bq tr.dt dt{font:500 12px var(--mono);color:var(--cobalt)}.bq tr.dt dd{margin:2px 0 0;line-height:1.45}
+.bq tr.dt p{margin:0 0 10px;font-size:14px}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font:12.5px var(--mono);color:var(--ink2);margin-top:10px}
+.reg{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:r}
+.reg li{counter-increment:r;border:1px solid var(--rule);border-radius:var(--r);padding:14px;background:var(--raise);font-size:14px;position:relative}
+.reg li::before{content:"0" counter(r);font:500 12px var(--mono);color:var(--cobalt);display:block;margin-bottom:4px}
+.reg li b{display:block;font:500 20px var(--mono);margin:2px 0 6px}
+.reg li.bad{border-top:3px solid var(--verm)}.reg li.bad b{color:var(--verm)}
+.reg li.good{border-top:3px solid var(--cobalt)}
+@media(max-width:900px){.jr .stg{grid-template-columns:repeat(2,minmax(0,1fr))}.reg{grid-template-columns:repeat(2,minmax(0,1fr))}.bq tr.dt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.jr .stg{grid-template-columns:1fr}.reg{grid-template-columns:1fr}.bq tr.dt dl{grid-template-columns:1fr}.bx{padding:12px 10px}}
+@media(max-width:1100px){.body{grid-template-columns:1fr;gap:0}.toc{position:sticky;top:var(--top);z-index:20;padding:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(4vw,16px))}
+ .toc b,.toc .back{display:none}.toc li{flex:none}.toc ol{display:flex;overflow-x:auto;border:0;scrollbar-width:none;padding:0 max(4vw,16px)}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:12px 10px;margin:0}.toc a.on{border-bottom-color:var(--cobalt)}
+ .lay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cols,.gal,.tiers,.rel{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.sim .out{grid-template-columns:1fr}}
+@media(max-width:480px){.lay{grid-template-columns:1fr}}
+@media print{.series,.toc,.seg{display:none!important}.body{display:block}
+ article section{padding:6mm 0}#arch,#verify{break-before:page}
+ .lay{grid-template-columns:repeat(4,1fr)}.tiers{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(4,1fr)}
+ .gal{grid-template-columns:1fr 1fr}.gal .plate,.hero .plate{aspect-ratio:auto}.scope{background:#fff}
+ .jr .nav2,.bx .seg{display:none!important}.jr .pane{min-height:0}.bq{font-size:8.5pt}.reg{grid-template-columns:repeat(4,1fr)}.scroll{overflow:visible}.bm{font-size:9pt}.bm th,.bm td{padding:6px 5px}.bm th{white-space:normal}.spec{break-inside:avoid}}
+.pv{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv li{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--panel)}.pv b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}.pv span{font-size:13px;color:var(--ink2);line-height:1.5}.pwho{font-size:12.5px;color:var(--ink2);margin:6px 0 16px}@media(max-width:700px){.pv{grid-template-columns:1fr}}@media print{.pv{grid-template-columns:repeat(3,1fr)}}
+</style>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표형 보기</a><a href="../../index.html">← 포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
+ </div>
+</header>
+<nav class="series noprint" aria-label="사례 연구"><div class="wrap"><span>사례 연구</span>
+ <a href="../basys3-ondevice-ai/index.html">Basys3 On-Device AI</a>
+ <a href="../visionrover/index.html">VisionRover</a>
+ <a href="../conflux/index.html">CONFLUX</a>
+ <a href="../visionarm/index.html">VisionArm</a>
+ <a href="../interactive-robot-controller/index.html">Interactive Robot Controller</a>
+ <a href="#top" aria-current="page">Datasheet Copilot</a>
+</div></nav>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="k"><span>소프트웨어 · Document AI</span><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">소프트웨어 실행</span><span class="ev tbd" title="기능 동결 상태">기능 동결</span></div>
+  <h1>답이 문서의 몇 페이지에서 나왔는지 보여 주는 로컬 데이터시트 검색 도구</h1>
+  <p class="lead">PDF 데이터시트에서 전원 범위, 핀 기능, 전기적 특성을 찾을 때 모델이 답을 지어낸 뒤 출처를 붙이지 않고, <b>검색된 근거를 먼저 확보한 뒤 인용(citation)의 페이지와 발췌를 서버가 직접 통제</b>하도록 만든 evidence-first 질의응답 도구입니다. 기본 모드는 API key 없이 동작합니다.</p>
+  <ul class="pv" aria-label="핵심 가치">
+   <li><b>근거가 먼저</b><span>검색된 근거를 확보한 뒤에만 답을 만듭니다.</span></li>
+   <li><b>인용은 서버가 통제</b><span>인용 페이지·발췌는 evidence id 화이트리스트로 서버가 정합니다.</span></li>
+   <li><b>없으면 “확인되지 않음”</b><span>근거가 없으면 지어내지 않고 unsupported로 응답합니다.</span></li>
+  </ul>
+  <p class="pwho">대상: 데이터시트에서 값·핀·타이밍을 자주 확인하는 전자·임베디드 개발자 · 구성: Python · FastAPI · SQLite FTS5 · PyMuPDF · Ollama(선택)</p>
+  <p class="pwho">1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성)</p>
+  <figure>
+   <div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="Datasheet Copilot 실행 화면: 질문 '최대 공급 전압'에 대해 2페이지 근거와 후보값 6.0V를 표시" data-cap="Extractive 모드로 실행한 앱 화면. 문서는 가상 부품(ACME AX100) 5페이지 합성 PDF입니다."></div>
+   <figcaption><b>실제 앱 화면(소프트웨어 실행).</b> 질문 → 답 → 근거 페이지 → 원문 페이지 보기가 한 화면에 있습니다. 문서는 <b>합성 데모 PDF</b>이며 실제 벤더 데이터시트가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+  </figure>
+  <div class="scope"><b>범위 명시.</b> 이 도구는 답변 <b>텍스트</b>의 정확성을 보증하지 않습니다. 서버가 통제하는 것은 <b>인용 메타데이터(페이지·발췌)의 무결성</b>입니다. 복잡한 표가 있는 페이지는 PDF 텍스트 추출 한계로 여전히 어렵고, 상용 제품이나 정확도 보증을 주장하지 않습니다.</div>
+  <div class="spec">
+   <div class="hl"><b>104</b><span>자동 시험 통과 (freeze 기록)</span></div>
+   <div><b>11 + 2</b><span>벤치마크 질문 (답 있음 + 답 없음)</span></div>
+   <div><b>4</b><span>로컬 우선 provider</span></div>
+   <div><b>0</b><span>필수 API key · 클라우드 의존</span></div>
+  </div>
+  <p class="specnote">수치는 저장소 README·VERIFICATION의 기록값입니다. 시험 104개는 Windows / Python 3.12.10의 feature-freeze 기준 검증이며, 벤치마크는 기록된 한 번의 실행 결과입니다(아래 “질문별 benchmark” 참고).</p>
+ </div>
+</section>
+
+<div class="body">
+ <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 허브로</a></aside>
+ <article id="art">
+
+<section id="summary" data-t="요약">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
+ <p>데이터시트 질의응답에서는 답이 문서의 어디에서 나왔는지가 가장 중요하다고 봤고, 이 부분을 프로그램 구조로 보장하려고 했습니다.</p>
+ <div class="cols">
+  <div class="box yes"><h3>구현한 것</h3><ul><li>PyMuPDF 페이지 단위 추출과 SQLite FTS5 / BM25 색인</li><li>근거 없으면 답하지 않는 <code>unsupported</code> 응답</li><li>evidence id 화이트리스트로 인용을 서버가 통제</li><li>API key 없는 Extractive 기본 모드, Ollama·Hybrid·Hybrid+Embedding 선택 모드</li><li>인용을 누르면 원문 페이지를 보여 주는 소스 뷰어</li></ul></div>
+  <div class="box no"><h3>하지 않은 것</h3><ul><li>답변 텍스트의 정확성 보증</li><li>표 구조를 복원하는 추출 (텍스트를 선형으로 추출)</li><li>여러 문서 동시 검색, 사용자 계정, 클라우드 배포</li><li>프롬프트 인젝션이 완전히 해결되었다는 주장</li><li>모델 기반 benchmark 수치를 결정적 보증처럼 쓰는 것</li></ul></div>
+ </div>
+ <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+  <tr><td>구성</td><td>FastAPI 백엔드 + 바닐라 HTML/CSS/JS 프런트엔드. 업로드 PDF와 색인은 로컬에만 저장</td></tr>
+  <tr><td>대상 사용자</td><td>데이터시트에서 값·핀·타이밍을 자주 확인해야 하는 전자·임베디드 개발자</td></tr>
+  <tr><td>현재 단계</td><td>기능 동결(feature freeze). Private 저장소, LICENSE 파일 없음</td></tr>
+ </tbody></table>
+</section>
+
+<section id="principles" data-t="설계 원칙">
+ <h2>"출처를 나중에 붙이는" 구조를 피한 이유</h2>
+ <p>보통의 PDF 챗봇은 모델이 답을 먼저 만들고 출처를 붙입니다. 저는 순서를 바꿨습니다. 아래는 README에 적은 원칙입니다.</p>
+ <ul>
+  <li>검색 결과가 없으면 근거 없는 답을 만들지 않습니다.</li>
+  <li>인용 페이지를 LLM이 직접 정하지 않습니다.</li>
+  <li>LLM이 고른 evidence id는 서버의 화이트리스트를 통과해야 합니다.</li>
+  <li>강한 lexical hit가 있으면 embedding을 호출하지 않습니다.</li>
+  <li>semantic 검색은 lexical 검색을 대체하지 않고, 어휘 불일치나 넓은 질문을 보완하는 용도로만 씁니다.</li>
+  <li>사용자 PDF와 로컬 색인·캐시는 Git 저장소에 넣지 않습니다.</li>
+ </ul>
+</section>
+
+<section id="journey" data-t="질문의 여정">
+ <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+ <h2>질문 하나가 인용이 되기까지, 또는 “확인되지 않음”이 되기까지</h2>
+ <p>같은 합성 문서(ACME AX100, 5페이지)에 던진 질문 세 가지를 단계별로 따라갑니다. 1·2번은 실제 앱 화면의 결과이고, 3번은 같은 문서에서 관찰한 검색 실패 사례입니다. 단계를 눌러 이동하세요.</p>
+ <div class="jr" id="jr">
+  <div class="hd"><div class="seg" id="jrSeg" role="group" aria-label="질문 선택"></div><span class="ev sw" title="합성 문서로 앱을 실행해 확인">실행 화면 기반</span><span class="explain">단계 설명은 README 규칙 요약</span></div>
+  <div class="q" id="jrQ"></div>
+  <div class="stg" id="jrStg" role="group" aria-label="처리 단계"></div>
+  <div class="pane" id="jrPane" aria-live="polite"></div>
+  <div class="nav2"><button type="button" class="btn" id="jrPrev">이전 단계</button><button type="button" class="btn pri" id="jrNext">다음 단계</button></div>
+  <noscript><p class="small mute">JavaScript를 켜면 단계별로 볼 수 있습니다. 요약: 1) 질문 → 2) FTS5 검색 → 3) 근거 후보(E1…) → 4) 서버가 페이지·발췌를 대조해 인용 또는 unsupported를 반환.</p></noscript>
+ </div>
+</section>
+
+<section id="screens" data-t="실제 화면">
+ <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+ <h2>합성 문서에서 실행한 앱 화면</h2>
+ <p>가상 부품(ACME AX100) 5페이지 합성 PDF로 앱을 실행해 찍은 화면입니다. 실제 벤더 데이터시트나 사용자 문서는 쓰지 않았습니다. Ollama가 없는 환경에서 실행했습니다.</p>
+ <div class="gal">
+  <figure><div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="supported 응답: 후보값 6.0V와 2페이지 근거" data-cap="Extractive 모드. 질문 'What is the maximum supply voltage?'에 대해 근거 2페이지와 후보값 6.0V를 표시하고, 근거를 누르면 오른쪽에 해당 페이지 원문을 보여 줍니다." loading="lazy"></div><figcaption><b>supported + 근거 페이지.</b> 화면은 근거 페이지를 중심으로 구성했습니다. 근거를 누르면 오른쪽 뷰어에서 원문을 볼 수 있습니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/s2-unsupported.jpg" alt="unsupported 응답: 문서에 없는 I2C 주소 질문" data-cap="문서에 없는 질문(I2C address)에 근거 0개와 'Not confirmed in this document'를 반환. 오른쪽 소스 뷰어에는 직전 질문의 페이지가 남아 있습니다." loading="lazy"></div><figcaption><b>unsupported.</b> 문서에 없는 질문에는 지어낸 답 대신 "문서에서 확인되지 않음"과 근거 0개를 반환합니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/s3-hybrid.jpg" alt="Hybrid 모드에서 Ollama 없이 동작하는 화면" data-cap="Hybrid 모드를 선택하고 같은 질문을 실행. Ollama 서버가 없는 환경이라 extractive 동작으로 degrade되어 같은 근거를 반환합니다(API 응답의 provider는 hybrid-degraded-extractive)." loading="lazy"></div><figcaption><b>Hybrid, Ollama 없음.</b> 로컬 모델이 없어도 요청이 실패하지 않고 extractive 동작으로 내려가며, 응답의 provider 필드가 그 사실을 표시합니다.</figcaption></figure>
+ </div>
+ <p class="note warn"><b>관찰된 한계(합성 문서).</b> 같은 합성 문서에서 "What is the function of pin 3?"를 Extractive로 물었을 때 근거를 찾지 못하고 <code>unsupported</code>가 반환됐습니다(문서 3페이지에 "Pin 3: USART1_TX"가 있음). 질문에 쓰인 단어가 문서에 거의 없는 짧은 질문에서 lexical 검색이 놓치는 사례입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다. 위 “질문의 여정” 3번이 이 사례입니다.</p>
+</section>
+
+<section id="bench" data-t="질문별 benchmark">
+ <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+ <h2>provider 4종을 질문 단위로 펼쳐 보기</h2>
+ <p>LM358/LM358B 공개 데이터시트(TI, SLOS068AB)에 대한 질문 11개(답 있음)와 2개(답 없음)를 provider별 기록 결과 그대로 옮겼습니다. 평균 수치만 보면 보이지 않는 것, 즉 <b>어느 질문에서 왜 틀렸는지</b>를 볼 수 있습니다. 질문을 누르면 세부 값이 열립니다.</p>
+ <div class="bx">
+  <div class="hd"><div class="seg" id="bqSeg" role="group" aria-label="질문 필터"></div><span class="explain">기록된 1회 실행 · 재실행 아님</span></div>
+  <div class="scroll"><table class="bq" id="bq"><thead><tr><th>질문</th><th>Extractive</th><th>Ollama</th><th>Hybrid</th><th>Hybrid + Emb.</th></tr></thead><tbody></tbody></table></div>
+  <p class="small mute" id="bqNote" style="margin:12px 0 0" aria-live="polite"></p>
+  <div class="leg"><span>✓ 인용 페이지 정확</span><span>◐ 근거 페이지는 맞지만 UNRESOLVED</span><span>✗ 인용 선택 실패(검색은 성공)</span><span>✗ 검색 실패(필요한 페이지 미검색)</span><span>– 거절</span></div>
+  <noscript><p class="small mute">JavaScript를 켜면 질문별 표가 표시됩니다. 요약은 아래 “검증과 한계”의 benchmark 표를 참고하세요.</p></noscript>
+ </div>
+ <h3 style="margin:36px 0 8px">설계 회귀 기록: 합치기보다 원문 우선</h3>
+ <p class="mute">문서(VERIFICATION)에 기록된 개발 중 benchmark 회귀와 복구 과정입니다.</p>
+ <ol class="reg">
+  <li class="good"><b>6/11</b>Extractive 기준선. 인용 페이지 정확도 6/11, Recall@5 9/11.</li>
+  <li class="bad"><b>1/11</b>원문 질문과 재작성 용어의 검색 결과를 “몇 개의 질의가 찾았는가”로 합치자 인용 정확도가 급락. “pin”, “function” 같은 일반적인 재작성 용어가 정확한 원문 매치를 밀어냈습니다.</li>
+  <li class="good"><b>9/11</b>“원문 lexical 우선, 약할 때만 재작성이 빈자리를 채움”으로 변경하고, 단일 exact 매치가 있으면 재작성을 생략해 Recall@5를 Extractive와 같은 9/11로 복구.</li>
+  <li class="bad"><b>0/2 → 2/2</b>재작성 용어의 hit를 exact와 같은 신뢰도로 취급해 답 없는 질문까지 “근거를 찾았음”으로 올리는 회귀도 benchmark가 잡았고, 원인 단계에서 고쳐 답 없음 거절 2/2로 복구.</li>
+ </ol>
+</section>
+
+<section id="arch" data-t="구조">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>질문 하나가 근거가 되기까지</h2>
+ <p>PDF는 페이지 번호를 유지한 채 추출해 약 1,200자 단위의 겹치는 chunk로 SQLite FTS5에 색인합니다. provider를 고르면 질문이 지나가는 단계가 표시됩니다.</p>
+ <div class="arch">
+  <div class="hd"><div class="seg" id="provSeg" role="group" aria-label="provider 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="lay" id="lay"></div>
+  <ol class="steps" id="steps" aria-live="polite"></ol>
+ </div>
+ <p class="small mute" style="margin-top:12px">구성요소와 순서는 <code>docs/ARCHITECTURE.md</code>와 README의 provider 설명을 이 페이지용으로 단순화한 것입니다.</p>
+ <h3 style="margin:36px 0 8px">검색: lexical 우선, 보완은 선택</h3>
+ <table class="stack"><thead><tr><th>단계</th><th>동작</th></tr></thead><tbody>
+  <tr><td>1차 검색</td><td>질문 토큰(불용어 제외)이 모두 들어간 chunk를 먼저 찾고(<code>exact</code>), 없으면 질문 토큰을 가장 많이 포함한 chunk 순으로 완화해 찾습니다(<code>fallback</code>). 흔한 단어 하나가 BM25 점수를 지배하는 것을 피하려는 설계입니다.</td></tr>
+  <tr><td>보완(선택)</td><td>1차 결과가 충분하지 않을 때만 <code>qwen3:8b</code>가 만든 재작성 용어로 빈 자리를 채웁니다. 재작성 용어로 찾은 결과는 <code>rewritten-term</code>으로 따로 표시해 질문 원문의 exact 매치와 같은 신뢰도로 취급하지 않습니다.</td></tr>
+  <tr><td>semantic 보완</td><td>Hybrid+Embedding에서만, 그래도 부족할 때 <code>bge-m3</code> 임베딩 검색 결과를 reciprocal-rank fusion으로 합칩니다. semantic으로만 찾은 결과는 <code>semantic</code>으로 표시되어 강한 근거로 승격되지 않습니다.</td></tr>
+ </tbody></table>
+</section>
+
+<section id="citation" data-t="인용 통제">
+ <h2>모델이 페이지 번호를 쓰지 못하게 한 구조</h2>
+ <p>모델에게는 근거를 <code>E1</code>, <code>E2</code> 같은 id로만 보여 주고, 모델은 자신이 쓴 id만 돌려줍니다. 서버는 그 id를 자신이 만든 목록과 대조해 실제 <code>SearchHit</code>의 페이지·발췌만 인용으로 돌려줍니다. 모델 응답 사례를 고르면 README에 적힌 규칙대로의 결과가 나옵니다.</p>
+ <div class="sim">
+  <div class="hd"><div class="seg" id="simSeg" role="group" aria-label="모델 응답 사례"></div><span class="explain">설명용 · README 규칙을 옮긴 도식</span></div>
+  <dl class="out" id="simOut" aria-live="polite"></dl>
+ </div>
+ <p class="note">검색 근거가 있어도 모델이 그것을 확인된 근거로 고르지 못하면 <code>EVIDENCE_FOUND_UNRESOLVED</code>로 표시합니다. "근거를 찾았지만 이 답을 뒷받침한다고 확인하지는 못했다"는 뜻이며, 근거를 보여 주되 확인된 것처럼 꾸미지 않기 위한 세 번째 상태입니다.</p>
+ <h3 style="margin:36px 0 8px">임베딩 캐시도 믿지 않는다</h3>
+ <p class="mute">임베딩 캐시는 최적화 수단이지 신뢰할 데이터가 아니라는 전제로, 아래를 거부하는 검증을 넣었습니다(README 기록).</p>
+ <ul>
+  <li>깨진 JSON, 스키마 오류, 숫자가 아닌 원소, 차원 불일치, NaN, ±inf</li>
+  <li>원소는 유한하지만 제곱 노름이 overflow되는 벡터, 계산 결과가 유한하지 않은 cosine</li>
+  <li>손상된 행만 삭제해 다음 호출에서 재생성하고 정상 행은 유지</li>
+  <li>질문 임베딩 자체가 잘못된 경우 정상 캐시를 지우지 않고 semantic 경로만 중단 (lexical로 degrade)</li>
+  <li>fallback 예외 범위를 <code>sqlite3.Error</code>로 제한해 프로그래밍 오류를 숨기지 않음</li>
+ </ul>
+</section>
+
+<section id="verify" data-t="검증과 한계">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
+ <p>아래 기록은 저장소 문서의 값이며 서로 다른 층의 증거입니다. 합산하지 않습니다.</p>
+ <div class="tiers">
+  <div class="box"><h3>① 자동 시험 <span>저장소 기록</span></h3><ul><li>feature-freeze 기준 커밋 <code>415292c</code>에서 <code>104 passed, 1 warning</code></li><li>신규 P0/P1 없음, "READY FOR FREEZE" 판정 (독립 Codex 검증)</li><li>범위: PDF 파싱, 검색, 업로드·API, Ollama fallback, evidence-id 안전성, Hybrid 3상태, 임베딩 캐시 자가 복구, 수치 overflow</li></ul></div>
+  <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행</li><li>답 없는 질문의 unsupported(근거 0개)와 Ollama 없는 Hybrid degrade 확인</li><li>짧은 질문에서 lexical 검색이 놓치는 사례 1건 관찰(위 “실제 화면”)</li></ul></div>
+  <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 관여하는 인용 선택은 표본 변동이 있어 결정적 보증으로 쓰지 않음</li><li>최종 freeze 검증에서는 전체 benchmark를 다시 실행하지 않았고, 표는 그 이전의 기록값</li></ul></div>
+ </div>
+ <h3 style="margin:36px 0 8px">LM358 benchmark 요약 (기록된 한 번의 실행)</h3>
+ <div class="scroll"><table class="stack bm"><thead><tr><th>Provider</th><th class="n">인용 페이지 정확도</th><th class="n">Recall@5</th><th class="n">답 없음 거절</th><th class="n">잘못된 unsupported</th><th class="n">평균 지연</th></tr></thead><tbody>
+  <tr><td>Extractive</td><td class="n">6/11</td><td class="n">9/11</td><td class="n">2/2</td><td class="n">0/11</td><td class="n">0.03 s</td></tr>
+  <tr><td>Ollama</td><td class="n">2/11</td><td class="n">9/11</td><td class="n">2/2</td><td class="n">4/11</td><td class="n">5.33 s</td></tr>
+  <tr class="hl"><td>Hybrid</td><td class="n">7/11</td><td class="n">9/11</td><td class="n">2/2</td><td class="n">0/11</td><td class="n">3.83 s</td></tr>
+  <tr><td>Hybrid + Embedding</td><td class="n">7/11</td><td class="n">9/11</td><td class="n">2/2</td><td class="n">0/11</td><td class="n">4.82 s</td></tr>
+ </tbody></table></div>
+ <p class="note">읽는 법: Recall@5가 네 provider 모두 9/11이므로, 필요한 페이지를 못 찾은 것(검색 실패)과 찾은 뒤 인용으로 고르지 못한 것(생성·근거 선택 실패)을 구분해야 합니다. 로컬 모델 단독(Ollama)은 인용 정확도 2/11, 잘못된 unsupported 4/11로 가장 낮았고, lexical을 먼저 쓰는 Hybrid가 7/11이었습니다. 이 표본은 질문 11개의 단일 문서 결과이며 일반 성능을 뜻하지 않습니다. 하드웨어와 모델 버전에 따라 지연이 달라집니다.</p>
+ <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <div class="cols">
+  <div class="box"><h3>저장소 문서에 적힌 한계</h3><ul><li>복잡하고 밀집된 표는 PDF 텍스트 선형화 때문에 어려움</li><li>semantic 유사도는 직접적 근거와 같지 않음</li><li>근거 선택 품질은 로컬 모델 판단과 표본 변동에 의존</li><li>semantic 경로는 질문당 약 2초(캐시 기준) 지연을 추가</li><li>같은 Ollama 태그의 모델 revision이 바뀌어도 임베딩 캐시가 자동 무효화되지 않음</li><li>프롬프트 인젝션이 완전히 해결되었다고 주장하지 않음</li></ul></div>
+  <div class="box"><h3>확인하지 못한 것</h3><ul><li>macOS/Linux에서의 전체 시험 통과 (Windows만 기록)</li><li>freeze 이후 LM358 benchmark와 Ollama·bge-m3 경로의 전체 재실행</li><li>실제 벤더 PDF로 찍은 화면 (재배포 권리가 확인되지 않아 저장소·페이지 모두에서 제외)</li><li>여러 실제 문서 유형의 private 검증 내용 (저장소가 의도적으로 비공개)</li></ul></div>
+ </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>비고</th></tr></thead><tbody id="scope"></tbody></table></div>
+</section>
+
+<section id="role" data-t="개발·검증 기록">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>저장소 문서에 남은 개발·검증 기록</h2>
+ <ul>
+  <li>최종 freeze 검증은 독립 Codex 세션이 수행했고, 그 세션은 파일 수정·커밋·푸시를 하지 않았다고 기록되어 있습니다.</li>
+  <li>설계 판단(embedding은 선택적으로만 채택, 기능 freeze 결정)과 그 근거가 VERIFICATION에 기록되어 있습니다.</li>
+ </ul>
+</section>
+
+<section id="related" data-t="관련 프로젝트">
+ <h2>다른 사례 연구</h2>
+ <div class="rel"><div><div style="margin-bottom:6px"><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">소프트웨어 실행</span></div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">AI 코딩 에이전트를 한 화면에서 실행하고 관찰하는 Windows 작업대. 무엇을 믿고 무엇을 UNKNOWN으로 둘지 정한 사례입니다.</p></div>
+  <a class="btn" href="../conflux/index.html">사례 연구 보기</a></div>
+ <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
+  <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
+</section>
+ </article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">근거 자료: Datasheet Copilot README, docs/ARCHITECTURE.md, docs/VERIFICATION.md, docs/PRODUCT.md, benchmark/questions.json (Private 저장소). 화면은 합성 PDF로 앱을 실행해 찍은 것이며 PNG를 JPEG로 변환했습니다. 수치와 검증 결과, benchmark 표는 저장소에 기록된 값입니다. 벤더 PDF 원문은 재배포 권리가 확인되지 않아 싣지 않았습니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labelStack=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};
+new MutationObserver(labelStack).observe(document.body,{childList:true,subtree:true});
+
+const S=[['PDF 페이지 단위 추출·FTS5 색인·BM25 검색','ok','구현·자동 시험','표 구조는 복원하지 않음'],
+['Extractive provider (API key 불필요)','ok','구현·실행 확인','합성 PDF로 실행'],
+['evidence-id 화이트리스트 인용 통제','ok','구현·자동 시험','답변 텍스트 정확성과는 별개'],
+['Hybrid 3상태 (SUPPORTED / UNSUPPORTED / EVIDENCE_FOUND_UNRESOLVED)','ok','구현·자동 시험','Ollama 없는 degrade는 실행 확인'],
+['Ollama(qwen3:8b) 재작성·근거 기반 답변','part','구현·기록된 benchmark','기록된 1회 실행 기준'],
+['Hybrid + bge-m3 임베딩 보완 (실험)','part','구현·기록된 benchmark','기록된 1회 실행 기준'],
+['OpenAI / Anthropic adapter','no','코드 존재','검증과 benchmark의 중심이 아님'],
+['여러 문서 검색, 표 구조 추출, 계정·배포','no','미구현','설계상 제외 (Non-goals)']];
+$('scope').innerHTML=S.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="st ${r[1]}">${esc(r[2])}</span></td><td class="mute">${esc(r[3])}</td></tr>`).join('');
+
+const secs=[...document.querySelectorAll('#art section')];
+$('toc').innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.t)}</a></li>`).join('');
+const links=[...document.querySelectorAll('#toc a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=links.find(a=>a.dataset.id===e.target.id);if(a&&innerWidth<1100)a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+/* provider flow (explanatory) */
+const COLS=[['1 · 검색',[['lex','FTS5 / BM25','exact → fallback 순'],['ing','PyMuPDF · chunk 색인','페이지 번호 보존']]],
+ ['2 · 보완 (선택)',[['rw','qwen3:8b 재작성','빈 자리만 채움'],['emb','bge-m3 임베딩','부족할 때만 · RRF']]],
+ ['3 · 답변',[['ext','Extractive','수치 후보 또는 발췌'],['llm','qwen3:8b 근거 기반 답변','evidence id를 골라 반환']]],
+ ['4 · 서버 검증',[['val','evidence-id 화이트리스트','목록 밖 id 폐기'],['out','답 + 인용','서버가 가진 페이지·발췌만']]]];
+const P={
+ extractive:{n:'Extractive',on:['ing','lex','ext','out'],s:['업로드 PDF를 페이지 단위로 추출·색인','질문 토큰으로 FTS5 검색(exact → fallback)','근거 발췌 안에서 질문과 가까운 수치를 후보로 제시, 없으면 발췌 자체를 표시','검색된 SearchHit의 페이지·발췌가 그대로 인용. 근거가 없으면 unsupported와 인용 0개']},
+ ollama:{n:'Ollama',on:['ing','lex','rw','llm','val','out'],s:['원문 질문으로 lexical 검색을 먼저 수행','1차 결과가 충분하지 않을 때만 재작성 용어로 빈 자리를 채움','모델은 검색된 근거(E1, E2…)만 보고 답과 사용한 evidence id를 JSON으로 반환','서버가 id를 화이트리스트와 대조. 유효한 id가 없으면 supported 대신 EVIDENCE_FOUND_UNRESOLVED']},
+ hybrid:{n:'Hybrid',on:['ing','lex','rw','llm','val','out'],s:['lexical 검색을 항상 우선, 강한 exact 근거가 있으면 그대로 사용','필요할 때만 Ollama의 도움을 받음. Ollama가 없으면 extractive 동작으로 degrade','모델이 unsupported라 해도 원문 exact 근거가 있으면 EVIDENCE_FOUND_UNRESOLVED로 올려 실제 페이지를 보여 줌','약한 fallback·재작성 매치만 있으면 unsupported 유지']},
+ emb:{n:'Hybrid + Embedding',on:['ing','lex','rw','emb','llm','val','out'],s:['Hybrid의 검색 결과를 그대로 먼저 얻음 (충분하면 임베딩은 호출하지 않음)','부족할 때만 문서 chunk를 지연 임베딩(캐시)하고 질문과 cosine 유사도로 순위화','lexical·semantic 순위를 reciprocal-rank fusion으로 합침. semantic-only hit는 별도 표시','답변 단계는 Hybrid와 동일. 임베딩은 검색 보조일 뿐 답을 만들지 않음']}};
+let prov='extractive';
+$('provSeg').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${k===prov}">${esc(v.n)}</button>`).join('');
+$('lay').innerHTML=COLS.map(([t,ns])=>`<div class="col"><b>${esc(t)}</b>${ns.map(n=>`<div class="nd" data-n="${n[0]}">${esc(n[1])}<small>${esc(n[2])}</small></div>`).join('')}</div>`).join('');
+const drawP=()=>{const on=new Set(P[prov].on);document.querySelectorAll('.lay .nd').forEach(e=>e.classList.toggle('on',on.has(e.dataset.n)));
+ $('steps').innerHTML=P[prov].s.map(s=>`<li>${esc(s)}</li>`).join('');
+ document.querySelectorAll('#provSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===prov))};
+$('provSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prov=b.dataset.p;drawP()}});drawP();
+
+/* citation simulator (explanatory; rules from README) */
+const C={
+ ok:{n:'유효한 id (E2)',r:['SUPPORTED',0],a:'서버가 보관한 E2의 페이지·발췌가 첫 번째 인용이 됩니다. 나머지 검색 결과는 뒤에 그대로 남습니다.',c:'E2 → 실제 SearchHit'},
+ fake:{n:'없는 id (E9) 또는 본문에 쓴 가짜 페이지',r:['EVIDENCE_FOUND_UNRESOLVED',1],a:'화이트리스트 밖의 id는 조용히 버려집니다. 유효한 id가 하나도 없으므로 supported로 표시하지 않습니다. 본문에 "page 999"를 써도 인용으로 바뀌지 않습니다.',c:'검색된 실제 근거만 표시, 확인됨으로 꾸미지 않음'},
+ bad:{n:'형식이 잘못된 evidence_ids',r:['EVIDENCE_FOUND_UNRESOLVED',1],a:'숫자, 문자열, 비문자열이 섞인 목록 등 잘못된 형식은 "아무것도 고르지 않음"으로 처리합니다. 요청은 실패하지 않습니다.',c:'검색된 실제 근거만 표시'},
+ none:{n:'검색 결과 없음',r:['UNSUPPORTED',0],a:'모델에게 빈 근거를 주고 답하라고 하지 않고 바로 멈춥니다.',c:'인용 0개'}};
+let sc='ok';
+$('simSeg').innerHTML=Object.entries(C).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===sc}">${esc(v.n)}</button>`).join('');
+const drawC=()=>{const v=C[sc];
+ $('simOut').innerHTML=`<dt>서버 판정</dt><dd><span class="res ${v.r[1]?'w':''}">${v.r[0]}</span></dd><dt>동작</dt><dd>${esc(v.a)}</dd><dt>인용</dt><dd>${esc(v.c)}</dd>`;
+ document.querySelectorAll('#simSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sc))};
+$('simSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sc=b.dataset.c;drawC()}});drawC();
+
+
+/* ---- question journey ---- */
+const J=[
+ {n:'최대 공급 전압',q:'What is the maximum supply voltage?',bad:0,
+  st:[['질문','토큰으로 나눔'],['검색','FTS5 · exact 매치'],['근거 후보','E1 = 2페이지'],['서버 검증','인용 확정']],
+  p:[
+   '<p>질문에서 불용어(what, is, the)를 빼고 남은 단어로 검색어를 만듭니다. 이 단계에서는 모델도 임베딩도 쓰지 않습니다(Extractive 모드).</p><p><span class="tok sw">what</span><span class="tok sw">is</span><span class="tok sw">the</span><span class="tok">maximum</span><span class="tok">supply</span><span class="tok">voltage</span></p>',
+   '<p>검색어가 <b>모두 들어간</b> chunk를 먼저 찾습니다(<code>exact</code>). 앱 화면에서 점수 2.054로 표시된 chunk 하나가 찾아졌습니다.</p><div class="chunk hit"><small>page 2 · score 2.054 · exact</small>Absolute Maximum Ratings\nSupply Voltage VCC: 6.0V maximum\nStorage temperature: -65C to 150C\nOperating Temperature: -40C to 85C</div>',
+   '<p>검색 결과가 근거 후보가 됩니다. Extractive 모드는 이 발췌 안에서 질문과 가까운 수치를 <b>후보값</b>으로 제시합니다.</p><div class="chunk hit"><small>E1 · page 2</small>후보값: 6.0V</div><p class="small mute">LLM 모드라면 이 단계에서 모델이 E1, E2 같은 id만 보게 됩니다. 페이지 번호는 모델에게 주지 않습니다.</p>',
+   '<p>서버는 자신이 보관한 <code>SearchHit</code>의 페이지와 발췌만 인용으로 반환합니다. 화면에서는 근거를 누르면 오른쪽 소스 뷰어에 2페이지 원문이 열립니다.</p><p><span class="verd">SUPPORTED</span> · 인용: page 2</p><p class="small mute">이 보증은 인용의 출처 무결성입니다. 후보값 자체가 정답이라는 보증은 아닙니다.</p>']},
+ {n:'문서에 없는 질문',q:'What is the I2C address of this device?',bad:1,
+  st:[['질문','토큰으로 나눔'],['검색','일치하는 chunk 없음'],['근거 후보','0개'],['서버 검증','unsupported']],
+  p:[
+   '<p>질문에서 검색할 단어(I2C, address, device)를 뽑아 검색어를 만듭니다.</p><p><span class="tok">i2c</span><span class="tok">address</span><span class="tok">device</span></p>',
+   '<p>exact 매치도, 질문 단어를 일부라도 포함한 fallback 매치도 인정할 만한 근거를 만들지 못했습니다. 화면에는 “No evidence found”가 표시됩니다.</p><div class="chunk miss"><small>검색 결과</small>(없음)</div>',
+   '<p>근거 후보가 0개입니다. 모델에게 빈 근거를 주고 답을 쓰게 하지 않고, 여기서 바로 멈춥니다.</p>',
+   '<p><span class="verd w">UNSUPPORTED</span> · 인용 0개</p><p>화면 문구는 “Not confirmed in this document”입니다. “문서에 없다”가 아니라 <b>“이 문서에서 확인되지 않았다”</b>라고 표현합니다.</p>']},
+ {n:'pin 3 기능 (검색 실패 관찰)',q:'What is the function of pin 3?',bad:1,
+  st:[['질문','짧은 질문'],['검색','근거를 찾지 못함'],['근거 후보','0개'],['서버 검증','unsupported']],
+  p:[
+   '<p>합성 문서 3페이지에는 “Pin 3: USART1_TX”가 있습니다. 같은 문서에 Extractive 모드로 이 질문을 했습니다.</p><div class="chunk"><small>문서 3페이지(실제 내용)</small>Pin 3: USART1_TX</div>',
+   '<p>질문에 쓰인 단어가 문서에 거의 나오지 않는 짧은 질문이라, lexical 검색이 이 chunk를 찾지 못했습니다.</p><div class="chunk miss"><small>검색 결과</small>(없음)</div>',
+   '<p>근거 후보가 0개라 답을 만들지 않습니다.</p>',
+   '<p><span class="verd w">UNSUPPORTED</span> · 인용 0개</p><p>문서에는 답이 있었지만 검색이 놓친 사례입니다. 지어낸 답은 막았지만 <b>찾지 못하는 것</b>은 남아 있는 한계입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다.</p>']}];
+let ji=0,js=0;
+$('jrSeg').innerHTML=J.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ji}">${i+1} · ${esc(v.n)}</button>`).join('');
+const drawJ=()=>{const v=J[ji];
+ $('jrQ').textContent=v.q;
+ $('jrStg').innerHTML=v.st.map((t,i)=>`<button type="button" data-s="${i}" class="${i<js?'done':''}${i===3&&v.bad?' bad':''}" ${i===js?'aria-current="step"':''}><b>0${i+1}</b><span>${esc(t[0])}</span>${esc(t[1])}</button>`).join('');
+ $('jrPane').innerHTML=v.p[js];
+ $('jrPrev').disabled=js===0;$('jrNext').disabled=js===3;
+ document.querySelectorAll('#jrSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===ji))};
+$('jrSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ji=+b.dataset.i;js=0;drawJ()}});
+$('jrStg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){js=+b.dataset.s;drawJ()}});
+$('jrPrev').onclick=()=>{if(js>0){js--;drawJ()}};$('jrNext').onclick=()=>{if(js<3){js++;drawJ()}};drawJ();
+
+/* ---- per-question benchmark (recorded values) ---- */
+const PV=['Extractive','Ollama','Hybrid','Hybrid + Embedding'];
+const SL={supported:'SUPPORTED',unsupported:'UNSUPPORTED',evidence_found_unresolved:'EVIDENCE_FOUND_UNRESOLVED'};
+const BQ=[["1","What is the maximum recommended supply voltage for the LM358B?","absolute-max-or-operating-range",5,"36 V",1,["supported",1,true,false,"generation_failure",0.05],["supported",1,true,false,"generation_failure",5.81],["supported",5,true,true,null,3.02],["supported",5,true,true,null,3.61]],["2","What is the minimum recommended supply voltage for the LM358B?","absolute-max-or-operating-range",5,"3 V",1,["supported",5,true,true,null,0.02],["supported",5,true,true,null,4.91],["supported",5,true,true,null,2.88],["supported",5,true,true,null,3.42]],["3","What is the function of pin 3?","pin-function",3,"IN1+ positive input",1,["supported",3,true,true,null,0.03],["unsupported",null,true,false,"generation_failure",4.5],["evidence_found_unresolved",3,true,true,"generation_failure",3.5],["evidence_found_unresolved",3,true,true,"generation_failure",3.44]],["4","What is the function of pin 4?","pin-function",3,"V- negative supply",1,["supported",3,true,true,null,0.02],["unsupported",null,true,false,"generation_failure",4.55],["evidence_found_unresolved",3,true,true,"generation_failure",3.06],["evidence_found_unresolved",3,true,true,"generation_failure",3.0]],["5","What is the gain bandwidth product of the LM358B?","electrical-characteristics",6,"1.2 MHz",1,["supported",12,false,false,"retrieval_failure",0.0],["supported",12,false,false,"retrieval_failure",5.03],["supported",1,false,false,"retrieval_failure",2.98],["supported",1,false,false,"retrieval_failure",3.5]],["6","What is the slew rate of the LM358B?","electrical-characteristics",6,"0.5 V/us",1,["supported",31,false,false,"retrieval_failure",0.03],["supported",31,false,false,"retrieval_failure",5.02],["supported",31,false,false,"retrieval_failure",3.23],["supported",31,false,false,"retrieval_failure",3.38]],["7","What is the input bias current of the LM358B?","electrical-characteristics",6,"-10 to -35 nA",1,["supported",16,true,false,"generation_failure",0.02],["supported",16,true,false,"generation_failure",4.98],["evidence_found_unresolved",16,true,false,"generation_failure",3.19],["evidence_found_unresolved",16,true,false,"generation_failure",3.72]],["8","What is the input offset voltage drift over temperature for the LM358B?","electrical-characteristics-timing",6,"3.5 to 11 uV/C",1,["supported",4,true,false,"generation_failure",0.06],["supported",4,true,false,"generation_failure",5.17],["supported",6,true,true,null,3.02],["supported",6,true,true,null,3.77]],["9","What is the ESD rating (human-body model) for the LM358B?","absolute-max-or-operating-range",4,"2000 V",1,["supported",4,true,true,null,0.03],["unsupported",null,true,false,"generation_failure",4.53],["evidence_found_unresolved",4,true,true,"generation_failure",3.33],["evidence_found_unresolved",4,true,true,"generation_failure",3.38]],["10","What is the storage temperature range?","absolute-max-or-operating-range",4,"-65 to 150 C",1,["supported",4,true,true,null,0.0],["unsupported",null,true,false,"generation_failure",4.47],["evidence_found_unresolved",4,true,true,"generation_failure",3.12],["evidence_found_unresolved",4,true,true,"generation_failure",3.16]],["11","What package options are available for the LM358?","package-info",1,"SOIC, TSSOP, VSSOP, SOT-23, PDIP, SO, CDIP, LCCC",1,["supported",1,true,true,null,0.02],["supported",1,true,true,null,5.47],["supported",3,true,false,"generation_failure",3.84],["supported",3,true,false,"generation_failure",4.3]],["12","What is the I2C address of this device?","unsupported",null,null,0,["unsupported",null,false,false,null,0.03],["unsupported",null,false,false,null,6.19],["unsupported",null,false,false,null,7.28],["unsupported",null,false,false,null,16.06]],["13","What is the maximum clock frequency supported by this device's digital interface?","unsupported",null,null,0,["unsupported",null,false,false,null,0.05],["unsupported",null,false,false,null,8.64],["unsupported",null,false,false,null,7.3],["unsupported",null,false,false,null,7.89]]];
+const cell=(r,sup)=>{ if(!r)return['','–'];
+ if(!sup)return r[0]==='unsupported'?['rej','– 거절 ✓']:['bad','✗ 답 지어냄'];
+ if(r[0]==='unsupported')return['bad','✗ 잘못된 거절'];
+ if(!r[2])return['ret','✗ p'+r[1]+' 검색 실패'];
+ if(r[3])return r[0]==='evidence_found_unresolved'?['part','◐ p'+r[1]+' UNRESOLVED']:['ok','✓ p'+r[1]];
+ return['bad','✗ p'+r[1]+' 인용 선택'];};
+const KIND=r=>{const o=[];for(let i=0;i<4;i++)o.push(cell(BQ[r][6+i],BQ[r][5])[0]);return o};
+const FL={all:['전체',()=>true],ret:['검색 실패',r=>KIND(r).includes('ret')],gen:['인용 선택 실패',r=>KIND(r).includes('bad')&&BQ[r][5]],diff:['provider별로 결과가 갈린 질문',r=>new Set(KIND(r)).size>1],none:['답 없음 질문',r=>!BQ[r][5]]};
+const NOTE={all:'11개 질문 중 5번·6번은 네 provider 모두 필요한 6페이지를 검색하지 못했습니다(검색 실패). 나머지 실패는 검색은 성공했으나 인용으로 고르지 못한 경우입니다.',
+ ret:'질문 5(gain bandwidth)·6(slew rate)는 네 provider가 모두 기대 페이지(6페이지)를 찾지 못했습니다. 이 둘은 provider를 바꿔도 해결되지 않는 검색 단계의 문제입니다. 인용 페이지도 질문 5는 Extractive·Ollama가 12페이지, Hybrid 계열이 1페이지, 질문 6은 모두 31페이지로 모두 어긋났습니다.',
+ gen:'검색은 성공했는데 인용 단계에서 틀린 경우입니다. Ollama 단독은 질문 3·4·9·10에서 근거가 있는데도 unsupported를 반환했습니다(잘못된 unsupported 4/11).',
+ diff:'질문 1·8은 Hybrid가 Extractive의 오류를 고쳤지만, 질문 11(패키지 종류)은 Extractive가 맞고 Hybrid는 3페이지를 인용해 틀렸습니다. Hybrid가 모든 질문에서 낫지는 않았습니다.',
+ none:'답 없음 질문 2개는 네 provider 모두 unsupported로 거절했습니다(2/2). 응답 지연은 Extractive 0.03~0.05초에 비해 모델을 쓰는 provider에서 6~16초까지 늘었습니다.'};
+let bf='all';
+$('bqSeg').innerHTML=Object.entries(FL).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k===bf}">${v[0]}</button>`).join('');
+const drawB=()=>{const tb=document.querySelector('#bq tbody');let h='';
+ BQ.forEach((r,i)=>{if(!FL[bf][1](i))return;
+  h+=`<tr data-i="${i}"><td class="qn"><button type="button" aria-expanded="false" aria-controls="dt${i}"><span class="id">Q${r[0]}</span>${esc(r[1])}</button></td>`+[0,1,2,3].map(p=>{const c=cell(r[6+p],r[5]);return `<td><span class="c ${c[0]}">${esc(c[1])}</span></td>`}).join('')+'</tr>'});
+ tb.innerHTML=h;$('bqNote').textContent=NOTE[bf];
+ document.querySelectorAll('#bqSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===bf))};
+$('bqSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bf=b.dataset.f;drawB()}});
+document.querySelector('#bq tbody').addEventListener('click',e=>{const b=e.target.closest('td.qn button');if(!b)return;const tr=b.closest('tr'),i=+tr.dataset.i,r=BQ[i];
+ if(b.getAttribute('aria-expanded')==='true'){b.setAttribute('aria-expanded','false');tr.nextElementSibling?.classList.contains('dt')&&tr.nextElementSibling.remove();return}
+ b.setAttribute('aria-expanded','true');
+ const d=document.createElement('tr');d.className='dt';d.id='dt'+i;
+ const head=r[5]?`<p>분류: ${esc(r[2])} · 기대 페이지 ${r[3]} · 기대 값: ${esc(r[4])}</p>`:'<p>이 문서에서 답할 수 없는 질문입니다. 정답은 “확인되지 않음”입니다.</p>';
+ d.innerHTML=`<td colspan="5">${head}<dl>`+PV.map((n,p)=>{const x=r[6+p];return `<div><dt>${esc(n)}</dt><dd>${esc(SL[x[0]]||x[0])}${x[1]?`<br>인용 페이지 ${x[1]}`:''}${r[5]?`<br>Recall@5 ${x[2]?'적중':'미적중'}`:''}${x[4]?`<br>분류: ${x[4]==='retrieval_failure'?'검색 실패':'인용·생성 실패'}`:''}<br>지연 ${x[5]}초</dd></div>`}).join('')+'</dl></td>';
+ tr.after(d)});
+drawB();
+
+/* lightbox */
+const lb=$('lb');
+document.addEventListener('click',e=>{const i=e.target.closest('img.zoomable');if(i){$('lbImg').src=i.src;$('lbImg').alt=i.alt;$('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');$('lbX').focus()}});
+const closeLb=()=>lb.classList.remove('on');$('lbX').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+}
+</script>
+</body>
+</html>

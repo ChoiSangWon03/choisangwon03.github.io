@@ -1,0 +1,46 @@
+/* pf-base.css - 공통 기반: b3/cf/irc/vr 4개 쇼케이스에서 값까지 동일한 규칙만 모았다. 프로젝트 CSS보다 먼저 로드한다. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+img,video,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 14px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--ink2)}
+.small{font-size:13px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(4vw,16px)}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:100;border-radius:4px}
+.skip:focus{top:8px}
+.lvl{font:600 13px var(--mono);letter-spacing:.08em;color:var(--ink2);margin-bottom:12px;text-transform:uppercase}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:12px}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+.printimg{display:none}
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;height:100%;gap:18px}
+.brand{font-weight:800;text-decoration:none;display:flex;gap:8px;align-items:center}
+.top nav{display:flex;gap:6px;margin-left:auto;align-items:center;font-size:14px}
+.top nav a,.top nav summary,.top nav button{padding:8px 12px;border-radius:99px;text-decoration:none;cursor:pointer;list-style:none;color:var(--ink2);background:none;border:0;font:inherit;min-height:40px;display:inline-flex;align-items:center}
+.top nav a:hover,.top nav summary:hover,.top nav button:hover{color:var(--ink);background:var(--bg2)}
+.menu{position:relative}
+.menu summary::-webkit-details-marker{display:none}
+.menu .list a{border-radius:6px;display:flex;gap:10px;padding:6px 10px;min-height:36px}
+.menu .list p{margin:8px 10px 2px;font:600 10px var(--mono);letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
+@media(max-width:700px){.top nav a.hide-s,.top nav button{display:none}.top nav{gap:0}}
+main{padding-top:var(--top)}
+.scene{position:relative;padding:clamp(56px,8vw,112px) 0;border-top:1px solid var(--rule)}
+.scene.dim,.deep{background:var(--bg2)}
+.track{position:relative}
+.stick{position:relative}
+.fx .scene.has-track{padding:0}
+.fx .stick .wrap{width:100%}
+.skipnext{display:none}
+.dd>summary::-webkit-details-marker{display:none}
+.prob summary b{font-size:16px}
+
+@page{size:A4}

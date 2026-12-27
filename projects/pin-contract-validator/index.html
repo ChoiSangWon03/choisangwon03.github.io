@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="회로 연결, 보드 의도, 펌웨어 핀 설정을 한꺼번에 대조해 PASS / FAIL / UNKNOWN으로 판정하는 검증 도구. 합성 입력 26개의 판정 매트릭스.">
+<title>Schematic–Firmware Pin Contract Validator 사례 | 최상원 | Engineering Portfolio</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="verdict.css">
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html"><i></i>최상원</a>
+ <nav aria-label="페이지 이동"><a href="present.html">발표형 보기</a>
+  <a class="hide-s" href="#overview">요약</a><a class="hide-s" href="#matrix">판정 매트릭스</a><a class="hide-s" href="#principle">판정 원칙</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 계약 → 판정 → 근거</a>
+   <p>LEVEL 02 · 구현 쇼케이스</p><a href="#matrix"><b>·</b>합성 26개 판정 매트릭스</a><a href="#principle"><b>·</b>판정 원칙</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>구현 범위</a><a href="#d3"><b>·</b>한계</a><a href="#related"><b>·</b>관련 프로젝트</a>
+  </div></details>
+  <a href="../../index.html">← 포트폴리오</a>
+ </nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <div class="hg">
+  <div>
+   <div class="tags"><span class="ev">임베디드 · 핀 설정 검증 도구</span><span class="ev" title="저장소에 기록된 테스트·CLI 실행">소프트웨어 실행 기록</span><span class="ev design" title="사전 정의한 합성 입력">합성 입력 기준</span></div>
+   <h1>회로 연결, 보드 의도, 펌웨어 핀 설정을 <em>한꺼번에 대조</em>하는 검증 도구</h1>
+   <p class="lead">회로에서는 UART 핀이 맞게 연결됐는데 펌웨어가 다른 AF 번호를 고르는 경우가 있습니다. 이 도구는 입력 3개를 서로 대조해 이런 어긋남을 찾습니다. 근거가 부족하면 UNKNOWN으로 남기고, 보고서에는 입력의 SHA-256을 함께 기록합니다.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
+  </div>
+  <div class="cmp" style="margin:0;grid-template-columns:1fr">
+   <div><h4>합성 입력 26개의 판정</h4><div class="cnt" style="margin-top:6px"><span class="p">PASS 3</span><span class="f">FAIL 15</span><span class="u">UNKNOWN 8</span></div></div>
+   <p style="margin:0;font-size:12.5px;color:var(--ink2)">M01 14개와 M02 HAL C 12개를 실행한 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
+  </div>
+ </div>
+ <div class="scope"><b>범위 명시.</b> 검증은 <b>합성 입력</b> 기준입니다. 컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드 동작, 전기적 안전은 검증하지 않았습니다. M03은 CubeMX 코퍼스 부재로 HOLD 상태입니다.</div>
+ <div class="spec"><div class="hl"><b>26</b><span>합성 케이스의 PASS/FAIL/UNKNOWN</span></div><div><b>55/55</b><span>M01 테스트 (기록)</span></div><div><b>9</b><span>M01 검출한 오류 종류</span></div><div><b>4</b><span>M01 UNKNOWN 유지</span></div><div><b>37/37</b><span>M02 신규 테스트 (기록)</span></div><div><b>36</b><span>M02 CLI 실행 (기록)</span></div></div>
+ <p class="specnote">수치는 저장소의 README와 검증 기록에서 가져왔습니다. 이 페이지를 만들면서 테스트를 다시 실행하지는 않았습니다.</p>
+</div></section>
+
+<section class="scene" id="overview"><div class="wrap">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <div class="head"><h2>세 가지 입력을 한 번에 맞춰 봅니다</h2>
+ <p>같은 신호(<code>console_tx</code> 등)에 대해 보드 계약의 의도, KiCad 넷리스트의 물리 연결, 펌웨어의 핀·기능 선언이 서로 맞는지 검토된 STM32F401 핀·AF 프로필과 대조합니다.</p></div>
+ <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
+  <div class="st"><small>입력</small><b>KiCad XML · 보드 계약 · 펌웨어 선언</b><p>선언 JSON 또는 지원 범위의 HAL C 초기화 코드(<code>hal_adapter.py</code>를 읽으며, C를 컴파일하거나 실행하지는 않습니다).</p></div>
+  <div class="st"><small>계약</small><b>검토된 핀·AF 프로필</b><p>DS10086 Rev 5 Preliminary와 RM0368에서 검토한 부분만 표로 만들었습니다. 표에 없는 것은 추측하지 않습니다.</p></div>
+  <div class="st hl"><small>판정</small><b>engine.py</b><p>FAIL, UNKNOWN, PASS 순으로 우선합니다. AF 번호만 보고 UART 방향을 정하지 않습니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span></div></div>
+  <div class="st"><small>근거 출력</small><b>report.json · .md</b><p>검사 ID마다 코드와 관측값을 남기고 입력 SHA-256을 기록합니다. 같은 입력이면 출력도 같습니다.</p></div>
+ </div>
+ <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 저장소 구조를 풀어 쓴 <span class="explain">설명용 도식</span>입니다.</p>
+ <div class="cols">
+  <div class="box yes"><h3>구현한 것</h3><ul>
+   <li>입력 읽기(<code>inputs.py</code>)와 판정(<code>engine.py</code>)을 분리한 Python CLI</li>
+   <li>제한된 정적 HAL-C 추출(<code>hal_adapter.py</code>). C 코드를 컴파일하거나 실행하지 않음</li>
+   <li>검토한 부분집합 핀·AF 프로필(DS10086 Rev 5 Preliminary, RM0368)</li>
+   <li>입력 SHA-256을 포함한 결정적 JSON·Markdown 보고서</li></ul></div>
+  <div class="box no"><h3>하지 않은 것</h3><ul>
+   <li>ELF·레지스터·실물 동작 검증</li>
+   <li>임의 매크로·조건부 컴파일 해석</li>
+   <li>M03(STM32CubeMX 코퍼스 기반 확장): F401RET6용 코퍼스가 없어 HOLD</li></ul></div>
+ </div>
+</div></section>
+
+<section class="scene dim" id="matrix"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 매트릭스</div>
+ <div class="head"><h2>합성 입력 26개가 각각 어떤 판정을 받는가</h2>
+ <p>M01 14개는 정상 입력에 오류를 하나씩 심거나 근거를 일부 뺀 것이고, M02 12개는 HAL C 코드를 바꿔 본 것입니다. 칸을 누르면 어느 단계에서 어떤 코드로 판정했는지 나옵니다. 아래 도식에서 붉은 칸이 문제가 확인된 단계입니다.</p></div>
+ <div class="xp" id="xp"></div>
+ <div class="static fold" aria-label="표로 보기"><div class="scroll"><table class="stack"><thead><tr><th>그룹</th><th>케이스</th><th>변이</th><th>판정</th><th>코드</th></tr></thead><tbody><tr><td>M01</td><td><code>P00</code></td><td>정상: GPIO별 같은 AF 번호 재사용 허용</td><td>PASS</td><td>—</td></tr><tr><td>M01</td><td><code>F01</code></td><td>PA2: USART1_TX 불가능 조합</td><td>FAIL</td><td>E_AF_MAPPING, U_BLOCKED</td></tr><tr><td>M01</td><td><code>F02</code></td><td>PA2: AF7 대신 AF6 선언</td><td>FAIL</td><td>E_AF_SELECTION</td></tr><tr><td>M01</td><td><code>F03</code></td><td>PA2: RUN profile USART2_TX/TIM5_CH3 동시 점유</td><td>FAIL</td><td>E_PIN_CONFLICT, U_BLOCKED</td></tr><tr><td>M01</td><td><code>F04</code></td><td>J1의 UART RX/TX 배선 교환</td><td>FAIL</td><td>E_CONNECTION_INTENT, E_CONNECTION_INTENT</td></tr><tr><td>M01</td><td><code>F05</code></td><td>PA5: output 의도에 input mode</td><td>FAIL</td><td>E_GPIO_MODE</td></tr><tr><td>M01</td><td><code>F06</code></td><td>PA13: SWD 보존 중 일반 GPIO 점유</td><td>FAIL</td><td>E_DEBUG_RESERVED, U_BLOCKED</td></tr><tr><td>M01</td><td><code>F07</code></td><td>J1.2 required peer 미연결</td><td>FAIL</td><td>E_REQUIRED_PEER</td></tr><tr><td>M01</td><td><code>F08</code></td><td>PA2: physical pin 16 대신 17 선언</td><td>FAIL</td><td>E_PACKAGE_PIN, U_BLOCKED</td></tr><tr><td>M01</td><td><code>F09</code></td><td>USART2 RX enable OFF</td><td>FAIL</td><td>E_PERIPHERAL_DISABLED</td></tr><tr><td>M01</td><td><code>U01</code></td><td>J1.2 미관측 + library inventory 없음</td><td>UNKNOWN</td><td>U_PIN_UNOBSERVED</td></tr><tr><td>M01</td><td><code>U02</code></td><td>미지원 firmware MCU</td><td>UNKNOWN</td><td>U_UNSUPPORTED_TARGET</td></tr><tr><td>M01</td><td><code>U03</code></td><td>불완전 firmware 선언 / PA2 항목 없음</td><td>UNKNOWN</td><td>U_FIRMWARE_INCOMPLETE, U_FIRMWARE_INCOMPLETE</td></tr><tr><td>M01</td><td><code>U04</code></td><td>.ioc 유래 function만 있고 selector 미관측</td><td>UNKNOWN</td><td>U_AF_UNOBSERVED, U_AF_UNOBSERVED</td></tr><tr><td>M02</td><td><code>normal</code></td><td>정상: USART2 PA2/PA3, AF7</td><td>PASS</td><td>—</td></tr><tr><td>M02</td><td><code>wrong_af</code></td><td>AF7 대신 AF5_SPI1을 선언</td><td>FAIL</td><td>E_AF_SELECTION</td></tr><tr><td>M02</td><td><code>wrong_port</code></td><td>GPIOA 대신 GPIOB를 초기화</td><td>FAIL</td><td>E_FIRMWARE_SIGNAL_MISSING</td></tr><tr><td>M02</td><td><code>missing_pin</code></td><td>PA3 선언이 빠짐</td><td>FAIL</td><td>E_FIRMWARE_SIGNAL_MISSING</td></tr><tr><td>M02</td><td><code>conflict</code></td><td>PA2를 GPIO 출력과 USART2_TX가 동시에 점유</td><td>FAIL</td><td>E_PIN_CONFLICT</td></tr><tr><td>M02</td><td><code>swd_conflict</code></td><td>SWD 핀 PA13을 일반 GPIO로 점유</td><td>FAIL</td><td>E_DEBUG_RESERVED</td></tr><tr><td>M02</td><td><code>unsupported</code></td><td>지원하지 않는 C 패턴(매크로 핀 지정)</td><td>UNKNOWN</td><td>U_C_UNSUPPORTED</td></tr><tr><td>M02</td><td><code>insufficient</code></td><td>C 초기화에서 Mode 줄이 빠져 정보 부족</td><td>UNKNOWN</td><td>U_C_FIELD</td></tr><tr><td>M02</td><td><code>usart1_unreviewed</code></td><td>USART1 사용(이 프로필에서 검토하지 않은 매핑)</td><td>UNKNOWN</td><td>U_C_MAPPING</td></tr><tr><td>M02</td><td><code>no_main</code></td><td>main.c가 없어 USART enable 여부를 관측하지 못함</td><td>UNKNOWN</td><td>U_ENABLE_UNOBSERVED</td></tr><tr><td>M02</td><td><code>normal_usart1</code></td><td>정상: USART1 케이스(별도 board 계약)</td><td>PASS</td><td>—</td></tr><tr><td>M02</td><td><code>usart1_rx_disabled</code></td><td>USART1 RX가 비활성(UART_MODE_TX)</td><td>FAIL</td><td>E_PERIPHERAL_DISABLED</td></tr></tbody></table></div></div>
+ <p class="small" style="font-size:12.5px;color:var(--ink2);margin-top:12px">기대 판정은 같은 개발자가 fixture에 미리 적어 둔 값이며, 제3자의 맹검 평가는 아닙니다. 모든 입력은 합성 입력입니다.</p>
+</div></section>
+
+<section class="scene" id="principle"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 원칙</div>
+ <div class="head"><h2>무엇을 FAIL로, 무엇을 UNKNOWN으로 두는가</h2></div>
+ <div class="cols">
+  <div class="box"><h3>판정</h3><ul>
+   <li>FAIL &gt; UNKNOWN &gt; PASS 순으로 집계</li>
+   <li>AF 번호만으로 UART 방향(TX/RX)을 결정하지 않음</li>
+   <li>앞선 검사가 FAIL/UNKNOWN이면 같은 신호의 후속 검사는 차단 사유와 함께 UNKNOWN으로 남김</li></ul></div>
+  <div class="box"><h3>근거 출력</h3><ul>
+   <li>검사 ID, 코드, 관측값, 입력 SHA-256을 보고서에 기록</li>
+   <li>같은 입력은 같은 보고서(결정적 출력)</li></ul></div>
+ </div>
+</div></section>
+
+<section class="scene dim" id="deep"><div class="wrap">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <details class="dd" id="d1"><summary><b>검증 기록</b><span>저장소에 기록된 수치. 이번에 재실행하지 않음</span></summary><div>
+  <div class="scroll"><table class="stack"><thead><tr><th>기록</th><th>결과</th></tr></thead><tbody>
+   <tr><td>M01 테스트</td><td>55/55 PASS, 오류 9종 검출, UNKNOWN 4개 유지</td></tr>
+   <tr><td>M02 신규 테스트</td><td>37/37 PASS, CLI 36회 실행</td></tr></tbody></table></div>
+  <p style="font-size:13px;color:var(--ink2)">26개 판정 값은 각 케이스의 <code>report.json</code>에서 옮긴 것입니다.</p></div></details>
+ <details class="dd" id="d2"><summary><b>구현 범위</b><span>무엇을 읽고 무엇을 읽지 않는가</span></summary><div><ul>
+  <li>입력: KiCad XML, 보드 계약 JSON, 펌웨어 선언 JSON 또는 지원 범위의 HAL C 초기화 코드</li>
+  <li>프로필: DS10086 Rev 5 Preliminary와 RM0368에서 검토한 부분집합</li>
+  <li>미지원 패턴(예: 매크로로 지정한 핀)은 추측하지 않고 UNKNOWN</li></ul></div></details>
+ <details class="dd" id="d3"><summary><b>한계</b><span>검증 범위 밖의 것</span></summary><div><ul>
+  <li>합성 입력으로만 확인했으며, 컴파일된 펌웨어나 실제 MCU 레지스터, 실물 보드의 동작은 검증하지 않았습니다</li>
+  <li>핀 표는 Preliminary 문서에서 검토한 부분집합</li>
+  <li><code>--debug-mode swd</code>는 사용자가 선언한 값</li>
+  <li>M03은 HOLD(F401RET6용 CubeMX 코퍼스 없음)</li>
+  <li>라이선스: 저장소에 별도 LICENSE 없음</li></ul></div></details>
+</div></section>
+
+<section class="scene" id="related"><div class="wrap">
+ <h2 style="font-size:24px">함께 보면 좋은 페이지</h2>
+ <div class="rel"><div><h3>KiCad PCB Netlist Inspector</h3><p>같은 판정 틀로 넷리스트 연결의 설계 의도 위반을 잡는 도구입니다.</p></div><a class="btn" href="../kicad-netlist-inspector/index.html">사례 보기</a></div>
+ <div class="rel"><div><h3>SCPI Instrument Evidence Lab</h3><p>계측 응답에 같은 PASS / FAIL / UNKNOWN 틀을 적용한 도구입니다.</p></div><a class="btn" href="../scpi-evidence-lab/index.html">사례 보기</a></div>
+ <div class="rel"><div><h3>RoboLink-4 KiCad</h3><p>실제 4층 PCB 설계 연구. 이 도구와는 별도 프로젝트입니다.</p></div><a class="btn" href="../robolink-4/index.html">사례 보기</a></div>
+ <div class="rel"><div><h3>전체 프로젝트</h3><p>다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div><a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>이 페이지의 수치와 판정은 해당 저장소의 README·문서·evidence 파일 기록을 옮긴 것입니다. 도식(설명용)은 실제 실행 기록이 아닙니다.</p><a href="../../index.html#index">← 전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="verdict.js"></script><script src="data.js"></script><script src="page.js"></script>
+</body></html>

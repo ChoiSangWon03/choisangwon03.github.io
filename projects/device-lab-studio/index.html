@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Lab Studio 사례 연구 | 최상원 | Engineering Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/ds.css">
+<script src="../../assets/hub/theme.js"></script>
+<style>
+/* Device Lab Studio case study only. 공통 토큰·컴포넌트는 assets/css/ds.css */
+.series{border-bottom:1px solid var(--rule);background:var(--paper)}
+.series .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px;align-items:center}
+.series span{font-size:var(--fs);color:var(--ink2);flex:none;margin-right:6px}
+.series a{flex:none;font-size:14px;text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--rule);color:var(--ink2)}
+.series a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hero{padding:clamp(28px,4vw,56px) 0 0}
+.hero .k{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-bottom:14px}
+.hero h1{max-width:24ch}.hero .lead{margin-top:14px}.hero figure{margin-top:var(--s6)}
+.shot{background:#0c0d0f}.shot img{object-fit:contain}
+.hero .shot{aspect-ratio:1400/1000}.hero .shot img{object-fit:cover;object-position:top}
+.scope{border:1px solid var(--verm);background:var(--verm-bg);border-radius:var(--r);padding:14px 18px;margin-top:var(--s5);font-size:15px}
+.scope b{color:var(--verm)}
+.spec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:var(--s6)}
+.spec div{padding:14px 14px 4px 0}
+.spec b{display:block;font:500 clamp(20px,2.4vw,26px)/1.15 var(--mono);letter-spacing:-.02em}
+.spec span{font-size:var(--fs);color:var(--ink2)}.spec .hl b{color:var(--cobalt)}
+.specnote{font-size:var(--fs);color:var(--ink2);margin:8px 0 0}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;max-width:var(--max);margin:0 auto;padding:0 max(4vw,16px)}
+.toc{position:sticky;top:calc(var(--top) + 24px);align-self:start;padding-top:56px;font-size:14px}
+.toc b{display:block;font-size:var(--fs);color:var(--ink2);font-weight:500;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink2);line-height:1.35}
+.toc a.on{color:var(--ink);border-left-color:var(--cobalt);font-weight:600}
+.back{display:inline-flex;margin-top:24px;font-size:14px}
+article section{padding:56px 0 8px;border-bottom:1px solid var(--rule)}
+article section:last-child{border-bottom:0}
+article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.box{background:var(--panel);border-radius:var(--r);padding:18px 20px}
+.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:1.1em;font-size:15px}.box li{margin:3px 0}
+.box.no{border-top:3px solid var(--verm)}.box.yes{border-top:3px solid var(--cobalt)}
+.demo{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
+.demo .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.demo .seg{flex-wrap:wrap}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pipe .nd{border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--ink2);line-height:1.4}
+.pipe .nd b{display:block;font:500 12px var(--mono);color:var(--ink2);margin-bottom:4px}
+.pipe .nd strong{display:block;font:500 16px var(--mono);color:var(--ink)}
+.pipe .nd.on{background:var(--cobalt-bg);border-color:var(--cobalt)}
+.pipe .nd.bad{background:var(--verm-bg);border-color:var(--verm)}
+.verdict{margin:14px 0 0;font-size:15px;border-left:3px solid var(--cobalt);padding:4px 0 4px 12px}
+.verdict.bad{border-color:var(--verm)}
+.chunks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chunks code,.frames code{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:13px;white-space:pre}
+.frames code{border-color:var(--cobalt);background:var(--cobalt-bg)}.frames code.x{border-color:var(--verm);background:var(--verm-bg)}
+.demo h4{margin:14px 0 4px;font-size:13px;color:var(--ink2);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.gal .shot{aspect-ratio:4/3}.gal .shot img{object-fit:cover;object-position:top}
+.st{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
+.st.ok{color:var(--cobalt);border-color:var(--cobalt)}.st.sim{color:var(--ink);border-style:dashed}
+.st.part{color:var(--verm);border-color:var(--verm)}.st.no{color:var(--ink2);border-style:dashed}
+.probs{display:grid;gap:12px;margin-top:20px}
+.prob{border:1px solid var(--rule);border-radius:var(--r);background:var(--raise)}
+.prob summary{cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;min-height:44px}
+.prob summary .n{font:500 13px var(--mono);color:var(--cobalt);grid-row:span 2;padding-top:3px}
+.prob summary b{font-size:16px}.prob summary span{font-size:14px;color:var(--ink2)}
+.prob .in{padding:0 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;font-size:14px}
+.prob .in h4{margin:0 0 4px;font-size:13px;color:var(--ink2);font-weight:500}.prob .in p{margin:0}
+.prob .in .lim h4{color:var(--verm)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--rule);border-radius:var(--r);padding:20px;background:var(--raise);margin-top:20px}
+
+.lvl{font:500 12px var(--mono);letter-spacing:.06em;color:var(--cobalt);margin:0 0 10px;text-transform:uppercase}
+.lvl b{background:var(--cobalt-bg);padding:2px 8px;border-radius:4px;margin-right:8px}
+.tl{border:1px solid var(--rule);border-radius:var(--r);background:var(--raise);padding:16px;margin-top:20px}
+.tl .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tl .cmd{font:500 15px var(--mono);background:var(--panel);border-radius:6px;padding:10px 14px;margin-bottom:12px}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.lanes .ln{font:500 12px var(--mono);color:var(--ink2);padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.lanes .ln:nth-child(4n){border-right:0}
+.lanes .cl{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:54px;padding:6px;display:flex;align-items:center}
+.lanes .cl:nth-child(4n){border-right:0}
+.lanes .cl button{font:inherit;font-size:13px;line-height:1.35;text-align:left;width:100%;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink2);border-radius:6px;padding:6px 8px;cursor:pointer;min-height:40px}
+.lanes .cl button.done{border-color:var(--cobalt);color:var(--ink)}
+.lanes .cl button.bad{border-color:var(--verm);background:var(--verm-bg);color:var(--ink)}
+.lanes .cl button[aria-current=step]{box-shadow:0 0 0 2px var(--cobalt);background:var(--cobalt-bg);color:var(--ink);font-weight:600}
+.lanes .cl button.bad[aria-current=step]{box-shadow:0 0 0 2px var(--verm)}
+.tlb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+.tlb .tx p{margin:0 0 8px;font-size:15px}
+.tlb .wire{font:13px/1.5 var(--mono);background:var(--panel);border-radius:6px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
+.tlb .src{font-size:13px;color:var(--ink2)}
+.tlb .ui{border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:10px}
+.tlb .face{aspect-ratio:878/283;background:url(media/faces.jpg) no-repeat;background-size:200% 400%;border-radius:4px;border:1px solid var(--rule)}
+.tlb .fld{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font:13px var(--mono);margin:10px 0 0}
+.tlb .fld dt{color:var(--ink2)}.tlb .fld dd{margin:0}
+.tlb .fld dd.chg{color:var(--cobalt);font-weight:600}.tlb .fld dd.unk{color:var(--verm);font-weight:600}
+.tl .nav2{display:flex;gap:8px;margin-top:14px}
+.gfil{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.gfil .seg{flex-wrap:wrap}
+.gal figure[hidden]{display:none}
+.ba{border:1px solid var(--rule);border-radius:var(--r);background:var(--raise);padding:16px;margin-top:20px}
+.ba .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ba .fr{max-height:520px;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:#0c0d0f}
+.ba .fr img{width:100%;height:auto}
+.ba .pt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px;font-size:14px}
+.ba .pt p{margin:0}
+@media(max-width:700px){.tlb,.ba .pt{grid-template-columns:1fr}.lanes{grid-template-columns:1fr}.lanes .ln{display:none}.lanes .cl{border-right:0;min-height:0}.lanes .cl:empty{display:none}}
+@media print{.tl .nav2,.gfil,.ba .seg{display:none!important}.gal figure[hidden]{display:block}.ba .fr{max-height:none;overflow:visible;background:#fff;text-align:center}.ba .fr img{width:auto;max-width:100%;max-height:230mm}}
+@media(max-width:1100px){.body{grid-template-columns:1fr;gap:0}.toc{position:sticky;top:var(--top);z-index:20;padding:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(4vw,16px))}
+ .toc b,.toc .back{display:none}.toc li{flex:none}.toc ol{display:flex;overflow-x:auto;border:0;scrollbar-width:none;padding:0 max(4vw,16px)}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:12px 10px;margin:0}.toc a.on{border-bottom-color:var(--cobalt)}
+ .spec{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cols,.gal,.tiers,.prob .in,.rel{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.demo .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+@media(max-width:700px){.hero .shot{aspect-ratio:1/1.15}}
+@media(max-width:480px){.pipe{grid-template-columns:1fr}}
+@media print{.series,.toc,.demo .seg{display:none!important}.body{display:block}.hero .shot{aspect-ratio:auto;max-height:90mm}
+ article section{padding:6mm 0}#proto,#challenges,#verify{break-before:page}.prob{break-inside:avoid}.prob .in{display:grid!important}.prob summary{list-style:none}
+ .prob::details-content{content-visibility:visible;display:block}
+ .gal{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:repeat(4,1fr)}.tiers{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(5,1fr)}.scope{background:#fff}.gal .shot{aspect-ratio:auto;max-height:70mm}}
+</style>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../../index.html"><i></i>최상원</a>
+  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표형 보기</a><a href="../../index.html">← 포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
+ </div>
+</header>
+<nav class="series noprint" aria-label="사례 연구"><div class="wrap"><span>사례 연구</span>
+ <a href="../basys3-ondevice-ai/index.html">Basys3 On-Device AI</a>
+ <a href="../visionrover/index.html">VisionRover</a>
+ <a href="../conflux/index.html">CONFLUX</a>
+ <a href="../visionarm/index.html">VisionArm</a>
+ <a href="../interactive-robot-controller/index.html">Interactive Robot Controller</a>
+ <a href="#top" aria-current="page">Device Lab Studio</a>
+</div></nav>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="k"><span>소프트웨어·시스템</span><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">소프트웨어 실행</span><span class="ev sim" title="대부분 로컬 Mock 장치로 확인">Mock 중심 · 실물 부분 확인</span><span>Electron · React · TypeScript</span></div>
+  <h1>임베디드 장치와 주고받은 명령·응답·상태를 기록하고 다시 분석하는 데스크톱 작업대</h1>
+  <p class="lead">Interactive Robot Controller에 TCP 명령을 보내고, 장치의 응답(ACK)과 장치가 보고한 상태(STATE)를 따로 보여 줍니다. 세션은 저장해 다시 재생하거나 두 개를 비교할 수 있고, 지연 분석 보고서도 만듭니다. 개발과 검증은 대부분 PC 안의 Mock Robot으로 했으며 실물 장치는 일부만 확인했습니다.</p>
+  <figure>
+   <div class="plate shot"><img class="zoomable" src="media/live-active.jpg" alt="Device Lab Studio 실제 앱 창: 로컬 Mock 연결, 장치 상태, 명령 데스크, 프로토콜 저널" data-cap="M05 마일스톤 시점의 실제 Electron 앱 창(로컬 Mock 연결, 127.0.0.1). 표시된 장치는 PC 안의 Mock Robot입니다."></div>
+   <figcaption><b>실제 앱 창 캡처(소프트웨어 실행).</b> 화면의 장치는 앱 안의 로컬 Mock Robot이며 실물 장치가 아닙니다. 상단 표시도 “LOCAL MOCK LAB”입니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+  </figure>
+  <div class="scope"><b>범위 명시.</b> 확인된 대부분의 동작은 <b>PC 안의 로컬 Mock Robot과 합성 세션</b>에서 나온 것입니다. 실물 ESP-01S/TFT는 2026-10-18 H3 시험에서 FACE 명령 7종을 한 번씩 보내 ACK와 STATE를 7/7 확인했고, 화면이 바뀌는 것은 사용자가 눈으로 봤습니다. 그 전 시험에서 가끔 응답이 빠졌던 원인은 아직 풀지 못해 전체 판정은 <b>PARTIAL</b>입니다. 서보와 LIGHT는 실물로 시험하지 않았습니다. 상용 제품이 아니고 라이선스도 정하지 않았습니다.</div>
+  <div class="spec">
+   <div class="hl"><b>118/118</b><span>단위 테스트 (M07 기록)</span></div>
+   <div><b>11/11</b><span>실제 Electron 창 smoke</span></div>
+   <div><b>14/14</b><span>Hardware LAN loopback smoke (로컬)</span></div>
+   <div><b>14</b><span>UX 감사 대상 실제 화면 상태</span></div>
+   <div><b>7/7</b><span>실물 FACE 명령 ACK·STATE (10/18 H3)</span></div>
+  </div>
+  <p class="specnote">수치는 저장소 README와 evidence에 기록된 2026-10-18 전후의 값입니다. 기술 환경은 다음과 같습니다. Electron 44.7.2 · React 19.3.1 · TypeScript 6.0.3 · Vite 8.3.4, Windows · Node 24.18.1.</p>
+ </div>
+</section>
+
+<div class="body">
+ <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html">← 포트폴리오 허브</a></aside>
+ <article id="art">
+
+<section id="summary" data-t="요약">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을 만들었고, 무엇은 확인하지 못했나</h2>
+ <p>장치를 개발할 때 명령을 보낸 것과 응답이 온 것, 장치가 실제로 바뀐 것은 서로 다릅니다. 이 도구는 화면과 기록에서 셋을 구분해 보여 줍니다.</p>
+ <div class="cols">
+  <div class="box yes"><h3>구현해서 확인한 것</h3><ul><li>TCP 수신 프레임 처리, ACK/STATE 파서와 상태 reducer</li><li>최대 2,000개 이벤트 저널, 세션 JSON 내보내기·불러오기</li><li>오프라인 Replay (재생 중 송신 차단)</li><li>ACK 지연·STATE 확인율 분석, 두 세션 비교, Markdown 보고서</li><li>Electron 보안 경계와 실제 창 14개 상태의 UX 감사</li></ul></div>
+  <div class="box no"><h3>확인하지 못했거나 하지 않은 것</h3><ul><li>실물 장치 전체 동작 (서보·LIGHT 실물 시험 안 함)</li><li>실물 보드의 간헐적 응답 누락 원인 (미해결)</li><li>실물 하드웨어 A/B 세션 비교</li><li>설치 프로그램·코드 서명·상용 배포</li><li>인증·암호화·다중 장치 (미구현)</li></ul></div>
+ </div>
+ <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+  <tr><td>형태</td><td>Windows 데스크톱 앱(Electron). 첫 어댑터는 Interactive Robot Controller(ESP-01S 기반 TCP 프로토콜)</td></tr>
+  <tr><td>기본 동작</td><td>loopback 전용 로컬 Mock. Hardware LAN은 사용자가 명시적으로 켜야 함</td></tr>
+  <tr><td>현재 단계</td><td>M07 로컬·오프라인 마일스톤 완료, 실물 검증 PARTIAL. Private 저장소</td></tr>
+ </tbody></table>
+</section>
+
+<section id="timeline" data-t="명령 타임라인">
+ <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+ <h2>버튼 한 번이 TCP, ACK, STATE, 화면, 재생까지 가는 길</h2>
+ <p>명령 하나를 고르고 단계를 눌러 보세요. 각 단계에서 어느 쪽이 무엇을 하는지, 그리고 <b>화면의 장치 값이 언제 바뀌는지</b>를 따라갈 수 있습니다. 규칙은 PROTOCOL.md와 원본 소스 대조 기록 기준이며, 아래 얼굴 그림은 앱 안의 상징적 일러스트입니다.</p>
+ <div class="tl" id="tl">
+  <div class="hd"><div class="seg" id="tlSeg" role="group" aria-label="시나리오 선택"></div><span class="ev sim" title="로컬 Mock 또는 규칙 도식">Mock · 규칙 도식</span><span class="explain">설명용 · 실제 로그 아님</span></div>
+  <div class="cmd" id="tlCmd"></div>
+  <div class="lanes" id="tlLanes" role="group" aria-label="단계"></div>
+  <div class="tlb">
+   <div class="tx" id="tlTx" aria-live="polite"></div>
+   <div class="ui"><div class="face" id="tlFace" role="img" aria-label="앱 안의 장치 일러스트(상징적)"></div><dl class="fld" id="tlFld"></dl></div>
+  </div>
+  <div class="nav2"><button type="button" class="btn" id="tlPrev">이전 단계</button><button type="button" class="btn pri" id="tlNext">다음 단계</button></div>
+  <noscript><p class="small mute">JavaScript를 켜면 단계별로 볼 수 있습니다. 순서: 클릭 → IPC → TCP 송신(LF 없음, 3초 타이머) → 장치 ACK → STATE 6줄 → 검증된 STATE만 화면 갱신 → 저널·분석·Replay(재송신 없음).</p></noscript>
+ </div>
+</section>
+
+<section id="screens" data-t="실제 화면">
+ <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+ <h2>실제 Electron 앱 창</h2>
+ <p>모두 앱 창을 캡처한 것이고 장치는 Mock이거나 합성 세션입니다. 개발 단계(M02–M07)마다 남긴 것이라 찍은 시점은 서로 다릅니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+ <div class="gfil"><div class="seg" id="gSeg" role="group" aria-label="화면 분류"></div></div>
+ <div class="gal" id="gal">
+  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/awaiting-ack.jpg" alt="명령 FACE:SAD를 보낸 뒤 ACK를 기다리는 화면" data-cap="Mock 연결. FACE:SAD 송신 후 ACK 대기 중(0.6초/3초)으로, 장치 얼굴은 아직 이전 값(IDLE)입니다." loading="lazy"></div><figcaption><b>ACK 대기 (Mock).</b> 3초 타이머가 진행 중이고 명령 데스크는 한 번에 한 명령만 허용합니다. 장치 필드는 아직 바뀌지 않았습니다.</figcaption></figure>
+  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/timeout-guidance.jpg" alt="ACK 시간 초과 후 UNKNOWN 상태와 안내 문구" data-cap="Mock 연결에서 ACK 시간 초과를 일으킨 화면. 연결이 닫히고 모든 장치 필드가 UNKNOWN이 되며, 원인과 복구 방법이 연결 패널에 표시됩니다." loading="lazy"></div><figcaption><b>ACK 시간 초과 (Mock).</b> “추측하지 않고 세션을 닫았다”는 안내와 함께 모든 값이 UNKNOWN. 명령 기록에는 TIMEOUT이 남습니다.</figcaption></figure>
+  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/journal-filter.jpg" alt="프로토콜 로그 탐색기에서 blink를 검색한 화면" data-cap="M02 Protocol Log Explorer. 검색어 bLiNk(대소문자 무시), 방향 RX, 유형 STATE, 상태 OK로 필터해 5건이 표시됩니다." loading="lazy"></div><figcaption><b>프로토콜 저널 필터 (M02).</b> 40개 중 조건에 맞는 5건. 필터는 저널을 바꾸지 않습니다.</figcaption></figure>
+  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/replay-active.jpg" alt="오프라인 Replay 중인 화면" data-cap="M03 Replay. 'OFFLINE VISUALIZATION · NO TRANSMISSION' 표시와 비활성 명령 데스크." loading="lazy"></div><figcaption><b>오프라인 Replay (M03).</b> 명령 버튼은 모두 잠기고 전송이 없음을 표시.</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/analytics-panel.jpg" alt="Session Analytics 패널: 명령 수, ACK율, 지연 분포" data-cap="M07 Live Analytics 영역. 명령 4개, ACK 지연 중앙값 1 ms는 로컬 Mock 응답이며 실제 장치 처리 시간이 아닙니다." loading="lazy"></div><figcaption><b>세션 분석 (M07, Mock).</b> 표본이 적어 P90은 표시하지 않음(“needs 10”).</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-metrics.jpg" alt="Baseline A와 Candidate B 비교 표" data-cap="합성 세션 synthetic-baseline.json / synthetic-candidate.json의 비교. 경고(NOTE/CAUTION)로 표본·구성 차이를 먼저 알립니다." loading="lazy"></div><figcaption><b>두 세션 비교 (합성 세션).</b> 표본 부족 지표는 withheld로 표기.</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-two.jpg" alt="합성 세션 두 개를 불러온 비교 화면 상단" data-cap="M07 비교 화면 상단: 두 합성 세션을 슬롯 A/B에 불러온 상태." loading="lazy"></div><figcaption><b>비교 워크스페이스 (합성 세션).</b> 슬롯 A/B에 세션을 불러온 상태.</figcaption></figure>
+  <figure data-g="hw"><div class="plate shot"><img class="zoomable" src="media/hardware-warning.jpg" alt="Hardware LAN 모드 경고와 확인 체크박스" data-cap="M07 Hardware LAN opt-in 화면. 평문 TCP·무인증 경고를 확인해야 서버를 시작할 수 있습니다. 입력란은 비어 있는 상태입니다." loading="lazy"></div><figcaption><b>Hardware LAN opt-in (M07).</b> 서버 시작 전 경고 확인 필요, 장치는 연결되지 않은 상태.</figcaption></figure>
+ </div>
+ <h3 style="margin:36px 0 8px">M07 UX 감사: 같은 오류 화면의 전과 후</h3>
+ <p class="mute">손상된 세션 파일을 불러왔을 때의 화면입니다(합성 세션). 수정 전후를 바꿔 보며 안내 위치와 문구를 비교해 보세요. 이미지 안에서 스크롤할 수 있습니다.</p>
+ <div class="ba">
+  <div class="hd"><div class="seg" id="baSeg" role="group" aria-label="전후 선택"><button type="button" data-k="before" aria-pressed="true">수정 전</button><button type="button" data-k="after" aria-pressed="false">수정 후</button></div><span class="ev sw">실제 앱 창 · Mock</span></div>
+  <div class="fr" tabindex="0" role="region" aria-label="전후 캡처 (스크롤 가능)"><img id="baImg" src="media/import-error-before.jpg" alt="세션 불러오기 실패 화면, 수정 전" width="1200" height="2093" loading="lazy"></div>
+  <div class="pt"><p id="baTxt"></p><p class="mute">같은 감사를 수정 후 다시 실행해 설명 누락·대비 미달·10px 미만 글자가 0이 된 것은 M07 기록값입니다(위 C4).</p></div>
+ </div>
+ <p class="note">게임·실물 시연 영상은 저장소에 없습니다.</p>
+</section>
+
+<section id="real" data-t="Mock과 실물" >
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>어디까지가 시뮬레이션이고, 어디부터 실물인가</h2>
+ <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. 아래 표는 저장소 README와 검증 기록의 표현을 그대로 옮겼습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>분류</th><th>확인된 내용</th></tr></thead><tbody>
+  <tr><td>로컬 Mock Robot</td><td><span class="st sim">시뮬레이션</span></td><td>앱의 loopback 리스너에만 연결하는 PC 내부 Mock. 실제 TCP 왕복은 하지만 실제 액추에이터·타이밍·Wi-Fi 모델이 없고 펌웨어와 완전히 같다는 보장이 없음</td></tr>
+  <tr><td>합성 세션 파일</td><td><span class="st sim">합성 입력</span></td><td>Replay·분석·비교 시험용 fixture(<code>tests/fixtures/m06</code>). 화면의 비교 예시도 이 파일들</td></tr>
+  <tr><td>Hardware LAN loopback smoke</td><td><span class="st ok">로컬 시험</span></td><td>14/14 통과. 실제 장치가 아닌 PC 내부 시험</td></tr>
+  <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">PARTIAL</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 사용자 눈 확인. 앞선 시험의 간헐적 시간 초과는 미해결. 서보는 분리, LIGHT·서보 실물 시험 없음</td></tr>
+ </tbody></table></div>
+ <p class="note warn"><b>읽는 법.</b> “화면에 LOVE가 표시됨” 같은 장면은 Mock 응답에 대한 앱의 반응이며 실물 로봇의 얼굴이 아닙니다. 앱 안의 장치 일러스트도 “Illustration is symbolic”으로 표기되어 있습니다.</p>
+</section>
+
+<section id="arch" data-t="시스템 구조">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>명령 한 줄이 지나가는 길</h2>
+ <p>메인 프로세스가 TCP·파일·보고서를 소유하고, 렌더러는 좁게 정의된 IPC로만 접근합니다.</p>
+ <div class="demo">
+  <div class="hd"><b>구성요소</b><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="pipe" id="arch-pipe"></div>
+ </div>
+ <ul class="small mute" style="margin-top:14px">
+  <li><code>src/main/</code> Electron 생명주기, TCP, IPC, 세션 파일, 비교 워크스페이스</li>
+  <li><code>src/devices/robot-controller/</code> 프로토콜 파서·상태 reducer</li>
+  <li><code>src/shared/</code> 타입 계약, 세션 형식, 분석·비교·보고서</li>
+  <li><code>src/mock/robot/</code> 로컬 Mock, <code>src/renderer/</code> React UI</li>
+ </ul>
+ <p class="small mute">도식은 README의 Mermaid 다이어그램을 이 페이지용으로 단순화한 것입니다.</p>
+</section>
+
+<section id="proto" data-t="핵심 판단">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>ACK와 STATE를 분리한 이유</h2>
+ <p>원본 펌웨어는 명령마다 <code>ACK:&lt;명령&gt;</code> 한 줄과 여섯 줄의 STATE 보고를 돌려줍니다. 앱은 ACK만으로 장치 필드를 바꾸지 않고, 검증된 STATE가 올 때만 갱신합니다. 아래 “명령 타임라인”에서 세 가지 경우를 단계별로 볼 수 있습니다.</p>
+ <h3 style="margin:36px 0 8px">TCP는 메시지 경계를 보존하지 않는다</h3>
+ <p>받은 데이터 조각을 바로 응답으로 보지 않고 줄바꿈(LF) 단위로 잘라 읽습니다. 조각이 나뉘거나 합쳐졌을 때, 마지막 줄이 끝나지 않았을 때 어떻게 처리하는지 확인해 보세요.</p>
+ <div class="demo" id="frdemo">
+  <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용 · 규칙은 README 기준</span></div>
+  <h4>수신 chunk</h4><div class="chunks" id="frIn"></div>
+  <h4>결과 프레임</h4><div class="chunks frames" id="frOut" aria-live="polite"></div>
+  <p class="verdict" id="frV"></p>
+ </div>
+ <table class="stack" style="margin-top:28px"><thead><tr><th>판단</th><th>내용</th></tr></thead><tbody>
+  <tr><td>3초 ACK 시간 초과</td><td>응답 시간이 지나면 다시 보내지 않고 연결을 닫습니다. 장치가 명령을 이미 실행했는지 알 수 없기 때문입니다.</td></tr>
+  <tr><td>Hardware LAN 승격</td><td>접속한 것만으로는 쓰지 않고, 10초 안에 STATE 여섯 항목을 받아야 활성화합니다. 형식을 확인하는 것이며 장치 인증은 아닙니다.</td></tr>
+  <tr><td>연결 종료</td><td>마지막 STATE를 그대로 두지 않고 UNKNOWN으로 전환합니다.</td></tr>
+  <tr><td>Live / Replay 분리</td><td>Import 전에 파일을 검사하고 실제 transport를 멈춘 뒤 오프라인 모드로 전환합니다. Replay의 TX는 보여 주는 기록일 뿐 재전송하지 않습니다.</td></tr>
+  <tr><td>분석 지표 정의</td><td>평균·중앙값은 유효 ACK 지연 3개 이상, P90은 10개 이상일 때만 표시합니다. 부족하면 임의 수치 대신 N/A입니다.</td></tr>
+  <tr><td>비교 보고서</td><td>보고서는 검증을 통과한 세션으로만 만듭니다. 통계적 유의성이나 원인, PASS/FAIL은 자동으로 판정하지 않습니다.</td></tr>
+ </tbody></table>
+</section>
+
+<section id="challenges" data-t="문제 해결">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>다섯 가지 해결 과제</h2>
+ <p>제목을 누르면 문제, 판단, 검증, 남은 한계가 열립니다. 원문은 저장소 <code>MILESTONE-0*-RESULT.md</code>와 <code>evidence/</code>에 있습니다.</p>
+ <div class="probs">
+  <details class="prob"><summary><span class="n">C1</span><b>TCP 송신·ACK가 장치 동작을 보장하지 않음</b><span>보고된 상태와 추정한 상태의 분리</span></summary><div class="in">
+   <div><h4>문제</h4><p>송신에 성공하고 ACK가 와도 모터나 화면이 바뀌었다고 볼 수는 없습니다. 원본 MCU는 줄 단위로 읽지 않고 40바이트 버퍼가 정확히 일치하는지만 봤습니다.</p></div>
+   <div><h4>판단</h4><p>검증된 STATE만 UI 장치 필드에 반영하고, ACK는 <code>lastAck</code>로만 기록합니다. 연결이 끊기면 UNKNOWN으로 전환합니다.</p></div>
+   <div><h4>검증</h4><p>프로토콜 계약은 <code>PROTOCOL.md</code>에 원본 소스 위치와 함께 정리했습니다.</p></div>
+   <div class="lim"><h4>한계</h4><p>STATE도 센서로 따로 확인한 값이 아니라 장치가 보고한 값입니다. Mock의 파서가 튼튼하다고 해서 펌웨어도 같다고 보지 않았습니다.</p></div></div></details>
+
+  <details class="prob"><summary><span class="n">C2</span><b>오프라인 Replay가 실물 장치로 송신할 위험</b><span>Live transport를 끊고 송신 경로 차단</span></summary><div class="in">
+   <div><h4>문제</h4><p>기록된 TX를 재생하다 실제 장치로 명령이 다시 나가면 안 됩니다.</p></div>
+   <div><h4>판단</h4><p>Import 시 실제 transport를 중지하고 Replay 상태에서는 전송·listen·Mock 연결을 메인 프로세스에서 막습니다.</p></div>
+   <div><h4>검증</h4><p>M03 기록에서 Replay 전후 <code>peer.write</code> 호출이 4 → 4, 별도 TCP peer의 수신이 0바이트였습니다.</p></div>
+   <div class="lim"><h4>한계</h4><p>시험한 범위의 결과이며, 모든 플랫폼에서 같다고 증명한 것은 아닙니다.</p></div></div></details>
+
+  <details class="prob"><summary><span class="n">C3</span><b>작은 표본에서 분석 수치가 과장됨</b><span>지표 분모 구분과 표본 하한</span></summary><div class="in">
+   <div><h4>문제</h4><p>명령이 몇 개뿐인 세션에서 P90이나 차이 값을 보여 주면 그럴듯해 보여도 믿을 근거가 없습니다.</p></div>
+   <div><h4>판단</h4><p>ACK율과 STATE 확인율의 분모를 따로 정의하고, 평균·중앙값 3개, P90 10개 미만이면 N/A로 둡니다. 비교에는 표본·구성 차이 경고를 붙입니다.</p></div>
+   <div><h4>검증</h4><p>M06 기록의 독립 fixture 기준값, mutation negative control, 실제 Electron smoke로 비교값과 보고서의 일치를 확인했습니다.</p></div>
+   <div class="lim"><h4>한계</h4><p>ACK 지연은 PC 기준 TX→ACK 시각이며 장치 처리 시간이 아닙니다. 실물 하드웨어 A/B 비교는 하지 않았습니다.</p></div></div></details>
+
+  <details class="prob"><summary><span class="n">C4</span><b>화면의 오류·비활성 안내가 약함 (M07 UX 감사)</b><span>실제 창 14개 상태를 먼저 조사</span></summary><div class="in">
+   <div><h4>관찰</h4><p>불러오기에 실패했다는 안내가 버튼에서 멀리 떨어져 있었고 이전의 성공 문구도 남아 있었습니다. 감사해 보니 화면마다 이유 설명 없이 잠긴 버튼이 5–26개, 대비가 부족한 글자가 10–13개, 10px보다 작은 글자가 36–108개였습니다. 분석과 비교 탭은 화면 아래에 가려져 있었습니다.</p></div>
+   <div><h4>수정</h4><p>실패한 컨트롤 옆에 원인·복구 방법 표시, 잠긴 버튼에 툴팁과 <code>aria-describedby</code>, 색상·글자 크기 보완, Session Tools 바로가기와 키보드 초점 이동.</p></div>
+   <div><h4>검증</h4><p>같은 감사를 다시 실행하니 설명 누락, 대비 미달, 10px 미만 글자가 모두 0이었고 Electron smoke는 11/11이었습니다(기록).</p></div>
+   <div class="lim"><h4>한계</h4><p>자동 검사는 접근성의 일부(대비·이름·키보드 등)만 다룹니다. 스크린 리더, OS 고대비·배율의 수동 검증은 남았습니다.</p></div></div></details>
+
+  <details class="prob"><summary><span class="n">C5</span><b>실물 ESP-01S에서 명령이 간헐적으로 응답하지 않음 (미해결)</b><span>실패 기록과 이후 7/7 결과를 분리해 기록</span></summary><div class="in">
+   <div><h4>관찰</h4><p>H2A에서 FACE:HAPPY 2회 중 1회, FACE:IDLE 1회가 3초 ACK 시간 초과였습니다. 성공한 HAPPY 1회는 TFT 표시를 사용자가 확인했습니다. 서보는 분리된 상태였습니다.</p></div>
+   <div><h4>조사</h4><p>DIAG-02에서는 명령 8개 중 7개가 ACK를 받고 1개가 시간 초과됐습니다. 패킷 캡처를 보면 PC에서 ESP까지는 TCP로 전달된 것으로 보였고 재전송이나 윈도 문제는 없었습니다. 이전 기록과 합쳐 13개 중 3건 실패입니다.</p></div>
+   <div><h4>판단</h4><p>문제가 수신, MCU 처리, 데이터 분할, ACK 송신 중 어디에서 생겼는지는 가려내지 못했습니다. 원본 소스에서 세운 가설(B6)은 “유력하지만 확인 안 됨”으로 남겼습니다.</p></div>
+   <div class="lim"><h4>한계</h4><p>H2A 결과는 <b>PARTIAL / NOT FULL PASS</b>입니다. 펌웨어 식별은 UNKNOWN이고 TFT 관찰은 사용자 보고입니다. UART0 관찰 단계는 시작하지 않았습니다. 이후 H3에서는 7/7이 응답했지만 명령별 1회, 한 보드의 결과라 이 문제가 고쳐졌다는 뜻은 아닙니다. 보드에 올린 이미지의 식별은 UNKNOWN입니다.</p></div></div></details>
+ </div>
+</section>
+
+<section id="verify" data-t="검증과 한계">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
+ <p>아래 세 층은 서로 다른 증거이며 합산하지 않습니다. 수치는 모두 저장소에 기록된 값입니다.</p>
+ <div class="tiers">
+  <div class="box"><h3>① 자동 시험 <span class="mute" style="font-weight:400;font-size:13px">M07 기록</span></h3><ul><li>lint · typecheck · test · build 종료 코드 0</li><li>단위 테스트 118/118</li><li>Hardware LAN loopback smoke 14/14</li></ul></div>
+  <div class="box"><h3>② 실제 Electron 창 <span class="mute" style="font-weight:400;font-size:13px">Mock 대상</span></h3><ul><li>smoke 11/11, 렌더러 오류 0, 외부 요청 0</li><li>최소 창 840×680(콘텐츠 828px)에서 가로 넘침 없음</li><li>14개 상태 UX 감사 전후 비교</li></ul></div>
+  <div class="box"><h3>③ 실물 장치 <span class="mute" style="font-weight:400;font-size:13px">PARTIAL</span></h3><ul><li>FACE 7종 ACK·STATE 7/7 (10/18 H3)</li><li>TFT 변화는 사용자 눈 확인</li><li>간헐적 응답 누락 미해결</li><li>서보·LIGHT 실물 시험 없음</li></ul></div>
+ </div>
+ <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <div class="cols">
+  <div class="box"><h3>보안·프로토콜</h3><ul><li>Hardware LAN은 평문 TCP·무인증 (외부 공개용 아님)</li><li>ACK는 물리 동작 완료의 보증이 아님</li><li>MCU 측 TCP framing, 자동 reconnect 문제는 그대로</li></ul></div>
+  <div class="box"><h3>범위·검증</h3><ul><li>Windows 개발 환경만 검증, 설치 프로그램·코드 서명 없음</li><li>스크린 리더 등 접근성 수동 검증 남음</li><li>다중 장치·하드웨어 replay·인증·클라우드 미구현</li><li>CI·라이선스 미정</li></ul></div>
+ </div>
+</section>
+
+<section id="role" data-t="개발 기록">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>저장소에 남은 개발 기록</h2>
+ <p>저장소의 <code>AI-SKILLS.md</code>에는 단계마다 AI 코딩 도구를 어디에 썼는지(원본 펌웨어 읽기, UI 설계, 보안·코드 리뷰, 디버깅) 적혀 있습니다. 리뷰는 작업한 에이전트가 직접 한 것이며 다른 모델의 리뷰가 아니라고 밝혀 두었습니다.</p>
+</section>
+
+<section id="related" data-t="관련 프로젝트">
+ <h2>함께 보면 좋은 사례</h2>
+ <div class="rel"><div><h3>Interactive Robot Controller</h3><p class="mute" style="margin:6px 0 0">이 도구의 첫 어댑터가 다루는 원본 장치 프로젝트입니다.</p></div>
+  <a class="btn" href="../interactive-robot-controller/index.html">사례 연구 보기</a></div>
+ <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
+  <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
+</section>
+ </article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">근거 자료: Device-Lab-Studio README, PROTOCOL.md, docs/PORTFOLIO-BRIEF.md, MILESTONE-0*-RESULT.md, evidence/ (Private 저장소). 화면은 실제 앱 창 캡처(PNG→JPEG 변환·일부 영역 자름)이며 로컬 Mock 또는 합성 세션입니다. 수치와 검증 결과는 2026-10 기록입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labelStack=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};
+labelStack();new MutationObserver(labelStack).observe(document.body,{childList:true,subtree:true});
+
+/* TOC + scrollspy */
+const secs=[...document.querySelectorAll('#art section')];
+$('toc').innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.t)}</a></li>`).join('');
+const links=[...document.querySelectorAll('#toc a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=links.find(a=>a.dataset.id===e.target.id);if(a&&innerWidth<1100)a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+/* architecture (explanatory) */
+const A=[['UI','React 렌더러','연결 · 명령 · 저널 · 분석 · 비교'],['IPC','preload · 메인 IPC','타입 지정 contextBridge, 발신자 검사'],['TCP','Node TCP · RobotRuntime','pending ACK, 3초 timeout, 10초 STATE 검증'],['대상','로컬 Mock Robot','Hardware LAN은 opt-in (실물 PARTIAL)'],
+['파서','ReplyStream · parseLine','LF 프레임 → ACK / STATE / invalid'],['상태','reduceState','검증된 STATE만 장치 필드 갱신'],['저널','bounded journal','최대 2,000개 이벤트'],['파일','세션 import/export · Replay','8 MiB 상한, v1/v2, 송신 차단']];
+$('arch-pipe').innerHTML=A.map((n,i)=>`<div class="nd${i===3?' bad':' on'}"><b>${n[0]}</b><strong>${esc(n[1])}</strong>${esc(n[2])}</div>`).join('');
+$('arch-pipe').querySelectorAll('.bad').forEach(e=>e.style.borderStyle='dashed');
+
+/* command timeline (explanatory) */
+const L=['렌더러 UI','메인 프로세스','TCP 선','장치 / Mock'];
+const F=['IDLE','HAPPY','SAD','ANGRY','SURPRISED','SLEEPY','LOVE','UNKNOWN'];
+const pre=(cmd,idle)=>[
+ {l:0,t:'버튼 클릭',x:'<p>사용자가 명령 버튼을 누르면 렌더러는 타입이 정해진 IPC(contextBridge)로 메인 프로세스에 요청만 보냅니다. 렌더러는 TCP를 직접 쓰지 못합니다.</p>',f:idle,fl:['reported',null]},
+ {l:1,t:'검사 후 송신',x:'<p>메인 프로세스가 허용 목록 14개 중 하나인지, 대기 중인 명령이 없는지, Replay 상태가 아닌지 확인한 뒤 송신합니다. <b>LF를 붙이지 않은 맨 ASCII</b>이며 3초 ACK 타이머를 시작합니다.</p>',w:'TX → '+cmd+'   (LF 없음)',s:'src/main/networking/runtime.ts · PROTOCOL.md',f:idle,fl:['pending',null]},
+ {l:2,t:'바이트 스트림',x:'<p>TCP는 메시지 경계를 보존하지 않습니다. 원본 MCU는 수신 버퍼 40바이트를 통째로 정확 일치로 해석하는 파서라, 송신 쪽은 한 번에 하나만 보내는 규칙으로 제약합니다. 이 제약이 펌웨어를 스트림 안전하게 만들지는 않습니다.</p>',w:cmd,s:'원본 app/command.c · app/app.c 대조',f:idle,fl:['pending',null]}];
+const SCN={
+ ok:{n:'FACE:HAPPY (정상)',c:'FACE:HAPPY',idle:1===1?0:0,steps:()=>[...pre('FACE:HAPPY',0),
+  {l:3,t:'ACK 한 줄',x:'<p>장치(여기서는 로컬 Mock)가 <code>ACK:FACE:HAPPY</code>를 돌려줍니다. 앱은 ACK를 <code>lastAck</code>로만 기록하고 <b>장치 필드는 아직 바꾸지 않습니다</b>. 기록된 Mock ACK 지연은 1 ms 수준(M05 캡처)이며 실제 장치 처리 시간이 아닙니다.</p>',w:'RX ← ACK:FACE:HAPPY\\n',f:0,fl:['reported','lastAck = FACE:HAPPY']},
+  {l:3,t:'STATE 6줄',x:'<p>이어서 FACE, LIGHT, BLINK, IDLE_ANIM, WIFI, TCP 여섯 줄의 STATE 보고가 옵니다. 청크가 쪼개지거나 합쳐져도 LF 단위로 프레임을 만들어 처리합니다.</p>',w:'RX ← STATE:FACE:HAPPY\\n     STATE:LIGHT:…  STATE:BLINK:…\\n     STATE:IDLE_ANIM:…  STATE:WIFI:…  STATE:TCP:…',f:0,fl:['reported','lastAck = FACE:HAPPY']},
+  {l:1,t:'검증 후 갱신',x:'<p>파서가 <code>STATE:FACE:HAPPY</code>를 검증된 값(7가지 열거형 중 하나)으로 인정하면 reducer가 FACE 필드를 갱신하고 명령 결과를 <b>CONFIRMED</b>로 분류합니다. 이제야 화면의 얼굴이 바뀝니다.</p>',f:1,fl:['HAPPY','CONFIRMED'],ch:1},
+  {l:0,t:'저널 · 분석 · Replay',x:'<p>모든 TX/RX는 최대 2,000개 저널에 남고, 분석(ACK 지연·STATE 확인율)과 세션 내보내기에 쓰입니다. 저장한 세션을 Replay하면 실제 transport를 멈춘 뒤 기록을 화면으로만 재생하며 <b>TX를 다시 보내지 않습니다</b>(M03 기록: 송신 호출 4 → 4, 별도 TCP peer 수신 0바이트).</p>',f:1,fl:['HAPPY','CONFIRMED']}]},
+ ack:{n:'LIGHT:CENTER (ACK만)',c:'LIGHT:CENTER',steps:()=>[...pre('LIGHT:CENTER',0),
+  {l:3,t:'ACK + STATE',x:'<p>Mock은 <code>ACK:LIGHT:CENTER</code>와 STATE 6줄을 보냅니다. 서보를 중앙으로 돌려놓는 CENTER는 <b>LIGHT 명령 상태를 바꾸지 않는</b> 명령이라 STATE에서도 LIGHT 값이 그대로입니다.</p>',w:'RX ← ACK:LIGHT:CENTER\\n     STATE × 6 (LIGHT 변화 없음)',f:0,fl:['reported','lastAck = LIGHT:CENTER']},
+  {l:1,t:'ACKNOWLEDGED',x:'<p>상태 변화가 필요 없는 명령은 ACK만 받아도 정상입니다. 결과는 <b>ACKNOWLEDGED</b>로 분류하고, STATE 확인율의 분모에서는 제외합니다. 장치 필드는 바꾸지 않습니다.</p>',f:0,fl:['reported','ACKNOWLEDGED']},
+  {l:0,t:'저널 · 분석',x:'<p>화면 명령 활동에는 “ACKNOWLEDGED”로 남습니다. 서보가 실제로 움직였는지는 이 앱이 알 수 없고, 서보·LIGHT의 실물 시험은 하지 않았습니다.</p>',f:0,fl:['reported','ACKNOWLEDGED']}]},
+ to:{n:'ACK 시간 초과',c:'FACE:ANGRY',steps:()=>[...pre('FACE:ANGRY',0),
+  {l:3,t:'ACK 없음',x:'<p>3초가 지나도 ACK가 오지 않습니다(Mock의 응답을 막아 만든 상황). 장치가 명령을 실행했는지, 못 받았는지, ACK만 못 보냈는지 앱은 구분할 수 없습니다. 실물 ESP-01S에서도 FACE:IDLE이 이렇게 시간 초과되었고 원인은 미확정입니다(아래 C5).</p>',w:'(3초 동안 RX 없음)',f:0,fl:['reported','대기 3 s'],bad:1},
+  {l:1,t:'닫고 재시도 안 함',x:'<p>상태가 모호하므로 자동 재시도하지 않고 연결을 닫습니다. 마지막 STATE를 그대로 두지 않고 모든 필드를 UNKNOWN으로 전환합니다.</p>',f:7,fl:['UNKNOWN','TIMEOUT'],bad:1,ch:1},
+  {l:0,t:'안내 표시',x:'<p>연결 패널에 “Command not acknowledged — 3초 안에 답하지 않아 상태를 추측하지 않고 세션을 닫았다”는 원인·복구 안내가 표시되고, 명령 기록에 TIMEOUT이 남습니다(아래 실제 화면).</p>',f:7,fl:['UNKNOWN','TIMEOUT'],bad:1}]}};
+const SK=Object.keys(SCN);let tk='ok',ti=0,TS=[];
+$('tlSeg').innerHTML=SK.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===tk}">${SCN[k].n}</button>`).join('');
+const drawTl=()=>{const sc=SCN[tk];TS=sc.steps();ti=Math.min(ti,TS.length-1);const st=TS[ti];
+ $('tlCmd').textContent='명령: '+sc.c;
+ $('tlLanes').innerHTML=L.map(n=>`<div class="ln">${n}</div>`).join('')+TS.map((x,i)=>L.map((_,l)=>`<div class="cl">${l===x.l?`<button type="button" data-i="${i}" class="${i<ti?'done':''}${x.bad&&i<=ti?' bad':''}" ${i===ti?'aria-current="step"':''}>${i+1}. ${esc(x.t)}</button>`:''}</div>`).join('')).join('');
+ $('tlTx').innerHTML=st.x+(st.w?`<div class="wire">${esc(st.w).replace(/\\n/g,'⏎')}</div>`:'')+(st.s?`<p class="src">근거: ${esc(st.s)}</p>`:'');
+ const f=st.f;$('tlFace').style.backgroundPosition=`${(f%2)*100}% ${(f>>1)*100/3}%`;
+ $('tlFace').setAttribute('aria-label','장치 일러스트(상징적): '+F[f]);
+ $('tlFld').innerHTML=`<dt>FACE</dt><dd class="${st.ch?'chg':''}${f===7?' unk':''}">${F[f]}</dd><dt>${st.fl[1]===null?'':'상태'}</dt><dd>${esc(st.fl[0]==='reported'||st.fl[0]==='pending'?'(보고된 값 유지)':st.fl[0])}</dd>`+(st.fl[1]?`<dt>기록</dt><dd>${esc(st.fl[1])}</dd>`:'');
+ $('tlPrev').disabled=ti===0;$('tlNext').disabled=ti===TS.length-1;
+ document.querySelectorAll('#tlSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tk))};
+$('tlSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tk=b.dataset.k;ti=0;drawTl()}});
+$('tlLanes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;drawTl()}});
+$('tlPrev').onclick=()=>{if(ti>0){ti--;drawTl()}};$('tlNext').onclick=()=>{if(ti<TS.length-1){ti++;drawTl()}};drawTl();
+
+/* gallery filter + before/after */
+const GG=[['all','전체'],['cmd','명령·ACK'],['log','저널·Replay'],['ana','분석·비교'],['hw','Hardware']];
+$('gSeg').innerHTML=GG.map(([k,n],i)=>`<button type="button" data-g="${k}" aria-pressed="${i===0}">${n}</button>`).join('');
+$('gSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;document.querySelectorAll('#gal figure').forEach(f=>f.hidden=!(g==='all'||f.dataset.g===g));document.querySelectorAll('#gSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const BA={before:['media/import-error-before.jpg','세션 불러오기 실패 화면, 수정 전','<b>수정 전.</b> 실패 문구(“Session is not valid JSON.”)가 Import 버튼에서 멀리 떨어진 화면 중간에 나타나고, 위쪽에는 이전 불러오기 성공 문구가 그대로 남아 있습니다.'],
+ after:['media/import-error-after.jpg','세션 불러오기 실패 화면, 수정 후','<b>수정 후.</b> 버튼 바로 아래에 “Import failed”와 원인, 복구 방법(Export Session으로 저장한 파일 선택), 현재 세션이 바뀌지 않았다는 안내가 표시됩니다.']};
+const drawBa=k=>{$('baImg').src=BA[k][0];$('baImg').alt=BA[k][1];$('baTxt').innerHTML=BA[k][2];document.querySelectorAll('#baSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+$('baSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawBa(b.dataset.k)});drawBa('before');
+
+/* framing (explanatory) */
+const FR={split:{n:'분할된 chunk',c:['STATE:FAC','E:LOVE\n'],v:'첫 chunk에는 LF가 없어 프레임을 만들지 않고 버퍼에 보관합니다. 두 번째 chunk가 와서 한 줄이 완성됩니다.'},
+ merge:{n:'합쳐진 chunk',c:['ACK:FACE:SAD\nSTATE:FACE:SAD\n'],v:'한 chunk에 두 줄이 들어 있으면 두 프레임으로 나눕니다.'},
+ cut:{n:'끝나지 않은 줄',c:['STATE:LIGHT:ON\n','STATE:BLI'],v:'연결 종료 시 LF 없이 끝난 마지막 줄은 invalid로 기록하고 상태에 적용하지 않습니다.'}};
+const split=k=>{const buf=FR[k].c.join('');const parts=buf.split('\n');const rest=parts.pop();return {fr:parts.map(p=>[p,0]),rest}};
+let fk='split';
+$('frSeg').innerHTML=Object.keys(FR).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FR[k].n}</button>`).join('');
+const vis=s=>s.replace(/\n/g,'⏎');
+const drawFr=()=>{const d=FR[fk],r=split(fk);
+ $('frIn').innerHTML=d.c.map(c=>`<code>${esc(vis(c))}</code>`).join('');
+ $('frOut').innerHTML=(r.fr.map(f=>`<code>${esc(f[0])}</code>`).join('')+(r.rest?`<code class="x">${esc(r.rest)} → 미완성(적용 안 함)</code>`:''))||'<code>(프레임 없음)</code>';
+ $('frV').textContent=d.v;
+ document.querySelectorAll('#frSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fk))};
+$('frSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fk=b.dataset.k;drawFr()}});drawFr();
+
+/* lightbox */
+const lb=$('lb');
+document.addEventListener('click',e=>{const i=e.target.closest('img.zoomable');if(i){$('lbImg').src=i.src;$('lbImg').alt=i.alt;$('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');$('lbX').focus()}});
+const closeLb=()=>lb.classList.remove('on');$('lbX').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.prob').forEach(d=>{d.dataset.w=d.open?1:0;d.open=true}));window.addEventListener('afterprint',()=>document.querySelectorAll('.prob').forEach(d=>{d.open=d.dataset.w==='1'}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+}
+</script>
+</body>
+</html>

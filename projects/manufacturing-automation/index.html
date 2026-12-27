@@ -100,8 +100,8 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <tr id="row-sh"><td><b>Shutter Ass&#39;y Functional Tester</b></td><td>채널별 동작·복귀 확인</td><td>릴레이로 구동하고 센서로 동작·복귀를 확인, 채널별로 독립 판정</td><td>릴레이 · 센서 · LCD · 부저</td><td><span class="ev code">코드 재현</span></td></tr>
     <tr id="row-sc"><td><b>Shopfloor Media Scheduler</b></td><td>정해진 시각의 안내 영상·음원 재생</td><td>1초마다 시각을 보고 해당 슬롯의 영상·음원을 재생하는 프로그램</td><td>Python · 시각 폴링 · 카운터</td><td><span class="ev code">코드 재현</span></td></tr>
     <tr id="row-lb"><td><b>Cavity QR Label Generator</b></td><td>일련번호별 QR 라벨 제작</td><td>시작/끝 번호로 80×35 mm 라벨 PDF를 일괄 생성</td><td>Python · QR(H) · PDF 좌표 배치</td><td><span class="ev code">코드 재현</span></td></tr>
-    <tr id="row-ud"><td><b>Production UDI Label Automation</b></td><td>외부 웹 시스템과 라벨 편집기를 오가는 17단계 수작업</td><td>제품·국가·번호 범위·날짜를 입력해 라벨 PDF를 만드는 도구</td><td>Python · Tkinter · 설정 파일</td><td><span class="ev code">코드 재현</span></td></tr>
-    <tr id="row-pk"><td><b>Packaging UDI Label Automation</b></td><td>포장 단계 라벨 제작</td><td>포장 단계 라벨 제작 자동화</td><td>Python</td><td><span class="ev con">개요</span></td></tr>
+    <tr id="row-ud"><td><b>Production UDI Label Automation</b></td><td>외부 웹 시스템과 라벨 편집기를 오가는 17단계 수작업</td><td>제품·국가·번호 범위·날짜를 입력해 라벨 PDF를 만드는 도구</td><td>Python · Selenium · ReportLab · Tkinter</td><td><span class="ev code">코드 재현</span></td></tr>
+    <tr id="row-pk"><td><b>Packaging UDI Label Automation</b></td><td>포장 단계 라벨 제작</td><td>포장 단계 라벨 제작 자동화</td><td>Python · Selenium · ReportLab · Tkinter</td><td><span class="ev con">개요</span></td></tr>
    </tbody>
   </table>
   </div>
@@ -122,7 +122,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <h3 id="d4" style="margin-top:36px">담당 범위</h3>
   <div class="cols2">
    <div class="panel"><h4>만든 사람</h4>
-    <p class="small" style="margin:0">검사 지그의 판정 로직과 시험 순서, 스케줄러와 라벨 도구를 혼자 만들었고 AI 도구의 도움을 받았습니다. 지그의 외관과 AC 입력부 일부는 외주로 제작했습니다.</p></div>
+    <p class="small" style="margin:0">검사 지그의 판정 로직과 시험 순서, 스케줄러와 라벨 도구를 혼자 만들었고 AI 도구의 도움을 받았습니다. LM Guide 지그의 외관과 AC 입력부는 외주로 제작했고, Shutter 지그의 외관은 직접 3D 설계해 출력했습니다.</p></div>
    <div class="panel"><h4>싣지 않은 것</h4>
     <p class="small" style="margin:0">회사·제품·장비의 이름, 계정 정보, 실제 판정 기준값, 운영 시각표, 현장 사진, 성과 수치는 공개 허락이 확인되지 않아 싣지 않았습니다.</p></div>
   </div>

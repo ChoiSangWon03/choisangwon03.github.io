@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 </head><body>
 <header class="hud">
- <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>쇼룸</span></a>
+ <a class="brand" href="../../index.html">‹ <img src="../../assets/hub/csw-mark.png" alt="CSW"> <span>포트폴리오</span></a>
  <b>LuxBit</b>
  <span class="sp"></span>
  <a class="btnlike" data-doc href="../../index.html#index">프로젝트 목록</a>
@@ -50,7 +50,7 @@
  <div class="gal" style="--n:3;--h:380px"><figure><img src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy"><figcaption>DATA 광 링크</figcaption></figure><figure><img src="media/photo-link-full.jpg" alt="DATA와 ACK 링크" loading="lazy"><figcaption>DATA와 ACK 링크</figcaption></figure><figure><img src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy"><figcaption>골판지 차광 구조</figcaption></figure></div>
 </div></div></section>
 <section class="scene" id="timing" data-title="프로토콜" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">통신 프로토콜</p><h2>한 글자를 보내고 ACK를 기다립니다</h2><p class="lead">한 번에 한 글자를 500 ms 동안 보냅니다. 받았다는 답은 3초까지 기다립니다.</p></header>
+ <header><p class="eyebrow">통신 프로토콜</p><h2>시작과 끝에서 ACK를 기다립니다</h2><p class="lead">START와 STOP 신호에서는 받았다는 답(ACK)을 최대 3초 기다립니다. 글자는 답을 기다리지 않고 500 ms씩 보냅니다.</p></header>
  <figure class="fig1"><img src="media/protocol-timing.svg" alt="DATA와 ACK 신호의 시간 순서 파형" loading="lazy"><figcaption>설명용 파형</figcaption></figure>
 </div></div></section>
 <section class="scene" id="a4" data-title="실측 타이밍" data-steps="0"><div class="wrap"><div class="stage">
@@ -62,7 +62,7 @@
  <figure class="fig1 paper wide"><img src="media/master-tx-path.svg" alt="PC 터미널 → UART → 펌웨어 → AXI GPIO → LED" loading="lazy"><figcaption>PC 터미널 → UART → 펌웨어 → AXI GPIO → LED</figcaption></figure>
 </div></div></section>
 <section class="scene" id="a6" data-title="Master 상태도" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">팀 결과 · main.c MasterState</p><h2>보내는 쪽의 상태 머신</h2><p class="lead">답이 3초 안에 오지 않으면 보내기를 그만둡니다. 그리고 처음 상태로 돌아갑니다.</p></header>
+ <header><p class="eyebrow">팀 결과 · main.c MasterState</p><h2>보내는 쪽의 상태 머신</h2><p class="lead">시작·끝 신호의 답이 3초 안에 오지 않으면 보내기를 그만둡니다. 그리고 처음 상태로 돌아갑니다.</p></header>
  <figure class="fig1 paper wide"><img src="media/master-fsm.svg" alt="Master 송신 상태 머신" loading="lazy"><figcaption>Master 송신 상태 머신</figcaption></figure>
 </div></div></section>
 <section class="scene" id="circuit" data-title="수신 회로" data-steps="0"><div class="wrap"><div class="stage">

@@ -41,12 +41,12 @@ function work(p) {
 const home = document.createElement('div');
 home.className = 'hm noprint'; home.id = 'home';
 home.innerHTML =
-  '<aside class="hm-side"><div><h1>최상원</h1><p class="hm-one">공장에서 불편했던 일을 회로와 코드로 고칩니다.</p>' +
+  '<aside class="hm-side"><div><h1>최상원</h1><p class="hm-one">생산 현장을 아는 임베디드 엔지니어</p>' +
   '<nav aria-label="이 페이지"><a href="#about">소개</a><a href="#work">대표작</a><a href="archive.html">전체 작업</a></nav></div>' +
   '<div class="hm-foot"><dl class="hm-contact"><dt>이메일</dt><dd><a href="mailto:choisangwon03@gmail.com">choisangwon03@gmail.com</a></dd><dt>GitHub</dt><dd><a href="https://github.com/ChoiSangWon03" target="_blank" rel="noopener">github.com/ChoiSangWon03</a></dd></dl><div class="hm-tools"></div></div></aside>' +
   '<div class="hm-main">' +
-  '<section id="about" aria-label="소개"><p>생산 현장에서 검사 지그와 라벨 자동화 도구를 만들어 썼습니다. 지금은 AI를 활용해 STM32·FPGA 임베디드 시스템과 소프트웨어 프로젝트를 폭넓게 만들고 있습니다.</p>' +
-  '<p><a href="projects/manufacturing-automation/index.html">공장에서 만든 도구 보기</a></p></section>' +
+  '<section id="about" aria-label="소개"><p>생산 현장에서 일하며 손으로 하던 검사와 라벨 작업을 지그와 프로그램으로 바꿨습니다. 지금은 그 경험을 바탕으로 STM32·FPGA 임베디드 시스템을 만들고, AI를 활용해 하드웨어부터 소프트웨어까지 여러 분야의 프로젝트를 진행하고 있습니다.</p>' +
+  '<p><a href="projects/manufacturing-automation/index.html">생산 현장에서 만든 도구 보기</a></p></section>' +
   '<section id="work" aria-labelledby="hm-h"><h2 id="hm-h"></h2><div class="hm-list"></div>' +
   '<p class="hm-all"><a href="archive.html">전체 작업 ' + total + '개 보기</a></p></section></div>';
 /* 정적 대표 작업 구간의 #work 는 화면에서 이 구간이 대신한다 */

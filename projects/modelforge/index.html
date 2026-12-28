@@ -132,7 +132,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
   <figure>
    <div class="plate"><img class="zoomable" src="media/modelforge-landing.jpg" alt="ModelForge 랜딩 화면: 'Turn a single image into a printable 3D model.' 제목과 업로드 버튼" data-cap="로컬 서버(127.0.0.1:3000)에서 실행 중인 ModelForge 랜딩 화면 캡처. 상단의 브라우저 번역 팝업이 찍혀 있던 부분은 잘라냈습니다. 이 화면은 생성 결과가 아니라 앱의 첫 화면입니다."></div>
-   <figcaption><b>실제 실행 화면(랜딩).</b> 누르면 크게 볼 수 있습니다. 생성 결과 화면은 입력 이미지의 사용 권한이 확인되지 않아 싣지 않았습니다(<a href="#evidence">근거</a> 참고).</figcaption>
+   <figcaption><b>실제 실행 화면(랜딩).</b> 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
   <div class="spec">
    <div class="hl"><b>11.4–11.7 s</b><span>같은 테스트 이미지의 생성 시간 (기록 3곳)</span></div>
@@ -199,7 +199,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="ui" data-t="화면과 기능">
  <span class="lv">LEVEL 02 · 화면</span>
  <h2>작업 화면에서 할 수 있는 것</h2>
- <p>앱은 랜딩 화면에서 이미지를 받고, 작업 화면에서 결과를 확인합니다. 작업 화면의 캡처는 싣지 않았고, 대신 아래에서 뷰어의 조작 방식을 같은 Three.js로 직접 해 볼 수 있습니다.</p>
+ <p>앱은 랜딩 화면에서 이미지를 받고, 작업 화면에서 결과를 확인합니다. 아래에서 뷰어의 조작 방식을 같은 Three.js로 직접 해 볼 수 있습니다.</p>
  <div class="cols">
   <div class="box"><h3>입력</h3><ul><li>PNG·JPEG·WebP 업로드, 드래그 앤 드롭, 붙여넣기, 카메라 입력</li><li>직렬 GPU 작업 큐와 대기 순서 표시</li><li>서버 재시작 시 중단된 작업을 다시 큐에 넣음</li></ul></div>
   <div class="box"><h3>확인</h3><ul><li>Three.js 회전·Grid·Wireframe·Axes·시점 초기화·전체 화면</li><li>Edit·Print·Export 탭, 로컬 작업 기록 패널, 라이트·다크 테마</li><li>일부 편집 버튼은 모델링 도구가 아니라 표현용 수준</li></ul></div>
@@ -280,7 +280,6 @@ upstream img2threejs validation: pass</div>
  <span class="lv">LEVEL 03 · 근거</span>
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
  <div class="scroll"><table class="ev-t stack"><thead><tr><th>항목</th><th>소스 확인</th><th>실행 기록</th><th>비고</th></tr></thead><tbody id="evT"></tbody></table></div>
- <p class="note warn">Git 저장소에는 생성한 GLB와 작업 폴더를 넣지 않았고(<code>*.glb</code>·<code>data/</code> 제외), 작업 폴더의 입력은 일러스트나 상품 사진, 방송 화면처럼 밖에서 가져온 것이라 공개해도 되는지 확인하지 못했습니다. 그래서 입력 사진과 생성한 GLB, 결과 화면은 싣지 않았습니다.</p>
 </section>
 
 <section id="limits" data-t="한계와 다음 단계">
@@ -301,7 +300,7 @@ upstream img2threejs validation: pass</div>
   <tr><td data-l="구성 요소">img2threejs</td><td data-l="라이선스">Apache License 2.0</td><td data-l="통합 방식">업스트림 스냅샷을 <code>vendor/</code>에 분리해 포함. ModelForge 연동 코드는 그 밖에 둠.</td></tr>
   <tr><td data-l="구성 요소">Ollama · Qwen3-VL</td><td data-l="라이선스">각 배포처 조건</td><td data-l="통합 방식">사용자가 로컬에 따로 설치. 저장소에 포함하지 않음.</td></tr>
  </tbody></table></div>
- <p class="note">모델 가중치의 라이선스 조건과 재배포 범위는 각 배포처의 문서를 확인해야 합니다. 이 페이지에는 모델 가중치와 업스트림 소스를 싣지 않았습니다.</p>
+ <p class="note">모델 가중치의 라이선스 조건과 재배포 범위는 각 배포처의 문서를 확인해야 합니다.</p>
 </section>
  </article>
 </div>

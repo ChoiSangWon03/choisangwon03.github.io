@@ -16,7 +16,8 @@
 <div class="mf">
  <aside>
   <div>
-   <h1>손으로 하던 검사와 라벨 작업을 도구로 바꿨습니다</h1>
+   <h1>제조 자동화</h1>
+   <p class="one">손으로 하던 검사와 라벨 작업을 도구로 바꿨습니다.</p>
    <p class="who">1인 프로젝트 · AI 도구 도움을 받아 만들었습니다</p>
    <nav aria-label="페이지 안 이동"><a href="#jigs">검사 지그</a><a href="#scheduler">영상 재생</a><a href="#labels">라벨</a><a href="#d4">담당 범위</a></nav>
   </div>
@@ -24,51 +25,43 @@
  </aside>
  <main id="overview">
   <p class="lead">제조 현장에서 일할 때 손이 많이 가던 일이 있었습니다. 눈으로 보던 검사는 센서로 확인하게 했고, 라벨은 번호와 날짜만 넣으면 나오게 했습니다.</p>
-  <h2 id="deep">만든 도구</h2>
-  <p class="small">작업 시간은 당시 현장 기록의 대략값입니다.</p>
-  <article id="jigs">
-   <h3 id="row-lm">LM Guide Ass&#39;y Sync Tester</h3>
-   <p class="was">LM Guide Ass&#39;y가 같이 움직이는지 눈으로 봤습니다.</p>
-   <p>전류 센서 하나로 값이 두 기준을 지나는 시간 간격을 재고, 허용 시간을 넘으면 빨간 표시와 부저로 알려 주는 지그를 만들었습니다.</p>
-   <p class="meta"><span class="tag">Arduino Nano · INA219 · 모터 드라이버</span><span class="ev code">코드 재현</span></p>
-  </article>
-  <article>
-   <h3 id="row-sh">Shutter Ass&#39;y Functional Tester</h3>
-   <p class="was">부품이 안 움직이는 것을 장비에 조립한 뒤에야 알았습니다.</p>
-   <p>조립 전에 릴레이로 움직여 보고, 센서로 동작과 복귀를 채널 3개 따로 확인하는 지그를 만들었습니다.</p>
-   <p class="meta"><span class="tag">Arduino · 릴레이 · 센서 · LCD · 부저</span><span class="ev code">코드 재현</span></p>
-  </article>
-  <article id="scheduler">
-   <h3 id="row-sc">Shopfloor Media Scheduler</h3>
-   <p class="was">정해진 시각마다 사람이 안내 영상과 음원을 틀었습니다.</p>
-   <p>1초마다 시각을 보고 정해 둔 영상이나 음원을 트는 프로그램을 만들었습니다.</p>
-   <p class="meta"><span class="tag">Python · VLC</span><span class="ev code">코드 재현</span></p>
-  </article>
-  <article id="labels">
-   <h3 id="row-ud">Production UDI Label Automation</h3>
-   <p class="was">웹 시스템과 라벨 편집기를 오가며 17단계를 손으로 했습니다.</p>
-   <p>제품·국가·번호 범위·날짜를 넣으면 라벨 PDF가 나오는 도구를 만들었습니다.</p>
-   <p class="tm"><strong>1분 30초</strong><span>장비 1대 · 전에는 약 13분</span></p>
-   <p class="meta"><span class="tag">Python · Selenium · ReportLab · Tkinter</span><span class="ev code">코드 재현</span></p>
-  </article>
-  <article>
-   <h3 id="row-pk">Packaging UDI Label Automation</h3>
-   <p class="was">출고 소모품마다 UDI 생성, 이미지 편집, 날짜 입력을 반복했습니다.</p>
-   <p>제품·작업일·유효기간을 넣으면 UDI를 받아 라벨 PDF로 만드는 도구를 만들었습니다.</p>
-   <p class="tm"><strong>1분</strong><span>소모품 1건 · 전에는 약 7분</span></p>
-   <p class="meta"><span class="tag">Python · Selenium · ReportLab · Tkinter</span><span class="ev con">개요</span></p>
-  </article>
-  <article>
-   <h3 id="row-lb">Cavity QR Label Generator</h3>
-   <p class="was">본체와 구성품 번호를 확인해 QR 라벨을 하나씩 만들었습니다.</p>
-   <p>시작·끝 번호를 넣으면 QR 3개가 들어간 80×35 mm 라벨 PDF가 한 번에 나오는 도구를 만들었습니다.</p>
-   <p class="tm"><strong>2분</strong><span>라벨 1건 · 전에는 약 5분</span></p>
-   <p class="meta"><span class="tag">Python · QR · PDF</span><span class="ev code">코드 재현</span></p>
-  </article>
+  <section aria-labelledby="deep">
+   <h2 id="deep">만든 도구</h2>
+   <div class="list">
+    <article id="jigs">
+     <h3 id="row-lm">LM Guide Ass&#39;y Sync Tester</h3>
+     <p class="d">눈으로 보던 동기 검사를, 전류 센서 하나로 시간 간격을 재서 판정하는 지그로 바꿨습니다.</p>
+     <ul class="tags"><li>Arduino Nano</li><li>INA219</li><li>모터 드라이버</li></ul>
+    </article>
+    <article>
+     <h3 id="row-sh">Shutter Ass&#39;y Functional Tester</h3>
+     <p class="d">장비에 조립한 뒤에야 알던 동작 불량을, 조립 전에 채널 3개로 따로 확인하는 지그입니다.</p>
+     <ul class="tags"><li>Arduino</li><li>릴레이</li><li>센서</li><li>LCD</li></ul>
+    </article>
+    <article id="scheduler">
+     <h3 id="row-sc">Shopfloor Media Scheduler</h3>
+     <p class="d">정해진 시각마다 사람이 틀던 안내 영상과 음원을 자동으로 재생합니다.</p>
+     <ul class="tags"><li>Python</li><li>VLC</li></ul>
+    </article>
+    <article id="labels">
+     <h3 id="row-ud">Production UDI Label Automation</h3>
+     <p class="d">웹과 라벨 편집기를 오가던 작업을, 제품·국가·번호 범위·날짜만 넣으면 라벨 PDF가 나오게 바꿨습니다.</p>
+     <ul class="tags"><li>Python</li><li>Selenium</li><li>ReportLab</li><li>Tkinter</li></ul>
+    </article>
+    <article>
+     <h3 id="row-pk">Packaging UDI Label Automation</h3>
+     <p class="d">출고 소모품마다 반복하던 UDI 생성과 날짜 입력을, 제품·작업일·유효기간만 넣으면 끝나게 바꿨습니다.</p>
+     <ul class="tags"><li>Python</li><li>Selenium</li><li>ReportLab</li><li>Tkinter</li></ul>
+    </article>
+    <article>
+     <h3 id="row-lb">Cavity QR Label Generator</h3>
+     <p class="d">하나씩 만들던 QR 라벨을, 시작·끝 번호만 넣으면 PDF 한 번으로 만듭니다.</p>
+     <ul class="tags"><li>Python</li><li>QR</li><li>PDF</li></ul>
+    </article>
+   </div>
+  </section>
   <h2 id="d4">담당 범위</h2>
   <p>검사 지그의 합격 기준 로직과 시험 순서, 스케줄러와 라벨 도구를 혼자 만들었습니다. LM Guide 지그는 회로 구성, 부품 실장·납땜도 직접 했습니다. LM Guide 지그의 외관과 AC 입력부는 외주 제작, Shutter 지그 외관은 직접 3D 설계해 출력했습니다.</p>
-  <h2>싣지 않은 것</h2>
-  <p>회사·제품·장비 이름, 계정 정보, 실제 기준값, 운영 시각표, 현장 사진은 회사 자료라 싣지 않았습니다.</p>
   <footer>
   <nav class="series" aria-label="다른 프로젝트">
    <a href="../basys3-ondevice-ai/index.html">Basys3 On-Device AI</a>

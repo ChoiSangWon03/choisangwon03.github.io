@@ -28,13 +28,12 @@ const total = $$('#rows tr').length;
 function work(p) {
   const main = p.present || p.href;
   const src = p.hero || (p.img ? 'assets/hub/thumbs/' + p.img + '.jpg' : '');
-  const m = p.metric ? '<p class="hm-m"><strong>' + esc(p.metric[0]) + '</strong> <span>' + esc(p.metric[1]) + '</span></p>' : '';
   const tags = (p.tags || []).slice(0, 4).map(t => '<li>' + esc(t) + '</li>').join('');
-  const links = '<a href="' + esc(main) + '" aria-label="' + esc(p.name) + ' 발표 보기">발표 보기 →</a>' +
+  const links = '<a href="' + esc(main) + '" aria-label="' + esc(p.name) + ' 발표 보기">발표 보기</a>' +
     (p.href && p.href !== main ? '<a href="' + esc(p.href) + '" aria-label="' + esc(p.name) + ' 상세 문서">상세 문서</a>' : '');
   return '<article class="hm-work" data-id="' + esc(p.id) + '">' +
     (src ? '<a class="hm-pic" href="' + esc(main) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></a>' : '') +
-    '<h3><a href="' + esc(main) + '">' + esc(p.name) + '</a></h3><p class="hm-d">' + esc(p.line || '') + '</p>' + m +
+    '<h3><a href="' + esc(main) + '">' + esc(p.name) + '</a></h3><p class="hm-d">' + esc(p.line || '') + '</p>' +
     (p.note ? '<p class="hm-note">' + esc(p.note) + '</p>' : '') +
     '<ul class="hm-tags">' + tags + '</ul><p class="hm-links">' + links + '</p></article>';
 }
@@ -46,10 +45,10 @@ home.innerHTML =
   '<nav aria-label="이 페이지"><a href="#about">소개</a><a href="#work">대표작</a><a href="archive.html">전체 작업</a></nav></div>' +
   '<div class="hm-foot"><dl class="hm-contact"><dt>이메일</dt><dd><a href="mailto:choisangwon03@gmail.com">choisangwon03@gmail.com</a></dd><dt>GitHub</dt><dd><a href="https://github.com/ChoiSangWon03" target="_blank" rel="noopener">github.com/ChoiSangWon03</a></dd></dl><div class="hm-tools"></div></div></aside>' +
   '<div class="hm-main">' +
-  '<section id="about" aria-label="소개"><p>생산 현장에서 반복 작업과 검사가 막힐 때 프로그램과 지그를 직접 만들어 해결했습니다. 지금은 STM32와 FPGA 시스템, 그 시스템과 함께 쓰는 PC 도구를 만듭니다.</p>' +
-  '<p><a href="projects/manufacturing-automation/index.html">공장에서 만든 도구 보기 →</a></p></section>' +
+  '<section id="about" aria-label="소개"><p>생산 현장에서 검사 지그와 라벨 자동화 도구를 만들어 썼습니다. 지금은 AI를 활용해 STM32·FPGA 임베디드 시스템과 소프트웨어 프로젝트를 폭넓게 만들고 있습니다.</p>' +
+  '<p><a href="projects/manufacturing-automation/index.html">공장에서 만든 도구 보기</a></p></section>' +
   '<section id="work" aria-labelledby="hm-h"><h2 id="hm-h"></h2><div class="hm-list"></div>' +
-  '<p class="hm-all"><a href="archive.html">전체 작업 ' + total + '개 보기 →</a></p></section></div>';
+  '<p class="hm-all"><a href="archive.html">전체 작업 ' + total + '개 보기</a></p></section></div>';
 /* 정적 대표 작업 구간의 #work 는 화면에서 이 구간이 대신한다 */
 const old = $('main #work'); if (old) old.id = 'work-print';
 $('main').prepend(home);

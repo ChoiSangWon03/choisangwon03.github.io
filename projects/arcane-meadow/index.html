@@ -39,7 +39,7 @@
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
    <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
   </nav>
  </div>
@@ -55,7 +55,7 @@
    <p class="hero-sub">초원에서 출발해 협곡과 성문을 지나 화염 드래곤을 쓰러뜨리고 마왕성 대회랑까지 가는 1인용 프로토타입입니다. <b>모든 공격 마법이 “소환 → 충전 → 발사”라는 같은 순서</b>을 따릅니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p>
 <p class="hero-not">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <p class="hero-not">지금 빌드는 봉인된 안쪽 문 앞에서 끝나고 마왕 전투는 없습니다. 난이도와 조작감은 아직 사람이 평가하지 않았습니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="stage">
    <div class="frame"><img class="zoomable" src="media/fire-circles-dragon.jpg" width="1280" height="720" fetchpriority="high" alt="화염 마법진 두 개가 동시에 충전되는 가운데 아래에서 빙결 충격 고리가 드래곤을 향하는 게임 화면" data-cap="화염구를 두 번 눌러 화염 마법진 2개가 동시에 충전 중이고, 아래에는 빙결창의 충격 고리가 보입니다."></div>
@@ -102,10 +102,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>전투 문법을 하나로</h4><p>마법마다 다른 조작을 외우지 않아도 됩니다. 모든 공격은 소환, 충전, 발사의 순서로 나가고 색과 충전 시간만 다릅니다.</p><a href="#s3">흐름 보기 →</a></article>
-   <article class="panel"><span class="no">2</span><h4>저장 횟수로 연타 허용</h4><p>연달아 누르면 마법진이 서로 다른 자리에 열려 각자 발사되고, 재충전은 하나씩 직렬로 진행됩니다.</p><a href="#s2">직접 눌러 보기 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>빈 씬 + 모듈 연결 규칙</h4><p>월드와 플레이어, 마법, 연출, 사운드는 공통 규격에 등록해 연결합니다. 그래서 서로의 내부를 몰라도 각 부분을 만들 수 있습니다.</p><a href="#d1">구조 보기 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>예고 후 발동, 안전 상한</h4><p>적의 공격은 모두 예고한 뒤에 나와서 대시로 피할 수 있습니다. Q 마법진은 개수 제한을 없앴고, 대신 24개 상한과 20초 수명을 두었습니다.</p><a href="#s4">누적 규칙 →</a></article>
+   <article class="panel"><span class="no">1</span><h4>전투 문법을 하나로</h4><p>마법마다 다른 조작을 외우지 않아도 됩니다. 모든 공격은 소환, 충전, 발사의 순서로 나가고 색과 충전 시간만 다릅니다.</p><a href="#s3">흐름 보기</a></article>
+   <article class="panel"><span class="no">2</span><h4>저장 횟수로 연타 허용</h4><p>연달아 누르면 마법진이 서로 다른 자리에 열려 각자 발사되고, 재충전은 하나씩 직렬로 진행됩니다.</p><a href="#s2">직접 눌러 보기</a></article>
+   <article class="panel"><span class="no">3</span><h4>빈 씬 + 모듈 연결 규칙</h4><p>월드와 플레이어, 마법, 연출, 사운드는 공통 규격에 등록해 연결합니다. 그래서 서로의 내부를 몰라도 각 부분을 만들 수 있습니다.</p><a href="#d1">구조 보기</a></article>
+   <article class="panel"><span class="no">4</span><h4>예고 후 발동, 안전 상한</h4><p>적의 공격은 모두 예고한 뒤에 나와서 대시로 피할 수 있습니다. Q 마법진은 개수 제한을 없앴고, 대신 24개 상한과 20초 수명을 두었습니다.</p><a href="#s4">누적 규칙</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -404,7 +404,7 @@ internal bool TrySpend(float now)
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 <script src="../../assets/stack-table.js" defer></script>

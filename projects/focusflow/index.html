@@ -39,7 +39,7 @@
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
    <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
   </nav>
  </div>
@@ -55,7 +55,7 @@
    <p class="hero-sub">타이머 앱은 얼마나 집중했는지를, 할 일 앱은 무엇을 할지를 따로 보여 줍니다. FocusFlow는 하루 일정과 집중 타이머, 집중 통계를 한 화면에 모은 개인용 앱입니다. 타이머는 <b>절대 종료 시각</b>으로 남은 시간을 계산하고, 인증은 JWT 대신 <b>서버 측 세션</b>과 CSRF 토큰으로 구성했습니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <p class="hero-not">Calendar 연동·팀 기능·결제·AI 기능은 V1 범위에서 의도적으로 제외했습니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="shot" aria-labelledby="heroCap">
    <img src="media/dashboard.jpg" width="1920" height="1065" alt="FocusFlow 대시보드. 상단에 오늘의 집중 시간·완료 Task·Focus Block 요약 카드, 아래에 일정 목록과 Focus Timer가 나란히 있습니다.">
@@ -100,10 +100,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>절대 종료 시각</h4><p>남은 시간을 <code>targetEnd − Date.now()</code>로 매번 계산합니다. 탭이 느려져도 오차가 쌓이지 않습니다.</p><a href="#s2">드리프트 비교 →</a></article>
-   <article class="panel"><span class="no">2</span><h4>서버 측 세션</h4><p>브라우저에 JWT를 두지 않습니다. 무작위 토큰은 HttpOnly 쿠키에만 담고 DB에는 SHA-256 해시만 저장합니다.</p><a href="#s3">인증 흐름 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>모든 쿼리에 <code>user_id</code></h4><p>리소스 ID만으로 찾지 않습니다. 소유자가 아니면 <code>404</code>를 돌려 존재 여부도 숨깁니다.</p><a href="#s4">격리 시연 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>상태 범위 분리</h4><p>250 ms마다 바뀌는 시계 상태를 타이머 컴포넌트 안에 가두어 일정·통계 화면이 다시 그려지지 않게 했습니다.</p><a href="#d2">상태 관리 →</a></article>
+   <article class="panel"><span class="no">1</span><h4>절대 종료 시각</h4><p>남은 시간을 <code>targetEnd − Date.now()</code>로 매번 계산합니다. 탭이 느려져도 오차가 쌓이지 않습니다.</p><a href="#s2">드리프트 비교</a></article>
+   <article class="panel"><span class="no">2</span><h4>서버 측 세션</h4><p>브라우저에 JWT를 두지 않습니다. 무작위 토큰은 HttpOnly 쿠키에만 담고 DB에는 SHA-256 해시만 저장합니다.</p><a href="#s3">인증 흐름</a></article>
+   <article class="panel"><span class="no">3</span><h4>모든 쿼리에 <code>user_id</code></h4><p>리소스 ID만으로 찾지 않습니다. 소유자가 아니면 <code>404</code>를 돌려 존재 여부도 숨깁니다.</p><a href="#s4">격리 시연</a></article>
+   <article class="panel"><span class="no">4</span><h4>상태 범위 분리</h4><p>250 ms마다 바뀌는 시계 상태를 타이머 컴포넌트 안에 가두어 일정·통계 화면이 다시 그려지지 않게 했습니다.</p><a href="#d2">상태 관리</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -384,7 +384,7 @@ void onComplete({ ... }).finally(() =&gt;
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="app.js"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>

@@ -38,7 +38,7 @@
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
    <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
   </nav>
  </div>
@@ -54,7 +54,7 @@
    <p class="hero-sub">「마지막 등불 / The Last Lantern」은 빛이 사라진 숲에서 머리에 등불을 단 작은 정령이 죽은 나무의 뿌리에 손을 대자 그 빛이 뿌리를 따라 번져 가는 <b>14초, 7컷</b> 단편입니다. 캐릭터와 뼈대, 숲, 조명, 카메라, 애니메이션, 소리를 모두 스크립트로 만들었습니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <p class="hero-not">약 70초 분량 스토리보드(12샷)의 앞부분을 실제 렌더와 소리까지 끝내 보면서 제작 과정과 품질 문제를 확인하려고 만든 첫 시퀀스입니다. 제목과 세계관은 가제(초안)이고, 60–90초 전체 단편과 음악은 아직 없습니다. 소리 품질은 아직 평가받지 않았습니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="stage">
    <div class="frame"><video id="vid" src="media/lantern-m01-14s.mp4" poster="media/poster.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="Lantern Spirit Short M01 14초 영상(소리 포함)"></video></div>
@@ -114,10 +114,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>빛의 파동 하나로 통일</h4><p>빛과 재질 변화, 꽃이 피는 것, 나무 조명이 모두 같은 노드 그룹의 반경 R을 씁니다. 그래서 손이 닿기 전에 빛이 먼저 번지는 오류가 생기지 않습니다.</p><a href="#s3">반경 계산 →</a></article>
-   <article class="panel"><span class="no">2</span><h4>접촉은 solver로</h4><p>손끝이 목표에서 벗어난 만큼 몸의 위치를 고치는 일을 최대 8번 반복하고, 오차가 4 mm보다 작아지면 멈춥니다. 접촉은 눈대중 대신 수치로 맞췄습니다.</p><a href="#d4">검증 보기 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>연기는 감정 트랙으로</h4><p>두려움·결심·놀람·기쁨을 키프레임 곡선으로 두고, 표정·시선·자세가 그 값에서 파생되게 했습니다.</p><a href="#s2">트랙 보기 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>소리는 이벤트로</h4><p>발자국 소리와 꽃이 피는 소리 142개, 접촉음은 렌더할 때 내보낸 프레임 정보에 맞춰 만듭니다. 그래서 소리와 화면이 어긋나지 않습니다.</p><a href="#d2">사운드 →</a></article>
+   <article class="panel"><span class="no">1</span><h4>빛의 파동 하나로 통일</h4><p>빛과 재질 변화, 꽃이 피는 것, 나무 조명이 모두 같은 노드 그룹의 반경 R을 씁니다. 그래서 손이 닿기 전에 빛이 먼저 번지는 오류가 생기지 않습니다.</p><a href="#s3">반경 계산</a></article>
+   <article class="panel"><span class="no">2</span><h4>접촉은 solver로</h4><p>손끝이 목표에서 벗어난 만큼 몸의 위치를 고치는 일을 최대 8번 반복하고, 오차가 4 mm보다 작아지면 멈춥니다. 접촉은 눈대중 대신 수치로 맞췄습니다.</p><a href="#d4">검증 보기</a></article>
+   <article class="panel"><span class="no">3</span><h4>연기는 감정 트랙으로</h4><p>두려움·결심·놀람·기쁨을 키프레임 곡선으로 두고, 표정·시선·자세가 그 값에서 파생되게 했습니다.</p><a href="#s2">트랙 보기</a></article>
+   <article class="panel"><span class="no">4</span><h4>소리는 이벤트로</h4><p>발자국 소리와 꽃이 피는 소리 142개, 접촉음은 렌더할 때 내보낸 프레임 정보에 맞춰 만듭니다. 그래서 소리와 화면이 어긋나지 않습니다.</p><a href="#d2">사운드</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -328,7 +328,7 @@
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 </body>

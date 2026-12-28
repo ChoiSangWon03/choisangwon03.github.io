@@ -47,7 +47,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
      <a href="#d7">소스 위치</a>
     </div></details>
    <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button><button type="button" id="themeBtn" aria-label="화면 테마 전환">테마</button>
   </nav>
  </div>
@@ -128,23 +128,23 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <li><div class="en">01</div><div class="et"><h3>밝기를 만들 하드웨어가 없다</h3><span class="tag">Software PWM</span></div>
     <div class="ec"><b>문제</b>Vivado 하드웨어를 바꿀 수 없고, GPIO는 켜짐·꺼짐만 있음</div>
     <div class="ec"><b>선택</b>Timer 인터럽트 100 µs × 100 slot = 10 ms 주기. duty만큼 앞 slot에서 켬</div>
-    <div class="ec r"><b>결과</b>LED 16개 × 0~100% 밝기, 설계상 100 Hz</div><a class="go" href="#s2">파형 보기 →</a></li>
+    <div class="ec r"><b>결과</b>LED 16개 × 0~100% 밝기, 설계상 100 Hz</div><a class="go" href="#s2">파형 보기</a></li>
    <li><div class="en">02</div><div class="et"><h3>출력 시점을 지키며 계산하기</h3><span class="tag">ISR 분리</span></div>
     <div class="ec"><b>문제</b>효과 계산과 UART 출력을 인터럽트 안에서 하면 출력 주기가 흔들림</div>
     <div class="ec"><b>선택</b>ISR은 배열 한 칸 출력만, 계산은 Main Loop에서 PWM 테이블로 미리 작성</div>
-    <div class="ec r"><b>결과</b>ISR이 하는 일: 출력, 카운터 증가, 주기 경계 교체</div><a class="go" href="#s3">구조 보기 →</a></li>
+    <div class="ec r"><b>결과</b>ISR이 하는 일: 출력, 카운터 증가, 주기 경계 교체</div><a class="go" href="#s3">구조 보기</a></li>
    <li><div class="en">03</div><div class="et"><h3>읽는 중인 테이블을 고치지 않기</h3><span class="tag">Double Buffering</span></div>
     <div class="ec"><b>문제</b>Main이 쓰는 중에 ISR이 읽으면 한 주기 안에 이전·새 패턴이 섞일 수 있음</div>
     <div class="ec"><b>선택</b>버퍼 2개. 비활성 버퍼에만 쓰고, PWM 주기 경계에서만 교체</div>
-    <div class="ec r"><b>결과</b>패턴이 바뀌어도 한 주기는 항상 한 패턴</div><a class="go" href="#s3">단계 보기 →</a></li>
+    <div class="ec r"><b>결과</b>패턴이 바뀌어도 한 주기는 항상 한 패턴</div><a class="go" href="#s3">단계 보기</a></li>
    <li><div class="en">04</div><div class="et"><h3>UART를 기다리면 조명이 멈춘다</h3><span class="tag">Non-blocking</span></div>
     <div class="ec"><b>문제</b>입력 대기·송신 대기 동안 효과 갱신이 정지</div>
     <div class="ec"><b>선택</b>루프마다 1 byte만 수신, 송신은 2,048 byte 원형 큐로 분리</div>
-    <div class="ec r"><b>결과</b>명령을 입력하는 동안에도 효과가 이어지며, 큐가 넘치면 글자를 버리고 알립니다</div><a class="go" href="#s5">UART 보기 →</a></li>
+    <div class="ec r"><b>결과</b>명령을 입력하는 동안에도 효과가 이어지며, 큐가 넘치면 글자를 버리고 알립니다</div><a class="go" href="#s5">UART 보기</a></li>
    <li><div class="en">05</div><div class="et"><h3>STOP이 다시 켜지는 문제</h3><span class="tag">제어 설계</span></div>
     <div class="ec"><b>문제</b>정지 중 MODE·스위치 입력으로 LED가 다시 켜짐</div>
     <div class="ec"><b>선택</b>정지 상태(<code>running_flag</code>)와 효과 선택을 분리하고 STOP을 최우선으로 확인</div>
-    <div class="ec r"><b>결과</b>START 명령만 정지를 해제</div><a class="go" href="#s6">우선순위 보기 →</a></li>
+    <div class="ec r"><b>결과</b>START 명령만 정지를 해제</div><a class="go" href="#s6">우선순위 보기</a></li>
   </ol>
   <h3 class="mt">기술이 시스템에서 하는 일</h3>
   <ul class="roles">
@@ -228,7 +228,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <p class="small mute lampnote">램프 모서리의 점은 <b>지금 HIGH인지</b>, 램프 밝기는 <b>한 주기 평균(duty)</b>입니다. 100 Hz로 깜박이는 LED는 눈에 평균 밝기로 보이며, 펌웨어에 Gamma 보정은 없어 duty에 선형입니다.</p>
    </div>
    <noscript><p class="small">대화형 파형은 JavaScript가 필요합니다. 같은 원리의 정지 파형은 <a href="#d2">기술 상세</a>에 있습니다.</p></noscript>
-   <a class="skipnext" href="#s3">다음 장면으로 ↓</a>
+   <a class="skipnext" href="#s3">다음 장면으로</a>
   </div></div>
  </div>
  <div class="wrap">
@@ -253,7 +253,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <div class="bufs"><div class="buf" id="bufA"></div><div class="buf" id="bufB"></div></div>
    <p class="flags num" id="flags"></p>
    <p id="bd" aria-live="polite"></p>
-   <div class="stp"><button class="btn" type="button" id="bPrev">← 이전</button><button class="btn pri" type="button" id="bNext">다음 단계 →</button><button class="btn" type="button" id="bPlay">▶ 자동 재생</button><span class="small mute" id="bn"></span></div>
+   <div class="stp"><button class="btn" type="button" id="bPrev">이전</button><button class="btn pri" type="button" id="bNext">다음 단계</button><button class="btn" type="button" id="bPlay">▶ 자동 재생</button><span class="small mute" id="bn"></span></div>
    <ol class="printonly small" id="bAll"></ol>
   </div>
   <noscript><p class="small">4단계: ① ISR이 활성 버퍼 A를 읽음 → ② Main이 비활성 버퍼 B를 작성 → ③ 작성이 끝나면 buffer_ready=1, 주기 끝까지 대기 → ④ slot 99 출력 직후 active_buffer를 B로 교체.</p></noscript>
@@ -576,7 +576,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><p>Christmas LED Light Show · Basys3 MicroBlaze V SoC 펌웨어 프로젝트</p><p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>Christmas LED Light Show · Basys3 MicroBlaze V SoC 펌웨어 프로젝트</p><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 <script src="../../assets/stack-table.js" defer></script>

@@ -38,7 +38,7 @@
      <a href="#d3"><b>·</b>구간 경계와 파형 보존</a>
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
   </nav>
  </div>
@@ -53,7 +53,7 @@
    <h1 id="h0">코드에서 회로로,<br><span>회로에서 실제 XSim 값까지.</span></h1>
    <p class="hero-sub">Verilog를 열면 Vivado가 정교화한 <b>실제 연결 구조</b>를 계층형 회로로 보여 주고, 입력과 Clock을 직접 조작하면 <b>XSim이 기록한 값</b>을 같은 화면에 파형으로 보여 주는 Windows 데스크톱 학습 도구입니다.</p>
    <p class="hero-not">자체 시뮬레이터가 아니라 설치된 Vivado/XSim을 엔진으로 씁니다. 기록되지 않은 구간은 추정하지 않고 “확인 불가”로 표시합니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="shot" aria-labelledby="heroCap">
    <img src="media/hierarchy-waveform.jpg" width="960" height="506" alt="RTL Logic Studio 화면. 왼쪽에 소스 파일과 Design Sources, 가운데에 clock_study 모듈의 계층형 회로, 아래에 XSim 지속 세션 제어와 파형이 있습니다.">
@@ -118,10 +118,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>시뮬레이터를 새로 만들지 않기</h4><p>HDL을 직접 해석하지 않고 설치된 Vivado의 정교화 결과와 XSim 세션을 사용합니다. 학습 화면에 실제 EDA 엔진의 결과가 보이게 하려는 선택입니다.</p><a href="#d1">구조 →</a></article>
-   <article class="panel"><span class="no">2</span><h4>관찰과 추정의 분리</h4><p>XSim이 기록하지 않은 구간은 계획된 입력으로 채우지 않고 시간 범위로 표시합니다. UART 해석도 같은 원칙을 따릅니다.</p><a href="#s2">해석 시연 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>지속 세션과 고속 진행</h4><p>Clock 에지마다 통신하지 않고 XSim 안에서 Clock 생성과 시간 진행을 함께 처리해, 많은 Clock을 진행할 때 드는 호출 비용을 줄였습니다.</p><a href="#d2">성능 기록 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>연결의 의미 보존</h4><p>같은 Net의 분기와 다른 비트의 Bus Tap, 단순 교차를 구별해 그립니다. 보기 좋은 그림보다 실제 연결의 의미를 우선했습니다.</p><a href="#s3">표현 규칙 →</a></article>
+   <article class="panel"><span class="no">1</span><h4>시뮬레이터를 새로 만들지 않기</h4><p>HDL을 직접 해석하지 않고 설치된 Vivado의 정교화 결과와 XSim 세션을 사용합니다. 학습 화면에 실제 EDA 엔진의 결과가 보이게 하려는 선택입니다.</p><a href="#d1">구조</a></article>
+   <article class="panel"><span class="no">2</span><h4>관찰과 추정의 분리</h4><p>XSim이 기록하지 않은 구간은 계획된 입력으로 채우지 않고 시간 범위로 표시합니다. UART 해석도 같은 원칙을 따릅니다.</p><a href="#s2">해석 시연</a></article>
+   <article class="panel"><span class="no">3</span><h4>지속 세션과 고속 진행</h4><p>Clock 에지마다 통신하지 않고 XSim 안에서 Clock 생성과 시간 진행을 함께 처리해, 많은 Clock을 진행할 때 드는 호출 비용을 줄였습니다.</p><a href="#d2">성능 기록</a></article>
+   <article class="panel"><span class="no">4</span><h4>연결의 의미 보존</h4><p>같은 Net의 분기와 다른 비트의 Bus Tap, 단순 교차를 구별해 그립니다. 보기 좋은 그림보다 실제 연결의 의미를 우선했습니다.</p><a href="#s3">표현 규칙</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -363,7 +363,7 @@
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="app.js"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>

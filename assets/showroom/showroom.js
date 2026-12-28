@@ -22,7 +22,7 @@ function node(html) { const t = document.createElement('template'); t.innerHTML 
 /* 가로 목록 화살표 */
 const syncers = [];
 function arrows(rail, host) {
-  const nav = node('<div class="sr-arrows noprint"><button type="button" aria-label="이전">‹</button><button type="button" aria-label="다음">›</button></div>');
+  const nav = node('<div class="sr-arrows noprint"><button type="button" >이전</button><button type="button" >다음</button></div>');
   const [prev, next] = $$('button', nav);
   const sync = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
   prev.onclick = () => rail.scrollBy({ left: -rail.clientWidth * .7, behavior });
@@ -48,7 +48,7 @@ function decorate(box, useHero) {
     const p = BY[card.dataset.id]; if (!p || card.dataset.sr) return;
     card.dataset.sr = '1';
     if (useHero && p.hero) { const img = $('.pc-img img', card); if (img) img.src = p.hero; }
-    if (p.present) $('.pc-b', card).appendChild(node('<a class="sr-present noprint" href="' + esc(p.present) + '">발표 보기 ›</a>'));
+    if (p.present) $('.pc-b', card).appendChild(node('<a class="sr-present noprint" href="' + esc(p.present) + '">발표 보기</a>'));
   });
 }
 const reps = $('#repGrid'), repSync = arrows(reps, reps.parentNode);

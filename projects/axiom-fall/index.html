@@ -40,7 +40,7 @@
      <a href="#d5"><b>·</b>제작 방식과 출처</a>
     </div></details>
    <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">← 포트폴리오</a>
+   <a class="hide-s" href="../../index.html">포트폴리오</a>
    <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
   </nav>
  </div>
@@ -55,7 +55,7 @@
    <h1 id="h0">어느 기둥을 먼저 끊을 것인가.<br><span>부러진 보가 다음 표적을 가립니다.</span></h1>
    <p class="hero-sub">궤도 도시의 마지막 철거 기사가 되어, 중력 장치로 지지대를 끊어 여섯 개의 코어를 바닥까지 떨어뜨리는 게임입니다. <b>“어떤 부재가 지지를 잃었는가”는 이 프로젝트 코드로 만든 지지 규칙(AI 구현)이 판정하고, 낙하와 접촉은 물리 엔진 Rapier가 계산</b>합니다. 같은 구조라도 사격 순서에 따라 다른 잔해가 생깁니다.</p>
    <p class="hero-not">현재 상태는 플레이 가능한 개발 빌드이며, 일반 모드는 자동 조작으로 세 구역을 끝까지 통과했습니다. <b>품질 평가는 아직</b> 하지 않았습니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#s3">지지 관계 시연</a><a class="btn" href="#s5">성능 측정</a></div>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#s3">지지 관계 시연</a><a class="btn" href="#s5">성능 측정</a></div>
   </div>
   <figure class="stage">
    <div class="frame"><video id="vHero" src="media/collapse.mp4" poster="media/poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="하단 연결부를 스캔한 뒤 두 발로 탑을 무너뜨리는 플레이 녹화. 보가 기울고 코어가 격리되면 DATA 신호가 나타납니다."></video><img class="printimg" src="media/poster.jpg" width="1280" height="720" alt="헬리오스 구역의 코어와 중력 장비 화면"></div>
@@ -101,10 +101,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>판정은 자체 규칙, 계산은 엔진</h4><p>각 부재가 “자신을 받치는 부모 목록”을 가지고, 부모가 모두 풀리면 고정 강체를 동적 강체로 바꿉니다. 이후 낙하는 Rapier가 맡습니다.</p><a href="#s3">직접 끊어 보기 →</a></article>
-   <article class="panel"><span class="no">2</span><h4>질량을 곱한 충격량</h4><p>밀기 +16, 당기기 −13을 속도 변화량으로 정하고 질량을 곱해 적용합니다. 가벼운 기둥도 무거운 코어도 같은 속도로 밀립니다.</p><a href="#s4">계산해 보기 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>고정 스텝 1/60초</h4><p>프레임이 길어지면 게임 시계를 늦추고 물리 스텝은 항상 1/60초로 소비해, 프레임 속도가 결과를 바꾸지 않게 했습니다.</p><a href="#s4">프레임 지연 슬라이더 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>측정 조건까지 기록</h4><p>내장 GPU가 선택된 것을 찾아 고성능 GPU를 요청하고, 전체 화면 API 상태와 창 크기가 다르다는 점까지 함께 남겼습니다.</p><a href="#s5">측정 결과 →</a></article>
+   <article class="panel"><span class="no">1</span><h4>판정은 자체 규칙, 계산은 엔진</h4><p>각 부재가 “자신을 받치는 부모 목록”을 가지고, 부모가 모두 풀리면 고정 강체를 동적 강체로 바꿉니다. 이후 낙하는 Rapier가 맡습니다.</p><a href="#s3">직접 끊어 보기</a></article>
+   <article class="panel"><span class="no">2</span><h4>질량을 곱한 충격량</h4><p>밀기 +16, 당기기 −13을 속도 변화량으로 정하고 질량을 곱해 적용합니다. 가벼운 기둥도 무거운 코어도 같은 속도로 밀립니다.</p><a href="#s4">계산해 보기</a></article>
+   <article class="panel"><span class="no">3</span><h4>고정 스텝 1/60초</h4><p>프레임이 길어지면 게임 시계를 늦추고 물리 스텝은 항상 1/60초로 소비해, 프레임 속도가 결과를 바꾸지 않게 했습니다.</p><a href="#s4">프레임 지연 슬라이더</a></article>
+   <article class="panel"><span class="no">4</span><h4>측정 조건까지 기록</h4><p>내장 GPU가 선택된 것을 찾아 고성능 GPU를 요청하고, 전체 화면 API 상태와 창 크기가 다르다는 점까지 함께 남겼습니다.</p><a href="#s5">측정 결과</a></article>
   </div>
 
   <div class="panel" style="margin-top:22px">
@@ -394,7 +394,7 @@ collapse()</code></pre>
  </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 </body>

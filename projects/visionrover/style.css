@@ -295,3 +295,7 @@ html:not(.js) .sys-cap li{opacity:1}
 .p-summary main figure img{max-height:70mm}
 }
 @media print{.p-summary .hero h1{font-size:21pt;line-height:1.25}.p-summary .stats{grid-template-columns:repeat(5,minmax(0,1fr))!important}.p-summary .stats>div{padding:4pt!important}.p-summary .stats dd b{font-size:13pt}.p-summary #d5>summary b{white-space:nowrap}.p-summary .shot figcaption span:first-child{display:none}}
+
+/* 사진 설명이 아래 글과 겹치지 않게 */
+@media screen{.photos img{height:calc(100% - 26px)}}
+@media screen and (max-width:860px){.photos img{height:auto}}

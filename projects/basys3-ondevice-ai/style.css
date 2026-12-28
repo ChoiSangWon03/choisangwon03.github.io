@@ -358,3 +358,6 @@ h2,.eyebrow,.lvl,.lead,.band,.head,.sec-h{break-after:avoid}
 .paths button .mute,.chips button .mute{color:inherit;opacity:.7}
 .lane{min-height:170px}
 .sweep .bar2{height:7px;padding:0;border:0;display:block}.sweep .bar2 i{height:7px}
+
+/* 좁은 화면에서 범례가 그림 글자와 겹치지 않게 */
+@media screen and (max-width:600px){.vlegend{gap:10px;font-size:11px}.viewer .stfig{margin-top:30px}}

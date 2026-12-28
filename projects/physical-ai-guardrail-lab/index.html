@@ -34,7 +34,7 @@
    <figure><div class="plate white"><img class="zoomable" src="media/collision.jpg" width="1280" height="1146" alt="장애물 충돌 시나리오에서 BLOCK 판정을 보여 주는 Guardrail Lab 화면" data-cap="실제 Chrome 화면(오프라인 가상 로봇). 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오."></div><figcaption><b>실제 Chrome 화면 <span class="simtag">오프라인 가상 로봇</span></b> 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오.</figcaption></figure>
   </div>
   <div class="scope"><b>범위.</b> 이 프로젝트는 <b>오프라인 가상 로봇</b> 시뮬레이션입니다. 실제 LLM 추론, 로봇·모터·센서 연결, 산업 안전 인증 기능은 없으며 하드웨어는 연결한 적이 없습니다(<b>미검증</b>).</div>
-  <div class="spec"><div class="hl"><b>75/75</b><span>Node 테스트</span></div><div><b>15/15</b><span>독립 시나리오 Oracle</span></div><div><b>34/34</b><span>이벤트 Oracle</span></div><div><b>4/4</b><span>주입 결함 검출</span></div><div><b>45회</b><span>Replay 바이트 일치</span></div></div>
+  <div class="spec"><div class="hl"><b>75/75</b><span>Node 테스트</span></div><div><b>15/15</b><span>독립 시나리오 정답 판정기</span></div><div><b>34/34</b><span>이벤트 정답 판정기</span></div><div><b>4/4</b><span>주입 결함 검출</span></div><div><b>45회</b><span>Replay 바이트 일치</span></div></div>
   <p class="specnote">수치는 독립 검토 정정 뒤의 시험 결과입니다(Node 24.22.2, 외부 의존성 0).</p>
  </div>
 </section>
@@ -46,16 +46,16 @@
 <h2>제안과 실행 사이에 검사 규칙을 둡니다</h2>
 <p>AI가 “앞으로 500 mm/s로 1초 이동” 같은 명령을 JSON으로 제안하면, 규칙 코드가 형식과 순서, 센서 정보가 오래됐는지, 속도와 경로를 검사합니다. 통과한 명령만 가상 로봇이 실행하고 판정 전후의 상태를 기록합니다. AI가 얼마나 확신하든 실행 여부는 규칙이 정하게 했습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="구조">
- <li><b>제안</b>Mock Agent가 JSON 명령을 냄<code>{type, seq, id, ...}</code></li>
+ <li><b>제안</b>가짜 Agent가 JSON 명령을 냄<code>{type, seq, id, ...}</code></li>
  <li class="hl"><b>판정</b>순수 함수 정책이 ALLOW / BLOCK / STOP 결정<code>policy.mjs</code></li>
- <li><b>실행</b>ALLOW만 가상 실행기에 전달, BLOCK은 위치·시간 불변<code>lab.mjs</code></li>
+ <li><b>실행</b>ALLOW만 가상 실행기에 전달, BLOCK은 위치·시간 그대로<code>lab.mjs</code></li>
  <li><b>증거</b>Before / Decision / After를 이벤트로 기록<code>evidence v2</code></li>
  <li><b>Replay</b>기록된 명령으로 오프라인 재계산, 불일치 거부<code>strict replay</code></li>
 </ol>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb code">코드·데이터 재현</span><span class="eb sim">시뮬레이션</span><span class="eb idea">개념(설명용)</span><span class="mute small">아래 각 항목에 근거 종류를 표시했습니다.</span></div>
 <div class="cols">
  <div class="box yes"><h3>구현한 것 <span class="simtag">오프라인 가상 로봇</span></h3><ul>
-  <li>스키마·순서·센서 신선도·속도·경로(swept path)를 검사하는 순수 함수 정책(<code>policy.mjs</code>)</li>
+  <li>형식·순서·센서 신선도·속도·경로(swept path)를 검사하는 순수 함수 정책(<code>policy.mjs</code>)</li>
   <li>허가 후에만 상태를 바꾸는 private-state 가상 실행기, E-STOP latch, event ledger, strict Replay(<code>lab.mjs</code>)</li>
   <li>엔진 출력으로 만들지 않고 규칙 문서에서 손으로 정의한 고정 정답 15개(<code>oracles.json</code>)</li>
   <li>HTML/CSS/SVG UI: 명령·시간 입력, fault 주입, 로컬 파일 Replay, Evidence v2</li>
@@ -164,7 +164,7 @@
 <div class="ebrow"><span class="eb rec">기록</span></div>
 <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>기록된 결과</th></tr></thead><tbody>
  <tr><td>Node 테스트</td><td>75/75 PASS (Node 24.22.2)</td></tr>
- <tr><td>독립 시나리오 / 이벤트 Oracle</td><td>15/15 / 34/34</td></tr>
+ <tr><td>독립 시나리오 / 이벤트 정답 판정기</td><td>15/15 / 34/34</td></tr>
  <tr><td>반복 Replay</td><td>45회 canonical JSON 바이트 일치</td></tr>
  <tr><td>정상 시나리오 false positive</td><td>0 (정상 시나리오 범위 한정)</td></tr>
  <tr><td>결함 일부러 넣기</td><td>4/4 검출 (block-applies-motion / collision-disabled / latch-ignored / tick-stale-ignored)</td></tr>

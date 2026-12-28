@@ -214,3 +214,6 @@ main{padding-top:0}
 .dd>summary::before{content:""}
 a{text-decoration:none}
 }
+
+/* 휴대폰 폭에서는 도구 표를 한 항목씩 세로로 */
+@media screen and (max-width:700px){[aria-label="도구 요약"] thead{display:none}[aria-label="도구 요약"] tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}[aria-label="도구 요약"] td{display:block;border:0;padding:2px 0}[aria-label="도구 요약"] td:nth-child(2)::before{content:"문제 · ";opacity:.6}[aria-label="도구 요약"] td:nth-child(3)::before{content:"만든 것 · ";opacity:.6}}

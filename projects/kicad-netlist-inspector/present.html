@@ -25,7 +25,7 @@
  <header><p class="eyebrow">구조</p><h2>비교 엔진과 ERC 비교</h2></header>
  <div class="gal" style="--n:2;--h:440px"><figure class="paper"><img src="media/architecture.svg" alt="도구 구조" loading="lazy"><figcaption>도구 구조</figcaption></figure><figure class="paper"><img src="media/erc-vs-inspector.svg" alt="ERC와 Inspector 비교" loading="lazy"><figcaption>ERC와 Inspector 비교</figcaption></figure></div>
 </div></div></section>
-<section class="scene" id="e1" data-title="계약 규칙" data-steps="0"><div class="wrap"><div class="stage">
+<section class="scene" id="e1" data-title="배선 규칙" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">입력 형식 문서 (v1)</p><h2>사람이 의도를 네 가지로 적습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">required_components</th><td>있어야 하는 부품</td></tr><tr><th scope="row">pin_nets</th><td>핀이 붙어야 하는 net</td></tr><tr><th scope="row">connected · isolated</th><td>서로 이어져야 하는 핀, 떨어져야 하는 핀</td></tr><tr><th scope="row">규칙 없음</th><td>PASS가 아니라 UNKNOWN</td></tr><tr><th scope="row">집계</th><td>FAIL을 UNKNOWN보다 우선하며, 모르는 핀은 추측하지 않습니다</td></tr></tbody></table>
 </div></div></section>
@@ -48,7 +48,7 @@
 </div></div></section>
 <section class="scene" id="s3" data-title="원칙" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">원칙</p><h2>근거 없는 추측을 하지 않습니다</h2></header>
- <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>계약</h3><p>작성자가 정한 핀↔넷 관계를 넷리스트와 비교합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>UNKNOWN</h3><p>근거가 부족한 규칙은 추측하지 않고 UNKNOWN으로 남깁니다. FAIL이 하나라도 있으면 FAIL입니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>결정적 보고서</h3><p>보고서에는 입력의 SHA-256과 기대값, 실제값을 남깁니다. 같은 입력을 넣으면 같은 보고서가 나옵니다.</p></li></ul>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>배선 규칙</h3><p>작성자가 정한 핀↔넷 관계를 넷리스트와 비교합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>UNKNOWN</h3><p>근거가 부족한 규칙은 추측하지 않고 UNKNOWN으로 남깁니다. FAIL이 하나라도 있으면 FAIL입니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>결정적 보고서</h3><p>보고서에는 입력의 SHA-256과 기대값, 실제값을 남깁니다. 같은 입력을 넣으면 같은 보고서가 나옵니다.</p></li></ul>
 </div></div></section>
 <section class="scene" id="e4" data-title="남긴 실패" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">M03 수정 내용</p><h2>통과로 보이게 고치지 않았습니다</h2></header>

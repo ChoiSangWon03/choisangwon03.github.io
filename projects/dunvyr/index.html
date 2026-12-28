@@ -76,7 +76,7 @@
    <div><dd class="num"><b>456</b></dd><dt>Rust 테스트<small>2026-12-26 통합 기록</small></dt></div>
    <div><dd class="num"><b>2,087</b></dd><dt>합성 입력 검사<small>Godot 53종 · 2026-12-26, 사람이 플레이한 결과 아님</small></dt></div>
    <div><dd class="num"><b>21.9 → 6.9ms</b></dd><dt>창 모드 평균 프레임<small>설비 462개, 이 PC 한 대 · 2026-12-13</small></dt></div>
-   <div><dd class="num"><b>3 / 3</b></dd><dt>새 캐시 Smoke<small>import 크래시 수정 후</small></dt></div>
+   <div><dd class="num"><b>3 / 3</b></dd><dt>새 캐시 기본 실행 시험<small>import 크래시 수정 후</small></dt></div>
   </dl>
   <div class="grid2 facts">
    <div class="panel">
@@ -85,7 +85,7 @@
      <tr><th scope="row">게임 규칙</th><td><code>rust/dunvyr_core</code> — 순수 Rust, <code>cargo test</code>로 검증</td></tr>
      <tr><th scope="row">연동</th><td><code>rust/dunvyr</code> — GDExtension, <code>DunvyrGame</code>으로 규칙을 Godot에 노출</td></tr>
      <tr><th scope="row">표현·입력</th><td><code>game/</code> — Godot 프로젝트(스크립트, 데이터 JSON, 통합 테스트)</td></tr>
-     <tr><th scope="row">검증</th><td><code>tools/smoke.ps1</code> — 빌드, import, 연동 Smoke, 통합 테스트를 한 번에 실행</td></tr>
+     <tr><th scope="row">검증</th><td><code>tools/smoke.ps1</code> — 빌드, import, 연동 기본 시험, 통합 테스트를 한 번에 실행</td></tr>
     </tbody></table>
    </div>
    <div class="panel">
@@ -162,7 +162,7 @@
   <div class="dsec" id="d1">
    <h3>검증 기록</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>단계(날짜)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
-    <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI Smoke, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
+    <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI 기본 실행 시험, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
     <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
     <tr><td data-l="단계">Foundation-1</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
     <tr><td data-l="단계">P1 (2026-12-13)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
@@ -175,7 +175,7 @@
    <h3>문제 해결</h3>
    <div class="grid2">
     <div class="panel"><h4>새 캐시 import 크래시</h4>
-     <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 Smoke를 돌려 3/3 통과했습니다.</p></div>
+     <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 기본 실행 시험을 돌려 3/3 통과했습니다.</p></div>
     <div class="panel"><h4>Godot 쪽 프레임 시간</h4>
      <p>설비 462개를 놓은 맵에서 평균 프레임 시간이 창 모드는 21.9ms에서 6.9ms로, 헤드리스는 12.9ms에서 7.7ms로 줄었습니다. 원인은 설비 목록을 프레임마다 여러 번 받아 오고 모든 설비를 매번 다시 그리는 것이었습니다. 목록은 프레임마다 한 번만 받고, 설비는 배치가 바뀔 때만 다시 그리게 고쳤습니다. 지금 가장 큰 비용은 목록을 한 번 받는 약 1~2.4ms입니다.</p></div>
     <div class="panel"><h4>거래로 골드가 늘지 않는 규칙</h4>

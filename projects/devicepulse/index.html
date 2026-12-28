@@ -159,7 +159,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="box no"><h3>하지 않은 것</h3><ul><li>실제 ESP32 / STM32 펌웨어와 하드웨어 연동 (로드맵 항목)</li><li>장치 인증, TLS, 대시보드 로그인·RBAC</li><li>MQTT, WebSocket 실시간 갱신, OTA</li><li>이력 보존·집계 정책, 장치별 임곗값</li><li>이상 탐지 · 온디바이스 AI</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
-  <tr><td>형태</td><td>로컬 우선 웹 시스템. 백엔드 1개 프로세스 + 시뮬레이터 프로세스 + 브라우저. 기본 주소는 loopback(127.0.0.1)</td></tr>
+  <tr><td>형태</td><td>로컬 우선 웹 시스템. 백엔드 1개 프로세스 + 시뮬레이터 프로세스 + 브라우저. 기본 주소는 이 PC 안(127.0.0.1)</td></tr>
   <tr><td>설계 의도</td><td>장치와 서버는 작은 JSON/HTTP 규약으로 통신합니다. 시뮬레이터를 실제 장치로 바꿔도 백엔드와 DB, 대시보드를 다시 설계하지 않는 것이 목표였습니다. <b>이는 설계 의도이며 실제 장치로 확인한 적은 없습니다.</b></td></tr>
   <tr><td>현재 단계</td><td>시뮬레이터 기반 V1. 향후 작업은 아직 시작하지 않음</td></tr>
  </tbody></table>
@@ -177,9 +177,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="small mute" style="margin-top:12px">구성요소 이름은 저장소의 파일 구성(<code>backend/</code>, <code>simulator/</code>, <code>frontend/</code>)과 <code>docs/architecture.md</code>를 따랐습니다. 점선 상자는 미구현 경계입니다.</p>
  <table class="stack" style="margin-top:16px"><thead><tr><th>파일</th><th>역할</th></tr></thead><tbody>
   <tr><td><code>backend/config.py</code></td><td>환경 변수 기반 임곗값·시간·요청 크기·요청 제한 설정을 한 계층에서 관리</td></tr>
-  <tr><td><code>backend/models.py</code></td><td>엄격한 텔레메트리 스키마(Pydantic)와 상태 열거형</td></tr>
+  <tr><td><code>backend/models.py</code></td><td>엄격한 텔레메트리 형식 검사(Pydantic)와 상태 열거형</td></tr>
   <tr><td><code>backend/service.py</code></td><td>권위 있는 상태 판정, 영속화, 상태 전환 이벤트 생성, 오프라인 처리</td></tr>
-  <tr><td><code>backend/database.py</code></td><td>스키마, WAL 연결, 매개변수 바인딩 접근, 트랜잭션</td></tr>
+  <tr><td><code>backend/database.py</code></td><td>테이블 정의, WAL 연결, 매개변수 바인딩 접근, 트랜잭션</td></tr>
   <tr><td><code>backend/main.py</code></td><td>버전 있는 API, 오프라인 모니터, 보안 미들웨어, 프런트엔드 라우트</td></tr>
   <tr><td><code>simulator/device_simulator.py</code></td><td>스레드 5개의 센서·장애 시뮬레이션과 표준 라이브러리 HTTP 전송</td></tr>
   <tr><td><code>frontend/</code></td><td>프레임워크·빌드 단계 없는 HTML/CSS/JS, CDN 의존성 없는 Canvas 차트</td></tr>
@@ -355,7 +355,7 @@ const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){link
 secs.forEach(s=>spy.observe(s));
 
 /* architecture explorer (설명용) */
-const COLS=[['장치 측',[['sim','device_simulator.py','가상 장치 5대 · 스레드 5개 (시뮬레이션)'],['mcu','ESP32 / STM32','미구현 · 같은 API 계약을 쓰도록 설계만',1]]],
+const COLS=[['장치 측',[['sim','device_simulator.py','가상 장치 5대 · 스레드 5개 (시뮬레이션)'],['mcu','ESP32 / STM32','미구현 · 같은 API 규칙을 쓰도록 설계만',1]]],
  ['FastAPI /api/v1',[['val','models.py','Pydantic 엄격 검증'],['eng','service.py','서버 상태 판정 · 이벤트 생성'],['mon','offline monitor','main.py · 20초 무수신 → OFFLINE']]],
  ['SQLite (WAL)',[['dev','devices','최신 스냅샷'],['tel','telemetry','추가 전용 이력'],['evt','events','상태 전환 기록']]],
  ['브라우저',[['dash','dashboard.js','5초마다 GET /devices'],['det','detail.js','이력 120건 · 이벤트 30건 · Canvas']]]];

@@ -23,11 +23,11 @@
 </div></div></section>
 <section class="scene" id="s1" data-title="흐름" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">흐름</p><h2>제안과 실행 사이의 검사 규칙</h2></header>
- <ol class="steps" style="--n:4"><li><b>명령 제안</b><p>JSON으로 이동 명령을 제안합니다.</p></li><li><b>정책 판정</b><p>스키마·순서·센서 신선도·속도·경로를 검사합니다.</p></li><li><b>가상 실행</b><p>허용된 명령만 적용합니다.</p></li><li><b>증거 기록</b><p>판정 전후 상태를 남기고 오프라인에서 다시 계산합니다.</p></li></ol>
+ <ol class="steps" style="--n:4"><li><b>명령 제안</b><p>JSON으로 이동 명령을 제안합니다.</p></li><li><b>정책 판정</b><p>형식·순서·센서 신선도·속도·경로를 검사합니다.</p></li><li><b>가상 실행</b><p>허용된 명령만 적용합니다.</p></li><li><b>증거 기록</b><p>판정 전후 상태를 남기고 오프라인에서 다시 계산합니다.</p></li></ol>
 </div></div></section>
 <section class="scene" id="c1" data-title="경계 구조" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">설명용 도식</p><h2>허용된 것만 로봇 상태를 바꿉니다</h2></header>
- <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">판정</b><ol><li><strong>가상 에이전트</strong><span>JSON 제안</span></li><li><strong>정책 함수</strong><span>규칙만 사용</span></li><li><strong>가상 실행기</strong><span>ALLOW만 적용</span></li><li><strong>증거 기록</strong><span>전 · 판정 · 후</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">차단</b><ol><li><strong>BLOCK</strong><span>위치·시간 불변</span></li><li><strong>STOP</strong><span>정지 요청 · 잠금</span></li><li><strong>기록</strong><span>거부도 남김</span></li><li><strong>재생</strong><span>오프라인 재계산</span></li></ol></div></div>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">판정</b><ol><li><strong>가상 에이전트</strong><span>JSON 제안</span></li><li><strong>정책 함수</strong><span>규칙만 사용</span></li><li><strong>가상 실행기</strong><span>ALLOW만 적용</span></li><li><strong>증거 기록</strong><span>전 · 판정 · 후</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">차단</b><ol><li><strong>BLOCK</strong><span>위치·시간 그대로</span></li><li><strong>STOP</strong><span>정지 요청 · 잠금</span></li><li><strong>기록</strong><span>거부도 남김</span></li><li><strong>재생</strong><span>오프라인 재계산</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="c2" data-title="가상 세계의 규칙" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">구현 전에 고정한 규칙</p><h2>무엇을 막는지 숫자로 정했습니다</h2></header>
@@ -47,7 +47,7 @@
 </div></div></section>
 <section class="scene" id="s3" data-title="검증" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증</p><h2>시험이 정말 잡는지 확인했습니다</h2></header>
- <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>Oracle</h3><p>시나리오 15개와 이벤트 34개의 판정이 미리 손으로 정한 정답과 모두 같았습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>결함 주입</h3><p>일부러 망가뜨린 복사본 4개를 모두 잡았고 정상 시나리오 오탐은 0입니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>Replay</h3><p>45회 반복 결과가 바이트 단위로 같습니다.</p></li></ul>
+ <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>정답 판정기</h3><p>시나리오 15개와 이벤트 34개의 판정이 미리 손으로 정한 정답과 모두 같았습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>결함 주입</h3><p>일부러 망가뜨린 복사본 4개를 모두 잡았고 정상 시나리오 오탐은 0입니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>Replay</h3><p>45회 반복 결과가 바이트 단위로 같습니다.</p></li></ul>
 </div></div></section>
 <section class="scene" id="c4" data-title="결함 주입" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">시험 기록 · 당시 51개 시험</p><h2>일부러 고장 낸 복사본 네 개</h2></header>

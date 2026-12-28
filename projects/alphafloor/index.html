@@ -127,7 +127,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <div class="wrap">
   <div class="k"><span>소프트웨어·AI</span><span class="ev sw" title="README·소스 코드·저장소 스크린샷 기준">소프트웨어(저장소 기록)</span><span>React · TypeScript · Node.js / Express · Ollama</span><span class="ev tbd" title="개인용 로컬 연구 프로젝트">개인 로컬 연구용</span></div>
   <h1>실제 시장 데이터와 로컬 LLM 에이전트를 결합한 주식 리서치 워룸</h1>
-  <p class="lead">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 Evidence Package로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다. 근거에 없는 숫자와 출처는 서버가 걸러 냅니다.</p>
+  <p class="lead">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다. 근거에 없는 숫자와 출처는 서버가 걸러 냅니다.</p>
   <figure>
    <div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 대시보드: 상단 입력 바, IEX 단일 거래소 안내, 10명의 픽셀 캐릭터가 있는 분석 전술실, 7단계 진행 표시" data-cap="AlphaFloor 대시보드(분석 시작 전). 저장소 docs/images의 화면 캡처입니다. 상단에 'Alpaca Basic · IEX 단일 거래소 · 미국 전체 거래소 통합 SIP 데이터가 아님' 안내가 항상 표시됩니다."></div>
    <figcaption><b>저장소에 기록된 분석 시작 전 화면 캡처입니다.</b> 화면 위쪽에는 데이터 범위(IEX 한 거래소이며 통합 SIP가 아님)가 늘 표시됩니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
@@ -153,7 +153,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
  <p>관점이 다른 AI 역할들이 같은 근거를 읽고 한 종목에 의견을 냅니다. 근거가 없는 말은 남지 않도록 코드에서 걸러 냅니다.</p>
  <div class="cols">
-  <div class="box yes"><h3>구현된 것 (README·docs 기준)</h3><ul><li>Alpaca Basic IEX 스냅샷·일봉 OHLCV·거래량, SEC EDGAR 공시·XBRL 재무</li><li>URL·시각·해시를 가진 Evidence Package</li><li>Ollama <code>qwen3:8b</code> 기반 9개 전문 분석 + ATLAS 종합, 동시 실행 2개 큐</li><li>JSON Schema 출력, 시간 제한, 재시도, 파싱 오류 처리</li><li>VERIFY: 존재하지 않는 Evidence ID를 쓴 finding 제외</li><li>Live 실패 후 Mock 자동 전환 금지, 근거 부족 시 <code>INSUFFICIENT_DATA</code></li><li>픽셀 오피스 UI, 에이전트별 보고서, 로컬 JSON 분석 기록</li></ul></div>
+  <div class="box yes"><h3>구현된 것 (README·docs 기준)</h3><ul><li>Alpaca Basic IEX 스냅샷·일봉 OHLCV·거래량, SEC EDGAR 공시·XBRL 재무</li><li>URL·시각·해시를 가진 근거 묶음</li><li>Ollama <code>qwen3:8b</code> 기반 9개 전문 분석 + ATLAS 종합, 동시 실행 2개 큐</li><li>JSON Schema 출력, 시간 제한, 재시도, 파싱 오류 처리</li><li>VERIFY: 존재하지 않는 근거 ID를 쓴 finding 제외</li><li>Live 실패 후 Mock 자동 전환 금지, 근거 부족 시 <code>INSUFFICIENT_DATA</code></li><li>픽셀 오피스 UI, 에이전트별 보고서, 로컬 JSON 분석 기록</li></ul></div>
   <div class="box no"><h3>하지 않은 것 · 미구현</h3><ul><li>주문 실행·자동매매, 투자 자문</li><li>수익률·적중률·정확도의 측정이나 주장</li><li>미국 전체 통합(SIP) 시세 — IEX 단일 거래소만</li><li>WebSocket 실시간 스트리밍, 기업 IR·RSS, FRED 거시 시계열</li><li>에이전트 간 다중 턴 반박·재평가</li><li>자동화 테스트 스위트, 사용자 인증, 외부 배포 구성</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
@@ -173,7 +173,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <li>LLM이 존재하지 않는 숫자·출처·URL을 만들어 내면 어떻게 막을까?</li>
   <li>무료 로컬 환경에서 몇 분 걸리는 분석을 어떻게 지루하지 않게 보여 줄까?</li>
  </ul>
- <p class="note"><b>Mock에서 Live로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 Mock 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 이때부터 실제 데이터를 못 가져와도 가짜 데이터로 감추지 않는 것을 원칙으로 삼았습니다.</p>
+ <p class="note"><b>가짜 데이터에서 실제 데이터로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 시험용(Mock) 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 이때부터 실제 데이터를 못 가져와도 가짜 데이터로 감추지 않는 것을 원칙으로 삼았습니다.</p>
 </section>
 
 <section id="arch" data-t="시스템 구조">
@@ -198,10 +198,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="agents" data-t="에이전트 역할">
  <span class="lv">LEVEL 02 · 역할</span>
  <h2>열 개의 역할, 같은 근거</h2>
- <p>9개 전문 에이전트는 같은 Evidence Package를 받아 각자의 관점만 담당하고, ATLAS는 검증을 통과한 전문 결과를 종합합니다. 역할 표는 <code>docs/AGENTS.md</code>와 서버의 역할 규칙(<code>roleRules</code>)을 따랐습니다.</p>
+ <p>9개 전문 에이전트는 같은 근거 묶음을 받아 각자의 관점만 담당하고, ATLAS는 검증을 통과한 전문 결과를 종합합니다. 역할 표는 <code>docs/AGENTS.md</code>와 서버의 역할 규칙(<code>roleRules</code>)을 따랐습니다.</p>
  <div class="agtools"><div class="seg" id="agSeg" role="group" aria-label="주요 근거로 거르기"></div><span class="explain">표 거르기 · 문서의 "주요 근거" 기준</span></div>
  <div class="scroll"><table class="stack agents"><thead><tr><th>에이전트</th><th>역할</th><th>주요 근거</th><th>비고</th></tr></thead><tbody id="agBody"></tbody></table></div>
- <p class="note"><b>VERIFY는 캐릭터가 아닙니다.</b> 별도 LLM이 아니라, 에이전트가 낸 Evidence ID를 서버가 검사하는 검증 계층입니다. 코드에서는 <code>analyzeWithOllama</code> 안에서 응답의 모든 finding을 확인합니다.</p>
+ <p class="note"><b>VERIFY는 캐릭터가 아닙니다.</b> 별도 LLM이 아니라, 에이전트가 낸 근거 ID를 서버가 검사하는 검증 계층입니다. 코드에서는 <code>analyzeWithOllama</code> 안에서 응답의 모든 finding을 확인합니다.</p>
  <p class="note warn"><b>진행 표시는 실제 진행이 아닙니다.</b> 화면의 7단계(자료 조사 → 근거 구성 → 상호 반박 → 전문 분석 → VERIFY 검증 → 최종 투표 → ATLAS 판단)와 진행률은 요청 후 경과 시간에 따라 바뀌도록 클라이언트가 그리는 표현입니다(<code>client/src/stores/useAnalysis.ts</code>의 <code>progressStage</code>). 서버가 보내는 진행 이벤트는 아직 없고(로드맵 항목), 다중 턴 "상호 반박"도 구현되어 있지 않습니다. 결과의 <code>debates</code> 필드는 검증된 전문 결과 요약 최대 4개입니다.</p>
 </section>
 
@@ -213,7 +213,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="hd"><b>한 번의 요청 · 9개 역할 + ATLAS</b><span class="explain">설명용 · 실제 시간 아님</span></div>
   <div class="ctl">
    <label for="qf">검증을 통과하지 못하는 역할 수: <b id="qfo">0</b>/9<input type="range" id="qf" min="0" max="9" value="0"></label>
-   <label for="qt">그 역할들의 실패 방식<br><select id="qt"><option value="call">호출 실패 (시도 2회, 2단위 소요)</option><option value="id">없는 Evidence ID 인용 (1회 응답, 1단위)</option></select></label>
+   <label for="qt">그 역할들의 실패 방식<br><select id="qt"><option value="call">호출 실패 (시도 2회, 2단위 소요)</option><option value="id">없는 근거 ID 인용 (1회 응답, 1단위)</option></select></label>
   </div>
   <div class="gantt"><svg id="qsvg" viewBox="0 0 760 170" role="img" aria-label="슬롯 2개에 아홉 개 전문 에이전트 요청이 순서대로 배치되고, 검증 통과가 5개 이상이면 마지막에 ATLAS가 실행되는 간트 도식"></svg></div>
   <div class="qleg"><span style="color:var(--cobalt)">■ 정상 응답</span><span>■ 호출 1회차(실패)</span><span style="color:var(--verm)">■ 실패·미검증</span><span>■ ATLAS</span><span style="color:var(--verm)">┄ 보류</span></div>
@@ -228,7 +228,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h2>"근거 없는 말은 남기지 않는다"의 규칙</h2>
  <p>서버가 지키는 규칙은 단순합니다. 아래 체험은 그 규칙을 보이는 <b>설명용</b> 장치이며, 실제 분석 결과나 모델 출력이 아닙니다.</p>
  <div class="vd">
-  <div class="hd"><b>① finding별 Evidence ID 검사</b><span class="explain">설명용 · 합성 예시 · 실제 데이터 아님</span></div>
+  <div class="hd"><b>① finding별 근거 ID 검사</b><span class="explain">설명용 · 합성 예시 · 실제 데이터 아님</span></div>
   <div class="pk" id="pk"></div>
   <div class="fnd" id="fnd"></div>
   <div class="vout" id="vout" aria-live="polite"></div>
@@ -240,7 +240,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="vout" id="nvout" aria-live="polite"></div>
  </div>
  <table class="stack" style="margin-top:20px"><thead><tr><th>규칙</th><th>코드 근거</th></tr></thead><tbody>
-  <tr><td>모든 finding에 Evidence ID 필요</td><td>JSON Schema에서 <code>evidenceIds</code>를 필수·최소 1개로 요구</td></tr>
+  <tr><td>모든 finding에 근거 ID 필요</td><td>JSON Schema에서 <code>evidenceIds</code>를 필수·최소 1개로 요구</td></tr>
   <tr><td>ID가 실제 Package에 존재해야 함</td><td>Package의 ID 집합(allowlist)에 없는 ID를 가진 finding은 제외</td></tr>
   <tr><td>하나라도 걸리면 그 에이전트는 미검증</td><td><code>verified</code>가 거짓이 되고 확신도 0, 표는 <code>INSUFFICIENT_DATA</code></td></tr>
   <tr><td>호출 실패도 같은 처리</td><td>2회 시도 후에도 실패하면 확신도 0의 <code>INSUFFICIENT_DATA</code> 결과로 대체</td></tr>
@@ -258,7 +258,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>거시경제(FRED)</td><td>없음</td><td>환경 변수만 있고 시계열 Provider는 미구현. 모든 분석에서 "거시경제 데이터 미연결"이 데이터 공백으로 기록됨</td></tr>
   <tr><td>기업 IR·공개 RSS</td><td>없음</td><td>미구현</td></tr>
  </tbody></table></div>
- <p style="margin-top:16px"><b>Evidence 항목</b>은 ID, ticker, 출처 유형, Provider, 제목, URL, 발표·기준·수집 시각, 발췌문, 해시, 신뢰 등급, 메타데이터를 가집니다. LLM에는 Package 중 앞쪽 24개 항목이 전달되고(<code>packageEvidence</code>), 각 finding은 Evidence ID로 원본에 연결됩니다. 가격·공시·뉴스·URL·재무수치를 추정하지 않는다는 것이 데이터 원칙입니다.</p>
+ <p style="margin-top:16px"><b>근거 항목</b>은 ID, ticker, 출처 유형, Provider, 제목, URL, 발표·기준·수집 시각, 발췌문, 해시, 신뢰 등급, 메타데이터를 가집니다. LLM에는 Package 중 앞쪽 24개 항목이 전달되고(<code>packageEvidence</code>), 각 finding은 근거 ID로 원본에 연결됩니다. 가격·공시·뉴스·URL·재무수치를 추정하지 않는다는 것이 데이터 원칙입니다.</p>
  <p class="note">등락률은 스냅샷의 전일 종가를 우선 쓰고, 없으면 Alpaca가 준 마지막 두 실제 일봉 종가로 계산합니다(<code>docs/DATA_SOURCES.md</code>).</p>
 </section>
 
@@ -283,7 +283,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 style="margin:36px 0 8px">알려진 한계</h3>
  <div class="cols">
   <div class="box"><h3>데이터·기능</h3><ul><li>IEX는 미국 전체 통합 시장이 아님</li><li>차트는 분석 시 조회한 일봉이며 WebSocket 스트리밍 없음</li><li>IR/RSS·FRED 미구현, 거시 에이전트(MACRO)는 근거 연결 없음</li><li>다중 턴 반박·재평가 없음, 에이전트는 서로의 의견을 읽지 않고 독립 분석</li><li>로컬 모델·하드웨어에 따라 분석에 수 분 소요</li></ul></div>
-  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>Evidence ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
+  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>근거 ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
  </div>
 </section>
 
@@ -337,7 +337,7 @@ const COLS=[['브라우저 (client/src)',[['ui','App · AgentPanel · DecisionMo
 const F={
  req:{n:'① 분석 요청',on:['ui','st','api','or','env'],s:['사용자가 ticker·성향을 입력하면 클라이언트가 <code>POST /api/analyses</code> 호출','서버가 Provider 상태를 확인하고, Live 설정이 불완전하면 <code>503 CONFIGURATION_REQUIRED</code>로 거절','설정이 맞으면 <code>generateLive</code>가 분석을 조립','응답을 기다리는 동안 클라이언트는 경과 시간 기반 진행 표현을 그림(서버 이벤트 아님)']},
  collect:{n:'② 근거 수집',on:['or','alp','sec','env'],s:['Alpaca 스냅샷·일봉·뉴스 조회 — 실패하면 분석 중단(Mock 전환 없음)','SEC 공시·XBRL 조회 — 실패해도 "데이터 공백"으로 기록하고 계속','두 출처의 항목을 하나의 Evidence Package로 합침','"거시경제 데이터 미연결" 등 공백 목록을 함께 구성']},
- agents:{n:'③ 에이전트 분석',on:['or','ol','oll'],s:['9개 역할을 병렬로 요청하되 큐가 동시 실행을 2개로 제한','각 요청: 역할 프롬프트 + Evidence Package(앞 24개) + 요약 컨텍스트, JSON Schema 출력','요청당 90초 시간 제한, 2회 시도. 실패한 역할은 확신도 0의 INSUFFICIENT_DATA','응답 안의 finding마다 Evidence ID를 allowlist와 대조(VERIFY)']},
+ agents:{n:'③ 에이전트 분석',on:['or','ol','oll'],s:['9개 역할을 병렬로 요청하되 큐가 동시 실행을 2개로 제한','각 요청: 역할 프롬프트 + Evidence Package(앞 24개) + 요약 컨텍스트, JSON Schema 출력','요청당 90초 시간 제한, 2회 시도. 실패한 역할은 확신도 0의 INSUFFICIENT_DATA','응답 안의 finding마다 근거 ID를 allowlist와 대조(VERIFY)']},
  final:{n:'④ ATLAS·저장',on:['or','ol','oll','sto','json','ui'],s:['검증 통과 전문 결과가 5개 미만이면 ATLAS는 판단 보류','충분하면 ATLAS가 같은 방식으로 종합(이 결과도 같은 검증을 거침)','완성된 분석을 로컬 JSON으로 저장하고 클라이언트에 반환','화면은 에이전트별 보고서와 ATLAS 패널로 렌더링']}};
 let flow='req';
 $('flowSeg').innerHTML=Object.entries(F).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k===flow}">${v.n}</button>`).join('');
@@ -371,7 +371,7 @@ const PK=['E1','E2','E3','E4'];
 $('pk').innerHTML='합성 Evidence Package: '+PK.map(x=>`<b>${x}</b>`).join(' · ')+' &nbsp;(4개뿐 — E9 같은 ID는 존재하지 않음)';
 const FD=[['f1','"최근 일봉 종가가 20일 평균을 웃돈다"','E1'],['f2','"최근 공시에서 위험 요소가 언급된다"','E3'],['f3','"업계 점유율이 크게 늘었다"','E9']];
 const ids=['E1','E2','E3','E4','E9'];
-$('fnd').innerHTML=FD.map(([k,t,d])=>`<label for="${k}"><span class="id">${k}</span><span>${esc(t)}</span><span><select id="${k}" data-k="${k}" aria-label="${k}가 인용하는 Evidence ID">${ids.map(i=>`<option ${i===d?'selected':''}>${i}</option>`).join('')}</select> <span class="res" id="r${k}"></span></span></label>`).join('');
+$('fnd').innerHTML=FD.map(([k,t,d])=>`<label for="${k}"><span class="id">${k}</span><span>${esc(t)}</span><span><select id="${k}" data-k="${k}" aria-label="${k}가 인용하는 근거 ID">${ids.map(i=>`<option ${i===d?'selected':''}>${i}</option>`).join('')}</select> <span class="res" id="r${k}"></span></span></label>`).join('');
 const drawV=()=>{let bad=0,okc=0;for(const [k] of FD){const v=$(k).value,ok=PK.includes(v);$('r'+k).textContent=ok?'통과':'제외';$('r'+k).className='res '+(ok?'ok':'no');ok?okc++:bad++}
  const o=$('vout');o.className='vout'+(bad?' no':'');
  o.innerHTML=bad?`존재하지 않는 ID를 인용한 finding이 ${bad}개 있어 이 에이전트는 <b>미검증</b> — 확신도 0, 표는 <code>INSUFFICIENT_DATA</code>. (통과한 ${okc}개 finding도 이 에이전트 결과에서는 신뢰하지 않습니다.)`:'모든 finding의 ID가 Package에 존재해 이 에이전트는 <b>검증 통과</b>입니다. 단, ID가 존재한다는 것만 확인하며 주장이 근거와 일치하는지는 검사하지 않습니다.'};
@@ -384,7 +384,7 @@ $('nv').addEventListener('input',drawN);drawN();
 /* scope table (분류는 문서·소스 기준) */
 const S=[['Alpaca IEX 스냅샷·일봉·뉴스 연동','ok','구현(문서·소스)','실행 검증은 이번에 하지 않음'],
 ['SEC EDGAR 공시·XBRL 연동','ok','구현(문서·소스)','일부 재무값 누락 가능'],
-['Evidence Package · Evidence ID 검증','ok','구현(문서·소스)','ID 존재만 검사'],
+['Evidence Package · 근거 ID 검증','ok','구현(문서·소스)','ID 존재만 검사'],
 ['Ollama 9개 전문 분석 + ATLAS, 동시 2','ok','구현(문서·소스)','시간 제한 90초 · 2회 시도'],
 ['Live 실패 → Mock 자동 전환 금지','ok','구현(문서·소스)',''],
 ['실행 화면 캡처(저장소에 4장)','ok','저장소 기록','캡처 일시 미기록. 시세가 포함된 3장은 이용 조건 미확인으로 게재하지 않음'],

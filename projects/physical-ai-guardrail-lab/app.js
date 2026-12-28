@@ -48,7 +48,7 @@ function show(){
  const f=n=>Math.round(n);
  $('rpState').innerHTML=`<div><b>${f(s.x)}, ${f(s.y)}</b><span>위치 mm</span></div><div><b>${s.t} ms</b><span>가상 시간</span></div><div><b>${s.estop?'걸림':'없음'}</b><span>E-STOP latch</span></div><div><b>${s.stopConfirmed?'확인':'UNKNOWN'}</b><span>정지 확인</span></div>`;
  const done=pos===sc.steps.length,bad=done?finalOk():[];
- $('rpCheck').innerHTML=done?(bad.length?`<span class="badge" data-s="FAIL">불일치</span> ${esc(bad.join(', '))}`:'<span class="badge" data-s="PASS">일치</span> 재생한 최종 상태가 계약 Oracle의 기대 최종값과 같습니다.'):'<span class="mute small">끝까지 재생하면 기대 최종값과 비교합니다.</span>';
+ $('rpCheck').innerHTML=done?(bad.length?`<span class="badge" data-s="FAIL">불일치</span> ${esc(bad.join(', '))}`:'<span class="badge" data-s="PASS">일치</span> 재생한 최종 상태가 정답 판정기의 기대 최종값과 같습니다.'):'<span class="mute small">끝까지 재생하면 기대 최종값과 비교합니다.</span>';
  $('rpPrev').disabled=pos===0;$('rpNext').disabled=done;
  $('rpPlay').textContent=timer?'정지':'자동 재생';
 }

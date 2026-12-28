@@ -238,3 +238,6 @@ h2{font-size:17pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}.lead{fo
 #deep{break-before:page}
 .code{white-space:pre-wrap}
 }
+
+/* 휴대폰 폭에서는 기술 역할 표를 세로로 */
+@media screen and (max-width:700px){.roles thead{display:none}.roles tr{display:grid;grid-template-columns:1fr;padding:10px 0;border-bottom:1px solid var(--rule)}.roles td{border:0;padding:1px 0;width:auto!important;white-space:normal!important}}

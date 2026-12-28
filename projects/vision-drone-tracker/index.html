@@ -229,7 +229,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     </div>
     <div class="scroll"><table><thead><tr><th>경과(age)</th><th>상태</th><th>추론·모터</th></tr></thead><tbody>
      <tr><td class="num">≤ 1.5초</td><td>정상</td><td>최신 프레임으로 추론·추적</td></tr>
-     <tr><td class="num">&gt; 1.5초</td><td>지연(stale)</td><td>마지막 화면 유지, 추론·추적 중단</td></tr>
+     <tr><td class="num">&gt; 1.5초</td><td>지연</td><td>마지막 화면 유지, 추론·추적 중단</td></tr>
      <tr><td class="num">&gt; 5.0초</td><td>NOT CONNECTED</td><td>UI에 연결 끊김 표시</td></tr></tbody></table></div>
    </div>
   </div>
@@ -263,7 +263,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
   <h3 id="d1">소스 구조 <span class="ev rec">기록 · 파일 줄 수</span></h3>
   <div class="scroll"><table><thead><tr><th>파일</th><th>역할</th><th class="r">줄 수</th></tr></thead><tbody>
-   <tr><td><code>V2 src/vision_sentinel.py</code></td><td>듀얼 카메라 캡처, YOLO 배치 추론, Alert·Cancel·요격 UI, 시리얼 인터페이스, Mock 모드</td><td class="r num">4,909</td></tr>
+   <tr><td><code>V2 src/vision_sentinel.py</code></td><td>듀얼 카메라 캡처, YOLO 배치 추론, Alert·Cancel·요격 UI, 시리얼 인터페이스, 가짜 입력(Mock) 모드</td><td class="r num">4,909</td></tr>
    <tr><td><code>V2 firmware/camera_pan_tracker.ino</code></td><td>명령 파서, 스테퍼 2축, HOME 우선권, 서보 시퀀스, LED·버저</td><td class="r num">1,991</td></tr>
    <tr><td><code>V2 src/run_v2_3_experiment.py</code></td><td>V2.3 학습·평가 실험 스크립트</td><td class="r num">1,176</td></tr>
    <tr><td><code>V2 src/run_v2_2_experiment.py</code></td><td>V2.2 학습·평가 실험 스크립트</td><td class="r num">392</td></tr>

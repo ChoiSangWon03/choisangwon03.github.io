@@ -405,7 +405,7 @@ window.__FX=fx;})();
      <div><div class="scroll"><table class="cmds"><thead><tr><th>코드</th><th>이름</th><th>보내는 것</th><th>돌아오는 것</th></tr></thead><tbody>
       <tr><td>0x01</td><td>Load</td><td>가중치·바이어스 2,420바이트</td><td>ACK 0xA5</td></tr>
       <tr><td>0x02</td><td>Train</td><td>라벨 1 + 입력 64</td><td>응답 110바이트</td></tr>
-      <tr><td>0x03</td><td>Inference</td><td>라벨 1 + 입력 64</td><td>응답 110바이트, 파라미터 불변</td></tr>
+      <tr><td>0x03</td><td>Inference</td><td>라벨 1 + 입력 64</td><td>응답 110바이트, 파라미터 변화 없음</td></tr>
       <tr><td>0x04</td><td>Set LR</td><td>1바이트(4/5/6 = 1/16·1/32·1/64)</td><td>ACK 0xA6</td></tr>
      </tbody></table></div></div>
      <div>
@@ -467,7 +467,7 @@ window.__FX=fx;})();
 
   <details class="dd" id="d5"><summary><b>검증 범위와 한계</b><span>확인된 항목, 한계, 후속 작업, 관련 소스</span></summary>
    <div class="ddb">
-    <p class="mute">64→16→10 구조에서 결정론적 End-to-End 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
+    <p class="mute">64→16→10 구조에서 입력을 고정한 전체 흐름 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
     <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
     <div class="grid2" style="margin-top:20px">
      <div class="panel"><h3>검증 범위와 한계</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고를 때와 정확도를 보고할 때 같은 시험 100장을 사용했습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산입니다. 온도나 전원을 바꿔 가며 한 시험은 아닙니다.</li><li>신호 모양과 클럭 수는 코드로 계산했고 보드에서 잰 값이 아닙니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치던 중간 단계의 값은 기록하지 않았습니다.</li><li>수치는 개발 당시의 값이며 타이밍 리포트 화면은 남겨 두지 못했습니다.</li></ul></div>

@@ -27,11 +27,11 @@
 </div></div></section>
 <section class="scene" id="b1" data-title="근거 규칙" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">설계 판단</p><h2>근거가 있는 말만 남깁니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">근거 묶음</th><td>URL·시각·해시를 가진 Evidence Package (시세·일봉·SEC 공시)</td></tr><tr><th scope="row">VERIFY</th><td>없는 Evidence ID를 쓴 finding은 서버가 뺍니다. 이 검사는 AI가 아니라 코드가 합니다</td></tr><tr><th scope="row">Live 실패</th><td>시세를 못 가져오면 분석을 멈추며, 가짜 데이터로 대신하지 않습니다</td></tr><tr><th scope="row">근거 부족</th><td>INSUFFICIENT_DATA로 표시</td></tr><tr><th scope="row">외부 문서</th><td>공시 본문에 있는 지시문은 데이터로만 취급합니다(효과를 따로 시험한 기록은 없습니다)</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">근거 묶음</th><td>URL·시각·해시를 가진 근거 묶음 (시세·일봉·SEC 공시)</td></tr><tr><th scope="row">VERIFY</th><td>없는 근거 ID를 쓴 finding은 서버가 뺍니다. 이 검사는 AI가 아니라 코드가 합니다</td></tr><tr><th scope="row">Live 실패</th><td>시세를 못 가져오면 분석을 멈추며, 가짜 데이터로 대신하지 않습니다</td></tr><tr><th scope="row">근거 부족</th><td>INSUFFICIENT_DATA로 표시</td></tr><tr><th scope="row">외부 문서</th><td>공시 본문에 있는 지시문은 데이터로만 취급합니다(효과를 따로 시험한 기록은 없습니다)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b2" data-title="로컬 모델 큐" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">실행 구조 · 설명용 도식</p><h2>아홉 역할이 두 칸을 나눠 씁니다</h2></header>
- <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">요청</b><ol><li><strong>9개 전문 역할</strong><span>같은 근거, 다른 관점</span></li><li><strong>큐</strong><span>동시 실행 2개</span></li><li><strong>제한</strong><span>90초 · 최대 2회</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">결과</b><ol><li><strong>VERIFY</strong><span>Evidence ID 검사</span></li><li><strong>ATLAS</strong><span>통과한 결과만 종합</span></li><li><strong>기록</strong><span>분석 1건 = JSON 1개</span></li></ol></div></div>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">요청</b><ol><li><strong>9개 전문 역할</strong><span>같은 근거, 다른 관점</span></li><li><strong>큐</strong><span>동시 실행 2개</span></li><li><strong>제한</strong><span>90초 · 최대 2회</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">결과</b><ol><li><strong>VERIFY</strong><span>근거 ID 검사</span></li><li><strong>ATLAS</strong><span>통과한 결과만 종합</span></li><li><strong>기록</strong><span>분석 1건 = JSON 1개</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="s2" data-title="화면" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">화면</p><h2>저장소에 기록된 캡처</h2></header>

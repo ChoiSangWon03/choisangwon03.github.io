@@ -52,7 +52,7 @@
  <p><b>ERC</b>는 핀의 전기적 타입과 연결 규칙을 검사하지만, 두 UART 채널을 통째로 바꿔 꽂은 것처럼 전기 타입에는 위배되지 않는 논리적 배선 오류는 잡지 못할 수 있습니다. 이 도구는 작성자가 정해 둔 핀↔넷 관계를 별도의 <b>wiring contract</b>로 두고 KiCad 넷리스트와 비교합니다. ERC의 대체가 아니라 설계 의도 검증을 더하는 도구입니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
   <div class="st"><small>입력</small><b>KiCad netlist XML</b><p>KiCad intermediate XML(D/E 지원 범위)을 읽어 핀과 net의 연결 그래프를 만듭니다.</p></div>
-  <div class="st"><small>계약</small><b>Contract v1 (JSON)</b><p>작성자는 required_components, pin_nets, connected, isolated 네 가지 규칙으로 설계 의도를 적습니다.</p></div>
+  <div class="st"><small>기준</small><b>Contract v1 (JSON)</b><p>작성자는 required_components, pin_nets, connected, isolated 네 가지 규칙으로 설계 의도를 적습니다.</p></div>
   <div class="st hl"><small>판정</small><b>engine.py</b><p>FAIL을 UNKNOWN보다 우선합니다. 관측하지 못한 것은 추측하지 않습니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span></div></div>
   <div class="st"><small>근거 출력</small><b>report.json · .md</b><p>보고서에는 규칙별 expected와 observed, 입력 SHA-256이 남고 종료 코드는 0, 1, 2 중 하나입니다. 같은 입력을 넣으면 같은 보고서가 나옵니다.</p></div>
  </div>
@@ -95,7 +95,7 @@
 <section class="scene dim" id="contract"><div class="wrap">
  <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 규칙</div>
  <div class="head"><h2>Contract v1과 판정 원칙</h2></div>
- <pre aria-label="계약 예시">{
+ <pre aria-label="규칙 파일 예시">{
   "version": 1,
   "required_components": ["U1", "U2"],
   "pin_nets": [{"pin": {"ref": "U1", "pin": "3"}, "net": "UART_HOST_TX"}],

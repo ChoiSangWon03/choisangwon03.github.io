@@ -2,7 +2,7 @@
 <html lang="ko" class="flow"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Franka Push RL Benchmark — 발표형 상세 | 최상원</title>
-<meta name="description" content="PPO·SAC·TD3를 같은 조건으로 15번 학습해 비교한 계약 기반 benchmark. 결과를 보기 전에 규칙을 고정.">
+<meta name="description" content="PPO·SAC·TD3를 같은 조건으로 15번 학습해 비교한 규칙을 먼저 정한 benchmark. 결과를 보기 전에 규칙을 고정.">
 <link rel="icon" href="../../assets/hub/csw-mark.png" type="image/png">
 <link rel="stylesheet" href="../../assets/deck/deck.css"><link rel="stylesheet" href="../../assets/deck/story.css"><link rel="stylesheet" href="../../assets/deck/gallery.css">
 <style>:root{--bg:#000;--panel:#161618;--line:#323236;--ink:#f5f5f7;--mute:#a1a1a8;--a1:#7ee0b0;--a2:#72c6ff;--a3:#ff9075;--on:#0b0b0d}</style>
@@ -21,9 +21,9 @@
  <div class="otxt"><p class="eyebrow">로봇 강화학습 · MUJOCO 시뮬레이션</p><h1>규칙을 먼저 고정하고,<br>결과는 그대로.</h1><p class="lead">큐브를 목표 위치로 미는 Franka push 과제에서 PPO·SAC·TD3를 같은 조건으로 15번 학습해 비교했습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>학습</b>3 알고리즘 × 5 run, run당 1,048,576 step</li><li data-step="2"><b>최고 단일 run</b>19.5% (SAC, 39/200)</li><li data-step="3"><b>범위</b>시뮬레이션 전용. 과제는 해결되지 않음</li></ul></div>
  <figure class="ofig"><video src="media/sac-run3-showcase.mp4" poster="media/sac-run3-showcase-poster.jpg" controls muted playsinline preload="none" aria-label="SAC 정책의 성공 사례 영상"></video><figcaption>결과를 본 뒤에 고른 성공 장면이므로 성공률의 근거가 아닙니다.</figcaption></figure>
 </div></div></section>
-<section class="scene" id="contract" data-title="계약" data-steps="0"><div class="wrap"><div class="stage">
+<section class="scene" id="contract" data-title="규칙" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">실험 설계</p><h2>결과를 보기 전에 고정한 것</h2></header>
- <ol class="steps" style="--n:4"><li><b>환경 R0</b><p>관측·action·보상·성공·종료 조건을 SHA-256으로 고정</p></li><li><b>평가 R1.1</b><p>seed 영역·절차·지표·report 형식 고정</p></li><li><b>학습 R2</b><p>알고리즘·예산·seed·hyperparameter·실패 규칙 고정</p></li><li><b>Final Test</b><p>사람이 확인한 승인 파일이 있어야 실행, 정책당 한 번</p></li></ol>
+ <ol class="steps" style="--n:4"><li><b>환경 R0</b><p>관측·action·보상·성공·종료 조건을 SHA-256으로 고정</p></li><li><b>평가 R1.1</b><p>seed 영역·절차·지표·보고서 형식 고정</p></li><li><b>학습 R2</b><p>알고리즘·예산·seed·hyperparameter·실패 규칙 고정</p></li><li><b>Final Test</b><p>사람이 확인한 승인 파일이 있어야 실행, 정책당 한 번</p></li></ol>
 </div></div></section>
 <section class="scene" id="d1" data-title="과제" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">환경 설정 · MuJoCo 시뮬레이션</p><h2>손이 아니라 큐브로 성공을 판정합니다</h2></header>

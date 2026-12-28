@@ -30,8 +30,8 @@ function work(p) {
   const src = p.hero || (p.img ? 'assets/hub/thumbs/' + p.img + '.jpg' : '');
   const m = p.metric ? '<p class="hm-m"><strong>' + esc(p.metric[0]) + '</strong> <span>' + esc(p.metric[1]) + '</span></p>' : '';
   const tags = (p.tags || []).slice(0, 4).map(t => '<li>' + esc(t) + '</li>').join('');
-  const links = '<a href="' + esc(main) + '" aria-label="' + esc(p.name) + ' 둘러보기">둘러보기 →</a>' +
-    (p.href && p.href !== main ? '<a href="' + esc(p.href) + '" aria-label="' + esc(p.name) + ' 기술 문서">기술 문서</a>' : '');
+  const links = '<a href="' + esc(main) + '" aria-label="' + esc(p.name) + ' 발표 보기">발표 보기 →</a>' +
+    (p.href && p.href !== main ? '<a href="' + esc(p.href) + '" aria-label="' + esc(p.name) + ' 상세 문서">상세 문서</a>' : '');
   return '<article class="hm-work" data-id="' + esc(p.id) + '">' +
     (src ? '<a class="hm-pic" href="' + esc(main) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></a>' : '') +
     '<h3><a href="' + esc(main) + '">' + esc(p.name) + '</a></h3><p class="hm-d">' + esc(p.line || '') + '</p>' + m +

@@ -48,7 +48,7 @@ function decorate(box, useHero) {
     const p = BY[card.dataset.id]; if (!p || card.dataset.sr) return;
     card.dataset.sr = '1';
     if (useHero && p.hero) { const img = $('.pc-img img', card); if (img) img.src = p.hero; }
-    if (p.present) $('.pc-b', card).appendChild(node('<a class="sr-present noprint" href="' + esc(p.present) + '">둘러보기 ›</a>'));
+    if (p.present) $('.pc-b', card).appendChild(node('<a class="sr-present noprint" href="' + esc(p.present) + '">발표 보기 ›</a>'));
   });
 }
 const reps = $('#repGrid'), repSync = arrows(reps, reps.parentNode);

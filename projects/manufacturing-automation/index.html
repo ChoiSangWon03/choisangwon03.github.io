@@ -17,12 +17,12 @@
  <aside>
   <div>
    <h1>제조 자동화</h1>
-   <nav aria-label="페이지 안 이동"><a href="#jigs">검사 지그</a><a href="#scheduler">영상 재생</a><a href="#labels">라벨</a><a href="#d4">담당 범위</a></nav>
+   <nav aria-label="페이지 안 이동"><a href="#jigs">검사 지그</a><a href="#scheduler">영상 재생</a><a href="#labels">라벨</a></nav>
   </div>
-  <div class="go"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><button type="button" id="printBtn">PDF</button></div>
+  <div class="go"><a href="present.html">전체 발표 보기</a><a href="../../index.html">포트폴리오</a><button type="button" id="printBtn">PDF</button></div>
  </aside>
  <main id="overview">
-  <p class="lead">생산 현장에서 일하며 반복되던 검사와 라벨 작업을 직접 자동화했습니다. 검사 지그는 Arduino와 센서로, 라벨 도구는 Python으로 만들었습니다.</p>
+  <p class="lead">생산 현장에서 일하며 반복되던 검사와 라벨 작업을 자동화했습니다. 1인 프로젝트로 AI 도구의 도움을 받아 만들었습니다. 검사 지그는 합격 기준과 시험 순서를 정해 Arduino와 센서로, 영상 스케줄러와 라벨 도구는 Python으로 만들었습니다. LM Guide 지그는 회로 구성과 부품 실장·납땜까지 직접 했고, 외관과 AC 입력부는 외주로 제작했습니다. Shutter 지그 외관은 직접 3D 설계해 출력했습니다.</p>
   <section aria-labelledby="deep">
    <h2 id="deep">만든 도구</h2>
    <div class="list">
@@ -30,36 +30,40 @@
      <h3 id="row-lm">LM Guide Ass&#39;y Sync Tester</h3>
      <p class="d">눈으로 보던 동기 검사를, 전류 센서 하나로 시간 간격을 재서 판정하는 지그로 바꿨습니다.</p>
      <ul class="tags"><li>Arduino Nano</li><li>INA219</li><li>모터 드라이버</li></ul>
+     <p class="links"><a href="present.html#lm" aria-label="LM Guide Ass&#39;y Sync Tester 발표 보기">발표 보기</a></p>
     </article>
     <article>
      <h3 id="row-sh">Shutter Ass&#39;y Functional Tester</h3>
      <p class="d">장비에 조립한 뒤에야 알던 동작 불량을, 조립 전에 채널 3개로 따로 확인하는 지그입니다.</p>
      <ul class="tags"><li>Arduino</li><li>릴레이</li><li>센서</li><li>LCD</li></ul>
+     <p class="links"><a href="present.html#shutter" aria-label="Shutter Ass&#39;y Functional Tester 발표 보기">발표 보기</a></p>
     </article>
     <article id="scheduler">
      <h3 id="row-sc">Shopfloor Media Scheduler</h3>
      <p class="d">정해진 시각마다 사람이 틀던 안내 영상과 음원을 자동으로 재생합니다.</p>
      <ul class="tags"><li>Python</li><li>VLC</li></ul>
+     <p class="links"><a href="present.html#soft" aria-label="Shopfloor Media Scheduler 발표 보기">발표 보기</a></p>
     </article>
     <article id="labels">
      <h3 id="row-ud">Production UDI Label Automation</h3>
      <p class="d">웹과 라벨 편집기를 오가던 작업을, 제품·국가·번호 범위·날짜만 넣으면 라벨 PDF가 나오게 바꿨습니다.</p>
      <ul class="tags"><li>Python</li><li>Selenium</li><li>ReportLab</li><li>Tkinter</li></ul>
+     <p class="links"><a href="present.html#soft" aria-label="Production UDI Label Automation 발표 보기">발표 보기</a></p>
     </article>
     <article>
      <h3 id="row-pk">Packaging UDI Label Automation</h3>
      <p class="d">출고 소모품마다 반복하던 UDI 생성과 날짜 입력을, 제품·작업일·유효기간만 넣으면 끝나게 바꿨습니다.</p>
      <ul class="tags"><li>Python</li><li>Selenium</li><li>ReportLab</li><li>Tkinter</li></ul>
+     <p class="links"><a href="present.html#soft" aria-label="Packaging UDI Label Automation 발표 보기">발표 보기</a></p>
     </article>
     <article>
      <h3 id="row-lb">Cavity QR Label Generator</h3>
      <p class="d">하나씩 만들던 QR 라벨을, 시작·끝 번호만 넣으면 PDF 한 번으로 만듭니다.</p>
      <ul class="tags"><li>Python</li><li>QR</li><li>PDF</li></ul>
+     <p class="links"><a href="present.html#soft" aria-label="Cavity QR Label Generator 발표 보기">발표 보기</a></p>
     </article>
    </div>
   </section>
-  <h2 id="d4">담당 범위</h2>
-  <p>1인 프로젝트이고, AI 도구의 도움을 받아 만들었습니다. 검사 지그의 합격 기준 로직과 시험 순서, 스케줄러와 라벨 도구를 만들었습니다. LM Guide 지그는 회로 구성, 부품 실장·납땜도 직접 했습니다. LM Guide 지그의 외관과 AC 입력부는 외주 제작, Shutter 지그 외관은 직접 3D 설계해 출력했습니다.</p>
  </main>
 </div>
 <script>

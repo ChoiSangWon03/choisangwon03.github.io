@@ -462,6 +462,15 @@ RX  OK: SERVO</pre>
      <path d="M355 220V290H95V222" marker-end="url(#ar)" class="b dash"/><text x="225" y="283" class="t3 b">HTTP :81/stream · MJPEG (영상)</text>
      <path d="M528 190H442" marker-end="url(#ar)" class="g"/><text x="484" y="207" class="t3 g">RX / OK / ERR</text></g>
    </svg>
+   <ol class="arch-m" aria-label="VisionArm 시스템 구조">
+    <li><b>PC</b><span>Python Tkinter GUI · Pillow 영상 스레드</span></li>
+    <li class="link">↓ 명령: Wi-Fi TCP :3333 &nbsp; ↑ 영상: HTTP :81/stream (MJPEG)</li>
+    <li><b>ESP32-CAM</b><span>TCP 서버·브리지 · OV2640 카메라</span></li>
+    <li class="link">↓ 명령: UART 115200 8N1 &nbsp; ↑ 응답: RX / OK / ERR</li>
+    <li><b>STM32F411RE</b><span>NUCLEO · HAL · USART1 · TIM3/4/11</span></li>
+    <li class="link">↓ PWM 50 Hz</li>
+    <li><b>서보 ×6</b><span>S1 S2 S3 S6 MG996R · S4 S5 SG90</span></li>
+   </ol>
    <figcaption>제어(주황)와 영상(파랑)은 서로 다른 채널입니다. <i class="ev c3">개념</i></figcaption>
   </figure>
   <table class="tbl comp">
@@ -649,5 +658,6 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
 
 <footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a><span>VisionArm · STM32F411 · ESP32-CAM · Python</span><a href="#top">맨 위로 ↑</a></div></footer>
 <script src="page.js"></script>
+<script src="../../assets/stack-table.js" defer></script>
 </body>
 </html>

@@ -109,3 +109,5 @@ input[type=search],input[type=number]{font:inherit;font-size:16px;min-height:44p
 
 /* 휴대폰 폭에서 위 메뉴의 마지막 항목이 잘리지 않게 */
 @media screen and (max-width:430px){.top .wrap{gap:6px;padding:0 10px}.top .nav a{padding:10px 5px;font-size:13px}.top button{white-space:nowrap;flex:none;padding-left:8px;padding-right:8px;font-size:12px}}
+/* 휴대폰: 세로 표의 긴 이름표가 값과 겹치지 않게 줄바꿈 */
+@media screen and (max-width:600px){.stack td::before{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}}

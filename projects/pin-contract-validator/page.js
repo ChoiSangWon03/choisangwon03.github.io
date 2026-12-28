@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var PD=window.PD,VC=window.VC,esc=VC.esc;if(!PD||!VC)return;
-var KO={E_AF_MAPPING:'이 핀에 그 기능이 매핑되어 있지 않음(공식 표와 충돌)',E_AF_SELECTION:'기능은 맞지만 선언한 AF 번호가 틀림',E_PIN_CONFLICT:'같은 GPIO를 서로 다른 기능이 동시에 점유',E_CONNECTION_INTENT:'UART 상대 핀의 송수신 역할이 실제 연결과 반대',E_GPIO_MODE:'의도한 입력/출력과 선언한 모드가 충돌',E_DEBUG_RESERVED:'SWD 보존 핀을 일반 기능으로 점유',E_REQUIRED_PEER:'필수 상대 핀이 연결되지 않음',E_PACKAGE_PIN:'물리 핀 번호와 GPIO가 패키지 표와 다름',E_PERIPHERAL_DISABLED:'필요한 USART 송/수신이 꺼져 있음',E_FIRMWARE_SIGNAL_MISSING:'계약 신호에 해당하는 펌웨어 선언이 없음',U_BLOCKED:'앞선 판정 때문에 후속 검사를 보류(UNKNOWN 유지)',U_PIN_UNOBSERVED:'핀을 관측하지 못함',U_UNSUPPORTED_TARGET:'지원 범위 밖의 MCU',U_FIRMWARE_INCOMPLETE:'펌웨어 선언이 불완전',U_AF_UNOBSERVED:'AF 선택값을 관측하지 못함',U_C_UNSUPPORTED:'지원하지 않는 C 패턴',U_C_FIELD:'C 초기화에서 필요한 필드를 읽지 못함',U_C_MAPPING:'검토하지 않은 핀 매핑',U_ENABLE_UNOBSERVED:'USART enable 여부를 관측하지 못함'};
+var KO={E_AF_MAPPING:'이 핀에 그 기능이 매핑되어 있지 않음(공식 표와 충돌)',E_AF_SELECTION:'기능은 맞지만 선언한 AF 번호가 틀림',E_PIN_CONFLICT:'같은 GPIO를 서로 다른 기능이 동시에 점유',E_CONNECTION_INTENT:'UART 상대 핀의 송수신 역할이 실제 연결과 반대',E_GPIO_MODE:'의도한 입력/출력과 선언한 모드가 충돌',E_DEBUG_RESERVED:'SWD 보존 핀을 일반 기능으로 점유',E_REQUIRED_PEER:'필수 상대 핀이 연결되지 않음',E_PACKAGE_PIN:'물리 핀 번호와 GPIO가 패키지 표와 다름',E_PERIPHERAL_DISABLED:'필요한 USART 송/수신이 꺼져 있음',E_FIRMWARE_SIGNAL_MISSING:'배선 규칙의 신호에 해당하는 펌웨어 선언이 없음',U_BLOCKED:'앞선 판정 때문에 후속 검사를 보류(UNKNOWN 유지)',U_PIN_UNOBSERVED:'핀을 관측하지 못함',U_UNSUPPORTED_TARGET:'지원 범위 밖의 MCU',U_FIRMWARE_INCOMPLETE:'펌웨어 선언이 불완전',U_AF_UNOBSERVED:'AF 선택값을 관측하지 못함',U_C_UNSUPPORTED:'지원하지 않는 C 패턴',U_C_FIELD:'C 초기화에서 필요한 필드를 읽지 못함',U_C_MAPPING:'검토하지 않은 핀 매핑',U_ENABLE_UNOBSERVED:'USART enable 여부를 관측하지 못함'};
 /* 검사 ID의 접미사로 어느 단계(hop)의 문제인지 분류 (설명용) */
 var HOP={connection:'conn',peer_direction:'conn',identity:'pin',function:'fn',af:'fn',direction:'fn',mode:'fw',intent_mode:'fw',enable:'fw',config:'fw',owner:'fw',coverage:'fw',debug:'dbg',scope:'pin',blocked:'blk'};
 function hopOf(id){var p=id.split('.');var k=p[p.length-1];if(id.indexOf('pin.')===0)k='owner';return HOP[k]||'fw'}
@@ -11,7 +11,7 @@ function diagram(c){
   var m=hops(c);
   function cls(k){return 'hop'+(m[k]==='FAIL'?' on':m[k]==='UNKNOWN'?' unk':'')}
   var X=[20,190,360,530],W=150;
-  var t=[['conn','① 배선 · 보드 의도','J1.2 ─ net 101 ─ U1.16','출처: 보드 계약, 넷리스트'],['pin','② 물리 핀 ↔ GPIO','LQFP64 핀 16 = PA2','출처: DS10086 Table 8'],['fn','③ GPIO ↔ 기능 · AF','USART2_TX = AF7','출처: DS10086 Table 9, RM0368'],['fw','④ 펌웨어 선언','mode=alternate, USART2 TX on','출처: 선언 JSON / 지원 HAL C']];
+  var t=[['conn','① 배선 · 보드 의도','J1.2 ─ net 101 ─ U1.16','출처: 보드 배선 규칙, 넷리스트'],['pin','② 물리 핀 ↔ GPIO','LQFP64 핀 16 = PA2','출처: DS10086 Table 8'],['fn','③ GPIO ↔ 기능 · AF','USART2_TX = AF7','출처: DS10086 Table 9, RM0368'],['fw','④ 펌웨어 선언','mode=alternate, USART2 TX on','출처: 선언 JSON / 지원 HAL C']];
   var s='<svg class="dg" viewBox="0 0 700 150" role="img" aria-label="KiCad 연결, 물리 핀, 기능 선택, 펌웨어 선언으로 이어지는 검사 단계">';
   t.forEach(function(h,i){
     s+='<g class="'+cls(h[0])+'"><rect x="'+X[i]+'" y="22" width="'+W+'" height="96" rx="8"/><text x="'+(X[i]+10)+'" y="42" style="font-weight:700">'+h[1]+'</text><text x="'+(X[i]+10)+'" y="64" class="mu">'+h[2]+'</text><text x="'+(X[i]+10)+'" y="100" class="mu" style="font-size:10.5px">'+h[3]+'</text></g>';
@@ -35,5 +35,5 @@ function card(c){
   '<div class="cnt"><span class="p">PASS '+c.counts.PASS+'</span><span class="f">FAIL '+c.counts.FAIL+'</span><span class="u">UNKNOWN '+c.counts.UNKNOWN+'</span></div>'+al+extra+diagram(c)+
   '<div><h4 style="margin-bottom:8px">근거 출력 (비PASS 항목)</h4>'+VC.findingsTable(c.findings,{n:60})+'</div>'+src+'</div>';
 }
-VC.explorer({root:'xp',label:'fixture 판정 매트릭스',cases:PD.cases,groups:{M01:'M01 · 합성 fixture 14개 (KiCad XML + 보드 계약 + 펌웨어 선언)',M02:'M02 · 합성 HAL C 12개'},start:'F02',tile:function(c){return {head:c.id,sub:c.title}},card:card});
+VC.explorer({root:'xp',label:'fixture 판정 매트릭스',cases:PD.cases,groups:{M01:'M01 · 합성 fixture 14개 (KiCad XML + 보드 배선 규칙 + 펌웨어 선언)',M02:'M02 · 합성 HAL C 12개'},start:'F02',tile:function(c){return {head:c.id,sub:c.title}},card:card});
 })();

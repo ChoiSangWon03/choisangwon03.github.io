@@ -295,3 +295,10 @@ html.fx .scrollhint.fxonly { display: block; }
   a { text-decoration: none; }
   code { background: #f1ece1; }
 }
+
+/* 휴대폰: 가로 구조도 대신 세로 순서 그림 */
+.arch-m{display:none}
+@media screen and (max-width:700px){.diagram svg.arch{display:none}.arch-m{display:block;list-style:none;margin:0;padding:0;text-align:center}.arch-m li:not(.link){border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:12px}.arch-m b{display:block;font-size:17px}.arch-m span{display:block;font-size:13px;color:var(--ink2)}.arch-m .link{padding:8px 0;font-size:12.5px;color:var(--ink2)}}
+
+/* 다른 구간의 폭 지정(44vw)이 이 상자까지 좁히지 않게 */
+@media screen and (max-width:1000px){.grid2 .panel,.panel.src{width:auto}}

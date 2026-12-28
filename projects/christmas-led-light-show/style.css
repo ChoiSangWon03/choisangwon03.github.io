@@ -236,3 +236,6 @@ pre{margin:14px 0 4px;background:var(--code);border:1px solid var(--line);border
  .prob:not([open]) .in{display:grid}pre,tr,figure,.box,.flow li,.eng li,.prob{break-inside:avoid}table{break-inside:auto}h2,h3,h4{break-after:avoid}h2+p,h3+p,.lvl,.eyebrow{break-after:avoid}pre{font-size:8pt;line-height:1.4;padding:7px 10px}.rel,.foot{display:none}.scene{padding:8px 0!important}.band{padding:14px 0}.sysfig svg{max-height:70mm}.wide video,.wide .printimg{max-height:65mm}
  a{color:#0d6b37}.menu,.hide-s,#printBtn{display:none}.rv{opacity:1!important;transform:none!important}.eng li{grid-template-columns:30px 1fr;gap:4px 12px;padding:10px 0}.eng .et,.eng .ec{grid-column:2}.eng .go{display:none}.ec b{display:inline;margin-right:8px}.shots{grid-template-columns:repeat(3,1fr)}
 }
+
+/* 휴대폰: 머리글 링크는 한 줄로 */
+@media screen and (max-width:430px){.top .wrap{gap:8px;padding:0 10px}.top nav{display:flex;gap:4px;margin-left:auto}.top nav a,.top summary,.top .brand{white-space:nowrap}.top nav a,.top summary{font-size:13px;padding-left:6px;padding-right:6px}}

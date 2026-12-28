@@ -119,7 +119,7 @@ function Viewer(root,cfg){
 (function(){
  var root=$('#v-pow');if(!root)return;var v=Viewer(root,{mode:'layers'});
  var T=[
- {t:'USB-C VBUS 입력',nets:['VBUS_RAW'],ring:['J1','U6','F1'],d:'J1의 VBUS 핀 4개(A4·A9·B4·B9)가 한 net으로 모여 퓨즈 F1, ESD 보호 U6, 바이패스 C3, 분압 R64로 갑니다.',lim:'USB가 실제로 허가하는 전류와 이 보드의 부하 예산은 별개입니다. 설계 계약은 500 mA이지만 규격 적합성은 확인하지 않았습니다(compliance_verified = false).'},
+ {t:'USB-C VBUS 입력',nets:['VBUS_RAW'],ring:['J1','U6','F1'],d:'J1의 VBUS 핀 4개(A4·A9·B4·B9)가 한 net으로 모여 퓨즈 F1, ESD 보호 U6, 바이패스 C3, 분압 R64로 갑니다.',lim:'USB가 실제로 허가하는 전류와 이 보드의 부하 예산은 별개입니다. 설계 기준은 500 mA이지만 규격 적합성은 확인하지 않았습니다(compliance_verified = false).'},
  {t:'F1 퓨즈',nets:['VBUS_FUSED'],ring:['F1','C50'],d:'F1(0.75 A hold, 제안 BOM)을 지나면 VBUS_FUSED입니다. 이 net은 이상 다이오드 U8의 입력과 C50에만 연결됩니다.',lim:'퓨즈 정격은 제안 단계의 값이며 확정된 BOM이 아닙니다.'},
  {t:'U8 이상 다이오드',nets:['VBUS_BLOCKED','DIODE_STATUS_N'],ring:['U8','C51'],d:'LM66100은 출력이 입력보다 높아질 때(역전류) 경로를 막습니다. 출력(VBUS_BLOCKED)은 U8의 CE 핀에도 연결되어 있고, 상태 핀 ST는 R69로 풀업만 되어 있어 관찰용입니다.',lim:'ST 신호(DIODE_STATUS_N)는 MCU에 연결되지 않은 수동 관찰 핀입니다.'},
  {t:'U7 전류 제한 스위치',nets:['+5V','PWR_FAULT_N'],ring:['U7','TP1'],d:'TPS2553이 VBUS_BLOCKED를 받아 +5V를 만듭니다. 전류 설정은 R62(61.9 kΩ), 이상이 생기면 FAULT가 MCU PC5(핀 25)로 전달됩니다. +5V는 U2의 입력(VIN)과 EN에 연결됩니다.',lim:'고정 과전류 보호이며 USB가 허가한 100/500 mA를 강제하는 장치가 아닙니다.'},

@@ -299,3 +299,7 @@ html:not(.js) .sys-cap li{opacity:1}
 /* 사진 설명이 아래 글과 겹치지 않게 */
 @media screen{.photos img{height:calc(100% - 26px)}}
 @media screen and (max-width:860px){.photos img{height:auto}}
+
+/* 휴대폰: 구조도 글자가 읽히는 크기로 두고 옆으로 밀어 본다 */
+@media screen and (max-width:700px){.sysfig{overflow-x:auto;-webkit-overflow-scrolling:touch}.sysfig svg{width:860px;max-width:none;display:block}.sysfig::before{content:"그림을 옆으로 밀어 전체를 보세요 →";position:sticky;left:0;display:block;padding:8px 12px 0;font-size:12px;opacity:.7}}
+@media screen and (max-width:720px){table.roles thead{display:none}}

@@ -13,7 +13,7 @@ var HL='#ffd23f';
 
 /* ---------- 구역(개념) ---------- */
 var ROLE={J1:'USB-C 리셉터클. 전원과 USB 데이터 입력',U6:'D+/D− ESD 보호',R1:'CC1 풀다운 5.1 kΩ',R2:'CC2 풀다운 5.1 kΩ',Q1:'VBUS 유무를 MCU로 알리는 스위치',R64:'VBUS 분압(상단)',R65:'VBUS 분압(하단)',R66:'VBUS_PRESENT_N 풀업',
-F1:'입력 퓨즈(제안 BOM)',U8:'이상 다이오드: 역전류 차단',U7:'전류 제한 스위치. FAULT를 MCU로 전달',R62:'U7 전류 설정 저항',R63:'PWR_FAULT_N 풀업',R69:'U8 상태 신호 풀업',C50:'U8 입력 바이패스',C51:'U8 출력 바이패스',
+F1:'입력 퓨즈(제안 BOM)',U8:'아이디얼 다이오드: 역전류 차단',U7:'전류 제한 스위치. FAULT를 MCU로 전달',R62:'U7 전류 설정 저항',R63:'PWR_FAULT_N 풀업',R69:'U8 상태 신호 풀업',C50:'U8 입력 바이패스',C51:'U8 출력 바이패스',
 U2:'5 V → 3.3 V 벅 변환기',L1:'벅 인덕터 1 µH',C1:'벅 입력 커패시터 10 µF 25 V',C2:'벅 출력 커패시터 22 µF 10 V',R60:'MODE 설정',R61:'PG 풀업',C60:'소프트스타트 47 nF',TP1:'테스트 포인트 +5V',TP2:'테스트 포인트 +3V3',
 U1:'STM32L496RGT6 (LQFP-64)',Y1:'12 MHz 크리스털',FB1:'아날로그 전원(VDDA) 페라이트',JP1:'BOOT0 선택 (OPEN = 플래시 부팅)',SW1:'리셋 스위치',TP4:'테스트 포인트 NRST',
 U3:'CAN 트랜시버 (3.3 V)',U4:'CAN 트랜시버 (3.3 V)',D2:'CAN 라인 TVS',D3:'CAN 라인 TVS',R31:'120 Ω 종단 저항',R32:'120 Ω 종단 저항',JP2:'CAN1 종단 점퍼 (기본 OPEN)',JP3:'CAN2 종단 점퍼 (기본 OPEN)',J2:'CAN1 단자 GND-L-H',J3:'CAN2 단자 GND-L-H',R21:'STB 라인 10 kΩ',R22:'STB 라인 10 kΩ',
@@ -23,7 +23,7 @@ var ZONES=[
 {id:'usb',n:'USB-C 입력',core:['J1','U6'],show:['J1','U6','R1','R2','Q1','R64','R65','R66'],nets:['VBUS_RAW','CC1','CC2','USB_DP','USB_DM','VBUS_GATE','VBUS_PRESENT_N'],
  d:'보드의 유일한 전원 입구입니다. VBUS는 퓨즈로, D+/D−는 ESD 보호를 거쳐 MCU의 PA12/PA11로 갑니다. CC1/CC2의 5.1 kΩ 풀다운이 있어 USB 전원 쪽에서 장치로 인식됩니다. VBUS를 분압해 Q1을 구동하면 VBUS_PRESENT_N이 MCU PA9(핀 42)로 전달됩니다.'},
 {id:'protect',n:'입력 보호 · 전원 경로',core:['F1','U8','U7'],show:['F1','U8','U7','R62','R63','R69','C50','C51'],nets:['VBUS_RAW','VBUS_FUSED','VBUS_BLOCKED','DIODE_STATUS_N','PWR_FAULT_N'],
- d:'퓨즈(F1) → 이상 다이오드(U8, 역전류 차단) → 전류 제한 스위치(U7)를 차례로 거쳐 +5V가 됩니다. U7의 FAULT는 MCU PC5(핀 25)로 전달됩니다. U7은 고정 과전류 보호이며 USB가 허가한 전류를 강제하는 장치가 아닙니다.'},
+ d:'퓨즈(F1) → 아이디얼 다이오드(U8, 역전류 차단) → 전류 제한 스위치(U7)를 차례로 거쳐 +5V가 됩니다. U7의 FAULT는 MCU PC5(핀 25)로 전달됩니다. U7은 고정 과전류 보호이며 USB가 허가한 전류를 강제하는 장치가 아닙니다.'},
 {id:'buck',n:'5 V → 3.3 V 벅',core:['U2','L1','C1','C2'],show:['U2','L1','C1','C2','R60','R61','C60','TP1','TP2'],nets:['+5V','BUCK_SW','+3V3','BUCK_MODE','BUCK_PG','BUCK_SS'],
  d:'TPS62902 벅 변환기가 +5V를 +3V3로 내립니다. 입력 루프(C1→U2 VIN, SW→L1)를 짧게 만든 것이 기록 02의 핵심입니다. 이 3.3 V가 MCU, CAN 두 채널, RS-485에 모두 들어갑니다.'},
 {id:'mcu',n:'MCU · 클록',core:['U1','Y1'],show:['U1','Y1','FB1','JP1','SW1','TP4'],nets:['HSE_IN','HSE_OUT','NRST','BOOT0','VDDA'],
@@ -120,8 +120,8 @@ function Viewer(root,cfg){
  var root=$('#v-pow');if(!root)return;var v=Viewer(root,{mode:'layers'});
  var T=[
  {t:'USB-C VBUS 입력',nets:['VBUS_RAW'],ring:['J1','U6','F1'],d:'J1의 VBUS 핀 4개(A4·A9·B4·B9)가 한 net으로 모여 퓨즈 F1, ESD 보호 U6, 바이패스 C3, 분압 R64로 갑니다.',lim:'USB가 실제로 허가하는 전류와 이 보드의 부하 예산은 별개입니다. 설계 기준은 500 mA이지만 규격 적합성은 확인하지 않았습니다(compliance_verified = false).'},
- {t:'F1 퓨즈',nets:['VBUS_FUSED'],ring:['F1','C50'],d:'F1(0.75 A hold, 제안 BOM)을 지나면 VBUS_FUSED입니다. 이 net은 이상 다이오드 U8의 입력과 C50에만 연결됩니다.',lim:'퓨즈 정격은 제안 단계의 값이며 확정된 BOM이 아닙니다.'},
- {t:'U8 이상 다이오드',nets:['VBUS_BLOCKED','DIODE_STATUS_N'],ring:['U8','C51'],d:'LM66100은 출력이 입력보다 높아질 때(역전류) 경로를 막습니다. 출력(VBUS_BLOCKED)은 U8의 CE 핀에도 연결되어 있고, 상태 핀 ST는 R69로 풀업만 되어 있어 관찰용입니다.',lim:'ST 신호(DIODE_STATUS_N)는 MCU에 연결되지 않은 수동 관찰 핀입니다.'},
+ {t:'F1 퓨즈',nets:['VBUS_FUSED'],ring:['F1','C50'],d:'F1(0.75 A hold, 제안 BOM)을 지나면 VBUS_FUSED입니다. 이 net은 아이디얼 다이오드 U8의 입력과 C50에만 연결됩니다.',lim:'퓨즈 정격은 제안 단계의 값이며 확정된 BOM이 아닙니다.'},
+ {t:'U8 아이디얼 다이오드',nets:['VBUS_BLOCKED','DIODE_STATUS_N'],ring:['U8','C51'],d:'LM66100은 출력이 입력보다 높아질 때(역전류) 경로를 막습니다. 출력(VBUS_BLOCKED)은 U8의 CE 핀에도 연결되어 있고, 상태 핀 ST는 R69로 풀업만 되어 있어 관찰용입니다.',lim:'ST 신호(DIODE_STATUS_N)는 MCU에 연결되지 않은 수동 관찰 핀입니다.'},
  {t:'U7 전류 제한 스위치',nets:['+5V','PWR_FAULT_N'],ring:['U7','TP1'],d:'TPS2553이 VBUS_BLOCKED를 받아 +5V를 만듭니다. 전류 설정은 R62(61.9 kΩ), 이상이 생기면 FAULT가 MCU PC5(핀 25)로 전달됩니다. +5V는 U2의 입력(VIN)과 EN에 연결됩니다.',lim:'고정 과전류 보호이며 USB가 허가한 100/500 mA를 강제하는 장치가 아닙니다.'},
  {t:'U2 벅 변환기 + L1',nets:['BUCK_SW','+3V3','BUCK_MODE','BUCK_PG','BUCK_SS'],ring:['U2','L1','C1','C2'],d:'TPS62902가 +5V를 +3V3로 내립니다. SW 노드(BUCK_SW)에서 L1(1 µH)을 거쳐 C2로 출력됩니다. MODE는 R60(26.1 kΩ), PG는 R61(100 kΩ) 풀업, 소프트스타트는 C60(47 nF)입니다.',lim:'후보 부품이며 검증된 것이 아닙니다. C1·C2의 DC 바이어스 후 실제 용량은 알 수 없음(UNKNOWN)입니다.'},
  {t:'+3V3 분배',nets:['+3V3','VDDA'],ring:['U1','U3','U4','U5'],d:'+3V3가 MCU(VDD 5핀, VDDUSB, VBAT), CAN 트랜시버 2개, RS-485 트랜시버로 갑니다. 이 보드에서 +3V3는 내층 In2.Cu의 구리 면으로도 깔려 있고, 아날로그 전원 VDDA는 페라이트 FB1을 거칩니다.',lim:'리플, 부하 과도 응답, 전압 강하는 계산도 측정도 하지 않았습니다.'}];

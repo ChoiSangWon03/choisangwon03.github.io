@@ -27,11 +27,11 @@
 </div></div></section>
 <section class="scene" id="a1" data-title="블록도" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">시스템 구성 · 설명용 도식</p><h2>전원, 통신, 제어의 구성</h2></header>
- <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">전원</b><ol><li><strong>USB-C 5 V</strong><span>GCT USB4085</span></li><li><strong>퓨즈·이상 다이오드</strong><span>LM66100</span></li><li><strong>전류 제한</strong><span>TPS2553</span></li><li><strong>벅 3.3 V</strong><span>TPS62902</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">통신</b><ol><li><strong>CAN 1·2</strong><span>SN65HVD230 ×2, TVS, 종단 점퍼</span></li><li><strong>RS-485</strong><span>THVD1450, DE와 ~RE 분리</span></li><li><strong>USB 데이터</strong><span>USBLC6-2SC6 ESD 보호</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">제어</b><ol><li><strong>MCU</strong><span>STM32L496RGT6, 12 MHz</span></li><li><strong>디버그</strong><span>SWD · UART · LED · BOOT0</span></li></ol></div></div>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">전원</b><ol><li><strong>USB-C 5 V</strong><span>GCT USB4085</span></li><li><strong>퓨즈·아이디얼 다이오드</strong><span>LM66100</span></li><li><strong>전류 제한</strong><span>TPS2553</span></li><li><strong>벅 3.3 V</strong><span>TPS62902</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">통신</b><ol><li><strong>CAN 1·2</strong><span>SN65HVD230 ×2, TVS, 종단 점퍼</span></li><li><strong>RS-485</strong><span>THVD1450, DE와 ~RE 분리</span></li><li><strong>USB 데이터</strong><span>USBLC6-2SC6 ESD 보호</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">제어</b><ol><li><strong>MCU</strong><span>STM32L496RGT6, 12 MHz</span></li><li><strong>디버그</strong><span>SWD · UART · LED · BOOT0</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="s2" data-title="전원 경로" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">전원 경로</p><h2>전원은 네 단계로 나눴습니다</h2></header>
- <ol class="steps" style="--n:4"><li><b>퓨즈</b><p>입력 과전류 보호</p></li><li><b>이상 다이오드</b><p>LM66100으로 역전류 차단</p></li><li><b>전류 제한</b><p>TPS2553 스위치</p></li><li><b>벅 변환</b><p>TPS62902로 +5V를 +3V3로</p></li></ol>
+ <ol class="steps" style="--n:4"><li><b>퓨즈</b><p>입력 과전류 보호</p></li><li><b>아이디얼 다이오드</b><p>LM66100으로 역전류 차단</p></li><li><b>전류 제한</b><p>TPS2553 스위치</p></li><li><b>벅 변환</b><p>TPS62902로 +5V를 +3V3로</p></li></ol>
 </div></div></section>
 <section class="scene" id="s3" data-title="설계 판단" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">설계 판단</p><h2>검사 규칙에 맞춰 설계를 고쳤습니다</h2></header>

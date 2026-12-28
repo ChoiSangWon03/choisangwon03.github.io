@@ -111,7 +111,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
      <li><b class="num">16 × 101</b><span>채널 × 밝기 단계 <i class="ev">코드 재현</i></span></li>
      <li><b class="num">16 효과</b><span>스위치 번호와 1:1 대응하는 비트마스크 enum <i class="ev">코드 재현</i></span></li>
      <li><b class="num">120 s</b><span>16단계 자동 공연, 보드 시연 영상 <i class="ev">기록</i></span></li>
-     <li><b class="num">WNS +1.347 ns</b><span>기존 SoC 하드웨어를 Vivado에서 재생성한 타이밍 결과 <i class="ev">기록</i></span></li>
+     <li><b class="num">WNS +1.347 ns</b><span>수업에서 받은 SoC 하드웨어를 저장소 파일로 다시 만들어 확인한 타이밍 (펌웨어 성과 아님) <i class="ev">기록</i></span></li>
     </ul>
    </div>
   </div>
@@ -559,7 +559,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene" id="d7" aria-labelledby="hd7">
  <div class="wrap">
   <h2 id="hd7">핵심 코드 위치와 전체 소스</h2>
-  <p>펌웨어는 <code>software/christmas_led_app/src/main.c</code> 한 파일입니다. 아래 링크는 커밋 <code>fa121d7</code> 기준입니다.</p>
+  <p>펌웨어는 <code>main.c</code> 한 파일입니다. 아래 행 번호는 커밋 <code>fa121d7</code> 기준입니다.</p>
   <p class="note"><b>비공개 저장소 · 요청 시 공유.</b> 아래는 커밋 fa121d7의 main.c 행 위치입니다.</p>
   <table class="stack"><thead><tr><th>내용</th><th>함수</th><th>main.c 위치</th></tr></thead><tbody>
    <tr><td>ISR, 버퍼 교체</td><td><code>TimerCallback</code></td><td><span class="num">364–387행</span></td></tr>

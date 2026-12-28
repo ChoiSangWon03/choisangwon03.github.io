@@ -253,7 +253,7 @@ window.__NOMOTION=r;})();
     <span><i class="sw o dash"></i>Wi-Fi TCP</span>
     <span><i class="sw o"></i>UART · PWM 선</span>
     <span><i class="sw b dash"></i>카메라 영상 HTTP</span>
-    <em>3D는 부품 규격 기반 <i class="ev c3">개념</i> 크기와 배치는 실제와 다름</em>
+    <em>3D는 부품 규격 기반 <i class="ev c3">개념</i> 모델 · 크기와 배치는 실제와 다름</em>
   </div>
 
   <div class="o asm-title" data-s="3" data-a="0.925" data-b="1.5">
@@ -603,6 +603,9 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <dl><dt>상황</dt><dd>서보 6개의 전류가 STM32 보드를 거치면 보드와 USB 전원에 부담이 됩니다.</dd>
     <dt>판단과 해결</dt><dd>STM32는 USB, 서보는 외부 5 V, ESP32-CAM은 외부 5 V를 쓰고 신호 기준 GND만 공통으로 묶었습니다. UART는 3.3 V 논리이며, 업로드 때만 ESP32-CAM-MB를 쓰고 구동 시에는 분리합니다.</dd>
     <dt>남은 한계</dt><dd>전원장치의 모델·정격을 문서화하지 않았습니다.</dd></dl></article>
+   <article><h4><span>07</span>통신 경로를 단계적으로 넓혔습니다 <small>USB 직접 연결 → Wi-Fi 중계</small></h4>
+    <dl><dt>과정</dt><dd>처음에는 STM32의 USART2(USB 가상 COM)로 PC와 직접 통신해 UART부터 시험했고, 이후 USART1로 ESP32-CAM과 연결하고 PC와는 Wi-Fi TCP로 통신하는 지금 구조로 바꿨습니다.</dd>
+    <dt>남은 한계</dt><dd>USART2 설정은 지금 코드에도 남아 있지만 명령 처리에는 쓰지 않습니다.</dd></dl></article>
   </div>
 
   <!-- D5 -->

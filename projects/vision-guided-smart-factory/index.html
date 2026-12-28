@@ -295,7 +295,7 @@
   <div class="scroll"><table>
    <thead><tr><th>버전</th><th>단위(EditMode)</th><th>GPU PlayMode</th><th>빌드 / Runtime</th><th>비고</th></tr></thead>
    <tbody>
-    <tr><td>M01</td><td class="num">26/26</td><td class="num">1/1</td><td>빌드 0/0 · Runtime 12/12</td><td>첫 컴파일은 URP의 ShadowQuality 이름 충돌로 실패, 이후 수정</td></tr>
+    <tr><td>M01</td><td class="num">26/26</td><td class="num">1/1</td><td>빌드 0/0 · Runtime 12/12</td><td>첫 컴파일은 URP와 UnityEngine의 ShadowQuality·ShadowResolution 이름 충돌 2건으로 실패, 이후 수정</td></tr>
     <tr><td>Visual Upgrade</td><td class="num">40/40</td><td class="num">3/3 (TopFix 포함 4/4)</td><td>Runtime 26/26 (자동 명령 전달, OS 포인터 아님)</td><td>Null 그래픽 PlayMode는 2/3, 같은 시험이 GPU에서는 통과</td></tr>
     <tr><td>M02</td><td class="num">60/60 (기존 40 + 신규 20)</td><td class="num">8/8 (기존 4 + 신규 4)</td><td>빌드 0/0 · Runtime 21/21</td><td>입력 4, 분류 A2·B2, 조립 2, PASS 1·REJECT 1, 잔여 0/0</td></tr>
    </tbody></table></div>
@@ -318,7 +318,7 @@
   </div>
 
   <h3 id="d5">문제 해결</h3>
-  <details class="prob"><summary>1. 첫 컴파일 실패: ShadowQuality 이름 충돌 (M01)</summary><p>URP에 같은 이름의 형식이 있어 첫 컴파일이 실패했고, 전체 이름을 적어 고쳤습니다. 수정한 뒤의 빌드는 오류 0, 경고 0이었습니다.</p></details>
+  <details class="prob"><summary>1. 첫 컴파일 실패: ShadowQuality·ShadowResolution 이름 충돌 (M01)</summary><p>URP와 UnityEngine에 같은 이름의 형식(ShadowQuality·ShadowResolution)이 있어 첫 컴파일이 실패했고, 전체 이름을 적어 고쳤습니다. 수정한 뒤의 빌드는 오류 0, 경고 0이었습니다.</p></details>
   <details class="prob"><summary>2. 3D 문자 라벨이 거울처럼 보임 (M01)</summary><p>TextMesh 라벨이 뒤집혀 보이는 문제를 라벨을 180도 돌려 고쳤습니다.</p></details>
   <details class="prob"><summary>3. Null 그래픽에서 2/3, GPU에서 3/3 (Visual Upgrade)</summary><p>그래픽이 없는 환경에서는 반사 프로브의 렌더 텍스처 생성이 실패해 PlayMode가 2/3이었습니다. 같은 시험이 실제 GPU에서는 통과해, 그래픽 의존 시험은 GPU 환경으로 구분해 기록했습니다.</p></details>
   <details class="prob"><summary>4. 너무 어두운 조명 (Visual Upgrade)</summary><p>캡처를 보니 화면이 너무 어두워 조명을 보정했습니다.</p></details>

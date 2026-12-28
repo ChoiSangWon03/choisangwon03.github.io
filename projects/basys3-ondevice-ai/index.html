@@ -344,8 +344,8 @@ window.__FX=fx;})();
       <div class="sbar"><span>클래스 3</span><div class="t"><i id="b3"></i></div><span class="num">0.8398</span></div>
       <div class="sbar"><span>클래스 4</span><div class="t"><i class="o" id="b4"></i></div><span class="num">0.1211</span></div>
      </div>
-     <p class="small mute"><i class="ev">실제 FPGA 시연</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 당시 시험 기록이며 이후 재측정하지 않았습니다.</p>
-     <p class="small mute">이 장면은 README에 기록된 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)을 재구성한 연출이며, 진행 과정의 녹화는 없습니다.</p>
+     <p class="small mute"><i class="ev">실제 FPGA 시연</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 시연 당시의 값입니다.</p>
+     <p class="small mute">이 장면은 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)의 결과를 화면으로 다시 구성한 것이고, 그때 녹화는 하지 않았습니다.</p>
     </div>
    </div>
    <a class="skipnext" href="#s7">다음 장면으로 ↓</a>
@@ -357,7 +357,7 @@ window.__FX=fx;})();
 <section class="scene" id="s7" aria-labelledby="h7">
  <div class="wrap">
   <div class="eyebrow">07 · 학습 결과와 설계 판단</div>
-  <h2 id="h7">8 epoch 중 5번째를 기본값으로 정했습니다</h2>
+  <h2 id="h7">8번 반복 학습(epoch) 중 5번째를 기본값으로 정했습니다</h2>
   <div class="grid2 curve" style="margin-top:20px">
    <div class="panel chart">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" id="mSeg" role="group" aria-label="지표"><button type="button" data-m="acc" aria-pressed="true">정확도</button><button type="button" data-m="loss" aria-pressed="false">Loss</button></div><span class="small mute"><i class="ev">학습 실험 결과</i> 시험 100장 · 1장 = 1%p</span></div>
@@ -452,7 +452,7 @@ window.__FX=fx;})();
       </tbody></table></div>
      </div>
     </div>
-    <p class="small mute" style="margin:10px 0 0"><i class="ev">학습 실험 결과</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다(프로젝트 README 기록).</p>
+    <p class="small mute" style="margin:10px 0 0"><i class="ev">학습 실험 결과</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다.</p>
    </div>
   </details>
 
@@ -461,7 +461,7 @@ window.__FX=fx;})();
     <p class="mute">처음부터 전체 MLP를 만들지 않고, 단계마다 Python 기준값과 FPGA 결과를 비교하며 키웠습니다.</p>
     <ol class="path" id="pathList"><!--b--><li class=""><span>UART 통신</span></li><li class=""><span>두 수 전송</span></li><li class=""><span>곱셈</span></li><li class=""><span>MAC</span></li><li class=""><span>단일 뉴런</span></li><li class=""><span>단일 뉴런 학습</span></li><li class=""><span>2입력 학습</span></li><li class=""><span>ReLU 순·역방향</span></li><li class=""><span>2→2→1 XOR</span></li><li class="m"><span>XOR FPGA 역전파</span></li><li class=""><span>Streaming MAC</span></li><li class=""><span>64→8 FC</span></li><li class=""><span>64→8→10 MLP</span></li><li class=""><span>64→8→10 FPGA 학습</span></li><li class="m"><span>64→16→10 FPGA 학습</span></li><li class=""><span>실제 8×8 숫자 학습</span></li><li class="m"><span>100 MHz 타이밍</span></li><li class=""><span>Python GUI</span></li><li class="m"><span>온디바이스 추가 학습</span></li><!--/b--></ol>
     <h4 style="margin:22px 0 6px">막혔던 다섯 지점</h4>
-    <div id="probs"><!--b--><details class="prob" open=""><summary><span class="n">01</span><b>고정소수점 반올림이 부호마다 달랐다</b><span>학습이 한쪽으로 치우칠 위험</span></summary><div class="in"><div><h4>증상</h4>학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1</div><div><h4>원인</h4>산술 시프트는 음수를 아래로 내림</div><div><h4>해결</h4>절댓값 → 오프셋 → 시프트 → 부호 복원의 대칭 반올림을 직접 구현</div></div></details><details class="prob"><summary><span class="n">02</span><b>100 MHz 타이밍 위반</b><span>WNS −5.090 ns, 실패 경로 693</span></summary><div class="in"><div><h4>증상</h4>한 클럭에 기울기·학습률·반올림·갱신·포화·메모리 쓰기가 모두 있음</div><div><h4>원인</h4>10 ns 안에 끝나지 않는 긴 조합 경로</div><div><h4>해결</h4>Loss와 각 가중치·바이어스 갱신 경로를 파이프라인으로 분리 → WNS +0.311 ns</div></div></details><details class="prob"><summary><span class="n">03</span><b>파이프라인을 넣어도 타이밍이 그대로</b><span>추가한 레지스터가 효과 없음</span></summary><div class="in"><div><h4>증상</h4>합성 결과에 중간 레지스터가 없음</div><div><h4>원인</h4>Vivado가 결과가 같다고 보고 레지스터를 제거</div><div><h4>해결</h4>중요 레지스터에 (* keep = "true" *), 피연산자·주소·중간값을 먼저 레지스터에 저장</div></div></details><details class="prob"><summary><span class="n">04</span><b>코드를 고쳐도 리포트가 바뀌지 않음</b><span>수정이 반영되지 않은 것처럼 보임</span></summary><div class="in"><div><h4>증상</h4>이전 합성·구현 결과가 계속 표시</div><div><h4>원인</h4>Vivado의 오래된(stale) 실행 결과</div><div><h4>해결</h4>RTL을 고칠 때마다 reset_run synth_1과 impl_1을 실행한 뒤 다시 합성하고 구현했고, 마지막에는 보드 시험까지 했습니다.</div></div></details><details class="prob"><summary><span class="n">05</span><b>E2E 시험에서 train_step = 3201, 기대 1</b><span>FPGA 학습 오류처럼 보임</span></summary><div class="in"><div><h4>증상</h4>Model Load 후에도 step 카운터가 이전 값에서 이어짐</div><div><h4>원인</h4>Load는 가중치와 바이어스만 초기화하므로 원인은 시험 스크립트에 있었습니다.</div><div><h4>해결</h4>현재 step을 읽고 1회 학습 뒤 +1인지 확인하도록 스크립트 수정 → 전 항목 통과</div></div></details><!--/b--></div>
+    <div id="probs"><!--b--><details class="prob" open=""><summary><span class="n">01</span><b>고정소수점 반올림이 부호마다 달랐다</b><span>학습이 한쪽으로 치우칠 위험</span></summary><div class="in"><div><h4>증상</h4>학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1</div><div><h4>원인</h4>산술 시프트는 음수를 아래로 내림</div><div><h4>해결</h4>절댓값 → 오프셋 → 시프트 → 부호 복원의 대칭 반올림을 직접 구현</div></div></details><details class="prob"><summary><span class="n">02</span><b>100 MHz 타이밍 위반</b><span>WNS −5.090 ns, 실패 경로 693</span></summary><div class="in"><div><h4>증상</h4>한 클럭에 기울기·학습률·반올림·갱신·포화·메모리 쓰기가 모두 있음</div><div><h4>원인</h4>10 ns 안에 끝나지 않는 긴 조합 경로</div><div><h4>해결</h4>Loss와 각 가중치·바이어스 갱신 경로를 파이프라인으로 분리 → WNS +0.311 ns</div></div></details><details class="prob"><summary><span class="n">03</span><b>파이프라인을 넣어도 타이밍이 그대로</b><span>추가한 레지스터가 효과 없음</span></summary><div class="in"><div><h4>증상</h4>합성 결과에 중간 레지스터가 없음</div><div><h4>원인</h4>Vivado가 결과가 같다고 보고 레지스터를 제거</div><div><h4>해결</h4>중요 레지스터에 (* keep = "true" *), 피연산자·주소·중간값을 먼저 레지스터에 저장</div></div></details><details class="prob"><summary><span class="n">04</span><b>코드를 고쳐도 리포트가 바뀌지 않음</b><span>수정이 반영되지 않은 것처럼 보임</span></summary><div class="in"><div><h4>증상</h4>이전 합성·구현 결과가 계속 표시</div><div><h4>원인</h4>Vivado의 오래된 실행 결과</div><div><h4>해결</h4>RTL을 고칠 때마다 reset_run synth_1과 impl_1을 실행한 뒤 다시 합성하고 구현했고, 마지막에는 보드 시험까지 했습니다.</div></div></details><details class="prob"><summary><span class="n">05</span><b>전체 흐름 시험에서 train_step = 3201, 기대 1</b><span>FPGA 학습 오류처럼 보임</span></summary><div class="in"><div><h4>증상</h4>Model Load 후에도 step 카운터가 이전 값에서 이어짐</div><div><h4>원인</h4>Load는 가중치와 바이어스만 초기화하므로 원인은 시험 스크립트에 있었습니다.</div><div><h4>해결</h4>현재 step을 읽고 1회 학습 뒤 +1인지 확인하도록 스크립트 수정 → 전 항목 통과</div></div></details><!--/b--></div>
    </div>
   </details>
 
@@ -470,7 +470,7 @@ window.__FX=fx;})();
     <p class="mute">64→16→10 구조에서 결정론적 End-to-End 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
     <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
     <div class="grid2" style="margin-top:20px">
-     <div class="panel"><h3>검증 범위와 한계</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고를 때와 정확도를 보고할 때 같은 시험 100장을 사용했습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산입니다. 온도나 전원을 바꿔 가며 한 시험은 아닙니다.</li><li>신호 모양과 클럭 수는 코드로 계산했고 보드에서 잰 값이 아닙니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>timingfix 단계별 WNS는 기록하지 않았습니다.</li><li>이 페이지의 수치는 만들 때 적어 둔 기록입니다. 그 뒤에 다시 재지 않았고, 타이밍 결과 화면은 남아 있지 않습니다.</li></ul></div>
+     <div class="panel"><h3>검증 범위와 한계</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고를 때와 정확도를 보고할 때 같은 시험 100장을 사용했습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산입니다. 온도나 전원을 바꿔 가며 한 시험은 아닙니다.</li><li>신호 모양과 클럭 수는 코드로 계산했고 보드에서 잰 값이 아닙니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치던 중간 단계의 값은 기록하지 않았습니다.</li><li>수치는 개발 당시의 값이며 타이밍 리포트 화면은 남겨 두지 못했습니다.</li></ul></div>
      <div class="panel rel"><div><span class="ev">후속 작업</span><h3 style="margin-top:8px">Q8.8 MLP Cross-Target Verification</h3><p class="mute small" style="margin:6px 0 0">최종 64→16→10 RTL 코어를 재사용해 Python 정수 기준 ↔ C ↔ RTL/XSim의 추론 산술 일치를 검증했습니다. 12,271레코드 × 2세션, 불일치 0. 물리 FPGA 실행은 없으며 목적과 가중치가 달라 이 페이지의 93%와 섞지 않습니다.</p></div>
       <a class="btn pri" href="../q88-mlp-verification/index.html">검증 사례 보기</a></div>
     </div>

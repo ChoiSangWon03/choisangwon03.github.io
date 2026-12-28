@@ -43,7 +43,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <a href="#d1"><b>·</b>시스템 설계</a>
      <a href="#d2"><b>·</b>규칙과 알고리즘</a>
      <a href="#d3"><b>·</b>기술 선택 이유</a>
-     <a href="#d4"><b>·</b>문제 해결 과정 (9건)</a>
+     <a href="#d4"><b>·</b>해결한 문제 (4건)</a>
      <a href="#d5"><b>·</b>검증 범위와 한계</a>
     </div></details>
    <a href="present.html">발표형 보기</a>
@@ -77,12 +77,12 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <li><b>WebView2 + xterm.js</b><span>터미널 화면 렌더링</span></li>
   </ul>
   <dl class="stats">
-   <div><dd class="num"><b>44</b></dd><dt>Rust 단위 시험 통과<small>cargo test · 개발 기록 기준</small></dt></div>
-   <div><dd class="num"><b>160</b></dd><dt>Node 시험 통과<small>터미널 입력 판정 로직 · 개발 기록 기준</small></dt></div>
+   <div><dd class="num"><b>44</b></dd><dt>Rust 단위 시험 통과<small>cargo test </small></dt></div>
+   <div><dd class="num"><b>160</b></dd><dt>Node 시험 통과<small>터미널 입력 판정 로직 </small></dt></div>
    <div><dd class="num"><b>0</b></dd><dt>Rust 엔진의 외부 crate<small>표준 라이브러리 + Win32 호출만</small></dt></div>
    <div><dd class="num"><b>18.7k</b></dd><dt>소스 줄 수<small>Rust 3,774 · C# 12,481 · XAML 1,108 · 터미널 JS/HTML/CSS 1,346</small></dt></div>
   </dl>
-  <p class="hero-fn">2026-11-29부터 12-03까지 개발하고 12-04에 기능을 동결했습니다. 앱에는 계정, 서버, Telemetry가 없습니다. 시험은 Windows 11 PC 한 대에서 실행했고 CI는 구성하지 않았습니다.</p>
+  <p class="hero-fn">2026-11-29부터 12-03까지 개발하고 12-04에 기능 개발을 마쳤습니다. 앱에는 계정, 서버, Telemetry가 없습니다. 시험은 Windows 11 PC 한 대에서 실행했고 CI는 구성하지 않았습니다.</p>
  </div>
 </section>
 
@@ -90,7 +90,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b> Overview</div>
   <h2 id="hov">에이전트 여러 개를 한 화면에서 다루는 작업대</h2>
-  <p><b>만든 방식과 역할</b> · 사용자(개발 주도): 제품 방향·범위, 요구사항, 실사용 시험과 최종 결정. AI 코딩 에이전트(Claude Code, Codex): 구현, 시험·하네스 작성, 문서화, 독립 리뷰. 이 코드를 사용자가 혼자 작성한 것이 아닙니다.</p>
+  <p><b>만든 방식과 역할</b> · 본인(개발 주도): 제품 방향·범위, 요구사항, 실사용 시험과 최종 결정. AI 코딩 에이전트(Claude Code, Codex): 구현, 시험 코드 작성, 문서화, 독립 리뷰. 코드를 혼자 작성한 것은 아닙니다.</p>
   <div class="ov">
    <div>
     <h3>무엇을 만들었나</h3>
@@ -103,7 +103,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <li>설치된 Skill·Plugin·MCP는 무엇이고 이 프로젝트에서 켜져 있는가?</li>
     </ul>
     <h3 style="margin-top:20px">기술적으로 특별한 점</h3>
-    <p>화면 글자로 에이전트 상태를 추정하지 않습니다. <b>공식 Hook·상태줄·app-server·CLI 출력만 읽고</b>, 읽을 수 없는 값은 <code>UNKNOWN</code>으로 둡니다. 설계에서 가장 신경 쓴 것은 두 가지입니다. 허용 목록에 있는 값만 모아 대화 내용을 저장하지 않는 것과, 한 Pane이 느려도 다른 Pane이 멈추지 않는 출력 흐름 제어입니다.</p>
+    <p>화면 글자로 에이전트 상태를 추정하지 않습니다. <b>공식 Hook·상태줄·app-server·CLI 출력만 읽고</b>, 읽을 수 없는 값은 "확인 안 됨"으로 둡니다. 설계에서 가장 신경 쓴 것은 두 가지입니다. 허용 목록에 있는 값만 모아 대화 내용을 저장하지 않는 것과, 한 Pane이 느려도 다른 Pane이 멈추지 않는 출력 흐름 제어입니다.</p>
    </div>
    <div id="achieve">
     <h3>구현 성과</h3>
@@ -116,7 +116,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <div class="scope" style="grid-template-columns:1fr;margin-top:18px">
      <div class="box no"><h3>구현하지 않은 것</h3><ul>
       <li>에이전트끼리의 자동 협업·Orchestration</li>
-      <li>에이전트 간 컨텍스트 자동 전달 (Context Bridge는 부분 구현 상태로 동결)</li>
+      <li>에이전트 간 컨텍스트 자동 전달 (에이전트 간 작업 전달은 일부만 구현하고 중단)</li>
       <li>Capability 자동 활성화·추천 엔진</li>
       <li>Codex 하위 에이전트의 실시간 관찰</li>
       <li>생산성·토큰 절감 효과의 측정이나 주장</li></ul></div>
@@ -142,7 +142,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <tr><td>xterm.js (6.0.0)</td><td>터미널 화면 렌더러. 한글·이모지 폭 규칙을 로컬 provider로 보정</td><td><code>desktop/terminal/</code></td></tr>
     <tr><td>Claude Hook · 상태줄</td><td>하위 에이전트의 시작과 종료, 사용 한도를 화면 글자를 추정하지 않고 받습니다. 파일에는 허용 목록의 필드만 저장합니다.</td><td><code>engine/src/hook.rs · statusline.rs</code></td></tr>
     <tr><td>Codex App Server</td><td>JSON-RPC(stdio)로 구독 사용량 조회와 구조화된 채팅(고급)</td><td><code>desktop/CodexClient.cs</code></td></tr>
-    <tr><td>Node · PowerShell · C# 하네스</td><td>터미널 페이지 로직 시험, 프로토콜·정책 계약 검사(17개 모드), 격리 창 UI Automation 검증</td><td><code>scripts/</code></td></tr>
+    <tr><td>Node · PowerShell · C# 시험 코드</td><td>터미널 입력 판정 시험, 프로토콜 검사, 시험 전용 창을 자동으로 조작하는 확인</td><td><code>scripts/</code></td></tr>
    </tbody></table></div>
  </div>
 </section>
@@ -186,7 +186,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <div class="archsvg"><svg id="archsvg" viewBox="0 0 760 480" role="group" aria-label="시스템 구조도. 구성 요소 버튼을 선택하면 오른쪽에 설명이 나옵니다."></svg></div>
    <div class="detail" id="archdetail" aria-live="polite"></div>
   </div>
-  <p class="cap">실선은 엔진 소스에서 확인한 실행 경로, 점선은 읽기 전용 관찰 경로입니다. Context Bridge(에이전트 간 작업 전달)는 구현이 동결되어 이 구조도에 포함하지 않았습니다.</p>
+  <p class="cap">실선은 엔진 소스에서 확인한 실행 경로, 점선은 읽기 전용 관찰 경로입니다. 에이전트 간 작업 전달(Context Bridge)은 구현을 멈춰 이 구조도에 포함하지 않았습니다.</p>
  </div>
 </section>
 
@@ -271,153 +271,76 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="wrap">
   <div class="lvl"><b>LEVEL 03</b> Engineering Deep Dive</div>
   <h2 id="hdeep">기술 상세</h2>
-  <p>설계·규칙·선택 이유와, 문제마다 증상에서 한계까지 이어지는 해결 과정입니다. 항목을 눌러 펼칩니다.</p>
+  <p>구조, 주요 규칙, 선택 이유, 해결한 문제를 짧게 정리했습니다. 항목을 눌러 펼칩니다.</p>
 
-  <details class="dd" id="d1"><summary><b>D1</b><h3>시스템 설계<small>프로세스·프로토콜·저장 형식</small></h3></summary><div class="ddb">
-   <h4>프로세스 구성</h4>
-   <ul><li><b>WPF 앱</b>이 <code>conflux-engine.exe</code>를 자식 프로세스로 실행하고 표준 입출력(익명 파이프)을 리다이렉트합니다. 프로필 폴더는 절대 경로로 전달합니다.</li>
-   <li><b>엔진</b>은 시작하자마자 표준 핸들을 자기 표 밖으로 떼어(<code>transport::detach</code>) 파이프를 전송 전용으로 쓰고, 자식 콘솔 프로그램은 자기 콘솔 핸들만 쓰게 합니다.</li>
-   <li>엔진 입력 파이프가 닫히거나 <code>QUIT</code>이 오면 메인 루프가 끝나고, 살아 있는 세션은 <code>Drop</code>에서 Job 종료로 정리됩니다.</li></ul>
-   <h4>엔진 프로토콜 (한 줄 = 한 메시지, 탭 구분, 데이터는 hex)</h4>
-   <div class="scroll"><table><thead><tr><th>방향</th><th>메시지</th><th>역할</th></tr></thead><tbody>
-    <tr><td>UI → 엔진</td><td><code>ADD · NEW · START · INPUT · SIZE · STOP · REMOVE · RENAME</code></td><td>작업 공간·세션 추가, 시작(열·행 포함), 입력(≤128 KiB), 크기 조절, 중지, 삭제, 이름 변경</td></tr>
-    <tr><td>UI → 엔진</td><td><code>OUTPUT_FLOW · OUTPUT_ACK id bytes</code></td><td>출력 흐름 제어 켜기, 처리한 바이트 수 반환</td></tr>
-    <tr><td>UI → 엔진</td><td><code>CLAUDE_MODE · CODEX_SETTINGS · LAYOUT_SAVE · PROBE</code></td><td>시작 방식 저장, Codex 세션 메타데이터(엄격 검증), 배치 저장, 에이전트 탐지</td></tr>
-    <tr><td>엔진 → UI</td><td><code>READY · WORKSPACE · SESSION · LAYOUT · STARTED · OUTPUT · EXIT · FAILED · ERROR</code></td><td>준비 신호, 저장된 목록, 프로세스 시작·출력·종료·실패</td></tr></tbody></table></div>
-   <h4>저장 데이터</h4>
-   <ul><li>세션 카탈로그 <code>workspaces.v3</code>와 별도 파일 <code>layouts.v1</code>(그룹·Pane). 배치 파일이 손상돼도 카탈로그를 막지 않고, 손상 파일은 보존한 채 모든 세션을 "미배치"로 시작합니다.</li>
-   <li>Hook 파일은 용도별로 분리하고 상한을 둡니다: 시작/종료 64 KiB, 도구 이름 24 KiB, 제목 32 KiB, Capability 사용 24 KiB. 서로를 밀어내지 못합니다.</li></ul>
-   <h4>구독 경계</h4>
-   <ul><li>새 에이전트 자식 프로세스는 환경 변수를 모두 비운 채 시작하고, 필요한 Windows 항목(<code>SystemRoot</code>·<code>USERPROFILE</code>·<code>APPDATA</code> 등 10개)만 다시 전달합니다. 공급자 API 키·프록시·사용자 지정 URL은 전달하지 않습니다.</li>
-   <li>시작 전에 Claude는 기존 구독 로그인, Codex는 ChatGPT 구독 로그인을 확인하고, API 키 로그인은 거절합니다. <span class="mute">(<code>desktop/AgentLaunch.cs</code>)</span></li></ul>
+  <details class="dd" id="d1"><summary><b>D1</b><h3>시스템 설계<small>프로세스와 저장 방식</small></h3></summary><div class="ddb">
+   <ul><li><b>화면과 엔진을 나눴습니다.</b> WPF 앱이 Rust 엔진(<code>conflux-engine.exe</code>)을 자식 프로세스로 실행하고, 둘은 파이프로 한 줄씩 메시지를 주고받습니다.</li>
+   <li><b>종료하면 남는 프로세스가 없게 했습니다.</b> 세션마다 Windows Job Object 하나로 셸과 그 아래 프로세스를 묶어 한 번에 정리합니다.</li>
+   <li><b>배치 파일이 깨져도 세션 목록은 남습니다.</b> 세션 목록과 화면 배치를 다른 파일에 저장합니다.</li>
+   <li><b>구독 로그인만 씁니다.</b> 에이전트 프로세스는 환경 변수를 비운 채 필요한 Windows 항목 10개만 받아 시작하고, API 키 로그인은 거절합니다.</li></ul>
   </div></details>
 
-  <details class="dd" id="d2"><summary><b>D2</b><h3>규칙과 알고리즘<small>소스에서 확인한 값</small></h3></summary><div class="ddb">
-   <div class="scroll"><table><thead><tr><th>규칙</th><th>내용</th><th>위치</th></tr></thead><tbody>
-    <tr><td>출력 허용량</td><td>세션마다 8 KiB 조각 16개짜리 대기열과 2,560 KiB의 허용량을 둡니다. 허용량을 넘는 조각은 순서를 유지한 채 1개만 보류하고, ACK가 오면 허용량을 되돌립니다.</td><td><code>output.rs</code></td></tr>
-    <tr><td>동시 세션 상한</td><td>살아 있는 터미널 24개를 넘으면 시작 거절. 열 20–500, 행 5–200으로 고정(clamp)</td><td><code>main.rs</code></td></tr>
-    <tr><td>프로세스 생성 순서</td><td>Job 생성 → ConPTY 생성 → <code>CREATE_SUSPENDED</code>로 프로세스 생성 → Job에 편입 → 재개. 편입 실패 시 즉시 종료</td><td><code>pty.rs</code></td></tr>
-    <tr><td>종료 규칙</td><td>중지는 종료 코드 130으로 Job 종료. 셸이 스스로 끝나도 Job을 종료해 자손을 정리</td><td><code>pty.rs</code></td></tr>
-    <tr><td>Pane 최소 크기</td><td>160×110 DIP 아래로 줄이지 않는 곳에 새 Pane 배치, 자리가 없으면 새 그룹. 한 그룹 12개까지 확인</td><td><code>PaneLayout.cs</code></td></tr>
-    <tr><td>Codex 재개 ID</td><td>UUID 형식만 허용하고 인수 삽입 시도 11가지를 시험으로 거절</td><td><code>pty.rs</code> 시험</td></tr>
-    <tr><td>파일 변경 승인</td><td>현재 연결·thread·turn과 일치하고, 변경 목록 전체 표시, <code>grantRoot</code> 없음, 작업 폴더 안 일반 파일일 때만 조건부 1회 승인. 승인 직전 재검증</td><td><code>FileChangeApproval.cs</code></td></tr>
+  <details class="dd" id="d2"><summary><b>D2</b><h3>주요 규칙<small>소스에서 확인한 값</small></h3></summary><div class="ddb">
+   <div class="scroll"><table><thead><tr><th>규칙</th><th>내용</th></tr></thead><tbody>
+    <tr><td>출력 허용량</td><td>세션마다 8 KiB 조각 16개 대기열과 2,560 KiB 허용량. 화면이 처리했다고 알려 오면 허용량을 되돌립니다.</td></tr>
+    <tr><td>동시 세션 상한</td><td>터미널 24개까지</td></tr>
+    <tr><td>Pane 최소 크기</td><td>160×110 DIP. 자리가 없으면 새 그룹을 만듭니다.</td></tr>
+    <tr><td>파일 변경 승인</td><td>지금 진행 중인 요청이고, 변경 목록을 모두 보여 줄 수 있고, 작업 폴더 안의 일반 파일일 때만 1회 승인합니다.</td></tr>
    </tbody></table></div>
-   <h4>WebView2 위에 WPF 채팅을 올리는 방법 <i class="ev con">개념 도식</i></h4>
-   <div class="holeviz"><svg viewBox="0 0 700 150" role="img" aria-label="하나의 WebView2 창에 Pane 모양의 구멍을 내어 WPF 채팅 컨트롤이 보이게 하는 구조">
-    <rect x="10" y="10" width="680" height="130" rx="8" fill="var(--panel)" stroke="var(--rule)"/>
-    <text x="24" y="32" fill="var(--ink2)" font-size="12" font-family="monospace">단일 WebView2 창 (터미널 Pane들)</text>
-    <rect x="30" y="46" width="190" height="80" rx="4" fill="var(--bg2)" stroke="var(--am)"/><text x="125" y="90" text-anchor="middle" fill="var(--ink)" font-size="13">터미널 Pane</text>
-    <rect x="250" y="46" width="200" height="80" rx="4" fill="none" stroke="var(--mt)" stroke-dasharray="5 4"/><text x="350" y="82" text-anchor="middle" fill="var(--mt)" font-size="13">구멍 (SetWindowRgn)</text><text x="350" y="102" text-anchor="middle" fill="var(--ink2)" font-size="11">아래의 WPF 채팅이 보임</text>
-    <rect x="480" y="46" width="190" height="80" rx="4" fill="var(--bg2)" stroke="var(--vi)"/><text x="575" y="90" text-anchor="middle" fill="var(--ink)" font-size="13">터미널 Pane</text></svg>
-    <p class="small mute" style="margin:6px 0 0">WebView2는 자식 창이라 WPF 요소 위에 항상 그려집니다. 영역을 <code>CreateRectRgn</code>으로 잘라 구멍을 내고, 같은 크기의 WPF 슬롯을 그 아래에 둡니다(<code>AgentSlot.cs</code> · <code>MainWindow.Slot.cs</code>).</p></div>
   </div></details>
 
   <details class="dd" id="d3"><summary><b>D3</b><h3>기술 선택 이유<small>무엇을 왜 골랐나</small></h3></summary><div class="ddb">
    <div class="scroll"><table><thead><tr><th>선택</th><th>이유</th></tr></thead><tbody>
-    <tr><td>엔진 분리 + Rust</td><td>프로세스·핸들 수명, Job Object, 파이프 입출력을 안전하게 직접 다루기 위해. 외부 crate가 없어 공급망 표면이 작음(<code>Cargo.lock</code>에 자기 자신뿐)</td></tr>
-    <tr><td>ConPTY</td><td>공식 TUI(Claude Code·Codex)를 터미널 에뮬레이션 그대로 실행하기 위해</td></tr>
-    <tr><td>WPF · .NET 10</td><td>네이티브 폴더 선택·창·Pane 레이아웃. 로컬 전용 데스크톱 앱</td></tr>
-    <tr><td>WebView2 + xterm.js</td><td>터미널 렌더링을 직접 만들지 않고 성숙한 렌더러를 쓰되, 고정된 로컬 출처·자원만 허용</td></tr>
-    <tr><td>공식 인터페이스만 읽기</td><td>에이전트의 내부 상태를 화면 글자로 추정했더니 CLI 버전이 바뀔 때마다 다시 측정해야 했습니다. Hook·상태줄·app-server·CLI JSON은 읽을 수 없으면 <code>UNKNOWN</code>으로 두는 쪽이 오래감</td></tr>
-    <tr><td>단일 WebView2 + 영역 구멍</td><td>후보 4개(공식 컨트롤, 구멍, Pane별 WebView2, HTML 채팅 재구현) 중 선택. Pane별 WebView2는 인스턴스마다 프로세스 1개·약 40~55 MB 증가, 공식 합성 컨트롤은 이 PC에서 실행되지 않음</td></tr>
-    <tr><td>관찰 중심으로 범위 축소</td><td>Claude Code와 Codex가 이미 작업 분해, worktree, 위임을 제공하고, 화면을 읽어 입력 상태를 판별하는 방식은 버전에 크게 좌우됐습니다(2026-12-01 결정).</td></tr>
+    <tr><td>Rust 엔진 분리</td><td>프로세스와 파이프를 안전하게 직접 다루기 위해. 외부 라이브러리를 쓰지 않았습니다.</td></tr>
+    <tr><td>ConPTY</td><td>Claude Code·Codex의 공식 터미널 화면을 그대로 실행하기 위해</td></tr>
+    <tr><td>WPF · .NET 10</td><td>Windows 기본 창과 폴더 선택, 화면 분할</td></tr>
+    <tr><td>WebView2 + xterm.js</td><td>터미널 화면을 직접 만들지 않고 검증된 렌더러를 사용</td></tr>
+    <tr><td>공식 인터페이스만 읽기</td><td>화면 글자로 상태를 추정하면 도구 버전이 바뀔 때마다 다시 맞춰야 했습니다. 읽을 수 없는 값은 "확인 안 됨"으로 둡니다.</td></tr>
+    <tr><td>관찰 중심으로 범위 축소</td><td>작업 분배 기능은 Claude Code와 Codex가 이미 제공해 덧붙이지 않았습니다.</td></tr>
    </tbody></table></div>
   </div></details>
 
-  <details class="dd" id="d4"><summary><b>D4</b><h3>문제 해결 과정 9건<small>증상 → 조사 → 원인 → 수정 → 검증 → 한계</small></h3></summary><div class="ddb">
+  <details class="dd" id="d4"><summary><b>D4</b><h3>해결한 문제<small>대표 4건</small></h3></summary><div class="ddb">
    <div class="cx"><h4><b>C1</b>실행 중인 프로그램이 Ctrl+C로 멈추지 않음</h4><dl>
-    <dt>조사</dt><dd>같은 <code>0x03</code> 입력이 CMD 입력줄은 취소하지만 실행 중 <code>ping.exe</code>에는 <code>CTRL_C_EVENT</code>가 가지 않음을 엔진 경유와 엔진 없는 직접 ConPTY 양쪽에서 재현</dd>
-    <dt>원인</dt><dd>부모의 Ctrl+C 무시 상태(<code>SetConsoleCtrlHandler(NULL, TRUE)</code>)가 ConPTY 자식에게 상속</dd>
-    <dt>수정</dt><dd>셸을 만들기 전에 엔진이 무시 상태를 한 번 해제(<code>pty.rs</code>의 <code>enable_child_interrupts</code>). 강제 종료로 대체하지 않음</dd>
-    <dt>검증</dt><dd>하네스 <code>--interrupt</code>에서 CMD·PowerShell의 ping이 중단·프롬프트 복귀, 다른 세션 유지, 종료 후 잔류 프로세스 0 (합성 시나리오)</dd>
-    <dt>한계</dt><dd>사람이 직접 키를 눌러 보는 시험(Ctrl+C, 선택 후 복사)은 하지 못했습니다.</dd></dl></div>
-   <div class="cx"><h4><b>C2</b>이모지·결합 문자에서 열 위치가 어긋남</h4><dl>
-    <dt>조사</dt><dd>실제 ConPTY의 <code>ESC[6n</code> 커서 보고로 25개 샘플 폭을 측정해 xterm.js 6.0.0 기본값과 비교 → 17개 불일치(한글·CJK는 일치)</dd>
-    <dt>원인</dt><dd>이모지·ZWJ·VS16 폭 규칙이 서로 다름. 분할된 UTF-8에서 ZWJ가 사라지는 문제도 있음</dd>
-    <dt>수정</dt><dd>새 dependency 없이 78줄짜리 로컬 provider(<code>unicodewidth.js</code>) + 세션별 스트리밍 <code>TextDecoder</code></dd>
-    <dt>검증</dt><dd>25개 샘플 일치 (Scene 07), 실제 창에서 이모지·국기·피부색 줄이 같은 열에 정렬</dd>
-    <dt>한계</dt><dd>ZWJ·VS16가 든 줄은 뒤 글자가 시각적으로 한 칸 안팎 왼쪽으로 보임(버퍼 열 위치는 일치). DOM 렌더러 특성으로 추정, 렌더러 교체는 범위 밖</dd></dl></div>
-   <div class="cx"><h4><b>C3</b>한 Pane이 느리면 다른 Pane이 멈춤, 그리고 "줄 누락"의 정체</h4><dl>
-    <dt>조사</dt><dd>32 MiB(516,222줄)를 직접 ConPTY·엔진 선로·xterm.js 재생으로 나눠 비교</dd>
-    <dt>원인</dt><dd>① 줄 누락은 <b>측정 오차</b>(ConPTY가 <code>\x1b[1C</code> 커서 이동으로 공백을 표현해 원시 텍스트 검색이 놓침, xterm.js 재생은 누락·중복·역순 0). ② 단일 선로의 head-of-line 차단은 <b>실제 결함</b></dd>
-    <dt>수정</dt><dd>세션별 <code>OUTPUT_FLOW</code>/<code>OUTPUT_ACK</code> 허용량, 묶음 ACK, 시간 예산 4 ms <code>Drain</code> (Scene 05)</dd>
-    <dt>검증</dt><dd>ACK 5초 보류 CMD 3개: 빠른 Pane 출력 0 → 1,691,354바이트, echo 왕복 3,033 → 14.9 ms, 합성 부하 처리량 중앙값 1,531 → 7,281건/초</dd>
-    <dt>한계</dt><dd>처리량 0.3 MiB/s의 병목이 ConPTY/conhost 쪽이라는 점은 추정. GUI 시험 한 번의 시간 초과 원인은 UNKNOWN</dd></dl></div>
-   <div class="cx"><h4><b>C4</b>WPF 창 안에 WebView2 터미널과 Codex 채팅을 함께 배치</h4><dl>
-    <dt>문제</dt><dd>공식 <code>WebView2CompositionControl</code>은 이 PC에서 첫 레이아웃부터 <code>FileNotFoundException</code>으로 실행되지 않았고, 오프라인이라 패키지를 받을 수 없음</dd>
-    <dt>결정</dt><dd>단일 WebView2에 <code>SetWindowRgn</code> 구멍 + 그 아래 WPF 채팅 컨트롤. 기존 분할·스플리터·<code>layouts.v1</code> 재사용</dd>
-    <dt>검증</dt><dd>UI Automation + 실제 입력으로 동시 표시·독립 조작·재실행 복원, 슬롯 계산 합성 시험 26항목</dd>
-    <dt>한계</dt><dd>125% 외 DPI 실측, 구멍 구조에서의 휠·선택·복사 재측정, 스플리터 드래그 중 지연의 정량 측정은 미검증</dd></dl></div>
-   <div class="cx"><h4><b>C5</b>Codex App Server 초기화 실패와 "계정 모드 변경" 오판 (원인 둘)</h4><dl>
-    <dt>원인 1</dt><dd>MCP 서버 비활성 재정의를 따옴표 키로 보내 Codex 0.166.0이 설정과 합쳐지지 않는 항목을 만듦. 합성 시험이 틀린 형식을 기대값으로 고정해 결함을 가림</dd>
-    <dt>원인 2</dt><dd>정상 알림(<code>account/updated</code>)이 계정 확인(<code>account/read</code>)보다 먼저 오면 "미확인"을 "계정 모드 변경"으로 오판. 초기 probe는 알림 처리기를 실행하지 않아 통과</dd>
-    <dt>수정</dt><dd>따옴표 없는 키만 허용, 계정 변경 판정 분리, 실패 stderr를 비밀 없이 분류해 고정 문구로 표시</dd>
-    <dt>검증</dt><dd>실제 프로필·공식 CLI 읽기 전용 probe, 판정 함수 합성 시험, GUI 연결·실제 turn 확인</dd>
-    <dt>한계</dt><dd>과거의 <code>os error 5</code>와의 관계는 UNKNOWN</dd></dl></div>
-   <div class="cx"><h4><b>C6</b>세션·승인 요청의 일관성</h4><dl>
-    <dt>설계</dt><dd>오래된·다른 연결의 요청이 승인 창에 뜨지 않도록 현재 연결·thread·turn과 일치할 때만 표시. 파일 변경 승인은 D2의 조건을 모두 만족할 때만 1회, 직전 재검증</dd>
-    <dt>검증</dt><dd>읽기 전용 sandbox에서 공식 서버 종단 검증(<code>--file-approval-probe</code>)과 합성 계약 검사</dd>
-    <dt>한계</dt><dd>제품 화면에서 사람이 Approve 버튼을 누르는 시험은 하지 않았습니다.</dd></dl></div>
-   <div class="cx"><h4><b>C7</b>Claude Hook으로 하위 에이전트를 보되 대화는 저장하지 않기</h4><dl>
-    <dt>설계</dt><dd>JSON을 엄격히 검증하고 허용 목록 필드만 한 줄 저장(Scene 06). 용도별 작은 파일로 분리, 항상 성공하고 출력 없음, 링크 파일에는 쓰지 않음</dd>
-    <dt>검증</dt><dd>실제 Claude Code Normal 모드 Pane에서 <code>SubagentStart/Stop</code> 도착 확인(실제 요청 1회). Rust 단위 시험 20개가 이 모듈</dd>
-    <dt>한계</dt><dd>실제 <code>PreToolUse</code>(agent_id)·<code>Agent</code> 도구 제목이 실제 호출로 오는 것은 확인하지 못함. 실행 중 에이전트는 제목이 없고 Codex 하위 에이전트의 부모-자식은 UNKNOWN</dd></dl></div>
-   <div class="cx"><h4><b>C8</b>설치 목록이 "최신처럼 보이는 낡은 정보"가 되는 문제</h4><dl>
-    <dt>수정</dt><dd>읽은 시각·경과를 목록 위에 표시, 읽기 실패 시 "마지막 성공 시각·오래됐을 수 있음" 명시, 프로젝트 범위(<code>.claude/skills</code>·<code>.mcp.json</code> 이름만·<code>.agents/skills</code>) 수집, 400개 초과·이름 거부·읽기 오류 폴더를 조용히 버리지 않고 "못 읽음"으로 보고</dd>
-    <dt>검증</dt><dd>합성 검사 20개(임시 폴더로 스킬 추가·변경·삭제), 격리 창에서 반영 확인. 실제 사용자 설정·설치는 바꾸지 않음</dd>
-    <dt>한계</dt><dd>실행 중인 에이전트가 실제로 그 항목을 보는지는 UNKNOWN. 상세를 못 읽는 플러그인 2개 존재</dd></dl></div>
-   <div class="cx"><h4><b>C9</b>Context Bridge를 PARTIAL로 동결한 이유</h4><dl>
-    <dt>증상</dt><dd>Claude 입력줄에 작업 지시를 넣는 기능이 사용자 시험 4회 연속 실패</dd>
-    <dt>원인</dt><dd>Claude는 마우스 이동·포커스 보고를 켜는데, 페이지가 xterm의 모든 데이터를 "화면이 바뀜"으로 세어 조용함 시계를 갱신. 합성 시험은 클릭 이벤트만 써서 이 경로를 지나지 않음</dd>
-    <dt>수정·검증</dt><dd>단독 포커스 보고와 버튼 없는 마우스 이동 보고만 무효화 대상에서 제외. Node 160건 + 격리 창에 이벤트를 주입한 실제 제품 시험(수정 전 실패 → 수정 후 성공)</dd>
-    <dt>결론</dt><dd>화면 글자로 입력 상태를 판별하는 방식은 Claude가 자동 업데이트될 때마다 다시 측정해야 했습니다. 두 도구가 위임 기능을 이미 제공하고 있어, 기능을 늘리지 않고 관찰에 집중하기로 하고 동결했습니다. 코드와 저장 형식, 시험 도구는 남겨 두었습니다.</dd>
-    <dt>한계</dt><dd>사용자가 Enter를 눌러 확인하는 왕복 시험과 Claude에서 Codex로 넘기는 시험은 끝내지 못했습니다. <b>에이전트 간 협업은 구현되지 않음</b></dd></dl></div>
+    <dt>원인</dt><dd>부모 프로세스의 "Ctrl+C 무시" 설정이 셸에 그대로 물려졌습니다.</dd>
+    <dt>해결</dt><dd>셸을 만들기 전에 엔진이 이 설정을 해제했습니다.</dd>
+    <dt>확인</dt><dd>자동 시험에서 CMD·PowerShell의 ping이 멈추고, 끝난 뒤 남은 프로세스는 0개였습니다. 사람이 직접 키를 눌러 보는 시험은 하지 못했습니다.</dd></dl></div>
+   <div class="cx"><h4><b>C2</b>이모지에서 글자 위치가 어긋남</h4><dl>
+    <dt>원인</dt><dd>Windows 콘솔과 xterm.js가 이모지의 폭을 다르게 계산했습니다. 25개 샘플 중 17개가 달랐습니다.</dd>
+    <dt>해결</dt><dd>새 라이브러리 없이 78줄짜리 폭 규칙을 만들었습니다.</dd>
+    <dt>확인</dt><dd>25개 샘플이 모두 일치합니다(Scene 07). 일부 결합 이모지는 뒤 글자가 한 칸쯤 왼쪽으로 보입니다.</dd></dl></div>
+   <div class="cx"><h4><b>C3</b>한 Pane이 느리면 다른 Pane까지 멈춤</h4><dl>
+    <dt>원인</dt><dd>모든 세션의 출력이 통로 하나를 같이 썼습니다.</dd>
+    <dt>해결</dt><dd>세션마다 출력 허용량을 따로 뒀습니다(Scene 05).</dd>
+    <dt>확인</dt><dd>한 Pane을 5초 멈춘 시험에서 다른 Pane의 출력은 0 → 1,691,354바이트, 응답 시간은 3,033 → 14.9 ms가 됐습니다.</dd></dl></div>
+   <div class="cx"><h4><b>C4</b>에이전트 사이의 작업 전달 기능을 중단</h4><dl>
+    <dt>상황</dt><dd>Claude 입력줄에 작업 지시를 넣는 기능이 직접 해 본 시험에서 4회 연속 실패했습니다.</dd>
+    <dt>판단</dt><dd>화면 글자에 의존하는 방식은 도구가 업데이트될 때마다 흔들렸습니다. 원인 하나는 고쳤지만, 기능을 늘리지 않고 관찰에 집중하기로 했습니다.</dd>
+    <dt>현재</dt><dd>중단 상태이며 코드는 남겨 뒀습니다. <b>에이전트 간 협업은 구현되지 않았습니다.</b></dd></dl></div>
   </div></details>
 
-  <details class="dd" id="d5" open><summary><b>D5</b><h3>검증 범위와 한계<small>세 층의 증거 · 구현 범위 · 알려진 한계</small></h3></summary><div class="ddb">
-   <p class="mute">아래 세 층은 서로 다른 증거이며 합산하지 않습니다. 모든 시험은 로컬 Windows 11 한 대에서 실행했고 CI는 없습니다. 확인한 CLI 버전은 Claude Code 2.1.334, Codex CLI 0.166.0입니다.</p>
+  <details class="dd" id="d5" open><summary><b>D5</b><h3>검증 범위와 한계<small>무엇을 확인했고 무엇이 남았나</small></h3></summary><div class="ddb">
+   <p class="mute">모든 시험은 Windows 11 PC 한 대에서 실행했습니다. 확인한 버전은 Claude Code 2.1.334, Codex CLI 0.166.0입니다.</p>
    <div class="grid3">
-    <div class="panel"><h3>① 자동 시험 <i class="ev rec">합성 fixture</i></h3><ul style="padding-left:1.1em;font-size:14.5px"><li>Rust 단위 44개 통과 (개발 기록 · 2026-12-03 최종 라운드)</li><li>Node 160/160 (개발 기록 · 2026-12-03 최종 라운드)</li><li>Release 빌드(cargo test + clippy <code>-D warnings</code> + dotnet build) 경고 0·오류 0 (2026-12-03 기록)</li><li>AgentProtocol 하네스 17개 모드, Capability 합성 검사 20개 (개발 기록)</li></ul></div>
-    <div class="panel"><h3>② 격리된 실제 창 <i class="ev rec">UI Automation</i></h3><ul style="padding-left:1.1em;font-size:14.5px"><li>그룹 트리·접힘 복원·Pane 이동·언어 전환·도구 탭 표시</li><li>Claude Normal Pane의 하위 에이전트 Hook 도착</li><li>시험 프로필만 실행·종료하는 가드, 사용자 화면·키보드·마우스 미사용</li></ul></div>
-    <div class="panel"><h3>③ 실제 에이전트 호출 <i class="ev rec">구독 계정</i></h3><ul style="padding-left:1.1em;font-size:14.5px"><li>Codex App Server 실제 turn·재개·승인·동시 요청</li><li>Claude Hook 실제 요청</li><li>선택적 활성화 시험(Claude 4회 + Codex 1회): 시험자 지정 활성화는 확인, 자율 활성화는 1회 시도에서 관측되지 않음</li></ul></div>
+    <div class="panel"><h3>① 자동 시험</h3><ul style="padding-left:1.1em;font-size:14.5px"><li>Rust 단위 44개 통과 (2026-12-03)</li><li>Node 160/160 (2026-12-03)</li><li>Release 빌드 경고 0·오류 0 (2026-12-03)</li></ul></div>
+    <div class="panel"><h3>② 실제 앱 창</h3><ul style="padding-left:1.1em;font-size:14.5px"><li>그룹·Pane 이동, 접힘 복원, 언어 전환</li><li>하위 에이전트 시작·종료 알림 도착</li><li>시험 전용 계정 폴더만 사용</li></ul></div>
+    <div class="panel"><h3>③ 실제 에이전트 호출</h3><ul style="padding-left:1.1em;font-size:14.5px"><li>Codex 대화 시작·재개·승인</li><li>Claude 상태 알림(Hook) 수신</li></ul></div>
    </div>
-   <h4>이 프로젝트에서 확인한 것</h4>
-   <ul><li><b>합성 시험은 틀린 기대값도 고정합니다.</b> MCP 따옴표 키는 시험이 잘못된 형식을 정답으로 못 박았습니다(C5). 실제 경로를 한 번은 지나는 검증이 필요합니다.</li>
-   <li><b>설치·발견·활성·노출·호출·효과는 서로 다른 사실입니다.</b> 설치 개수가 사용을 뜻하지 않았고, 시험자 지정 활성화로 스킬 노출이 늘어도(299→460) 특정 MCP는 노출되지 않았습니다. 화면과 문구에서 이 단계를 구분했고, 발견만으로 추천·승격하지 않았습니다.</li>
-   <li><b>측정 오차와 제품 결함을 먼저 분리합니다.</b> "줄 누락"은 검색 방식의 한계였고 진짜 결함은 한 Pane이 다른 Pane을 막는 구조였습니다(C3).</li>
-   <li><b>공식 인터페이스는 화면 해석보다 오래갑니다.</b> 읽을 수 없는 값은 <code>UNKNOWN</code>으로 두는 쪽이 자동 업데이트에도 버텼습니다.</li>
-   <li><b>구현 가능성이 제품 가치는 아닙니다.</b> 두 도구가 이미 제공하는 위임 기능을 덧붙이는 비용이 커서 방향을 좁히고 동결했습니다.</li>
-   <li><b>동결도 공학적 결정입니다.</b> 완료 조건을 낮추지 않고 PARTIAL로 남기고, 코드·보존 지점·재개 지점을 기록했습니다.</li>
-   <li><b>실제 환경을 건드리지 않는 검증 장비가 먼저입니다.</b> 시험 프로필만 다루는 가드와 합성 데모 저장소로 실제 세션·계정·경로를 노출하지 않고 반복 검증했습니다.</li></ul>
-   <h4>구현 범위</h4>
-   <div class="scroll"><table><thead><tr><th>항목</th><th>분류</th><th>비고</th></tr></thead><tbody>
-    <tr><td>Rust ConPTY 엔진 · 다중 세션 · Job Object</td><td>구현·실제 확인</td><td></td></tr>
-    <tr><td>Ctrl+C · 출력 흐름 제어 · Unicode 폭</td><td>구현·실제 확인</td><td>ZWJ/VS16 줄은 시각 오차</td></tr>
-    <tr><td>Claude Code(Safe/Normal)·Codex 공식 TUI, Codex 사용량 조회</td><td>구현·실제 확인</td><td></td></tr>
-    <tr><td>Codex App Server 채팅(advanced) · 파일 변경 조건부 승인</td><td>구현·실제 확인</td><td>GUI에서 사람이 Approve 누르는 시험은 안 함</td></tr>
-    <tr><td>다중 터미널 · 그룹 · 자유 Pane · 재시작 복원</td><td>구현·실제 확인</td><td>사람 손 드래그는 부분 검증</td></tr>
-    <tr><td>구독 사용량 관찰</td><td>부분 검증</td><td>Claude 크레딧·초기화권은 공식 상태줄이 주지 않아 "제공되지 않음"</td></tr>
-    <tr><td>Claude 하위 에이전트 상태</td><td>부분 검증</td><td>시작/종료 Hook만 실제 확인</td></tr>
-    <tr><td>Capability 발견·상태 관리</td><td>구현·자동 시험 확인</td><td>실행 중 노출은 미검증</td></tr>
-    <tr><td>한국어/영어 UI</td><td>구현·실제 확인</td><td>영어 모드에 한국어 잔여 문구</td></tr>
-    <tr><td>Context Bridge(작업 카드 왕복)</td><td>동결 (PARTIAL)</td><td>코드·보존 지점 유지</td></tr>
-    <tr><td>에이전트 자동 협업 · 자동 컨텍스트 전달 · Capability 자동 활성화</td><td>미구현</td><td>설계상 제외</td></tr>
-    <tr><td>Codex 하위 에이전트 실시간 관찰 · Codex 프로젝트 신뢰 등록</td><td>미구현</td><td>부모-자식 UNKNOWN / 사용자 결정 보류</td></tr>
-   </tbody></table></div>
+   <h4>배운 점</h4>
+   <ul><li>가짜 데이터 시험은 잘못된 기대값도 통과시킵니다. 실제 경로를 한 번은 지나 봐야 합니다.</li>
+   <li>설치돼 있다는 것과 실제로 쓰인다는 것은 다릅니다. 화면에서도 둘을 구분했습니다.</li>
+   <li>할 수 있는 기능이라고 모두 가치 있는 것은 아니어서 범위를 좁혔습니다.</li></ul>
    <h4>알려진 한계</h4>
-   <ul><li>실행 중인 에이전트 세션의 실제 Capability 노출, Codex의 호출 관찰과 하위 에이전트 부모-자식 연결은 확인하지 못했습니다.</li>
-   <li>사람 손 마우스·IME·Enter 입력, 125% 외 DPI, 새 PC에서 처음부터 빌드하는 절차(오프라인 캐시 전제)는 검증하지 않았습니다.</li>
-   <li>영어 모드에서 활동 기록 일부와 하단 상태 문구가 한국어로 남습니다. Capability 분야 콤보는 12개 고정이고 목록은 새로고침 기반입니다.</li>
-   <li>같은 Windows 계정의 다른 프로세스가 로컬 파일·파이프를 위조하는 위협은 범위 밖입니다. Windows 11 한 대에서만 검증했고 CI와 LICENSE 파일이 없습니다.</li></ul>
-   <h4>후속 과제 (미착수)</h4>
-   <p class="mute" style="font-size:15px">기능은 동결 상태이며 재개 계획은 없습니다. 재개한다면 우선순위는 125% 외 DPI 실측, 구멍 구조의 휠·선택·복사 재측정, 새 PC 빌드 재현, 영어 모드 잔여 문구 정리입니다.</p>
-   <h4>소스 규모 <i class="ev rec">빈 줄 제외 집계</i></h4>
-   <p class="mute" style="font-size:15px">Rust 엔진 3,774줄 · C#(WPF) 12,481줄 + XAML 1,108줄 · 터미널 페이지 JS/HTML/CSS 1,346줄. 검증 하네스는 별도(C# 약 8.5k줄, 스크립트 약 3.4k줄).</p>
+   <ul><li>사람 손 마우스·한글 입력, 125% 외 화면 배율, 새 PC에서의 빌드는 확인하지 않았습니다.</li>
+   <li>Claude 하위 에이전트는 시작·종료만 확인했고, Codex 하위 에이전트는 관찰하지 못합니다.</li>
+   <li>영어 모드에 한국어 문구가 일부 남습니다.</li></ul>
+   <h4>소스 규모 <i class="ev rec">빈 줄 제외</i></h4>
+   <p class="mute" style="font-size:15px">Rust 엔진 3,774줄 · C#(WPF) 12,481줄 + XAML 1,108줄 · 터미널 페이지 JS/HTML/CSS 1,346줄</p>
   </div></details>
  </div>
 </section>
 
-<footer class="foot"><div class="wrap">CONFLUX · 기능 동결(2026-12-04) · Windows 11 로컬 앱. 상용 제품이 아니며 생산성·토큰 절감 효과는 주장하지 않습니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">CONFLUX · 2026-12-04 기능 개발 종료 · Windows 11 로컬 앱. 상용 제품은 아니며 생산성 효과는 측정하지 않았습니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
 </main>
 <script src="app.js"></script>
 </body>

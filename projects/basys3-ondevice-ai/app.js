@@ -68,7 +68,7 @@ $('cyc').innerHTML = [['HF', CY.HF, '#0a7ea8'], ['OF·LOSS', CY.OF, '#0a7ea8'], 
 $('ctab').innerHTML = CD.map(r => `<tr${r[0] === 5 ? ' style="font-weight:700"' : ''}><td class="r num">${r[0]}${r[0] === 5 ? ' ◀ 채택' : ''}</td><td class="r num">${Math.round(r[4] * 100)}%</td><td class="r num">${r[3].toFixed(4)}</td></tr>`).join('');
 
 
-/* 학습률 시험 (기록) */
+/* 학습률 시험 */
 $('sweep').innerHTML = [['1/16', 58, 69], ['1/32', 10, 60], ['1/64', 11, 24]].map(([l, a, b]) => `<div><b>${l}</b>${a}% → ${b}%<div class="bar2" title="이전 ${a}%"><i style="width:${a}%"></i></div><div class="bar2" title="대칭 반올림 후 ${b}%"><i class="n" style="width:${b}%"></i></div></div>`).join('');
 
 /* ========== 정적 도식(3D 대체) ========== */

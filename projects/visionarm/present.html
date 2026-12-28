@@ -145,7 +145,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
 </div></div></section>
 
 <section class="scene" id="verify" data-title="검증 범위" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">Evidence</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <header><p class="eyebrow">확인 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
  <table class="dense"><thead><tr><th>항목</th><th>코드 확인</th><th>실물 시연</th><th>비고</th></tr></thead><tbody><!--DOC--><tr><th>6채널 서보 PWM (50 Hz)</th><td>○</td><td>시연 영상</td><td>핀·채널·초기값이 .ioc·tim.c·main.c와 일치</td></tr><tr><th>집게 OPEN / CLOSE 보정값</th><td>○</td><td>시연 영상</td><td>S4 2200/1200, S5 800/1850</td></tr><tr><th>USART1 115200 8N1, 수신·파싱</th><td>○</td><td>PING/PONG 확인</td><td>실제 GUI에서 확인</td></tr><tr><th>TCP 3333 ↔ UART 브리지</th><td>○</td><td>PING/PONG 확인</td><td></td></tr><tr><th>방향 버튼 연속 이동 (80 ms / 20 µs)</th><td>○</td><td>시연 영상</td><td></td></tr><tr><th>MJPEG 영상의 GUI 표시</th><td>○</td><td>시연 영상</td><td>영상 프레임에서 카메라 화면 확인</td></tr><tr><th>Wi-Fi 설정 분리 이후 전체 구동</th><td>○</td><td>미검증</td><td>Wi-Fi 설정을 파일로 뺀 뒤에는 전체를 다시 돌려 보지 않았습니다. 위 영상은 그 전에 찍었습니다.</td></tr><tr><th>50 g 물체 취급</th><td>—</td><td>미검증</td><td>처음에 세운 목표이고 무게를 달아 시험하지 않았습니다.</td></tr><!--/DOC--></tbody></table>
 </div></div></section>
 

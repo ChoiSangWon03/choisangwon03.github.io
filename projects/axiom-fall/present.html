@@ -18,7 +18,7 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">THREE.JS · RAPIER · BLENDER · WEBGL 2</p><h1>어느 기둥을<br>먼저 끊을까요.</h1><p class="lead">부재가 지지를 잃었는지는 직접 만든 규칙으로 판정하고, 낙하와 충돌은 Rapier 물리 엔진이 계산합니다. 쏘는 순서에 따라 잔해 모양이 달라집니다.</p><ul class="facts"><li data-step="1"><b>완주</b>세 구역 자동 완주</li><li data-step="2"><b>실제 창</b>평균 139.7 FPS (PC 1대, 30초)</li><li data-step="3"><b>상태</b>개발 빌드 · 직접 확인 전</li></ul></div>
+ <div class="otxt"><p class="eyebrow">THREE.JS · RAPIER · BLENDER · WEBGL 2</p><h1>어느 기둥을<br>먼저 끊을까요.</h1><p class="lead">부재가 지지를 잃었는지는 직접 만든 규칙으로 판정하고, 낙하와 충돌은 Rapier 물리 엔진이 계산합니다. 쏘는 순서에 따라 잔해 모양이 달라집니다.</p><ul class="facts"><li data-step="1"><b>완주</b>세 구역 자동 완주</li><li data-step="2"><b>실제 창</b>평균 139.7 FPS (PC 1대, 30초)</li><li data-step="3"><b>상태</b>개발 빌드 · 평가 전</li></ul></div>
  <figure class="ofig"><img src="media/poster.jpg" alt="Axiom Fall 대표 화면" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="s1" data-title="영상" data-steps="0"><div class="wrap"><div class="stage">
@@ -30,7 +30,7 @@
  <div class="gal" style="--n:2;--h:260px"><figure><img src="media/start.jpg" alt="시작" loading="lazy"><figcaption>시작</figcaption></figure><figure><img src="media/scan.jpg" alt="지지 확인" loading="lazy"><figcaption>지지 확인</figcaption></figure><figure><img src="media/impact.jpg" alt="충격" loading="lazy"><figcaption>충격</figcaption></figure><figure><img src="media/crash.jpg" alt="붕괴" loading="lazy"><figcaption>붕괴</figcaption></figure></div>
 </div></div></section>
 <section class="scene" id="g1" data-title="조작" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">README · Windows 데스크톱</p><h2>중력 장치 하나로 밀고 당깁니다</h2></header>
+ <header><p class="eyebrow">Windows 데스크톱</p><h2>중력 장치 하나로 밀고 당깁니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">이동</th><td>WASD · Shift 질주 · Space 점프</td></tr><tr><th scope="row">절단</th><td>좌클릭 충격파, 우클릭 인력파</td></tr><tr><th scope="row">살펴보기</th><td>C를 누르면 화면을 확대해 남은 하단 연결부를 보여 줍니다.</td></tr><tr><th scope="row">중력 반전</th><td>E, 반경 13 m · 재충전 7초</td></tr><tr><th scope="row">모드</th><td>R 구역 재시작, H 극한 모드(제한 시간 절반)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b1" data-title="지지 규칙" data-steps="0"><div class="wrap"><div class="stage">
@@ -39,7 +39,7 @@
  <p class="verdict">측정: 실제 창 30초 평균 139.7 FPS (개발 PC 1대, 1920×1080 캔버스)</p>
 </div></div></section>
 <section class="scene" id="g2" data-title="충격 계산" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">main.js 설명 (README)</p><h2>어디를 쏘느냐가 결과를 바꿉니다</h2></header>
+ <header><p class="eyebrow">사격 규칙</p><h2>어디를 쏘느냐가 결과를 바꿉니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">밀기 · 당기기</th><td>진행 방향 계수 +16 · −13</td></tr><tr><th scope="row">주변 전달</th><td>4.5 m 안에 떨어져 나온 부재에는 거리가 멀수록 약한 힘이 전해집니다.</td></tr><tr><th scope="row">질량</th><td>힘에 질량을 곱해 무거운 부재도 움직이게 했습니다.</td></tr><tr><th scope="row">2차 붕괴</th><td>빠르게 감속한 부재가 다른 연결부를 칠 수 있음</td></tr><tr><th scope="row">회수</th><td>코어 중심이 2.45 m 아래로 내려오면 신호</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s3" data-title="구역" data-steps="0"><div class="wrap"><div class="stage">
@@ -51,8 +51,8 @@
  <div class="gal" style="--n:2;--h:420px"><figure><img src="media/v1-sector2.jpg" alt="첫 빌드" loading="lazy"><figcaption>첫 빌드</figcaption></figure><figure><img src="media/after.jpg" alt="개선 후" loading="lazy"><figcaption>개선 후</figcaption></figure></div>
 </div></div></section>
 <section class="scene" id="g3" data-title="화면 검토" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">README · 같은 시점 비교</p><h2>완주 검사가 놓친 것을 화면에서 찾았습니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">첫 평가</th><td>처음에는 기본 도형 위주라 장면이 어색해 보였습니다.</td></tr><tr><th scope="row">전부 흰색</th><td>여러 재질이 든 배열에 하나짜리 변환을 적용한 것이 원인이었습니다.</td></tr><tr><th scope="row">바닥 반사</th><td>배경이 표적보다 눈에 띄어 거칠기와 마모 표현을 더했습니다.</td></tr><tr><th scope="row">GPU 선택</th><td>브라우저가 내장 GPU를 써서 고성능 GPU를 요청하고 사용 중인 렌더러를 기록했습니다.</td></tr><tr><th scope="row">남은 것</th><td>개선판의 사용자 승인은 아직 없음</td></tr></tbody></table>
+ <header><p class="eyebrow">같은 시점 비교</p><h2>완주 검사가 놓친 것을 화면에서 찾았습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">첫 평가</th><td>처음에는 기본 도형 위주라 장면이 어색해 보였습니다.</td></tr><tr><th scope="row">전부 흰색</th><td>여러 재질이 든 배열에 하나짜리 변환을 적용한 것이 원인이었습니다.</td></tr><tr><th scope="row">바닥 반사</th><td>배경이 표적보다 눈에 띄어 거칠기와 마모 표현을 더했습니다.</td></tr><tr><th scope="row">GPU 선택</th><td>브라우저가 내장 GPU를 써서 고성능 GPU를 요청하고 사용 중인 렌더러를 기록했습니다.</td></tr><tr><th scope="row">남은 것</th><td>개선판에 대한 평가는 아직</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s5" data-title="역할 분담" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">역할 분담</p><h2>규칙은 직접, 계산은 엔진</h2></header>
@@ -65,7 +65,7 @@
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>세 구역을 합성 입력으로 완주</li><li>실제 창 30초 평균 139.7 FPS</li><li>사용자가 목표·품질 기준과 평가, AI가 설계·구현·모델 (상세 페이지 기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>품질 직접 확인 전</li><li>자동 플레이는 읽기 전용 상태를 참고해 조준</li><li>성능은 개발 PC 1대 기록</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>세 구역을 합성 입력으로 완주</li><li>실제 창 30초 평균 139.7 FPS</li><li>목표·품질 기준과 평가는 제가, 설계·구현·모델은 AI가 맡았습니다</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>품질 평가 전</li><li>자동 플레이는 읽기 전용 상태를 참고해 조준</li><li>성능은 개발 PC 1대에서 측정</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>
 

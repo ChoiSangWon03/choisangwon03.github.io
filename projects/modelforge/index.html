@@ -132,16 +132,16 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
   <figure>
    <div class="plate"><img class="zoomable" src="media/modelforge-landing.jpg" alt="ModelForge 랜딩 화면: 'Turn a single image into a printable 3D model.' 제목과 업로드 버튼" data-cap="로컬 서버(127.0.0.1:3000)에서 실행 중인 ModelForge 랜딩 화면 캡처. 상단의 브라우저 번역 팝업이 찍혀 있던 부분은 잘라냈습니다. 이 화면은 생성 결과가 아니라 앱의 첫 화면입니다."></div>
-   <figcaption><b>실제 실행 화면(랜딩).</b> 저장소 README에 실린 로컬 실행 캡처에서 브라우저 팝업 부분만 잘라 사용했습니다. 누르면 크게 볼 수 있습니다. 생성 결과 화면은 입력 이미지의 사용 권한이 확인되지 않아 싣지 않았습니다(<a href="#evidence">근거</a> 참고).</figcaption>
+   <figcaption><b>실제 실행 화면(랜딩).</b> 누르면 크게 볼 수 있습니다. 생성 결과 화면은 입력 이미지의 사용 권한이 확인되지 않아 싣지 않았습니다(<a href="#evidence">근거</a> 참고).</figcaption>
   </figure>
   <div class="spec">
-   <div class="hl"><b>11.4–11.7 s</b><span>기록된 3건의 생성 시간 (아래 출처 병기)</span></div>
+   <div class="hl"><b>11.4–11.7 s</b><span>3건의 생성 시간</span></div>
    <div><b>3,359 MiB</b><span>최대 GPU 메모리 (VRAM 8,188 MiB)</span></div>
    <div><b>85,656</b><span>정점 · 삼각형 171,302</span></div>
    <div><b>3.27 MB</b><span>출력 GLB (3,427,148 B)</span></div>
    <div><b>12 MB</b><span>업로드 제한 · PNG/JPEG/WebP</span></div>
   </div>
-  <p class="specnote">시간은 세 곳에 기록돼 있습니다. 서버 작업 로그는 메시 생성 단계가 11.363 s, 독립 실행 문서는 전체가 약 11.7 s, README 요약은 약 11.6초입니다. 재는 지점이 달라 값이 조금씩 다르며 모두 <b>한 장의 테스트 이미지, RTX 4060 Laptop GPU</b>의 기록이라 다른 이미지나 장비에서도 같다고 볼 수 없습니다. 28회 실행의 분포는 <a href="#runs">실행 기록</a>에 있습니다.</p>
+  <p class="specnote">재는 지점에 따라 값이 조금 다릅니다. 서버 작업 로그의 메시 생성 단계는 11.363 s, 독립 실행 전체는 약 11.7 s입니다. 모두 <b>테스트 이미지 한 장을 RTX 4060 Laptop GPU</b>에서 돌린 값이라 다른 이미지나 장비에서는 다를 수 있습니다. 28회 실행의 분포는 아래에 있습니다.</p>
  </div>
 </section>
 
@@ -169,7 +169,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="pipeline" data-t="처리 파이프라인">
  <span class="lv">LEVEL 02 · 구조</span>
  <h2>이미지 한 장이 GLB가 되기까지</h2>
- <p>작업 하나는 로컬 서버가 아래 단계를 순서대로 처리합니다. 단계를 누르면 그 단계가 하는 일, 사용하는 도구, 실패했을 때의 동작이 나옵니다. 서버 소스(<code>server/job-engine.ts</code>, <code>review-engine.ts</code>)를 읽고 정리한 내용입니다.</p>
+ <p>작업 하나는 로컬 서버가 아래 단계를 순서대로 처리합니다. 단계를 누르면 그 단계가 하는 일, 사용하는 도구, 실패했을 때의 동작이 나옵니다.</p>
  <div class="tool">
   <div class="hd"><div class="seg" id="stSeg" role="group" aria-label="단계 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
   <div class="flow"><svg id="flowSvg" viewBox="0 0 760 130" role="img" aria-label="입력, 이미지 검증, 의미 분석, 명세 검증, TripoSR 메시 생성, 절차형 리뷰, 뷰어·내보내기로 이어지는 7단계 처리 흐름 도식"></svg></div>
@@ -199,10 +199,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="ui" data-t="화면과 기능">
  <span class="lv">LEVEL 02 · 화면</span>
  <h2>작업 화면에서 할 수 있는 것</h2>
- <p>앱은 랜딩 화면에서 이미지를 받고, 작업 화면에서 결과를 확인합니다. 아래는 소스(<code>app/ModelForgeApp.tsx</code>)와 README에서 확인한 기능입니다. 작업 화면의 캡처는 싣지 않았고, 대신 아래에서 뷰어의 조작 방식을 같은 Three.js로 직접 해 볼 수 있습니다.</p>
+ <p>앱은 랜딩 화면에서 이미지를 받고, 작업 화면에서 결과를 확인합니다. 작업 화면의 캡처는 싣지 않았고, 대신 아래에서 뷰어의 조작 방식을 같은 Three.js로 직접 해 볼 수 있습니다.</p>
  <div class="cols">
   <div class="box"><h3>입력</h3><ul><li>PNG·JPEG·WebP 업로드, 드래그 앤 드롭, 붙여넣기, 카메라 입력</li><li>직렬 GPU 작업 큐와 대기 순서 표시</li><li>서버 재시작 시 중단된 작업을 다시 큐에 넣음</li></ul></div>
-  <div class="box"><h3>확인</h3><ul><li>Three.js 회전·Grid·Wireframe·Axes·시점 초기화·전체 화면</li><li>Edit·Print·Export 탭, 로컬 작업 기록 패널, 라이트·다크 테마</li><li>일부 편집 버튼은 모델링 도구가 아니라 표현용 수준(README)</li></ul></div>
+  <div class="box"><h3>확인</h3><ul><li>Three.js 회전·Grid·Wireframe·Axes·시점 초기화·전체 화면</li><li>Edit·Print·Export 탭, 로컬 작업 기록 패널, 라이트·다크 테마</li><li>일부 편집 버튼은 모델링 도구가 아니라 표현용 수준</li></ul></div>
  </div>
  <h3 style="margin-top:28px">뷰어 조작 해 보기</h3>
  <div class="tool">
@@ -221,31 +221,31 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="perf" data-t="측정 기록">
  <span class="lv">LEVEL 03 · 근거</span>
  <h2>측정값이 말해 주는 것과 아닌 것</h2>
- <p>저장소 문서에 남아 있는 독립 실행 테스트 1회의 기록입니다. 단계별 분해는 일부만 문서에 있어, 기록이 없는 구간은 빗금으로 두었습니다.</p>
+ <p>독립 실행 테스트 1회의 결과입니다. 나눠 재지 않은 구간은 빗금입니다.</p>
  <div class="tool">
-  <div class="hd"><b>전체 약 11.7 s (warm cache, TRIPOSR_LOCAL.md)</b><span class="explain">문서 기록 기반 · 1회</span></div>
+  <div class="hd"><b>전체 약 11.7 s (warm cache, TRIPOSR_LOCAL.md)</b><span class="explain">1회 측정</span></div>
   <div class="bar" role="img" aria-label="전체 약 11.7초 중 신경망 추론 약 1.0초, CPU 메시 추출 약 3.5초, 나머지는 분해 기록 없음">
    <i class="a" style="flex:1.0">1.0 s</i><i class="b" style="flex:3.5">3.5 s</i><i class="c">나머지 (분해 기록 없음)</i></div>
-  <div class="leg"><span>■ 신경망 추론 약 1.0 s</span><span>■ CPU marching cubes(해상도 256) 약 3.5 s</span><span>▨ 모델 로드·전처리 등: 문서에 분해 없음</span></div>
+  <div class="leg"><span>■ 신경망 추론 약 1.0 s</span><span>■ CPU marching cubes(해상도 256) 약 3.5 s</span><span>▨ 모델 로드·전처리 등: 따로 재지 않음</span></div>
  </div>
  <div class="scroll"><table class="stack" style="margin-top:20px"><thead><tr><th>측정 항목</th><th>기록</th><th>해석</th></tr></thead><tbody>
   <tr><td data-l="항목">최대 GPU 메모리</td><td data-l="기록" class="num">3,359 MiB</td><td data-l="해석">VRAM 8,188 MiB 안에서 동작했고, 워커를 종료한 뒤 추가 점유는 0 MiB였습니다.</td></tr>
   <tr><td data-l="항목">최대 Python RAM</td><td data-l="기록" class="num">≈ 4.1 GB</td><td data-l="해석">시스템 메모리 약 23.7 GB 환경.</td></tr>
   <tr><td data-l="항목">GLB 지오메트리</td><td data-l="기록" class="num">85,656 정점 · 171,302 삼각형</td><td data-l="해석"><code>GLTFLoader</code> 로드 성공, 메시 1개.</td></tr>
-  <tr><td data-l="항목">메시 상태</td><td data-l="기록" class="num">watertight 아님 · 연결 요소 17개</td><td data-l="해석">출력하기 전에 보정이 필요하다는 근거입니다. 얼굴, 머리카락, 가느다란 부분은 약했다고 기록돼 있습니다.</td></tr>
+  <tr><td data-l="항목">메시 상태</td><td data-l="기록" class="num">watertight 아님 · 연결 요소 17개</td><td data-l="해석">출력하기 전에 보정이 필요하다는 근거입니다. 얼굴, 머리카락, 가느다란 부분은 약했습니다.</td></tr>
  </tbody></table></div>
- <p class="note warn">메시의 정확도, 다른 물체나 장비에서의 속도, 다른 서비스와의 비교는 측정한 기록이 없어 적지 않았습니다.</p>
+ <p class="note warn">메시의 정확도, 다른 물체나 장비에서의 속도, 다른 서비스와의 비교는 재지 않았습니다.</p>
 </section>
 
 <section id="runs" data-t="실행 기록">
  <span class="lv">LEVEL 03 · 근거</span>
  <h2>내 PC에서 실제로 돌린 56건의 작업 기록</h2>
- <p>앱이 작업마다 남기는 <code>job.json</code>(상태)과 <code>job.log</code>(단계 기록)를 모아 셌습니다. 입력 이미지와 생성물은 쓰지 않고 숫자만 읽었으며, 이 페이지를 위해 다시 실행하지는 않았습니다. 개발하면서 여러 상태와 입력으로 쌓인 기록이라 성능 벤치마크는 아닙니다.</p>
+ <p>앱이 작업마다 남기는 <code>job.json</code>(상태)과 <code>job.log</code>(단계 기록)를 모아 셌습니다. 입력 이미지와 생성물은 쓰지 않고 숫자만 읽었으며, 개발하면서 여러 상태와 입력으로 쌓인 값이라 성능 벤치마크는 아닙니다.</p>
  <div class="runs-sum">
   <div><b>56</b><span>작업 폴더의 작업 기록 수</span></div>
   <div><b>34</b><span>complete (GLB 생성·검증 통과)</span></div>
   <div><b>7</b><span>complete-with-review-failure (GLB는 보존, 절차형 리뷰만 중단)</span></div>
-  <div class="f"><b>14</b><span>failed (&ldquo;Local reconstruction failed&rdquo;, 원인 분류는 기록에 없음)</span></div>
+  <div class="f"><b>14</b><span>failed (&ldquo;Local reconstruction failed&rdquo;, 원인은 분류하지 않음)</span></div>
  </div>
  <div class="stbar" role="img" aria-label="56건 중 완료 34, 리뷰 중단 7, 실패 14, 대기 1"><i class="ok" style="flex:34">34</i><i class="rv" style="flex:7">7</i><i class="fl" style="flex:14">14</i><i class="wt" style="flex:1"></i></div>
  <div class="leg"><span>■ complete</span><span>■ complete-with-review-failure</span><span>■ failed</span><span>▨ waiting-for-codex 1건(수동 단계 대기)</span></div>
@@ -257,7 +257,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </div>
  <ul style="max-width:70ch">
   <li>28건 중 8건이 10.5–11.6 s에 모여 있고, 중앙값은 약 17.4 s, 가장 긴 두 건은 91.7 s·111.8 s입니다. 문서의 &ldquo;약 11.7 s&rdquo;는 가장 빠른 쪽 묶음에 속합니다.</li>
-  <li>느린 실행의 원인(캐시, 다른 GPU 작업, 입력 크기 등)은 기록이 없어 추정하지 않았습니다.</li>
+  <li>느린 실행의 원인(캐시, 다른 GPU 작업, 입력 크기 등)은 확인하지 않았습니다.</li>
   <li>흰 테두리 점은 문서의 85,656 정점 기록과 같은 작업(11.363 s)입니다.</li>
  </ul>
  <div class="logbox"><b>job.log</b> (문서 기록과 같은 작업의 단계 요약, 경로 제외)
@@ -272,14 +272,13 @@ upstream img2threejs validation: pass</div>
 <section id="problems" data-t="엔지니어링 판단">
  <span class="lv">LEVEL 03 · 판단</span>
  <h2>설계하면서 내린 판단과 막혔던 지점</h2>
- <p>제목을 누르면 상황, 판단, 남은 한계가 열립니다. 모두 소스와 문서에 근거가 있는 내용입니다.</p>
+ <p>제목을 누르면 상황, 판단, 남은 한계가 열립니다. </p>
  <div class="probs" id="probs"></div>
 </section>
 
 <section id="evidence" data-t="동작 근거">
  <span class="lv">LEVEL 03 · 근거</span>
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
- <p>근거는 저장소 소스·문서와 로컬 작업 기록(위 실행 기록)을 읽은 결과입니다. 앱을 새로 실행해 얻은 값은 아닙니다.</p>
  <div class="scroll"><table class="ev-t stack"><thead><tr><th>항목</th><th>소스 확인</th><th>실행 기록</th><th>비고</th></tr></thead><tbody id="evT"></tbody></table></div>
  <p class="note warn">Git 저장소에는 생성한 GLB와 작업 폴더를 넣지 않았고(<code>*.glb</code>·<code>data/</code> 제외), 작업 폴더의 입력은 일러스트나 상품 사진, 방송 화면처럼 밖에서 가져온 것이라 공개해도 되는지 확인하지 못했습니다. 그래서 입력 사진과 생성한 GLB, 결과 화면은 싣지 않았습니다.</p>
 </section>
@@ -289,7 +288,7 @@ upstream img2threejs validation: pass</div>
  <h2>아직 하지 못한 것</h2>
  <div class="cols">
   <div class="box no"><h3>현재 한계</h3><ul><li>단일 시점 이미지로는 가려진 형상을 정확히 복원할 수 없음</li><li>출력이 분리되거나 watertight가 아니고 표면 노이즈가 있을 수 있음</li><li>얼굴 세부, 머리카락, 바퀴살, 가는 관, 작은 기계 부품에 약함</li><li>배경 제거는 가장자리와 이어진 거의 흰 배경만 처리(코드 기준)</li><li>NVIDIA GPU 고정. 다른 GPU·CPU 전용 추론은 미검증</li><li>최초 설치는 오프라인이 아님(uv, 패키지, 체크포인트 다운로드)</li><li>Windows Smart App Control이 서드파티 Python 네이티브 확장을 막을 수 있음</li></ul></div>
-  <div class="box yes"><h3>다음 단계 (README의 계획, 미구현)</h3><ul><li>Smart App Control과 호환되는 서명된 Python 런타임 경로 검증</li><li>완료된 단계를 다시 계산하지 않는 단계별 재개</li><li>다중 시점 참조 이미지 입력</li><li>토폴로지 보정과 출력 가능성 보고</li><li>명시적 보존 설정이 있는 작업 라이브러리</li><li>재배포 가능한 샘플 이미지 기반 종단 간 자동 테스트</li></ul></div>
+  <div class="box yes"><h3>다음 단계 (계획, 미구현)</h3><ul><li>Smart App Control과 호환되는 서명된 Python 런타임 경로 검증</li><li>완료된 단계를 다시 계산하지 않는 단계별 재개</li><li>다중 시점 참조 이미지 입력</li><li>토폴로지 보정과 출력 가능성 보고</li><li>명시적 보존 설정이 있는 작업 라이브러리</li><li>재배포 가능한 샘플 이미지 기반 종단 간 자동 테스트</li></ul></div>
  </div>
 </section>
 
@@ -307,7 +306,7 @@ upstream img2threejs validation: pass</div>
  </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">근거 자료: ModelForge README, docs(TRIPOSR_LOCAL, TRIPOSR_WINDOWS_PATCH, SECURITY, ATTRIBUTION), THIRD_PARTY_NOTICES, 서버·UI 소스와 테스트(Private 저장소). 성능 수치는 문서·작업 로그에 기록된 값이며 재측정하지 않았습니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">성능 수치는 개발하면서 잰 값입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 
 <script>
@@ -364,7 +363,7 @@ const P=[
 $('#probs').innerHTML=P.map((p,i)=>`<details class="prob"><summary><span class="n">${String(i+1).padStart(2,'0')}</span><b>${p[0]}</b><span>${p[1]}</span></summary><div class="in"><div><h4>상황</h4>${p[2]}</div><div><h4>판단과 해결</h4>${p[3]}</div><div><h4>남은 한계</h4>${p[4]}</div></div></details>`).join('');
 
 /* evidence */
-const E=[['TripoSR CUDA 추론 → GLB 생성','O','문서 1회 + 작업 로그 28회','README·TRIPOSR_LOCAL 기록과 로컬 job.log 집계. 재실행하지 않음'],['빈 메시 거부, 대체 도형 없음','O','-','소스(validate_mesh.py)와 저장소 테스트가 확인하는 문자열'],['직렬 큐·재시작 복구·상태 조회','O','-','소스 기준. 큐 동작의 실행 기록은 없음'],['Windows 패치 2건(CPU 메시 추출, rembg 지연 로드)','O','1회 기록','패치 파일과 문서가 일치'],['3방향 리뷰·최대 3회 보정','O','-','소스 기준. 로컬 기록에 리뷰 중단 7건이 있고 원인은 로그 문구 수준(보정안 없음 6, 개선 정체 1)'],['Three.js GLTFLoader 로드','O','1회 기록','메시 1개 로드 성공(문서 기록)'],['GLB·GLTF·OBJ·STL 내보내기','O','-','소스 기준. 내려받은 파일의 외부 도구 검증 기록 없음'],['생성 품질·정확도','-','미측정','비교 기준이나 평가 지표가 저장소에 없음'],['다른 GPU·CPU 전용 실행','-','미검증','README가 미검증으로 명시'],['저장소 테스트','O','미실행','소스 문자열·구조를 확인하는 계약 테스트 위주. 실행하지 않음']];
+const E=[['TripoSR CUDA 추론 → GLB 생성','O','문서 1회 + 작업 로그 28회','독립 실행 1회와 작업 로그 집계'],['빈 메시 거부, 대체 도형 없음','O','-','소스(validate_mesh.py)와 저장소 테스트가 확인하는 문자열'],['직렬 큐·재시작 복구·상태 조회','O','-','소스 기준. 큐 동작의 실행 기록은 없음'],['Windows 패치 2건(CPU 메시 추출, rembg 지연 로드)','O','1회 기록','패치 파일과 문서가 일치'],['3방향 리뷰·최대 3회 보정','O','-','소스 기준. 로컬 기록에 리뷰 중단 7건이 있고 원인은 로그 문구 수준(보정안 없음 6, 개선 정체 1)'],['Three.js GLTFLoader 로드','O','1회 기록','메시 1개 로드 성공(문서 기록)'],['GLB·GLTF·OBJ·STL 내보내기','O','-','소스 기준. 내려받은 파일의 외부 도구 검증 기록 없음'],['생성 품질·정확도','-','미측정','비교 기준이나 평가 지표가 저장소에 없음'],['다른 GPU·CPU 전용 실행','-','미검증','README가 미검증으로 명시'],['저장소 테스트','O','미실행','소스 문자열·구조를 확인하는 계약 테스트 위주. 실행하지 않음']];
 $('#evT').innerHTML=E.map(r=>`<tr><td data-l="항목">${r[0]}</td><td data-l="소스 확인">${r[1]}</td><td data-l="실행 기록">${r[2]}</td><td data-l="비고">${r[3]}</td></tr>`).join('');
 </script>
 <script src="mf.js"></script>

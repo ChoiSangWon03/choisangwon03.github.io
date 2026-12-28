@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Franka Panda 팔의 목표점 도달을 PPO로 학습해 같은 20개 목표에서 무작위 제어와 비교(20/20 대 0/20). 환경·실행·학습 계약을 해시로 고정한 MuJoCo 시뮬레이션.">
+<meta name="description" content="Franka Panda 팔의 목표점 도달을 PPO로 학습해 같은 20개 목표에서 무작위 제어와 비교(20/20 대 0/20). 환경·실행·학습 설정을 해시로 고정한 MuJoCo 시뮬레이션.">
 <title>Franka Reach RL 사례 | 최상원 | Engineering Portfolio</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,14 +29,14 @@
    <div>
     <div class="eyebrow"><span>로봇 강화학습 · 시뮬레이션</span><span class="ev sim" title="실제 로봇이 아닌 MuJoCo 시뮬레이션">MuJoCo 시뮬레이션</span><span class="ev sw" title="학습·평가를 실행한 기록">소프트웨어 실행</span></div>
     <h1>Franka 팔의 목표점 도달을 PPO로 학습하고, 같은 목표의 무작위 제어와 비교</h1>
-    <p class="lead">MuJoCo 3.14 · Gymnasium · Stable-Baselines3 PPO. 환경, 보상, 학습, 동결 평가를 구성하고 계약과 해시로 고정해, 시뮬레이션 안에서 결과를 어디까지 말할 수 있는지를 분명히 한 프로젝트입니다.</p>
+    <p class="lead">MuJoCo 3.14 · Gymnasium · Stable-Baselines3 PPO. 환경, 보상, 학습, 평가를 직접 구성했습니다. 평가 규칙은 학습 전에 문서로 적고 파일 해시로 바뀌지 않게 했습니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · 코드는 대부분 AI 코딩 도구가 작성, 기획과 방향 결정은 본인</p>
    </div>
    <div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><b>PPO 학습 정책</b> <span class="simtag">MuJoCo 렌더</span> 목표 seed 1000</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><b>무작위 제어</b> <span class="simtag">MuJoCo 렌더</span> 같은 목표 seed 1000</figcaption></figure></div>
   </div>
   <div class="scope"><b>범위.</b> 이 페이지의 모든 결과와 영상은 <b>MuJoCo 시뮬레이션</b>입니다. 실제 Franka 로봇, 모터·센서·TCP·안전 제어는 사용하지 않았고 검증하지 않았습니다.</div>
   <div class="spec"><div class="hl"><b>20/20</b><span>PPO 성공 (목표 20개)</span></div><div><b>0/20</b><span>무작위 제어 성공</span></div><div><b>1.20 mm</b><span>PPO 평균 최종 거리</span></div><div><b>461.6 mm</b><span>무작위 평균 최종 거리</span></div><div><b>512k</b><span>PPO 학습 스텝 (seed 0 한 번)</span></div></div>
-  <p class="specnote">수치는 저장소 README와 evidence JSON의 기록입니다. 상단 영상은 seed 1000 한 건의 시뮬레이션 렌더이며 전체 성능이 아니라 정량 평가는 20개 목표 전체입니다.</p>
+  <p class="specnote">수치는 평가 결과 파일의 값입니다. 상단 영상은 seed 1000 한 건의 시뮬레이션 렌더이며 전체 성능이 아니라 정량 평가는 20개 목표 전체입니다.</p>
  </div>
 </section>
 <nav class="chips noprint" aria-label="섹션"><div class="wrap" id="chips"></div></nav>
@@ -44,16 +44,16 @@
 
 <section id="summary" data-t="요약" data-lv="LEVEL 01">
 <div class="lvl">LEVEL 01 <span>요약</span></div>
-<h2>결과를 주장하기 전에 규칙부터 고정했습니다</h2>
+<h2>결과를 보기 전에 규칙부터 정했습니다</h2>
 <p>Franka Panda 7관절 로봇팔의 손(hand-body) 원점을 3D 목표점으로 보내는 reaching 과제를 Gymnasium 환경으로 구현하고, PPO로 학습한 정책을 같은 목표의 무작위 제어와 비교했습니다. 로봇 모델은 MuJoCo Menagerie의 <code>franka_emika_panda</code>를 읽기 전용으로만 쓰고, 환경·제어·보상·평가 파이프라인은 별도로 작성했습니다. 같은 방식을 접촉 조작 과제로 확장한 <a href="../franka-push-rl-benchmark/index.html">Franka Push RL Benchmark</a>와 짝을 이룹니다.</p>
 <ol class="pipe" style="--n:5" aria-label="계약 고정에서 비교까지">
- <li class="fz"><b>R0 환경 계약</b>목표·관측·보상·성공 판정 고정<code>sha256 2be0a239…</code></li>
- <li class="fz"><b>R1 실행 계약</b>실행 절차·seed 고정<code>sha256 844d2381…</code></li>
- <li class="fz"><b>R2 학습 계약</b>PPO 설정·512k 스텝 고정<code>sha256 d2528ae8…</code></li>
- <li class="hl"><b>학습 후 동결 평가</b>모델·정규화 통계 해시 불변 확인, 학습 호출 0회</li>
+ <li class="fz"><b>R0 환경 설정</b>목표·관측·보상·성공 판정 고정<code>sha256 2be0a239…</code></li>
+ <li class="fz"><b>R1 실행 설정</b>실행 절차·seed 고정<code>sha256 844d2381…</code></li>
+ <li class="fz"><b>R2 학습 설정</b>PPO 설정·512k 스텝 고정<code>sha256 d2528ae8…</code></li>
+ <li class="hl"><b>학습 후 고정한 모델로 평가</b>모델·정규화 통계 해시 불변 확인, 학습 호출 0회</li>
  <li class="hl"><b>무작위와 쌍 비교</b>같은 20개 목표 seed(1000–1019)</li>
 </ol>
-<p class="small mute">해시는 계약 문서(.md)의 SHA-256 앞 8자리입니다. 평가 스크립트는 이 해시를 먼저 검증한 뒤 동작합니다.</p>
+<p class="small mute">해시는 설정 문서(.md)의 SHA-256 앞 8자리입니다. 평가 스크립트는 이 해시를 먼저 검증한 뒤 동작합니다.</p>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb code">코드·데이터 재현</span><span class="eb sim">시뮬레이션</span><span class="eb idea">개념(설명용)</span><span class="mute small">각 항목에 근거 종류를 표시했습니다.</span></div>
 <div class="cols">
  <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션 기준</span></h3><ul>
@@ -82,7 +82,7 @@
  <div class="readout" id="prInfo" aria-live="polite">짝을 선택하세요.</div>
 </div>
 <div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>대상</th><th>성공</th><th>평균 최종 거리</th><th>평균 최소 거리</th><th>근거</th></tr></thead><tbody>
- <tr><td>PPO (동결 평가)</td><td>20/20</td><td>1.20 mm</td><td>0.68 mm</td><td><code>evaluation_r2.json</code></td></tr>
+ <tr><td>PPO (고정 모델 평가)</td><td>20/20</td><td>1.20 mm</td><td>0.68 mm</td><td><code>evaluation_r2.json</code></td></tr>
  <tr><td>무작위 제어</td><td>0/20</td><td>461.6 mm</td><td>69.4 mm</td><td><code>baseline_random.json</code></td></tr>
 </tbody></table></div>
 <p class="small mute" style="margin-top:10px">무작위 제어도 지나가는 도중에는 목표 가까이 스친 적이 있어(평균 최소 거리 69 mm) 최종 거리로 비교했습니다. PPO의 성공까지 평균 제어 스텝은 13.75(11–17)입니다.</p>
@@ -110,7 +110,7 @@
 <section id="design" data-t="설계와 계약" data-lv="LEVEL 03">
 <div class="lvl">LEVEL 03 <span>기술 상세</span></div>
 <h2>구조와 설계 판단</h2>
-<div class="ebrow"><span class="eb idea">개념(README 구조도)</span></div>
+<div class="ebrow"><span class="eb idea">개념(구조도)</span></div>
 <pre aria-label="구조도">고정 계약 (R0 환경 → R1 실행 → R2 학습, SHA-256)
                  │
 MuJoCo Menagerie의 Franka 모델 (외부, 읽기 전용)
@@ -124,34 +124,34 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
       │
       └── frozen 20-seed 평가 ── 동일 목표 Random baseline 비교</pre>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
- <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 계약, <code>franka_reach_env.py</code></td></tr>
+ <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
  <tr><td>학습 로그만으로 성능을 주장하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시 불변 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>
  <tr><td>무작위 제어와의 공정한 비교</td><td>같은 20개 목표 seed로 PPO와 무작위 baseline을 쌍으로 평가</td><td><code>evaluation_r2.json</code>, <code>baseline_random.json</code></td></tr>
- <tr><td>재현성과 외부 모델 변경 위험</td><td>Menagerie 특정 commit 고정, 계약별 SHA-256 검증</td><td><code>environment_config.json</code>, <code>CONTRACT_R2.sha256</code></td></tr>
+ <tr><td>재현성과 외부 모델 변경 위험</td><td>Menagerie 특정 commit 고정, 설정 파일별 SHA-256 검증</td><td><code>environment_config.json</code>, <code>CONTRACT_R2.sha256</code></td></tr>
 </tbody></table></div>
 </section>
 
 <section id="verify" data-t="검증과 한계" data-lv="LEVEL 03">
 <h2>기록된 평가와 한계</h2>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb lim">한계</span></div>
-<p>아래는 저장소 README와 evidence JSON에 기록된 결과입니다. 평가는 고정된 좁은 목표 상자에서 한 번 수행했고 독립적인 20회 학습이 아닙니다.</p>
+<p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 상자에서 한 번 수행했고 독립적인 20회 학습이 아닙니다.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>기록된 결과</th><th>근거</th></tr></thead><tbody>
  <tr><td>PPO 학습</td><td>512,000 / 512,000 스텝 정상 완료 (CPU, 학습 seed 0 한 번)</td><td><code>training_r2.json</code></td></tr>
- <tr><td>동결 평가 (PPO)</td><td>20/20 성공, 평균 성공까지 13.75 제어 스텝, 평균 최종 거리 1.20 mm</td><td><code>evaluation_r2.json</code></td></tr>
+ <tr><td>고정 모델 평가 (PPO)</td><td>20/20 성공, 평균 성공까지 13.75 제어 스텝, 평균 최종 거리 1.20 mm</td><td><code>evaluation_r2.json</code></td></tr>
  <tr><td>무작위 baseline</td><td>0/20 성공, 평균 최종 거리 461.6 mm</td><td><code>baseline_random.json</code></td></tr>
  <tr><td>무결성</td><td>평가 중 모델 파라미터와 VecNormalize 통계 불변</td><td><code>evaluation_r2.json</code></td></tr>
- <tr><td>성공 규칙</td><td>목표 거리 ≤ 30 mm를 10 제어 스텝 연속 유지</td><td>환경 계약</td></tr>
+ <tr><td>성공 규칙</td><td>목표 거리 ≤ 30 mm를 10 제어 스텝 연속 유지</td><td>환경 설정</td></tr>
 </tbody></table></div>
 <div class="cols">
  <div class="box no"><h3>한계</h3><ul>
   <li><b>실물 로봇으로 검증하지 않음.</b> 시뮬레이터 hand-body 원점을 제어한 결과이며 실제 TCP가 아님</li>
   <li>단일 학습 seed, 단일 평가 run, 목표 20개. 목표 범위는 home 기준 ±0.08 / ±0.10 / ±0.08 m 상자</li>
   <li>Menagerie 모델은 저장소에 없고 작성 환경(WSL)의 절대 경로가 설정에 남아 있어 클론 직후 재현은 보장되지 않음</li>
-  <li>저장소 자체의 LICENSE가 아직 없음</li>
+  <li>라이선스는 아직 정하지 않았음</li>
  </ul></div>
  <div class="box"><h3>검증하지 못한 것</h3><ul>
   <li>다른 환경에서의 재현, 여러 학습 seed에 걸친 일반화</li>
-  <li>README 이외의 독립 검토 기록</li>
+  <li>다른 사람의 검토</li>
  </ul></div>
 </div>
 </section>
@@ -165,7 +165,7 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
 
 </article>
 </main>
-<footer class="foot"><div class="wrap">이 페이지의 수치는 해당 저장소의 README·문서·evidence JSON 기록을 옮긴 것입니다. “설명용”으로 표시한 요소는 실제 실행 기록이 아닙니다. <a href="../../index.html#index">← 전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">수치는 저장소의 평가 결과에서 가져왔습니다. “설명용” 표시는 실제 실행 결과가 아닙니다. <a href="../../index.html#index">← 전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 </body>

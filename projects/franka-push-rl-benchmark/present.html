@@ -26,11 +26,11 @@
  <ol class="steps" style="--n:4"><li><b>환경 R0</b><p>관측·action·보상·성공·종료 조건을 SHA-256으로 고정</p></li><li><b>평가 R1.1</b><p>seed 영역·절차·지표·report 형식 고정</p></li><li><b>학습 R2</b><p>알고리즘·예산·seed·hyperparameter·실패 규칙 고정</p></li><li><b>Final Test</b><p>사람이 확인한 승인 파일이 있어야 실행, 정책당 한 번</p></li></ol>
 </div></div></section>
 <section class="scene" id="d1" data-title="과제" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">환경 계약 · MuJoCo 시뮬레이션</p><h2>손이 아니라 큐브로 성공을 판정합니다</h2></header>
+ <header><p class="eyebrow">환경 설정 · MuJoCo 시뮬레이션</p><h2>손이 아니라 큐브로 성공을 판정합니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">목표</th><td>4.5 cm 큐브(0.10 kg)를 밀어 목표에서 3 cm 안에 두기</td></tr><tr><th scope="row">성공</th><td>10번 연속 제어 단계(0.2초) 유지. 스쳐 지나가면 실패</td></tr><tr><th scope="row">관측 30개</th><td>관절 위치·속도, 도구 끝, 큐브 위치·속도, 목표</td></tr><tr><th scope="row">행동 7개</th><td>관절 명령 증분, 한 단계 최대 0.02 rad</td></tr><tr><th scope="row">접촉</th><td>보상하지 않고 성공으로도 치지 않음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="d2" data-title="보상 설계" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">환경 계약 · 계수 고정</p><h2>가만히 있거나 맴돌면 0점</h2></header>
+ <header><p class="eyebrow">환경 설정 · 계수 고정</p><h2>가만히 있거나 맴돌면 0점</h2></header>
  <table class="kv"><tbody><tr><th scope="row">큐브 진전</th><td>20 × 목표까지 줄어든 거리</td></tr><tr><th scope="row">밀 위치 진전</th><td>2 × 밀기 지점까지 줄어든 거리</td></tr><tr><th scope="row">행동 벌점</th><td>−0.001 × 행동 크기의 제곱</td></tr><tr><th scope="row">성공 · 낙하</th><td>+5 한 번 · 테이블 밖으로 떨어뜨리면 −2</td></tr><tr><th scope="row">사전 점검</th><td>합성 상태 8가지 계산 검사 통과 (학습 전에 확인)</td></tr></tbody></table>
  <p class="verdict">초기 결과가 나빠 보여도 계수를 바꾸지 않기로 미리 정했습니다.</p>
 </div></div></section>
@@ -39,7 +39,7 @@
  <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">환경</b><ol><li><strong>MuJoCo · Gymnasium</strong><span>관측 30차원</span></li><li><strong>action</strong><span>관절 증분 7차원, 50 Hz</span></li><li><strong>에피소드</strong><span>최대 300 step</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">실험</b><ol><li><strong>PPO·SAC·TD3</strong><span>각 5 run</span></li><li><strong>Validation</strong><span>체크포인트 선택에만</span></li><li><strong>Final Test</strong><span>정책당 한 번, 200 episode</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="d3" data-title="절차" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">평가·학습 계약</p><h2>학습, 선택, 최종 시험을 나눴습니다</h2></header>
+ <header><p class="eyebrow">평가·학습 설정</p><h2>학습, 선택, 최종 시험을 나눴습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">학습</th><td>15 run 모두 정상 완료, 체크포인트 60개</td></tr><tr><th scope="row">중간 평가</th><td>60개 × 100 에피소드 — 체크포인트 고르기에만 사용</td></tr><tr><th scope="row">최종 정책</th><td>25개 (마지막 15 + 중간 최고 9 + 무작위 1)</td></tr><tr><th scope="row">최종 시험</th><td>정책마다 한 번, 200 에피소드 · 총 5,000</td></tr><tr><th scope="row">학습 시간</th><td>PPO 1.4 h · SAC 16.9 h · TD3 19.9 h (CPU)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="result" data-title="결과" data-steps="0"><div class="wrap"><div class="stage">
@@ -66,11 +66,11 @@
 </div></div></section>
 <section class="scene" id="d5" data-title="재현과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">최종 결과 문서</p><h2>어디까지 다시 확인할 수 있는가</h2></header>
- <table class="kv"><tbody><tr><th scope="row">고정</th><td>환경·평가·학습 계약과 실행기를 SHA-256으로 고정</td></tr><tr><th scope="row">환경</th><td>Python 3.12 · MuJoCo 3.14 · Stable-Baselines3 2.9</td></tr><tr><th scope="row">원본 기록</th><td>학습·시험 원본은 학습한 Linux 환경에 있고 저장소에는 일부만</td></tr><tr><th scope="row">주장하지 않음</th><td>비트 단위 재현, 실제 로봇 적용, 과제 해결</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">고정</th><td>환경·평가·학습 설정과 실행기를 SHA-256으로 고정</td></tr><tr><th scope="row">환경</th><td>Python 3.12 · MuJoCo 3.14 · Stable-Baselines3 2.9</td></tr><tr><th scope="row">원본 결과</th><td>학습·시험 원본은 학습한 Linux 환경에 있고 저장소에는 일부만</td></tr><tr><th scope="row">주장하지 않음</th><td>비트 단위 재현, 실제 로봇 적용, 과제 해결</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">기록된 검증</p><h2>무결성은 확인, 성능은 제한적</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>15/15 run 정상 완료, 모델 해시 60/60 일치</li><li>Final Test 25 policies × 200 episodes 무결성 통과</li><li>원본 report를 다시 계산해 FINAL 수치 일치 확인</li></ul></div><div><h3>한계</h3><ul class="list"><li>실제 로봇 미사용, production ready 아님</li><li>TD3 0/1000의 원인은 조사하지 않음</li><li>처음부터의 재실행은 검증하지 않음</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>15/15 run 정상 완료, 모델 해시 60/60 일치</li><li>Final Test 25 policies × 200 episodes 무결성 통과</li><li>원본 report를 다시 계산해 FINAL 수치 일치 확인</li></ul></div><div><h3>한계</h3><ul class="list"><li>실제 로봇 미사용, 제품 수준 아님</li><li>TD3 0/1000의 원인은 조사하지 않음</li><li>처음부터의 재실행은 검증하지 않음</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>
 

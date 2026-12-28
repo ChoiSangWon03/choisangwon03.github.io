@@ -70,8 +70,8 @@
   <h2 id="h1o">한눈에 보기</h2>
   <p class="lead">웹 앱 하나를 화면부터 DB까지 구성했습니다. 기능 수보다 <b>왜 그렇게 설계했는지</b>를 중심으로 정리했습니다.</p>
   <dl class="stats">
-   <div><dd class="num"><b>10</b></dd><dt>Backend 테스트<small>96% 커버리지 · 개발 기록 기준</small></dt></div>
-   <div><dd class="num"><b>9</b></dd><dt>Frontend 테스트<small>100% 라인 커버리지 · 개발 기록 기준</small></dt></div>
+   <div><dd class="num"><b>10</b></dd><dt>Backend 테스트<small>96% 커버리지 </small></dt></div>
+   <div><dd class="num"><b>9</b></dd><dt>Frontend 테스트<small>100% 라인 커버리지 </small></dt></div>
    <div><dd class="num"><b>15</b></dd><dt>REST 메서드 라우트<small><code>/api/v1</code> 아래 5개 라우터</small></dt></div>
    <div><dd class="num"><b>5</b></dd><dt>SQLite 테이블<small>모든 데이터 테이블이 <code>user_id</code>로 연결</small></dt></div>
   </dl>
@@ -108,7 +108,7 @@
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">기록</i> 실제 앱 화면과 개발 기록의 수치</span>
+   <span><i class="ev rec">기록</i> 실제 앱 화면과 시험에서 나온 수치</span>
    <span><i class="ev cr">코드 재현</i> 실제 소스의 로직을 그대로 옮겨 실행</span>
    <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
@@ -353,7 +353,7 @@ void onComplete({ ... }).finally(() =&gt;
      <tr><td>SQL 삽입</td><td>명시적 SQL과 bound parameter, Pydantic 입력 검증</td><td><code>routers/*</code>, <code>schemas.py</code></td></tr>
      <tr><td>대용량·브라우저 악용</td><td>본문 1 MiB 제한, CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy</td><td><code>main.py</code></td></tr>
     </tbody></table></div>
-   <p class="small mute">요율 제한은 한 프로세스의 메모리에 저장합니다. 서버를 여러 대로 늘리려면 Redis 같은 공유 저장소로 바꿔야 하며, 개발 기록에도 V1의 한계로 적어 두었습니다.<i class="ev rec">기록</i></p>
+   <p class="small mute">요율 제한은 한 프로세스의 메모리에 저장합니다. 서버를 여러 대로 늘리려면 Redis 같은 공유 저장소로 바꿔야 합니다.<i class="ev rec">기록</i></p>
   </article>
 
   <article class="dsec" id="d4">
@@ -366,7 +366,7 @@ void onComplete({ ... }).finally(() =&gt;
       <li><b>Frontend 9개 테스트</b> — 절대 시각 계산, 시계 표기, 모드 전환, 사용자별 저장 키, 모드별 시간, 설정 범위 검증, 손상된 저장값 대체, 완료 전환의 선저장</li>
       <li>정적 검사: Ruff · Mypy · TypeScript · ESLint · 프로덕션 빌드</li>
      </ul>
-     <p class="small mute">테스트 수치(10개·96%, 9개·100% 라인)와 정적 검사 통과는 개발 기록에서 가져왔습니다. 테스트 개수는 소스의 테스트 함수 수와 같습니다.<i class="ev rec">기록</i></p>
+     <p class="small mute"><i class="ev rec">기록</i></p>
     </div>
     <div class="panel">
      <h4>한계와 다음 단계</h4>

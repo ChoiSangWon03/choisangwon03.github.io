@@ -27,10 +27,10 @@
 </div></div></section>
 <section class="scene" id="a1" data-title="ACK와 STATE" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">상태 분리 · 설명용 도식</p><h2>받았다와 바뀌었다는 다릅니다</h2></header>
- <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">명령</b><ol><li><strong>클릭 → IPC</strong><span>UI에서 메인 프로세스로</span></li><li><strong>TCP 송신</strong><span>3초 타이머</span></li><li><strong>ACK</strong><span>lastAck에만 기록</span></li><li><strong>STATE</strong><span>검증된 값만 화면 갱신</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">실패</b><ol><li><strong>시간 초과</strong><span>추측하지 않고 세션 종료</span></li><li><strong>화면</strong><span>모든 값 UNKNOWN</span></li></ol></div></div>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">명령</b><ol><li><strong>클릭 → IPC</strong><span>UI에서 메인 프로세스로</span></li><li><strong>TCP 송신</strong><span>3초 타이머</span></li><li><strong>ACK</strong><span>lastAck에만 기록</span></li><li><strong>STATE</strong><span>검증된 값만 화면 갱신</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">실패</b><ol><li><strong>시간 초과</strong><span>추측하지 않고 세션 종료</span></li><li><strong>화면</strong><span>모든 값 "알 수 없음"</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="b1" data-title="내부 구조" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">저장소 README의 구조 · 설명용 도식</p><h2>화면은 TCP를 직접 만지지 않습니다</h2></header>
+ <header><p class="eyebrow">설명용 도식</p><h2>화면은 TCP를 직접 만지지 않습니다</h2></header>
  <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">보내기</b><ol><li><strong>React 화면</strong><span>버튼</span></li><li><strong>contextBridge</strong><span>정해진 함수만</span></li><li><strong>메인 프로세스</strong><span>입력 검사</span></li><li><strong>TCP 서버</strong><span>한 줄 송신</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">받기</b><ol><li><strong>응답 해석</strong><span>쪼개지거나 붙은 줄 처리</span></li><li><strong>상태 계산</strong><span>검증된 STATE만</span></li><li><strong>기록</strong><span>최대 2,000건</span></li><li><strong>화면</strong><span>스냅샷 표시</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="s2" data-title="앱 화면" data-steps="0"><div class="wrap"><div class="stage">
@@ -47,12 +47,12 @@
 </div></div></section>
 <section class="scene" id="a3" data-title="해결 과제" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">문제 해결</p><h2>막힌 점과 판단</h2></header>
- <table class="kv"><tbody><tr><th scope="row">송신이 곧 동작은 아님</th><td>STATE만 장치 값에 반영, 끊기면 UNKNOWN</td></tr><tr><th scope="row">Replay가 실장치로 송신할 위험</th><td>재생할 때는 연결을 끊고 송신을 막았습니다. 재생 전후의 write 수는 4회 그대로였고 별도 TCP 수신은 0바이트였습니다</td></tr><tr><th scope="row">적은 표본의 과장</th><td>평균·중앙값 3개, P90 10개 미만이면 N/A</td></tr><tr><th scope="row">약한 오류 안내</th><td>실제 창 14개 상태를 먼저 조사한 뒤 수정</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">송신이 곧 동작은 아님</th><td>STATE만 장치 값에 반영, 끊기면 UNKNOWN(알 수 없음)</td></tr><tr><th scope="row">Replay가 실장치로 송신할 위험</th><td>재생할 때는 연결을 끊고 송신을 막았습니다. 재생 전후의 write 수는 4회 그대로였고 별도 TCP 수신은 0바이트였습니다</td></tr><tr><th scope="row">적은 표본의 과장</th><td>평균·중앙값 3개, P90 10개 미만이면 N/A</td></tr><tr><th scope="row">약한 오류 안내</th><td>실제 창 14개 상태를 먼저 조사한 뒤 수정</td></tr></tbody></table>
  <p class="verdict">STATE도 장치가 보고한 값이며 독립 센서 확인이 아닙니다.</p>
 </div></div></section>
 <section class="scene" id="b3" data-title="실물 보드 확인" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">2026-10-18 시험 기록 · JMOD-128-1 / ESP-01S</p><h2>실제 보드로 얼굴 명령 7종을 보냈습니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">연결</th><td>보드가 스스로 접속, STATE 6항목 확인 뒤 세션 고정</td></tr><tr><th scope="row">결과</th><td>7종 1회씩 · ACK 7/7 · STATE 확인 7/7</td></tr><tr><th scope="row">ACK 지연</th><td>평균 284 ms (219~393 ms, 7건 · 저장 파일에서 다시 계산)</td></tr><tr><th scope="row">화면 변화</th><td>TFT 표시 7/7은 사용자가 눈으로 확인</td></tr><tr><th scope="row">하지 않은 것</th><td>서보·LIGHT, 재접속, 장시간, 손실 상황</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">연결</th><td>보드가 스스로 접속, STATE 6항목 확인 뒤 세션 고정</td></tr><tr><th scope="row">결과</th><td>7종 1회씩 · ACK 7/7 · STATE 확인 7/7</td></tr><tr><th scope="row">ACK 지연</th><td>평균 284 ms (219~393 ms, 7건 · 저장 파일에서 다시 계산)</td></tr><tr><th scope="row">화면 변화</th><td>TFT 표시 7/7은 눈으로 확인</td></tr><tr><th scope="row">하지 않은 것</th><td>서보·LIGHT, 재접속, 장시간, 손실 상황</td></tr></tbody></table>
  <p class="verdict">암호화와 인증이 없는 TCP라서 신뢰하는 LAN에서만 켰고, 시험이 끝난 뒤 방화벽 규칙을 지웠습니다.</p>
 </div></div></section>
 <section class="scene" id="b4" data-title="남은 문제" data-steps="0"><div class="wrap"><div class="stage">
@@ -66,7 +66,7 @@
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>lint·typecheck·test·build 종료 코드 0</li><li>Electron 창 smoke 11/11 (Mock 대상)</li><li>실물 FACE 7종 1회씩 ACK·STATE 확인 (10/18 기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>가끔 응답이 없는 문제 (원인 미해결)</li><li>서보·LIGHT 실물 시험 안 함</li><li>평문 TCP·무인증, 설치 프로그램 없음</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>lint·typecheck·test·build 종료 코드 0</li><li>앱 창 실행 시험 11/11 (Mock 대상)</li><li>실물 FACE 7종 1회씩 ACK·STATE 확인 (10/18)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>가끔 응답이 없는 문제 (원인 미해결)</li><li>서보·LIGHT 실물 시험 안 함</li><li>평문 TCP·무인증, 설치 프로그램 없음</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>
 

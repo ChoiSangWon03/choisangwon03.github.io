@@ -63,17 +63,17 @@
  <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>검증 층</h3><p>자동 명령, OS 포인터 입력, 사람의 조작을 구분합니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>이력</h3><p>실패한 실행 기록을 지우지 않습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>분리</h3><p>모델·이송·화면의 책임을 나눕니다.</p></li></ul>
 </div></div></section>
 <section class="scene" id="b4" data-title="실패 기록" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">문제 해결 · 시험 기록</p><h2>통과한 것처럼 보인 실패 세 가지</h2></header>
+ <header><p class="eyebrow">문제 해결</p><h2>통과한 것처럼 보인 실패 세 가지</h2></header>
  <table class="kv"><tbody><tr><th scope="row">빈 이력 파일</th><td>화면과 메모리 검사는 PASS였는데 저장된 이력 파일은 {}였습니다. 직렬화를 고친 뒤, 저장된 이력 20개를 Python으로 따로 대조했습니다</td></tr><tr><th scope="row">숨긴 창</th><td>창을 숨기고 실행하자 공정 검사는 돌았지만 화면 캡처가 실패했습니다. 성공으로 치지 않고 창을 띄워 다시 실행했습니다</td></tr><tr><th scope="row">저장 전 검사</th><td>PNG는 비동기로 저장되는데 한 프레임 뒤에 개수를 세어 exit 2가 났습니다. 기준을 낮추지 않고 파일이 완성될 때까지 최대 5초 기다리게 했습니다</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b5" data-title="시험 결과" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">저장소 검증 기록</p><h2>기록에 남은 수치</h2></header>
  <table class="kv"><tbody><tr><th scope="row">단위 시험</th><td>EditMode 28/28</td></tr><tr><th scope="row">GPU 시험</th><td>M01 PlayMode 4/4, 외형 개선본 6/6 (합산하지 않음)</td></tr><tr><th scope="row">빌드</th><td>Windows 빌드 오류 0 · 경고 0</td></tr><tr><th scope="row">결과</th><td>투입 2 · 완료 2 · PASS 1 · REJECT 1, 웨이퍼별 이력 10개</td></tr><tr><th scope="row">프레임</th><td>평균 16.67 ms (약 60 FPS, 60 상한, RTX 4060 Laptop 1대)</td></tr></tbody></table>
- <p class="verdict">PC 한 대에서 실행한 결과이며, 사용자가 직접 조작해 확인한 기록은 없습니다.</p>
+ <p class="verdict">PC 한 대에서 실행한 결과이며, 직접 조작해 확인한 적은 아직 없습니다.</p>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>모델 값이 시험·빌드 실행·캡처에서 같게 기록</li><li>EditMode는 독립 기대값과 비교, PlayMode는 GPU 실행</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 박막 물리·수율 모델 아님 (NOT TCAD)</li><li>사용자 직접 시연과 시각 평가 없음</li><li>다른 PC·GPU·장시간 성능 미검증</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>모델 값이 시험·빌드 실행·캡처에서 같게 나옴</li><li>EditMode는 독립 기대값과 비교, PlayMode는 GPU 실행</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 박막 물리·수율 모델 아님 (NOT TCAD)</li><li>직접 시연과 시각 평가 전</li><li>다른 PC·GPU·장시간 성능 미검증</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>
 

@@ -85,10 +85,10 @@
   <dl class="stats">
    <div><dd class="num"><b>14<small>s · 7컷</small></b></dd><dt>336프레임, 24 fps<small>1920×1080, H.264 + AAC 스테레오</small></dt></div>
    <div><dd class="num"><b>3.9<small>mm</small></b></dd><dt>접촉 프레임 손끝 오차<small>solver로 맞춘 뒤 검증 스크립트가 측정</small></dt></div>
-   <div><dd class="num"><b>3.97<small>s/프레임</small></b></dd><dt>Eevee 1080p 96샘플 평균<small>336프레임 총 22.2분 · 원본 기록</small></dt></div>
+   <div><dd class="num"><b>3.97<small>s/프레임</small></b></dd><dt>Eevee 1080p 96샘플 평균<small>336프레임 총 22.2분</small></dt></div>
    <div><dd class="num"><b>0</b></dd><dt>외부 이미지·음악·3D 모델<small>.blend 안에 외부 데이터블록 없음</small></dt></div>
   </dl>
-  <p class="small mute">수치는 프로젝트 문서의 작업 기록과 2026-12-04에 빌드·검증·오디오를 다시 실행한 기록에서 가져왔습니다. 전체 렌더는 다시 하지 않았고 새로 잰 값은 없습니다.<i class="ev rec">기록</i></p>
+  <p class="small mute">수치는 제작 당시 값입니다. 2026-12-04에 빌드·검증·오디오는 다시 실행했고 전체 렌더는 다시 하지 않았습니다.<i class="ev rec">기록</i></p>
 
   <div class="grid2 facts" style="margin-top:22px">
    <div class="panel">
@@ -96,7 +96,7 @@
     <table><tbody>
      <tr><th scope="row">도구</th><td>Blender 5.2.1 LTS(Eevee 렌더), FFmpeg, Python 3.12(오디오는 numpy/scipy)</td></tr>
      <tr><th scope="row">제작</th><td>장면 생성 스크립트 6개 모듈(<code>a_core … f_grass</code>)과 오디오·인코딩·검증 스크립트</td></tr>
-     <tr><th scope="row">규모</th><td>검증 기록 기준 객체 485개, 조명 73개</td></tr>
+     <tr><th scope="row">규모</th><td>객체 485개, 조명 73개</td></tr>
      <tr><th scope="row">재현</th><td>스크립트 실행으로 .blend 생성 → 렌더 → 오디오 합성 → 인코딩</td></tr>
     </tbody></table>
    </div>
@@ -122,7 +122,7 @@
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">기록</i> 실제 렌더 결과와 작업 기록의 수치</span>
+   <span><i class="ev rec">기록</i> 실제 렌더 결과에서 나온 수치</span>
    <span><i class="ev cr">코드 재현</i> 실제 스크립트의 값·식을 그대로 옮김</span>
    <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
@@ -196,7 +196,7 @@
     <p class="out" id="wo" aria-live="polite" style="margin-top:12px"></p>
    </div>
    <div class="panel">
-    <h4>문서에 기록된 확인값</h4>
+    <h4>확인값</h4>
     <table><tbody>
      <tr><th scope="row">접촉 전</th><td class="num">0 m</td></tr>
      <tr><th scope="row">f230</th><td class="num">1.92 m</td></tr>
@@ -292,7 +292,7 @@
      <tr><td data-l="항목">프레임 시간</td><td data-l="기록">평균 3.97 s, 최대 5.77 s, 336프레임 총 1,334.5 s(22.2분)</td></tr>
      <tr><td data-l="항목">메모리</td><td data-l="기록">VRAM 최대 2,943 MiB / 8,188 MiB(RTX 4060 Laptop), 실패·OOM 없음</td></tr>
      <tr><td data-l="항목">샘플 수 선택</td><td data-l="기록">64샘플은 어두운 광택 면에 미세한 격자 노이즈가 보여 96샘플 선택(64 spp 3.0–5.1 s, 128 spp 5.5 s)</td></tr>
-     <tr><td data-l="항목">Cycles</td><td data-l="기록">쓰지 않음(M00에서 훨씬 느리고 화면 차이가 작았다는 기록). M01에서는 재측정하지 않음</td></tr>
+     <tr><td data-l="항목">Cycles</td><td data-l="기록">쓰지 않음(M00에서 해 보니 훨씬 느리고 화면 차이가 작았음). M01에서는 재측정하지 않음</td></tr>
     </tbody></table></div>
   </article>
 

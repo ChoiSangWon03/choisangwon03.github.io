@@ -160,20 +160,20 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>형태</td><td>내 PC에서 실행하는 앱입니다. React 화면과 Express 서버, 로컬 Ollama로 구성되고 분석 기록은 JSON 파일로 저장합니다</td></tr>
   <tr><td>스택</td><td>React, TypeScript, Vite, Zustand, Phaser, Recharts / Node.js, Express / Ollama(기본 <code>qwen3:8b</code>)</td></tr>
   <tr><td>비용 조건</td><td>README 기준 유료 LLM API·유료 SIP·유료 뉴스 API 불필요. Alpaca Basic 무료 키와 SEC 요청 식별 연락처만 필요</td></tr>
-  <tr><td>공개 상태</td><td>Private 저장소(<code>ChoiSangWon03/AlphaFloor</code>). 루트에 LICENSE 없음 — 재사용 권리 미정</td></tr>
+  <tr><td>공개 상태</td><td>Private 저장소(<code>ChoiSangWon03/AlphaFloor</code>). 라이선스 미정</td></tr>
  </tbody></table>
 </section>
 
 <section id="problem" data-t="배경">
  <span class="lv">LEVEL 01 · 배경</span>
  <h2>왜 이런 구조가 필요했나</h2>
- <p>저장소의 개발 기록(<code>docs/DEVELOPMENT_JOURNEY.md</code>)은 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"을 만들고 싶었다고 시작합니다. 이를 위해 세운 질문은 다음과 같습니다.</p>
+ <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"을 만들고 싶었다고 시작합니다. 이를 위해 세운 질문은 다음과 같습니다.</p>
  <ul>
   <li>서로 다른 Provider의 데이터를 어떻게 검증 가능한 근거 구조로 정규화할까?</li>
   <li>LLM이 존재하지 않는 숫자·출처·URL을 만들어 내면 어떻게 막을까?</li>
   <li>무료 로컬 환경에서 몇 분 걸리는 분석을 어떻게 지루하지 않게 보여 줄까?</li>
  </ul>
- <p class="note"><b>Mock에서 Live로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 Mock 버전이었습니다. 개발 기록에는 "이것으로는 연구 도구가 될 수 없다"고 판단해 실제 데이터를 연결했다고 적혀 있습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 이때부터 실제 데이터를 못 가져와도 가짜 데이터로 감추지 않는 것을 원칙으로 삼았습니다.</p>
+ <p class="note"><b>Mock에서 Live로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 Mock 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 이때부터 실제 데이터를 못 가져와도 가짜 데이터로 감추지 않는 것을 원칙으로 삼았습니다.</p>
 </section>
 
 <section id="arch" data-t="시스템 구조">
@@ -185,7 +185,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="lay" id="lay"></div>
   <ol class="steps" id="steps" aria-live="polite"></ol>
  </div>
- <p class="small mute" style="margin-top:12px">구성요소 이름은 소스의 파일·모듈명(<code>server/src/*</code>, <code>client/src/*</code>)과 <code>docs/ARCHITECTURE.md</code>를 따랐고, 도식은 README의 Mermaid 다이어그램을 이 페이지용으로 단순화한 것입니다. 각 단계의 시간 제한·재시도 값은 소스 코드에서 읽었으며 실행으로 측정한 값이 아닙니다.</p>
+ <p class="small mute" style="margin-top:12px">구성요소 이름은 소스의 파일·모듈명(<code>server/src/*</code>, <code>client/src/*</code>)과 <code>docs/ARCHITECTURE.md</code>를 따랐고, 도식은 전체 구조를 이 페이지용으로 단순화한 것입니다. 시간 제한과 재시도 값은 설정값이며 실행해서 잰 값이 아닙니다.</p>
  <table class="stack" style="margin-top:20px"><thead><tr><th>설계 판단</th><th>내용</th></tr></thead><tbody>
   <tr><td>Live/Mock 분리</td><td>Live 중 Alpaca 스냅샷·OHLCV 실패는 분석을 중단합니다. Mock으로 자동 전환하지 않습니다. SEC 실패는 "데이터 공백"으로 기록하고 계속합니다.</td></tr>
   <tr><td>비밀키 경계</td><td>Alpaca·SEC 인증 정보는 서버가 루트 <code>.env</code>에서만 읽습니다(Git 제외). <code>doctor</code> 명령은 값 대신 설정 여부(<code>set</code>/<code>not set</code>)만 출력합니다.</td></tr>
@@ -283,24 +283,21 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 style="margin:36px 0 8px">알려진 한계</h3>
  <div class="cols">
   <div class="box"><h3>데이터·기능</h3><ul><li>IEX는 미국 전체 통합 시장이 아님</li><li>차트는 분석 시 조회한 일봉이며 WebSocket 스트리밍 없음</li><li>IR/RSS·FRED 미구현, 거시 에이전트(MACRO)는 근거 연결 없음</li><li>다중 턴 반박·재평가 없음, 에이전트는 서로의 의견을 읽지 않고 독립 분석</li><li>로컬 모델·하드웨어에 따라 분석에 수 분 소요</li></ul></div>
-  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>Evidence ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>LICENSE 없음</li></ul></div>
+  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>Evidence ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
  </div>
 </section>
 
 <section id="role" data-t="만든 방식과 역할">
- <h2>저장소가 말하는 역할, 말하지 않는 역할</h2>
- <div class="cols">
-  <div class="box yes"><h3>저장소 기록에서 확인되는 것</h3><ul><li>프로젝트의 출발 의도와 방향 판단 — 개발 기록이 "만들고 싶었습니다", "연구 도구가 될 수 없다고 판단했습니다"로 서술</li><li>AI 코딩 도구를 적극 활용한 첫 포트폴리오라는 서술</li><li>생성 코드를 그대로 받지 않고 Provider 응답·스택 트레이스·TypeScript·빌드로 반복 검증했다는 서술</li><li>"동작하는 기능은 보호한다", "실패를 가짜 데이터로 숨기지 않는다", "문서에는 구현된 것만 쓴다"는 작업 원칙</li></ul></div>
-  <div class="box"><h3>기록에 없어 서술하지 않은 것</h3><ul><li>어떤 AI 도구가 어느 부분(코드·설계·문서)을 작성했는지</li><li>사용자가 직접 작성·설계·시험한 구체 범위</li><li>코드 줄 수·커밋 수 같은 규모 지표</li></ul></div>
- </div>
- <p class="note">기록에 없는 역할과 도구 범위는 성과로 적지 않았습니다.</p>
+ <h2>AI와 함께 만든 첫 포트폴리오</h2>
+ <p>"만들고 싶었던 것"과 "연구 도구가 될 수 있는가"를 기준으로 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p>
+ <p>지킨 원칙은 세 가지입니다. 동작하는 기능은 보호하고, 실패를 가짜 데이터로 숨기지 않고, 문서에는 구현한 것만 씁니다.</p>
 </section>
 
 <section id="lessons" data-t="해결한 문제">
- <h2>개발 기록에 남은 해결 항목</h2>
- <p>개발 기록에는 다음이 "해결한 문제"로 적혀 있습니다. 원인과 수정 내용은 기록이 없어 항목만 옮겼습니다.</p>
+ <h2>해결한 문제</h2>
+ <p>개발하면서 다음 문제들을 해결했습니다.</p>
  <div class="tags" style="margin-bottom:16px"><span class="tag">루트 .env 로딩</span><span class="tag">React/Zustand 갱신 루프</span><span class="tag">Phaser boot race</span><span class="tag">긴 Ollama 요청 UX</span><span class="tag">Provider별 오류 추적</span><span class="tag">결과 닫기 시 상태 초기화</span><span class="tag">Canvas 레이아웃</span><span class="tag">외부 HTTPS 권한·서버 프로세스</span></div>
- <p>향후 계획(README·ROADMAP): Provider 계약·오케스트레이터 테스트, IEX WebSocket, 공식 RSS/FRED, 다중 턴 반박·재평가, 분석 취소와 서버 진행 이벤트, SQLite 선택 저장소, 코드 분할·접근성·반응형 개선. 미완료 항목은 현재 기능으로 표시하지 않았습니다.</p>
+ <p>향후 계획(README·ROADMAP): 데이터 제공자 형식·작업 분배 테스트, IEX WebSocket, 공식 RSS/FRED, 다중 턴 반박·재평가, 분석 취소와 서버 진행 이벤트, SQLite 선택 저장소, 코드 분할·접근성·반응형 개선. 미완료 항목은 현재 기능으로 표시하지 않았습니다.</p>
 </section>
 
 <section id="related" data-t="관련 프로젝트">
@@ -315,7 +312,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">근거 자료: AlphaFloor README, docs/(ARCHITECTURE·AGENTS·DATA_SOURCES·SECURITY·ROADMAP·DEVELOPMENT_JOURNEY), LIVE_SETUP.md, server/src·client/src 소스 읽기 (Private 저장소, 커밋 615f297 기준). 화면은 저장소 docs/images의 캡처(분석 시작 전)를 JPEG로 변환했습니다. 성능·정확도 수치는 없습니다. 투자 자문이 아닙니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 
 <script>

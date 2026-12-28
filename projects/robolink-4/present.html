@@ -38,8 +38,8 @@
  <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>커넥터 교체</h3><p>DRC 위반이 나면 간격 규칙을 완화하지 않고 커넥터를 바꿨습니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>배치만 수정</h3><p>Buck 주변은 회로·부품값을 두고 배치와 구리만 고쳤습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>모르면 UNKNOWN</h3><p>유효 용량을 확인할 자료가 없어 UNKNOWN으로 남겼고 부품을 임의로 키우지 않았습니다.</p></li></ul>
 </div></div></section>
 <section class="scene" id="b1" data-title="커넥터 문제" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">문제 해결 · 설계 기록</p><h2>DRC 규칙은 그대로 두고 부품을 바꿨습니다</h2></header>
- <ol class="steps" style="--n:5"><li><b>증상</b><p>USB-C 주변 hole_clearance 위반 4건</p></li><li><b>조사</b><p>대체 커넥터들을 land 치수로 비교</p></li><li><b>원인</b><p>부품의 공식 land와 프로젝트 간격 규칙이 맞지 않음</p></li><li><b>조치</b><p>GCT USB4085 footprint를 도면대로 만들어 J1만 교체</p></li><li><b>검증</b><p>check-09에서 DRC 위반 0 · 미연결 0 · parity 0</p></li></ol>
+ <header><p class="eyebrow">문제 해결</p><h2>DRC 규칙은 그대로 두고 부품을 바꿨습니다</h2></header>
+ <ol class="steps" style="--n:5"><li><b>증상</b><p>USB-C 주변 hole_clearance 위반 4건</p></li><li><b>조사</b><p>대체 커넥터들을 land 치수로 비교</p></li><li><b>원인</b><p>부품의 공식 land와 프로젝트 간격 규칙이 맞지 않음</p></li><li><b>조치</b><p>GCT USB4085 footprint를 도면대로 만들어 J1만 교체</p></li><li><b>검증</b><p>check-09에서 DRC 위반 0 · 미연결 0 · 불일치 0</p></li></ol>
  <p class="verdict">남은 한계: 구리 간격 여유 0.000 mm. 제조 공차 통과와 신호 무결성은 주장하지 않습니다.</p>
 </div></div></section>
 <section class="scene" id="b2" data-title="Buck 배치" data-steps="0"><div class="wrap"><div class="stage">
@@ -58,11 +58,11 @@
 </div></div></section>
 <section class="scene" id="b3" data-title="검증 기록" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">KiCad 10.0.7 · 저장소 기록</p><h2>무엇을 어떻게 확인했는가</h2></header>
- <table class="kv"><tbody><tr><th scope="row">ERC</th><td>6개 시트 위반 0</td></tr><tr><th scope="row">DRC + parity</th><td>위반 0 / 미연결 0 / parity 0 (설정상 무시 5종 있음)</td></tr><tr><th scope="row">Netlist</th><td>82 부품 · 92 net · 293 핀-net</td></tr><tr><th scope="row">연결 계약</th><td>257/257 (이전 단계 기록)</td></tr><tr><th scope="row">검증 안 함</th><td>SPICE, 실물 USB 열거, C1·C2 유효 용량(UNKNOWN)</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">ERC</th><td>6개 시트 위반 0</td></tr><tr><th scope="row">DRC + 일치 검사</th><td>위반 0 / 미연결 0 / 불일치 0 (설정상 무시 5종 있음)</td></tr><tr><th scope="row">Netlist</th><td>82 부품 · 92 net · 293 핀-net</td></tr><tr><th scope="row">연결 요구 조건</th><td>257/257 (이전 단계)</td></tr><tr><th scope="row">검증 안 함</th><td>SPICE, 실물 USB 열거, C1·C2 유효 용량(UNKNOWN)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>KiCad ERC·DRC 위반 0</li><li>설계 계약 대조: net 257/257, MCU 64/64</li><li>호스트 mock 펌웨어 시험</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>기판 제작과 실측 없음</li><li>SPICE 유효 실행 0회</li><li>상태는 조건부 동결, 제작 보류(FAB HOLD)</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>KiCad ERC·DRC 위반 0</li><li>설계 요구 조건 대조: net 257/257, MCU 64/64</li><li>호스트 mock 펌웨어 시험</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>기판 제작과 실측 없음</li><li>SPICE 유효 실행 0회</li><li>상태는 조건부 확정, 제작 보류</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>
 

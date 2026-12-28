@@ -1,6 +1,6 @@
 /* Parametric Jig Studio — 화면 동작. 정적 HTML 위에 3D·계산 장면을 덧붙이는 점진적 향상 방식입니다.
    JavaScript나 WebGL이 없으면 정적 이미지와 표만으로 같은 내용을 읽을 수 있습니다. */
-import { REC, TITLES, NEG, DEFECTS, HISTORY, PATHS, FMAP } from './data.js';
+import { REC, TITLES, NEG, DEFECTS, PATHS, FMAP } from './data.js';
 import * as C from './core.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -84,7 +84,7 @@ function seg(el, items, cur, on) {
 }
 function showDl(d) {
   const p = REC[d].params, c = C.core(p), a = REC[d].analysis, f = n => (+n).toString();
-  $('#dDl').innerHTML = `<dt>부품 L×W×H</dt><dd>${c.wl} × ${c.ww} × ${c.wh} mm</dd><dt>구멍 Ø × 2</dt><dd>${f(c.holes[0][2] * 2)} mm</dd><dt>핀 Ø × 2</dt><dd>${f(c.pins[0][2] * 2)} mm, 높이 ${c.pin_h[0]}</dd><dt>핀·구멍 위치</dt><dd>(${c.holes[0][0]}, ${c.holes[0][1]}) (${c.holes[1][0]}, ${c.holes[1][1]})</dd><dt>지그 베이스</dt><dd>${c.L} × ${c.W} × ${c.T} mm</dd><dt>펜스 두께/높이</dt><dd>${c.tf} / ${c.hf} mm</dd><dt>펜스 간격</dt><dd>${c.cf} mm</dd><dt>반지름 간격</dt><dd>${a.radial_clearance_nominal} mm</dd><dt>최악 최소 → 여유</dt><dd>${(+a.radial_clearance_min_worst).toFixed(3)} → ${(+a.margin_vs_stack).toFixed(3)} mm</dd><dt>회전 유격(기록)</dt><dd>약 ${(+a.max_rotation_play_deg).toFixed(2)}°</dd>`;
+  $('#dDl').innerHTML = `<dt>부품 L×W×H</dt><dd>${c.wl} × ${c.ww} × ${c.wh} mm</dd><dt>구멍 Ø × 2</dt><dd>${f(c.holes[0][2] * 2)} mm</dd><dt>핀 Ø × 2</dt><dd>${f(c.pins[0][2] * 2)} mm, 높이 ${c.pin_h[0]}</dd><dt>핀·구멍 위치</dt><dd>(${c.holes[0][0]}, ${c.holes[0][1]}) (${c.holes[1][0]}, ${c.holes[1][1]})</dd><dt>지그 베이스</dt><dd>${c.L} × ${c.W} × ${c.T} mm</dd><dt>펜스 두께/높이</dt><dd>${c.tf} / ${c.hf} mm</dd><dt>펜스 간격</dt><dd>${c.cf} mm</dd><dt>반지름 간격</dt><dd>${a.radial_clearance_nominal} mm</dd><dt>최악 최소 → 여유</dt><dd>${(+a.radial_clearance_min_worst).toFixed(3)} → ${(+a.margin_vs_stack).toFixed(3)} mm</dd><dt>회전 유격</dt><dd>약 ${(+a.max_rotation_play_deg).toFixed(2)}°</dd>`;
 }
 async function loadScene1(v, d) {
   const [j, w] = await getStl(d); v.setStl(j, w, REC[d].params); showDl(d);
@@ -267,6 +267,3 @@ const GN = { D: '설계 거부', C: '결함 CAD', A: '산출물 변조', P: '경
 $('#counts').innerHTML = Object.entries(NEG).map(([g, v]) => `<div><b>${v.passed} / ${v.total}</b><span>${g} · ${GN[g]}</span><i style="width:${v.passed / v.total * 100}%"></i></div>`).join('');
 
 /* ---------- 장면 6: 보정 이력 ---------- */
-$('#hist').innerHTML = HISTORY.map(h => `<li><div class="a">${h.a}</div><div><h3>${h.t}</h3><p class="w">${h.d} · ${h.when}</p><p>${h.what}</p>${h.gate ? `<p class="g">${h.gate}</p>` : ''}</div></li>`).join('');
-const BARS = [['M16 최종 게이트', 43, 43, 0], ['A-4 수정 전: 새 대조군 H 11건 중 검출', 5, 11, 1], ['A-4 게이트', 44, 44, 0], ['A-5 수정 전: 안전 대조군', 8, 22, 1], ['A-5 안전 대조군', 22, 22, 0], ['A-5 전체 게이트', 47, 47, 0], ['Stage 1 회귀', 28, 28, 0]];
-$('#bars').innerHTML = BARS.map(b => `<div class="bar"><span>${b[0]}</span><div><i class="${b[3] ? 'hatch' : ''}" style="width:${b[1] / b[2] * 100}%"></i></div><b>${b[1]}/${b[2]}</b></div>`).join('');

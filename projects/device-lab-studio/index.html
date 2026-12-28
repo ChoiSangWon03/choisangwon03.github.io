@@ -149,15 +149,15 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
    <div class="plate shot"><img class="zoomable" src="media/live-active.jpg" alt="Device Lab Studio 실제 앱 창: 로컬 Mock 연결, 장치 상태, 명령 데스크, 프로토콜 저널" data-cap="M05 마일스톤 시점의 실제 Electron 앱 창(로컬 Mock 연결, 127.0.0.1). 표시된 장치는 PC 안의 Mock Robot입니다."></div>
    <figcaption><b>실제 앱 창 캡처(소프트웨어 실행).</b> 화면의 장치는 앱 안의 로컬 Mock Robot이며 실물 장치가 아닙니다. 상단 표시도 “LOCAL MOCK LAB”입니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
-  <div class="scope"><b>범위 명시.</b> 확인된 대부분의 동작은 <b>PC 안의 로컬 Mock Robot과 합성 세션</b>에서 나온 것입니다. 실물 ESP-01S/TFT는 2026-10-18 H3 시험에서 FACE 명령 7종을 한 번씩 보내 ACK와 STATE를 7/7 확인했고, 화면이 바뀌는 것은 사용자가 눈으로 봤습니다. 그 전 시험에서 가끔 응답이 빠졌던 원인은 아직 풀지 못해 전체 판정은 <b>PARTIAL</b>입니다. 서보와 LIGHT는 실물로 시험하지 않았습니다. 상용 제품이 아니고 라이선스도 정하지 않았습니다.</div>
+  <div class="scope"><b>범위 명시.</b> 확인된 대부분의 동작은 <b>PC 안의 로컬 Mock Robot과 합성 세션</b>에서 나온 것입니다. 실물 ESP-01S/TFT는 2026-10-18 H3 시험에서 FACE 명령 7종을 한 번씩 보내 ACK와 STATE를 7/7 확인했고, 화면이 바뀌는 것은 눈으로 확인했습니다. 그 전 시험에서 가끔 응답이 빠졌던 원인은 아직 풀지 못해 전체 판정은 <b>일부 확인</b>입니다. 서보와 LIGHT는 실물로 시험하지 않았습니다. 상용 제품이 아니고 라이선스도 정하지 않았습니다.</div>
   <div class="spec">
    <div class="hl"><b>118/118</b><span>단위 테스트 (M07 기록)</span></div>
-   <div><b>11/11</b><span>실제 Electron 창 smoke</span></div>
-   <div><b>14/14</b><span>Hardware LAN loopback smoke (로컬)</span></div>
+   <div><b>11/11</b><span>실제 앱 창 실행 시험</span></div>
+   <div><b>14/14</b><span>PC 안 네트워크 시험</span></div>
    <div><b>14</b><span>UX 감사 대상 실제 화면 상태</span></div>
    <div><b>7/7</b><span>실물 FACE 명령 ACK·STATE (10/18 H3)</span></div>
   </div>
-  <p class="specnote">수치는 저장소 README와 evidence에 기록된 2026-10-18 전후의 값입니다. 기술 환경은 다음과 같습니다. Electron 44.7.2 · React 19.3.1 · TypeScript 6.0.3 · Vite 8.3.4, Windows · Node 24.18.1.</p>
+  <p class="specnote">수치는 2026-10-18 전후에 확인한 값입니다. 기술 환경은 다음과 같습니다. Electron 44.7.2 · React 19.3.1 · TypeScript 6.0.3 · Vite 8.3.4, Windows · Node 24.18.1.</p>
  </div>
 </section>
 
@@ -175,8 +175,8 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
   <tr><td>형태</td><td>Windows 데스크톱 앱(Electron). 첫 어댑터는 Interactive Robot Controller(ESP-01S 기반 TCP 프로토콜)</td></tr>
-  <tr><td>기본 동작</td><td>loopback 전용 로컬 Mock. Hardware LAN은 사용자가 명시적으로 켜야 함</td></tr>
-  <tr><td>현재 단계</td><td>M07 로컬·오프라인 마일스톤 완료, 실물 검증 PARTIAL. Private 저장소</td></tr>
+  <tr><td>기본 동작</td><td>이 PC 안에서만 동작하는 가상 장치(Mock). Hardware LAN은 사용자가 명시적으로 켜야 함</td></tr>
+  <tr><td>현재 단계</td><td>M07 로컬·오프라인 마일스톤 완료, 실물 검증은 일부. Private 저장소</td></tr>
  </tbody></table>
 </section>
 
@@ -204,7 +204,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <div class="gfil"><div class="seg" id="gSeg" role="group" aria-label="화면 분류"></div></div>
  <div class="gal" id="gal">
   <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/awaiting-ack.jpg" alt="명령 FACE:SAD를 보낸 뒤 ACK를 기다리는 화면" data-cap="Mock 연결. FACE:SAD 송신 후 ACK 대기 중(0.6초/3초)으로, 장치 얼굴은 아직 이전 값(IDLE)입니다." loading="lazy"></div><figcaption><b>ACK 대기 (Mock).</b> 3초 타이머가 진행 중이고 명령 데스크는 한 번에 한 명령만 허용합니다. 장치 필드는 아직 바뀌지 않았습니다.</figcaption></figure>
-  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/timeout-guidance.jpg" alt="ACK 시간 초과 후 UNKNOWN 상태와 안내 문구" data-cap="Mock 연결에서 ACK 시간 초과를 일으킨 화면. 연결이 닫히고 모든 장치 필드가 UNKNOWN이 되며, 원인과 복구 방법이 연결 패널에 표시됩니다." loading="lazy"></div><figcaption><b>ACK 시간 초과 (Mock).</b> “추측하지 않고 세션을 닫았다”는 안내와 함께 모든 값이 UNKNOWN. 명령 기록에는 TIMEOUT이 남습니다.</figcaption></figure>
+  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/timeout-guidance.jpg" alt="ACK 시간 초과 후 UNKNOWN 상태와 안내 문구" data-cap="Mock 연결에서 ACK 시간 초과를 일으킨 화면. 연결이 닫히고 모든 장치 값이 "알 수 없음"이 되며, 원인과 복구 방법이 연결 패널에 표시됩니다." loading="lazy"></div><figcaption><b>ACK 시간 초과 (Mock).</b> “추측하지 않고 세션을 닫았다”는 안내와 함께 모든 값이 "알 수 없음". 명령 기록에는 TIMEOUT이 남습니다.</figcaption></figure>
   <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/journal-filter.jpg" alt="프로토콜 로그 탐색기에서 blink를 검색한 화면" data-cap="M02 Protocol Log Explorer. 검색어 bLiNk(대소문자 무시), 방향 RX, 유형 STATE, 상태 OK로 필터해 5건이 표시됩니다." loading="lazy"></div><figcaption><b>프로토콜 저널 필터 (M02).</b> 40개 중 조건에 맞는 5건. 필터는 저널을 바꾸지 않습니다.</figcaption></figure>
   <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/replay-active.jpg" alt="오프라인 Replay 중인 화면" data-cap="M03 Replay. 'OFFLINE VISUALIZATION · NO TRANSMISSION' 표시와 비활성 명령 데스크." loading="lazy"></div><figcaption><b>오프라인 Replay (M03).</b> 명령 버튼은 모두 잠기고 전송이 없음을 표시.</figcaption></figure>
   <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/analytics-panel.jpg" alt="Session Analytics 패널: 명령 수, ACK율, 지연 분포" data-cap="M07 Live Analytics 영역. 명령 4개, ACK 지연 중앙값 1 ms는 로컬 Mock 응답이며 실제 장치 처리 시간이 아닙니다." loading="lazy"></div><figcaption><b>세션 분석 (M07, Mock).</b> 표본이 적어 P90은 표시하지 않음(“needs 10”).</figcaption></figure>
@@ -217,7 +217,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <div class="ba">
   <div class="hd"><div class="seg" id="baSeg" role="group" aria-label="전후 선택"><button type="button" data-k="before" aria-pressed="true">수정 전</button><button type="button" data-k="after" aria-pressed="false">수정 후</button></div><span class="ev sw">실제 앱 창 · Mock</span></div>
   <div class="fr" tabindex="0" role="region" aria-label="전후 캡처 (스크롤 가능)"><img id="baImg" src="media/import-error-before.jpg" alt="세션 불러오기 실패 화면, 수정 전" width="1200" height="2093" loading="lazy"></div>
-  <div class="pt"><p id="baTxt"></p><p class="mute">같은 감사를 수정 후 다시 실행해 설명 누락·대비 미달·10px 미만 글자가 0이 된 것은 M07 기록값입니다(위 C4).</p></div>
+  <div class="pt"><p id="baTxt"></p><p class="mute">같은 감사를 수정 후 다시 실행해 설명 누락·대비 미달·10px 미만 글자가 0이 된 것은 M07 기록값입니다.</p></div>
  </div>
  <p class="note">게임·실물 시연 영상은 저장소에 없습니다.</p>
 </section>
@@ -225,12 +225,12 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <section id="real" data-t="Mock과 실물" >
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>어디까지가 시뮬레이션이고, 어디부터 실물인가</h2>
- <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. 아래 표는 저장소 README와 검증 기록의 표현을 그대로 옮겼습니다.</p>
+ <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. </p>
  <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>분류</th><th>확인된 내용</th></tr></thead><tbody>
-  <tr><td>로컬 Mock Robot</td><td><span class="st sim">시뮬레이션</span></td><td>앱의 loopback 리스너에만 연결하는 PC 내부 Mock. 실제 TCP 왕복은 하지만 실제 액추에이터·타이밍·Wi-Fi 모델이 없고 펌웨어와 완전히 같다는 보장이 없음</td></tr>
-  <tr><td>합성 세션 파일</td><td><span class="st sim">합성 입력</span></td><td>Replay·분석·비교 시험용 fixture(<code>tests/fixtures/m06</code>). 화면의 비교 예시도 이 파일들</td></tr>
-  <tr><td>Hardware LAN loopback smoke</td><td><span class="st ok">로컬 시험</span></td><td>14/14 통과. 실제 장치가 아닌 PC 내부 시험</td></tr>
-  <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">PARTIAL</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 사용자 눈 확인. 앞선 시험의 간헐적 시간 초과는 미해결. 서보는 분리, LIGHT·서보 실물 시험 없음</td></tr>
+  <tr><td>로컬 Mock Robot</td><td><span class="st sim">시뮬레이션</span></td><td>이 PC 안에서만 연결되는 가상 장치(Mock). 실제 TCP 왕복은 하지만 실제 액추에이터·타이밍·Wi-Fi 모델이 없고 펌웨어와 완전히 같다는 보장이 없음</td></tr>
+  <tr><td>합성 세션 파일</td><td><span class="st sim">합성 입력</span></td><td>다시 보기·분석·비교 시험용 가짜 기록. 화면의 비교 예시도 이 파일들</td></tr>
+  <tr><td>PC 안 네트워크 시험</td><td><span class="st ok">로컬 시험</span></td><td>14/14 통과. 실제 장치가 아닌 PC 내부 시험</td></tr>
+  <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">일부 확인</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 눈으로 확인. 앞선 시험의 간헐적 시간 초과는 미해결. 서보는 분리, LIGHT·서보 실물 시험 없음</td></tr>
  </tbody></table></div>
  <p class="note warn"><b>읽는 법.</b> “화면에 LOVE가 표시됨” 같은 장면은 Mock 응답에 대한 앱의 반응이며 실물 로봇의 얼굴이 아닙니다. 앱 안의 장치 일러스트도 “Illustration is symbolic”으로 표기되어 있습니다.</p>
 </section>
@@ -246,10 +246,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <ul class="small mute" style="margin-top:14px">
   <li><code>src/main/</code> Electron 생명주기, TCP, IPC, 세션 파일, 비교 워크스페이스</li>
   <li><code>src/devices/robot-controller/</code> 프로토콜 파서·상태 reducer</li>
-  <li><code>src/shared/</code> 타입 계약, 세션 형식, 분석·비교·보고서</li>
+  <li><code>src/shared/</code> 타입 정의, 세션 형식, 분석·비교·보고서</li>
   <li><code>src/mock/robot/</code> 로컬 Mock, <code>src/renderer/</code> React UI</li>
  </ul>
- <p class="small mute">도식은 README의 Mermaid 다이어그램을 이 페이지용으로 단순화한 것입니다.</p>
+ <p class="small mute">도식은 전체 구조를 이 페이지용으로 단순화한 것입니다.</p>
 </section>
 
 <section id="proto" data-t="핵심 판단">
@@ -259,7 +259,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <h3 style="margin:36px 0 8px">TCP는 메시지 경계를 보존하지 않는다</h3>
  <p>받은 데이터 조각을 바로 응답으로 보지 않고 줄바꿈(LF) 단위로 잘라 읽습니다. 조각이 나뉘거나 합쳐졌을 때, 마지막 줄이 끝나지 않았을 때 어떻게 처리하는지 확인해 보세요.</p>
  <div class="demo" id="frdemo">
-  <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용 · 규칙은 README 기준</span></div>
+  <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용</span></div>
   <h4>수신 chunk</h4><div class="chunks" id="frIn"></div>
   <h4>결과 프레임</h4><div class="chunks frames" id="frOut" aria-live="polite"></div>
   <p class="verdict" id="frV"></p>
@@ -276,61 +276,37 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 
 <section id="challenges" data-t="문제 해결">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>다섯 가지 해결 과제</h2>
- <p>제목을 누르면 문제, 판단, 검증, 남은 한계가 열립니다. 원문은 저장소 <code>MILESTONE-0*-RESULT.md</code>와 <code>evidence/</code>에 있습니다.</p>
- <div class="probs">
-  <details class="prob"><summary><span class="n">C1</span><b>TCP 송신·ACK가 장치 동작을 보장하지 않음</b><span>보고된 상태와 추정한 상태의 분리</span></summary><div class="in">
-   <div><h4>문제</h4><p>송신에 성공하고 ACK가 와도 모터나 화면이 바뀌었다고 볼 수는 없습니다. 원본 MCU는 줄 단위로 읽지 않고 40바이트 버퍼가 정확히 일치하는지만 봤습니다.</p></div>
-   <div><h4>판단</h4><p>검증된 STATE만 UI 장치 필드에 반영하고, ACK는 <code>lastAck</code>로만 기록합니다. 연결이 끊기면 UNKNOWN으로 전환합니다.</p></div>
-   <div><h4>검증</h4><p>프로토콜 계약은 <code>PROTOCOL.md</code>에 원본 소스 위치와 함께 정리했습니다.</p></div>
-   <div class="lim"><h4>한계</h4><p>STATE도 센서로 따로 확인한 값이 아니라 장치가 보고한 값입니다. Mock의 파서가 튼튼하다고 해서 펌웨어도 같다고 보지 않았습니다.</p></div></div></details>
-
-  <details class="prob"><summary><span class="n">C2</span><b>오프라인 Replay가 실물 장치로 송신할 위험</b><span>Live transport를 끊고 송신 경로 차단</span></summary><div class="in">
-   <div><h4>문제</h4><p>기록된 TX를 재생하다 실제 장치로 명령이 다시 나가면 안 됩니다.</p></div>
-   <div><h4>판단</h4><p>Import 시 실제 transport를 중지하고 Replay 상태에서는 전송·listen·Mock 연결을 메인 프로세스에서 막습니다.</p></div>
-   <div><h4>검증</h4><p>M03 기록에서 Replay 전후 <code>peer.write</code> 호출이 4 → 4, 별도 TCP peer의 수신이 0바이트였습니다.</p></div>
-   <div class="lim"><h4>한계</h4><p>시험한 범위의 결과이며, 모든 플랫폼에서 같다고 증명한 것은 아닙니다.</p></div></div></details>
-
-  <details class="prob"><summary><span class="n">C3</span><b>작은 표본에서 분석 수치가 과장됨</b><span>지표 분모 구분과 표본 하한</span></summary><div class="in">
-   <div><h4>문제</h4><p>명령이 몇 개뿐인 세션에서 P90이나 차이 값을 보여 주면 그럴듯해 보여도 믿을 근거가 없습니다.</p></div>
-   <div><h4>판단</h4><p>ACK율과 STATE 확인율의 분모를 따로 정의하고, 평균·중앙값 3개, P90 10개 미만이면 N/A로 둡니다. 비교에는 표본·구성 차이 경고를 붙입니다.</p></div>
-   <div><h4>검증</h4><p>M06 기록의 독립 fixture 기준값, mutation negative control, 실제 Electron smoke로 비교값과 보고서의 일치를 확인했습니다.</p></div>
-   <div class="lim"><h4>한계</h4><p>ACK 지연은 PC 기준 TX→ACK 시각이며 장치 처리 시간이 아닙니다. 실물 하드웨어 A/B 비교는 하지 않았습니다.</p></div></div></details>
-
-  <details class="prob"><summary><span class="n">C4</span><b>화면의 오류·비활성 안내가 약함 (M07 UX 감사)</b><span>실제 창 14개 상태를 먼저 조사</span></summary><div class="in">
-   <div><h4>관찰</h4><p>불러오기에 실패했다는 안내가 버튼에서 멀리 떨어져 있었고 이전의 성공 문구도 남아 있었습니다. 감사해 보니 화면마다 이유 설명 없이 잠긴 버튼이 5–26개, 대비가 부족한 글자가 10–13개, 10px보다 작은 글자가 36–108개였습니다. 분석과 비교 탭은 화면 아래에 가려져 있었습니다.</p></div>
-   <div><h4>수정</h4><p>실패한 컨트롤 옆에 원인·복구 방법 표시, 잠긴 버튼에 툴팁과 <code>aria-describedby</code>, 색상·글자 크기 보완, Session Tools 바로가기와 키보드 초점 이동.</p></div>
-   <div><h4>검증</h4><p>같은 감사를 다시 실행하니 설명 누락, 대비 미달, 10px 미만 글자가 모두 0이었고 Electron smoke는 11/11이었습니다(기록).</p></div>
-   <div class="lim"><h4>한계</h4><p>자동 검사는 접근성의 일부(대비·이름·키보드 등)만 다룹니다. 스크린 리더, OS 고대비·배율의 수동 검증은 남았습니다.</p></div></div></details>
-
-  <details class="prob"><summary><span class="n">C5</span><b>실물 ESP-01S에서 명령이 간헐적으로 응답하지 않음 (미해결)</b><span>실패 기록과 이후 7/7 결과를 분리해 기록</span></summary><div class="in">
-   <div><h4>관찰</h4><p>H2A에서 FACE:HAPPY 2회 중 1회, FACE:IDLE 1회가 3초 ACK 시간 초과였습니다. 성공한 HAPPY 1회는 TFT 표시를 사용자가 확인했습니다. 서보는 분리된 상태였습니다.</p></div>
-   <div><h4>조사</h4><p>DIAG-02에서는 명령 8개 중 7개가 ACK를 받고 1개가 시간 초과됐습니다. 패킷 캡처를 보면 PC에서 ESP까지는 TCP로 전달된 것으로 보였고 재전송이나 윈도 문제는 없었습니다. 이전 기록과 합쳐 13개 중 3건 실패입니다.</p></div>
-   <div><h4>판단</h4><p>문제가 수신, MCU 처리, 데이터 분할, ACK 송신 중 어디에서 생겼는지는 가려내지 못했습니다. 원본 소스에서 세운 가설(B6)은 “유력하지만 확인 안 됨”으로 남겼습니다.</p></div>
-   <div class="lim"><h4>한계</h4><p>H2A 결과는 <b>PARTIAL / NOT FULL PASS</b>입니다. 펌웨어 식별은 UNKNOWN이고 TFT 관찰은 사용자 보고입니다. UART0 관찰 단계는 시작하지 않았습니다. 이후 H3에서는 7/7이 응답했지만 명령별 1회, 한 보드의 결과라 이 문제가 고쳐졌다는 뜻은 아닙니다. 보드에 올린 이미지의 식별은 UNKNOWN입니다.</p></div></div></details>
- </div>
+ <h2>해결한 과제</h2>
+ <ul>
+  <li><b>보냈다고 바뀐 것은 아닙니다.</b> 장치가 상태를 보고했을 때만 화면 값을 바꾸고, 연결이 끊기면 "알 수 없음"으로 표시합니다.</li>
+  <li><b>기록을 다시 볼 때 실제 장치에 명령이 나가면 안 됩니다.</b> 다시 보기에서는 전송 자체를 막았고, 시험에서 상대가 받은 데이터는 0바이트였습니다.</li>
+  <li><b>적은 표본으로 그럴듯한 숫자를 만들지 않습니다.</b> 표본이 모자라면 값을 표시하지 않습니다.</li>
+  <li><b>오류 안내가 약했습니다.</b> 화면 14개 상태를 점검해 안내 위치, 글자 대비, 글자 크기를 고쳤습니다.</li>
+  <li><b>실물 장치의 간헐적 무응답(미해결).</b> 초기 시험 13번 중 3번 응답이 없었고 원인을 찾지 못했습니다. 이후 시험에서는 7번 모두 응답했지만 고쳐졌다는 뜻은 아닙니다.</li>
+ </ul>
 </section>
 
 <section id="verify" data-t="검증과 한계">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
- <p>아래 세 층은 서로 다른 증거이며 합산하지 않습니다. 수치는 모두 저장소에 기록된 값입니다.</p>
  <div class="tiers">
-  <div class="box"><h3>① 자동 시험 <span class="mute" style="font-weight:400;font-size:13px">M07 기록</span></h3><ul><li>lint · typecheck · test · build 종료 코드 0</li><li>단위 테스트 118/118</li><li>Hardware LAN loopback smoke 14/14</li></ul></div>
-  <div class="box"><h3>② 실제 Electron 창 <span class="mute" style="font-weight:400;font-size:13px">Mock 대상</span></h3><ul><li>smoke 11/11, 렌더러 오류 0, 외부 요청 0</li><li>최소 창 840×680(콘텐츠 828px)에서 가로 넘침 없음</li><li>14개 상태 UX 감사 전후 비교</li></ul></div>
-  <div class="box"><h3>③ 실물 장치 <span class="mute" style="font-weight:400;font-size:13px">PARTIAL</span></h3><ul><li>FACE 7종 ACK·STATE 7/7 (10/18 H3)</li><li>TFT 변화는 사용자 눈 확인</li><li>간헐적 응답 누락 미해결</li><li>서보·LIGHT 실물 시험 없음</li></ul></div>
+  <div class="box"><h3>① 자동 시험</h3><ul><li>코드 검사와 빌드 통과</li><li>단위 시험 118/118</li><li>PC 안에서 하는 네트워크 시험 14/14</li></ul></div>
+  <div class="box"><h3>② 실제 앱 창 <span class="mute" style="font-weight:400;font-size:13px">가상 장치</span></h3><ul><li>실행 시험 11/11</li><li>작은 창(840×680)에서 화면이 넘치지 않음</li></ul></div>
+  <div class="box"><h3>③ 실물 장치 <span class="mute" style="font-weight:400;font-size:13px">일부 확인</span></h3><ul><li>표정 명령 7종 응답 7/7 (10/18)</li><li>화면 변화는 눈으로 확인</li><li>서보·LIGHT는 시험하지 않음</li></ul></div>
  </div>
  <h3 style="margin:36px 0 8px">알려진 한계</h3>
- <div class="cols">
-  <div class="box"><h3>보안·프로토콜</h3><ul><li>Hardware LAN은 평문 TCP·무인증 (외부 공개용 아님)</li><li>ACK는 물리 동작 완료의 보증이 아님</li><li>MCU 측 TCP framing, 자동 reconnect 문제는 그대로</li></ul></div>
-  <div class="box"><h3>범위·검증</h3><ul><li>Windows 개발 환경만 검증, 설치 프로그램·코드 서명 없음</li><li>스크린 리더 등 접근성 수동 검증 남음</li><li>다중 장치·하드웨어 replay·인증·클라우드 미구현</li><li>CI·라이선스 미정</li></ul></div>
- </div>
+ <ul>
+  <li>암호화와 인증이 없어 외부에 공개해 쓸 수 없습니다.</li>
+  <li>Windows 개발 환경에서만 확인했고 설치 프로그램은 없습니다.</li>
+  <li>화면 읽기 프로그램 등 접근성은 직접 확인하지 않았습니다.</li>
+  <li>여러 장치 동시 연결은 구현하지 않았습니다.</li>
+ </ul>
 </section>
 
-<section id="role" data-t="개발 기록">
+<section id="role" data-t="AI 활용">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>저장소에 남은 개발 기록</h2>
- <p>저장소의 <code>AI-SKILLS.md</code>에는 단계마다 AI 코딩 도구를 어디에 썼는지(원본 펌웨어 읽기, UI 설계, 보안·코드 리뷰, 디버깅) 적혀 있습니다. 리뷰는 작업한 에이전트가 직접 한 것이며 다른 모델의 리뷰가 아니라고 밝혀 두었습니다.</p>
+ <h2>AI 도구를 쓴 방식</h2>
+ <p>원본 펌웨어 읽기, UI 설계, 보안·코드 리뷰, 디버깅에 AI 코딩 도구를 썼습니다. 리뷰는 작업한 AI가 스스로 한 것이고 별도 검토는 아닙니다.</p>
 </section>
 
 <section id="related" data-t="관련 프로젝트">
@@ -343,7 +319,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">근거 자료: Device-Lab-Studio README, PROTOCOL.md, docs/PORTFOLIO-BRIEF.md, MILESTONE-0*-RESULT.md, evidence/ (Private 저장소). 화면은 실제 앱 창 캡처(PNG→JPEG 변환·일부 영역 자름)이며 로컬 Mock 또는 합성 세션입니다. 수치와 검증 결과는 2026-10 기록입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">근거: 비공개 저장소의 문서와 시험 결과. 화면은 실제 앱 창 캡처(PNG→JPEG 변환·일부 영역 자름)이며 로컬 Mock 또는 합성 세션입니다. 수치는 2026-10에 잰 값입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 
 <script>

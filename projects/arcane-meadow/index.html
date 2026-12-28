@@ -69,8 +69,8 @@
   <h2 id="h1o">한눈에 보기</h2>
   <p class="lead">전투 방식을 하나로 정하고 코드 구조와 검증도 거기에 맞췄습니다. 기능 목록보다 <b>어떤 판단으로 설계했는지</b>를 중심으로 정리했습니다.</p>
   <dl class="stats">
-   <div><dd class="num"><b>63<small>/ 63</small></b></dd><dt>EditMode 테스트 통과<small>키 배치·저장 횟수·화상·적·페이즈 등 · 개발 기록</small></dt></div>
-   <div><dd class="num"><b>227.6<small>fps</small></b></dd><dt>자동 조종 전체 실행 평균<small>개발 PC 1대, 프레임 제한 해제 · 개발 기록</small></dt></div>
+   <div><dd class="num"><b>63<small>/ 63</small></b></dd><dt>EditMode 테스트 통과<small>키 배치·저장 횟수·화상·적·페이즈 등</small></dt></div>
+   <div><dd class="num"><b>227.6<small>fps</small></b></dd><dt>자동 조종 전체 실행 평균<small>개발 PC 1대, 프레임 제한 해제</small></dt></div>
    <div><dd class="num"><b>4</b></dd><dt>챕터<small>초원 → 협곡 → 성문 → 대회랑</small></dt></div>
    <div><dd class="num"><b>5<small>+ 보스</small></b></dd><dt>적 5종과 드래곤 3페이즈<small>드래곤 체력 4200</small></dt></div>
   </dl>
@@ -103,13 +103,13 @@
   <div class="grid4 decide">
    <article class="panel"><span class="no">1</span><h4>전투 문법을 하나로</h4><p>마법마다 다른 조작을 외우지 않아도 됩니다. 모든 공격은 소환, 충전, 발사의 순서로 나가고 색과 충전 시간만 다릅니다.</p><a href="#s3">흐름 보기 →</a></article>
    <article class="panel"><span class="no">2</span><h4>저장 횟수로 연타 허용</h4><p>연달아 누르면 마법진이 서로 다른 자리에 열려 각자 발사되고, 재충전은 하나씩 직렬로 진행됩니다.</p><a href="#s2">직접 눌러 보기 →</a></article>
-   <article class="panel"><span class="no">3</span><h4>빈 씬 + 모듈 계약</h4><p>월드와 플레이어, 마법, 연출, 사운드는 공통 규격에 등록해 연결합니다. 그래서 서로의 내부를 몰라도 각 부분을 만들 수 있습니다.</p><a href="#d1">구조 보기 →</a></article>
+   <article class="panel"><span class="no">3</span><h4>빈 씬 + 모듈 연결 규칙</h4><p>월드와 플레이어, 마법, 연출, 사운드는 공통 규격에 등록해 연결합니다. 그래서 서로의 내부를 몰라도 각 부분을 만들 수 있습니다.</p><a href="#d1">구조 보기 →</a></article>
    <article class="panel"><span class="no">4</span><h4>예고 후 발동, 안전 상한</h4><p>적의 공격은 모두 예고한 뒤에 나와서 대시로 피할 수 있습니다. Q 마법진은 개수 제한을 없앴고, 대신 24개 상한과 20초 수명을 두었습니다.</p><a href="#s4">누적 규칙 →</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">기록</i> 실제 빌드 화면과 개발 기록의 수치</span>
+   <span><i class="ev rec">기록</i> 실제 빌드 화면과 시험에서 나온 수치</span>
    <span><i class="ev cr">코드 재현</i> 실제 소스의 로직을 그대로 옮겨 실행</span>
    <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
@@ -170,13 +170,13 @@
     <tr class="bolt"><td>1 연쇄 번개</td><td class="r num">2</td><td class="r num">5 s</td><td class="r num">0.45 s</td><td>38 → 튈 때마다 ×0.8, 최대 4회·15 m, 0.35초 기절</td></tr>
     <tr class="ward"><td>F 마력 방벽</td><td class="r num">1</td><td class="r num">12 s</td><td class="r num">—</td><td>3.5초간 피해 70 흡수</td></tr>
    </tbody></table></div>
-  <p class="small mute">표의 수치는 프로젝트 README 기록입니다. 번개·빙결의 재충전 간격과 충전 시간은 소스 상수와 일치합니다.<i class="ev rec">기록</i></p>
+  <p class="small mute">번개·빙결의 재충전 간격과 충전 시간은 소스 상수와 일치합니다.<i class="ev rec">기록</i></p>
 
   <div class="panel ctlbox live" id="chargeSim" style="margin-top:22px">
    <div class="grid2">
     <div>
      <h3>저장 횟수 시연 <i class="ev cr">코드 재현</i></h3>
-     <p class="small mute">소스의 <code>CastCharges</code>(저장·직렬 재충전·입력 간격 0.12초) 로직을 그대로 옮겼습니다. 화염구와 방벽은 같은 규칙에 README의 수치를 적용한 값입니다.</p>
+     <p class="small mute">소스의 <code>CastCharges</code>(저장·직렬 재충전·입력 간격 0.12초) 로직을 그대로 옮겼습니다. 화염구와 방벽은 같은 규칙에 설계 수치를 적용한 값입니다.</p>
      <label for="spellSel">마법 선택</label>
      <select id="spellSel">
       <option value="bolt">1 연쇄 번개 (2회 · 5 s)</option>
@@ -219,7 +219,7 @@
     <text class="cap" x="288" y="170" style="fill:var(--frost)">빙결창 0.55 s</text>
     <text class="cap" x="560" y="140">충전 후 “그 순간의 조준점” 으로 고정 발사</text>
    </svg>
-   <figcaption>마법별로 달라지는 것은 마법진 색과 충전 시간뿐이고 조작 흐름은 같습니다. 충전 시간은 README 기록.<i class="ev con">개념</i></figcaption>
+   <figcaption>마법별로 달라지는 것은 마법진 색과 충전 시간뿐이고 조작 흐름은 같습니다.<i class="ev con">개념</i></figcaption>
   </figure>
  </div>
 </section>
@@ -263,7 +263,7 @@
    <div class="p2" style="flex:1386"><b>2페이즈</b><span class="num">2772 → 1386</span></div>
    <div class="p3" style="flex:1386"><b>3페이즈 · 분노</b><span class="num">1386 → 0</span></div>
   </div>
-  <p class="small mute">전환 비율(66%·33%)과 체력은 기록값이고, 구간별 체력은 그 값으로 계산했습니다. 드래곤이 추락하는 장면은 카메라가 따라가지 않아 자동 촬영에 담기지 않았습니다.<i class="ev rec">기록</i></p>
+  <p class="small mute">구간별 체력은 전환 비율과 전체 체력으로 계산했습니다. 드래곤이 추락하는 장면은 카메라가 따라가지 않아 자동 촬영에 담기지 않았습니다.<i class="ev rec">기록</i></p>
   <div class="gal two">
    <figure><img class="zoomable" src="media/08_dragon_roar.jpg" width="1280" height="720" loading="lazy" alt="성문 앞에서 포효하는 드래곤" data-cap="이그나로스, 성문 앞 포효."><figcaption><b>도입</b>성문 앞에서 포효하며 전투가 시작됩니다.</figcaption></figure>
    <figure><img class="zoomable" src="media/dragon-phase3.jpg" width="1280" height="720" loading="lazy" alt="분노 페이즈의 드래곤과 마법 집중" data-cap="이그나로스 분노(3페이즈)."><figcaption><b>분노 페이즈</b>마법진 여러 개를 동시에 활용해야 하는 구간입니다.</figcaption></figure>
@@ -279,7 +279,7 @@
 
   <article class="dsec" id="d1">
    <h3>모듈 구조와 주요 소스</h3>
-   <p class="lead">씬 파일에는 오브젝트가 거의 없고, <code>GameBootstrap</code>이 모듈을 순서대로 만들며 월드 → 플레이어 → … → HUD가 이어집니다. 모듈끼리는 공통 계약 타입을 통해서만 만납니다.</p>
+   <p class="lead">씬 파일에는 오브젝트가 거의 없고, <code>GameBootstrap</code>이 모듈을 순서대로 만들며 월드 → 플레이어 → … → HUD가 이어집니다. 모듈끼리는 공통 타입을 통해서만 만납니다.</p>
    <figure class="arch">
     <svg viewBox="0 0 772 270" role="img" aria-labelledby="archT"><title id="archT">GameBootstrap이 여섯 모듈을 만들고, 모듈들이 공통 계약 위에 올라가는 구조</title>
      <g class="bx g2"><rect x="256" y="6" width="260" height="46" rx="10"/><text x="386" y="26">GameBootstrap</text><text class="s" x="386" y="42">빈 씬에서 시작해 모듈을 순서대로 생성</text></g>
@@ -293,13 +293,13 @@
      <path class="ln d" d="M66 162V206M194 162V206M322 162V206M450 162V206M578 162V206M706 162V206"/>
      <g class="bx dash"><rect x="8" y="206" width="756" height="54" rx="9"/><text x="386" y="230">Core — 공통 계약과 입력</text><text class="s" x="386" y="248">Contracts · ExpeditionContracts(지역·체크포인트·주문 상태) · SpellContracts · GameInput · GameEvents</text></g>
     </svg>
-    <figcaption>모듈 이름과 계약 파일명은 소스 구조 그대로이며, 화살표는 생성 순서와 의존 방향을 단순화한 그림입니다.<i class="ev con">개념</i></figcaption>
+    <figcaption>모듈 이름과 타입 파일명은 소스 구조 그대로이며, 화살표는 생성 순서와 의존 방향을 단순화한 그림입니다.<i class="ev con">개념</i></figcaption>
    </figure>
    <div class="scroll"><table class="stack" style="margin-top:20px">
     <thead><tr><th>역할</th><th>파일</th></tr></thead>
     <tbody>
      <tr><td data-l="역할">시작·모듈 생성</td><td data-l="파일"><code>Core/GameBootstrap.cs</code></td></tr>
-     <tr><td data-l="역할">원정 공통 계약(지역·체크포인트·주문 상태)</td><td data-l="파일"><code>Core/ExpeditionContracts.cs</code></td></tr>
+     <tr><td data-l="역할">원정 공통 데이터(지역·체크포인트·주문 상태)</td><td data-l="파일"><code>Core/ExpeditionContracts.cs</code></td></tr>
      <tr><td data-l="역할">입력(키 배치 1·2·3·F) / HUD</td><td data-l="파일"><code>Core/GameInput.cs</code> · <code>Core/Hud.cs</code></td></tr>
      <tr><td data-l="역할">Q 마법진 누적·일제 포격</td><td data-l="파일"><code>Magic/SpellCaster.cs</code></td></tr>
      <tr><td data-l="역할">화염구 다중 소환 + 화상</td><td data-l="파일"><code>Magic/FireballCaster.cs</code> · <code>Magic/Burning.cs</code></td></tr>
@@ -391,7 +391,7 @@ internal bool TrySpend(float now)
     <div class="panel">
      <h4>출처·에셋</h4>
      <ul class="tick">
-      <li>코드·모델·셰이더·사운드를 프로젝트 안에서 만들었고, 외부 에셋 구매·다운로드가 없음(프로젝트 README 기록)</li>
+      <li>코드·모델·셰이더·사운드를 프로젝트 안에서 만들었고, 외부 에셋 구매·다운로드가 없음</li>
       <li>지형·캐릭터는 Blender 파이썬 스크립트로 생성, 오디오는 코드 합성</li>
       <li>특정 기존 작품의 캐릭터·에셋·음악을 복제하지 않은 오리지널 구성</li>
       <li>콘셉트 아트는 개발 참고용이라 이 페이지에 쓰지 않았고, 모든 화면은 실제 빌드 캡처</li>

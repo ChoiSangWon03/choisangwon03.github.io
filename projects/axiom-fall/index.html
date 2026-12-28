@@ -54,7 +54,7 @@
    <div class="eyebrow">JavaScript · Three.js · Rapier · Blender · WebGL 2 · 1인칭 SF 물리 액션</div>
    <h1 id="h0">어느 기둥을 먼저 끊을 것인가.<br><span>부러진 보가 다음 표적을 가립니다.</span></h1>
    <p class="hero-sub">궤도 도시의 마지막 철거 기사가 되어, 중력 장치로 지지대를 끊어 여섯 개의 코어를 바닥까지 떨어뜨리는 게임입니다. <b>“어떤 부재가 지지를 잃었는가”는 직접 만든 지지 규칙이 판정하고, 낙하와 접촉은 물리 엔진 Rapier가 계산</b>합니다. 같은 구조라도 사격 순서에 따라 다른 잔해가 생깁니다.</p>
-   <p class="hero-not">현재 상태는 플레이 가능한 개발 빌드이며, 일반 모드는 자동 조작으로 세 구역을 끝까지 통과했습니다. <b>품질은 직접 확인 전</b>이라 출시 완료나 품질 검증 완료로 표기하지 않습니다.</p>
+   <p class="hero-not">현재 상태는 플레이 가능한 개발 빌드이며, 일반 모드는 자동 조작으로 세 구역을 끝까지 통과했습니다. <b>품질은 평가 전</b>이라 출시 완료나 품질 검증 완료로 표기하지 않습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#s3">지지 관계 시연</a><a class="btn" href="#s5">성능 측정</a></div>
   </div>
   <figure class="stage">
@@ -70,12 +70,12 @@
   <h2 id="h1o">한눈에 보기</h2>
   <p class="lead">지지 규칙은 직접 만들고 물리 계산은 엔진에 맡겼습니다. 성능은 헤드리스가 아니라 <b>실제로 화면에 떠 있는 Chrome 창</b>에서도 쟀습니다.</p>
   <dl class="stats">
-   <div><dd class="num"><b>139.7<small>FPS</small></b></dd><dt>실제 창 30초 평균<small>1920×1080 캔버스 · 4,191개 프레임 간격 · 개발 기록</small></dt></div>
+   <div><dd class="num"><b>139.7<small>FPS</small></b></dd><dt>실제 창 30초 평균<small>1920×1080 캔버스 · 4,191개 프레임 간격</small></dt></div>
    <div><dd class="num"><b>13.9<small>ms</small></b></dd><dt>프레임 간격 99백분위<small>95백분위 7.1 ms · 최장 27.8 ms</small></dt></div>
    <div><dd class="num"><b>3<small>/ 3</small></b></dd><dt>구역 자동 완주<small>헤드리스 Chrome · 페이지 오류 0건</small></dt></div>
    <div><dd class="num"><b>6</b></dd><dt>코어<small>1구역 1개 · 2구역 2개 · 3구역 3개</small></dt></div>
   </dl>
-  <p class="small mute">측정 환경은 개발 PC 1대(RTX 4060 Laptop GPU)입니다. 모니터에 1대1로 표시된 프레임 수나 장시간 60 FPS 유지를 입증하는 수치가 아니며, 한계는 LEVEL 03에 정리했습니다.<i class="ev rec">개발 기록</i></p>
+  <p class="small mute">측정 환경은 개발 PC 1대(RTX 4060 Laptop GPU)입니다. 모니터에 1대1로 표시된 프레임 수나 장시간 60 FPS 유지를 입증하는 수치가 아니며, 한계는 LEVEL 03에 정리했습니다.<i class="ev rec">기록</i></p>
 
   <div class="grid2 facts" style="margin-top:22px">
    <div class="panel">
@@ -109,13 +109,13 @@
 
   <div class="panel" style="margin-top:22px">
    <h3>역할</h3>
-   <p>프로젝트 목표와 품질 기준은 제가 정하고 초기 화면을 평가했습니다. 게임 설계, 구현, Blender 모델 생성, 자동 조작과 화면 검토는 AI가 했습니다. 다시 말해 <b>사용자가 방향과 품질 판단을 맡고 AI가 구현을 주도한 협업 프로젝트</b>입니다(프로젝트 README 기록).</p>
+   <p>프로젝트 목표와 품질 기준은 제가 정하고 초기 화면을 평가했습니다. 게임 설계, 구현, Blender 모델 생성, 자동 조작과 화면 검토는 AI가 했습니다. 다시 말해 <b>사용자가 방향과 품질 판단을 맡고 AI가 구현을 주도한 협업 프로젝트</b>입니다.</p>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
    <span><i class="ev rec">실제 게임 화면</i> 게임 카메라에서 캡처하거나 녹화한 화면</span>
-   <span><i class="ev rec">개발 기록</i> 측정·자동 실행이 남긴 수치</span>
+   <span><i class="ev rec">기록</i> 측정·자동 실행이 남긴 수치</span>
    <span><i class="ev cr">코드 재현</i> 실제 소스의 규칙을 옮겨 이 페이지에서 계산</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
   </div>
@@ -252,7 +252,7 @@
     <line class="ref" x1="431.8" y1="20" x2="431.8" y2="172"/><text class="s" x="437" y="40">16.7 ms (60 FPS 기준)</text>
     <text class="s" x="120" y="196">0</text><text class="s" x="397" y="196">15</text><text class="s" x="632" y="196">30 ms</text>
    </svg>
-   <figcaption>개선판 · 표시 중인 Chrome 창 · RTX 4060 Laptop GPU · 1920×1080 캔버스 · 30.006초 · 프레임 간격 4,191개. 16.7 ms를 넘은 간격은 1회였습니다.<i class="ev rec">개발 기록</i></figcaption>
+   <figcaption>개선판 · 표시 중인 Chrome 창 · RTX 4060 Laptop GPU · 1920×1080 캔버스 · 30.006초 · 프레임 간격 4,191개. 16.7 ms를 넘은 간격은 1회였습니다.<i class="ev rec">기록</i></figcaption>
   </figure>
   <div class="scroll"><table class="ev-t stack" style="margin-top:20px">
    <thead><tr><th>측정</th><th>결과</th><th>조건과 해석</th></tr></thead>
@@ -347,7 +347,7 @@ collapse()</code></pre>
      <tr><td data-l="항목">구현 및 기술 검증</td><td data-l="기록"><span class="ok">세 구역 자동 완주</span></td><td data-l="범위">부재 분리·낙하·회수·귀환을 합성 입력으로 검증. 자동 플레이는 읽기 전용 상태를 참고해 조준</td></tr>
      <tr><td data-l="항목">실제 창 성능</td><td data-l="기록"><span class="ok">평균 139.7 FPS</span></td><td data-l="범위">첫 구역 30초, 개발 PC 1대. 장면 5 참조</td></tr>
      <tr><td data-l="항목">AI 화면 검토</td><td data-l="기록"><span class="ok">수행</span></td><td data-l="범위">장비 재질, 절단점 구분, 붕괴 전후, 구역별 화면을 비교</td></tr>
-     <tr><td data-l="항목">품질 확인</td><td data-l="기록"><span class="pend">직접 확인 전</span></td><td data-l="범위">사용자 품질 승인은 아직 없음</td></tr>
+     <tr><td data-l="항목">품질 확인</td><td data-l="기록"><span class="pend">평가 전</span></td><td data-l="범위">품질 평가는 아직 없음</td></tr>
      <tr><td data-l="항목">극한 모드 완주 · 장시간 안정성</td><td data-l="기록"><span class="pend">미검증</span></td><td data-l="범위">다른 GPU의 성능, 사람의 조작감, 실제 스피커 청취도 미검증</td></tr>
     </tbody></table></div>
    <div class="grid2" style="margin-top:20px">

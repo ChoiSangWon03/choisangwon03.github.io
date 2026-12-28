@@ -139,15 +139,15 @@ article h2+p{color:var(--ink2);max-width:66ch}
    <div class="hl"><b>5</b><span>가상 장치 (시뮬레이션)</span></div>
    <div><b>4</b><span>서버 판정 상태</span></div>
    <div><b>6</b><span>REST 엔드포인트</span></div>
-   <div><b>12/12</b><span>pytest 통과 (README 기록)</span></div>
-   <div><b>81%</b><span>분기 커버리지 (README 기록)</span></div>
+   <div><b>12/12</b><span>pytest 통과 </span></div>
+   <div><b>81%</b><span>분기 커버리지</span></div>
   </div>
-  <p class="specnote">검증 수치는 저장소 README의 기록입니다. 처리량이나 지연, 장시간 실행 같은 성능 수치는 기록이 없어 싣지 않았습니다.</p>
+  <p class="specnote">처리량, 지연, 장시간 실행은 재지 않았습니다.</p>
  </div>
 </section>
 
 <div class="body">
- <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 허브로 돌아가기</a></aside>
+ <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 포트폴리오로 돌아가기</a></aside>
  <article id="art">
 
 <section id="summary" data-t="요약">
@@ -161,7 +161,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
   <tr><td>형태</td><td>로컬 우선 웹 시스템. 백엔드 1개 프로세스 + 시뮬레이터 프로세스 + 브라우저. 기본 주소는 loopback(127.0.0.1)</td></tr>
   <tr><td>설계 의도</td><td>장치와 서버는 작은 JSON/HTTP 규약으로 통신합니다. 시뮬레이터를 실제 장치로 바꿔도 백엔드와 DB, 대시보드를 다시 설계하지 않는 것이 목표였습니다. <b>이는 설계 의도이며 실제 장치로 확인한 적은 없습니다.</b></td></tr>
-  <tr><td>현재 단계</td><td>시뮬레이터 기반 V1. README의 향후 작업은 모두 미체크 상태</td></tr>
+  <tr><td>현재 단계</td><td>시뮬레이터 기반 V1. 향후 작업은 아직 시작하지 않음</td></tr>
  </tbody></table>
 </section>
 
@@ -174,7 +174,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="lay" id="lay"></div>
   <ol class="steps" id="steps" aria-live="polite"></ol>
  </div>
- <p class="small mute" style="margin-top:12px">구성요소 이름은 저장소의 파일 구성(<code>backend/</code>, <code>simulator/</code>, <code>frontend/</code>)과 <code>docs/architecture.md</code>를 따랐고, 도식은 README의 Mermaid 다이어그램을 이 페이지용으로 풀어 쓴 것입니다. 점선 상자는 미구현 경계입니다.</p>
+ <p class="small mute" style="margin-top:12px">구성요소 이름은 저장소의 파일 구성(<code>backend/</code>, <code>simulator/</code>, <code>frontend/</code>)과 <code>docs/architecture.md</code>를 따랐습니다. 점선 상자는 미구현 경계입니다.</p>
  <table class="stack" style="margin-top:16px"><thead><tr><th>파일</th><th>역할</th></tr></thead><tbody>
   <tr><td><code>backend/config.py</code></td><td>환경 변수 기반 임곗값·시간·요청 크기·요청 제한 설정을 한 계층에서 관리</td></tr>
   <tr><td><code>backend/models.py</code></td><td>엄격한 텔레메트리 스키마(Pydantic)와 상태 열거형</td></tr>
@@ -248,9 +248,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
 </section>
 
 <section id="api" data-t="API · 시뮬레이터">
- <span class="lv">LEVEL 03 · 계약</span>
- <h2>작고 검증이 엄격한 계약</h2>
- <p>텔레메트리는 C/C++에서 만들기 쉽도록 기본 JSON 값만 씁니다. 장치 식별자는 본문이 아니라 URL에 있습니다. 아래 페이로드는 README의 예시이고 값은 시뮬레이션입니다.</p>
+ <span class="lv">LEVEL 03 · 데이터 형식</span>
+ <h2>작고 검증이 엄격한 데이터 형식</h2>
+ <p>텔레메트리는 C/C++에서 만들기 쉽도록 기본 JSON 값만 씁니다. 장치 식별자는 본문이 아니라 URL에 있습니다. 아래 페이로드는 예시이고 값은 시뮬레이션입니다.</p>
  <div class="cols">
   <pre aria-label="텔레메트리 페이로드 예시">POST /api/v1/devices/device-01/telemetry
 {
@@ -273,7 +273,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>GET</td><td><code>/devices/{id}/telemetry</code></td><td>이력 (<code>limit</code> 1–500, <code>offset</code>)</td></tr>
   <tr><td>GET</td><td><code>/devices/{id}/events</code></td><td>상태 전환 이벤트 (<code>limit</code> 1–200)</td></tr>
  </tbody></table></div>
- <p class="small mute" style="margin-top:10px">응답은 <code>data</code> 봉투, 컬렉션은 <code>meta</code>·<code>links</code> 추가. 오류는 필드별 상세가 있는 표준 봉투로 <code>422</code>/<code>404</code>/<code>413</code>/<code>429</code>를 반환합니다. 전체 계약은 저장소 <code>docs/api.md</code>에 있습니다.</p>
+ <p class="small mute" style="margin-top:10px">응답은 <code>data</code> 봉투, 컬렉션은 <code>meta</code>·<code>links</code> 추가. 오류는 필드별 상세가 있는 표준 봉투로 <code>422</code>/<code>404</code>/<code>413</code>/<code>429</code>를 반환합니다. 전체 형식은 저장소 <code>docs/api.md</code>에 있습니다.</p>
  <h3 style="margin:32px 0 8px">가상 장치 시뮬레이터 <span class="simtag">시뮬레이션</span></h3>
  <p class="mute">매번 난수를 새로 뽑지 않고, 직전 값에서 목표값 쪽으로 조금씩 움직이게 해 센서처럼 보이게 했습니다(random walk). 장애는 주기마다 일정한 확률로 시작됩니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>장애 유형</th><th>주기당 시작 확률</th><th>지속</th><th>동작</th></tr></thead><tbody>
@@ -288,24 +288,24 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="screens" data-t="대시보드 화면">
  <span class="lv">LEVEL 03 · 화면</span>
  <h2>실행 중인 대시보드 화면 <span class="simtag">시뮬레이션 데이터</span></h2>
- <p>README에 첨부된 화면 캡처입니다. README는 시뮬레이터/API 데이터로 실행 중인 애플리케이션에서 촬영했다고 기록합니다. 표시된 모든 값은 가상 장치의 값입니다.</p>
+ <p>시뮬레이터를 연결해 실행한 화면입니다. 표시된 모든 값은 가상 장치의 값입니다.</p>
  <div class="shots">
   <figure class="wide"><div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="전체 장치 화면: NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1" data-cap="전체 장치 화면. 상태 집계와 장치 카드. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>전체 장치.</b> 위에는 상태별 개수(NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1), 아래에는 장치 카드가 있습니다. 5초마다 API를 다시 조회합니다.</figcaption></figure>
   <figure><div class="plate"><img class="zoomable" src="media/device-detail.jpg" width="1140" height="1380" alt="장치 상세 화면: 현재 값, 온도·전압 차트, 최근 이벤트" data-cap="장치 상세 화면(Device-03, ERROR). 온도·전압 Canvas 차트와 상태 전환 이벤트. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>장치 상세 (Device-03).</b> 현재 값, error_code, 온도·전압 이력 차트, 최근 상태 전환 이벤트. 이벤트 목록에는 오프라인과 복구가 반복해서 기록되어 있습니다.</figcaption></figure>
-  <figure class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>모바일 1열.</b> README는 375px에서 가로 넘침이 없음을 확인했다고 기록합니다.</figcaption></figure>
+  <figure class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>모바일 1열.</b> 375px에서 가로 넘침이 없음을 확인했습니다.</figcaption></figure>
  </div>
  <ul style="margin-top:20px">
   <li>데스크톱 2열, 모바일 1열 반응형 레이아웃 · 로딩/빈 데이터/오류 상태를 명시적으로 표시</li>
-  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 (README 기록)</li>
+  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 </li>
   <li>차트는 외부 라이브러리 없이 Canvas로 직접 그림 (장치 상세는 최근 샘플 120건 요청)</li>
  </ul>
 </section>
 
 <section id="verify" data-t="검증과 한계">
  <span class="lv">LEVEL 03 · 근거</span>
- <h2>기록된 검증과, 확인하지 못한 것</h2>
- <p>아래는 저장소 README에 적힌 검증 결과입니다. Windows와 Python 3.12.10에서 실행한 기록이며, 이 페이지를 만들면서 다시 실행하지는 않았습니다. 모든 시험에는 가상 장치를 썼습니다.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>README 기록 결과</th></tr></thead><tbody>
+ <h2>검증한 것과 확인하지 못한 것</h2>
+ <p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
   <tr><td>Python 컴파일 · Ruff</td><td>통과 · 문제 0건</td></tr>
   <tr><td>엄격한 Mypy</td><td>소스 파일 9개, 문제 0건</td></tr>
   <tr><td>pytest</td><td>12/12 통과 (API 10건 + 시뮬레이터 2건)</td></tr>
@@ -318,10 +318,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한 (<code>tests/</code>의 시험 이름 기준).</p>
  <h3 style="margin:36px 0 8px">알려진 한계</h3>
  <div class="cols">
-  <div class="box no"><h3>구현 범위의 한계</h3><ul><li><b>실제 장치로 검증하지 않음.</b> ESP32/STM32 연동은 로드맵 항목</li><li>장치 인증·TLS 없음. 실제 네트워크 배포에는 TLS, 장치별 자격 증명, 대시보드 인증이 필요하다고 README가 명시</li><li>요청 제한기는 프로세스 로컬 방식이라 분산 운영 환경의 대체가 아님</li><li>대시보드는 5초 폴링이며 실시간 푸시 없음</li><li>데이터 보존·집계 정책 없음 (SQLite 단일 파일)</li></ul></div>
-  <div class="box"><h3>확인 기록이 없는 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행</li><li>동시 장치 수가 5대를 넘는 경우</li><li>README 기록 이후의 시험 재실행</li><li>README의 보안 항목은 구현 목록이며 별도 보안 시험·침투 시험 기록은 없음</li><li>루트에 <code>LICENSE</code> 파일 없음 → 재사용 권리 미정</li></ul></div>
+  <div class="box no"><h3>구현 범위의 한계</h3><ul><li><b>실제 장치로 검증하지 않음.</b> ESP32/STM32 연동은 로드맵 항목</li><li>장치 인증·TLS 없음. 실제 네트워크 배포에는 TLS, 장치별 자격 증명, 대시보드 인증이 필요</li><li>요청 제한기는 프로세스 로컬 방식이라 분산 운영 환경의 대체가 아님</li><li>대시보드는 5초 폴링이며 실시간 푸시 없음</li><li>데이터 보존·집계 정책 없음 (SQLite 단일 파일)</li></ul></div>
+  <div class="box"><h3>확인하지 않은 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행</li><li>동시 장치 수가 5대를 넘는 경우</li><li>보안 기능은 구현만 했고 침투 시험은 하지 않음</li></ul></div>
  </div>
- <div class="note">README에도 안정성과 성능, 배포 적합성은 확인하지 않았다고 적혀 있습니다.</div>
+ <div class="note">안정성과 성능, 배포 적합성은 확인하지 않았습니다.</div>
 </section>
 
 <section id="related" data-t="관련 프로젝트">
@@ -336,7 +336,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">근거 자료: DevicePulse README, docs/architecture.md, docs/api.md, 소스(backend/ · simulator/ · tests/) 읽기. 화면 캡처는 README의 PNG를 잘라 JPEG로 변환했습니다. 이 페이지의 모든 장치 데이터는 시뮬레이션이며, 검증 수치는 README 기록입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">이 페이지의 모든 장치 데이터는 시뮬레이션입니다.<p style="margin-top:8px"><a href="../../index.html">← 포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 
 <script>

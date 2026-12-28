@@ -18,20 +18,20 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">UNITY 6 · URP · C# · 3D 액션</p><h1>마법진을 열고,<br>충전해서, 쏩니다.</h1><p class="lead">모든 공격 마법은 소환, 충전, 발사의 순서로 나갑니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p><ul class="facts"><li data-step="1"><b>EditMode</b>63/63 (기록)</li><li data-step="2"><b>자동 조종 완주</b>약 541초, 1회 사망 후 부활</li><li data-step="3"><b>범위</b>내문 앞까지. 마왕전 없음</li></ul></div>
+ <div class="otxt"><p class="eyebrow">UNITY 6 · URP · C# · 3D 액션</p><h1>마법진을 열고,<br>충전해서, 쏩니다.</h1><p class="lead">모든 공격 마법은 소환, 충전, 발사의 순서로 나갑니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p><ul class="facts"><li data-step="1"><b>EditMode</b>63/63</li><li data-step="2"><b>자동 조종 완주</b>약 541초, 1회 사망 후 부활</li><li data-step="3"><b>범위</b>내문 앞까지. 마왕전 없음</li></ul></div>
  <figure class="ofig"><img src="media/fire-circles-dragon.jpg" alt="Arcane Meadow 대표 화면" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="h1" data-title="조작" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">README · Windows</p><h2>날면서 마법진을 쌓습니다</h2></header>
+ <header><p class="eyebrow">Windows</p><h2>날면서 마법진을 쌓습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">비행</th><td>WASD · 마우스, Space 상승 / Ctrl 하강, Shift 대시(무적)</td></tr><tr><th scope="row">Q</th><td>아케인 마법진 소환, 길게 누르면 강화</td></tr><tr><th scope="row">좌클릭</th><td>쌓아 둔 마법진 일제 포격</td></tr><tr><th scope="row">1 · 2 · 3</th><td>연쇄 번개 · 빙결창 · 화염구</td></tr><tr><th scope="row">F</th><td>3.5초 방벽, 피해 70 흡수</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b1" data-title="공통 흐름" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">설계 요점</p><h2>모든 마법이 같은 순서를 거칩니다</h2></header>
  <ol class="steps" style="--n:3"><li><b>소환</b><p>마법진을 엽니다. Q는 쌓아 두었다가 일제 포격</p></li><li><b>충전</b><p>색과 충전 시간만 마법마다 다릅니다</p></li><li><b>발사</b><p>번개·빙결창·화염구. 저장 횟수만큼 연타</p></li></ol>
- <p class="verdict">EditMode 63/63 (개발 기록). 움직이는 플레이 영상은 아직 없습니다.</p>
+ <p class="verdict">EditMode 63/63 통과. 움직이는 플레이 영상은 아직 없습니다.</p>
 </div></div></section>
 <section class="scene" id="h2" data-title="마법 수치" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">README 마법 시스템</p><h2>저장 횟수만큼 따로 발사됩니다</h2></header>
+ <header><p class="eyebrow">마법 시스템</p><h2>저장 횟수만큼 따로 발사됩니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">화염구</th><td>3회 저장 · 1.6초 충전 · 직격 26 + 폭발과 화상</td></tr><tr><th scope="row">빙결창</th><td>3회 저장 · 2.5초 · 직격 50, 3초 둔화</td></tr><tr><th scope="row">연쇄 번개</th><td>2회 저장 · 5초 · 38에서 튈 때마다 ×0.8, 최대 4회</td></tr><tr><th scope="row">방벽</th><td>1회 · 12초</td></tr><tr><th scope="row">아케인</th><td>6개까지 즉시, 그 이상은 0.14초 간격, 상한 24</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s2" data-title="여정" data-steps="0"><div class="wrap"><div class="stage">
@@ -55,8 +55,8 @@
  <table class="kv"><tbody><tr><th scope="row">충돌 없음</th><td>모델을 읽을 수 없어 충돌체가 생기지 않던 오류 140건을 고쳤습니다</td></tr><tr><th scope="row">길 안내</th><td>성벽을 뚫고 가리킴 → 아치 전까지는 성문을 안내</td></tr><tr><th scope="row">다리에 끼임</th><td>겹친 충돌에 갇힘 → 상자 충돌로 교체</td></tr><tr><th scope="row">HUD</th><td>좁은 칸에서 ×N이 잘림 → 칸 확대</td></tr><tr><th scope="row">남은 것</th><td>드래곤 추락 장면은 캡처에 없음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="h5" data-title="제작 방식" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">README 개발 방식</p><h2>방향은 사람, 작업은 여러 AI</h2></header>
- <table class="kv"><tbody><tr><th scope="row">사용자</th><td>방향과 피드백: 난이도, 마법 연출, 키 배치</td></tr><tr><th scope="row">Claude</th><td>설계, 계약, 통합, 검증</td></tr><tr><th scope="row">Codex</th><td>마법과 적 AI</td></tr><tr><th scope="row">Claude 서브에이전트</th><td>지형·회랑·적 모델</td></tr><tr><th scope="row">방식</th><td>각자 git worktree에서 작업 후 검토해 병합</td></tr></tbody></table>
+ <header><p class="eyebrow">개발 방식</p><h2>방향은 사람, 작업은 여러 AI</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">사용자</th><td>방향과 피드백: 난이도, 마법 연출, 키 배치</td></tr><tr><th scope="row">Claude</th><td>설계, 모듈 연결 규칙, 통합, 검증</td></tr><tr><th scope="row">Codex</th><td>마법과 적 AI</td></tr><tr><th scope="row">Claude 서브에이전트</th><td>지형·회랑·적 모델</td></tr><tr><th scope="row">방식</th><td>각자 git worktree에서 작업 후 검토해 병합</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>

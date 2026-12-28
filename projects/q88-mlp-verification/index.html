@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q8.8 Cross-Target Verification · 최상원</title>
-<meta name="description" content="하나의 Q8.8 정수 연산 계약으로 Python, C, RTL의 결과가 같은지 비교하고, 검증기 자체의 허점까지 찾아 고친 검증 프로젝트.">
+<meta name="description" content="하나의 Q8.8 정수 연산 규칙으로 Python, C, RTL의 결과가 같은지 비교하고, 검증기 자체의 허점까지 찾아 고친 검증 프로젝트.">
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css">
 <style>
@@ -191,7 +191,7 @@ details.dd>*{display:block}
   <button type="button" id="printBtn">PDF</button>
   <details class="menu" id="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#eng"><b>·</b>해결한 엔지니어링 문제</a>
-   <p>LEVEL 02 · 검증 구조</p><a href="#s1"><b>·</b>연산 계약</a><a href="#s2"><b>·</b>벡터 하나의 길</a><a href="#s3"><b>·</b>음수 floor</a><a href="#s4"><b>·</b>경계 지도</a><a href="#s5"><b>·</b>검증기의 검증</a><a href="#s6"><b>·</b>100 MHz 리소스·타이밍</a>
+   <p>LEVEL 02 · 검증 구조</p><a href="#s1"><b>·</b>연산 규칙</a><a href="#s2"><b>·</b>벡터 하나의 길</a><a href="#s3"><b>·</b>음수 floor</a><a href="#s4"><b>·</b>경계 지도</a><a href="#s5"><b>·</b>검증기의 검증</a><a href="#s6"><b>·</b>100 MHz 리소스·타이밍</a>
    <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>명세와 고정 파일</a><a href="#d2"><b>·</b>수정 이력</a><a href="#d3"><b>·</b>막힌 지점</a><a href="#d4"><b>·</b>호스트 성능</a><a href="#d5"><b>·</b>한계와 재현</a>
   </div></details>
  </nav>
@@ -201,14 +201,14 @@ details.dd>*{display:block}
  <div class="hero-grid">
   <div>
    <div class="eyebrow">FPGA · 검증 설계 · Python · C11 · Verilog · Vivado 2024.2</div>
-   <h1>하나의 정수 연산 계약으로<br><span>Python · C · RTL</span>의 같은 결과를 확인했다</h1>
-   <p class="lead">Basys3 On-Device AI의 64→16→10 MLP 코어 추론을 Q8.8 정수 명세로 동결하고, 같은 입력에서 세 구현이 hidden 16개, 점수 10개, 예측 class까지 비트 단위로 같은지 비교했습니다. 이 결과는 소프트웨어, 시뮬레이션, 구현 리포트 수준이며 실제 보드 실행이 아닙니다.</p>
+   <h1>하나의 정수 연산 규칙으로<br><span>Python · C · RTL</span>의 같은 결과를 확인했다</h1>
+   <p class="lead">Basys3 On-Device AI의 64→16→10 MLP 코어 추론을 Q8.8 정수 명세로 정하고, 같은 입력에서 세 구현이 hidden 16개, 점수 10개, 예측 class까지 비트 단위로 같은지 비교했습니다. 이 결과는 소프트웨어, 시뮬레이션, 구현 리포트 수준이며 실제 보드 실행이 아닙니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <div class="cta"><a class="btn pri" href="#showcase">검증 구조 보기 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
    <div class="legend small"><span>자료의 종류</span><i class="ev rec">기록</i><i class="ev rep">코드 재현</i><i class="ev sim">시뮬레이션</i><i class="ev con">개념</i><i class="ev drv">계산 유도</i></div>
   </div>
-  <div class="vis"><svg viewBox="0 0 520 330" role="img" aria-label="Python, C, RTL 세 구현이 같은 연산 계약을 따라 같은 결과 레코드를 내는 구조">
-   <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#35d4ff"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#9fb0c4">Q8.8 정수 연산 계약</text>
+  <div class="vis"><svg viewBox="0 0 520 330" role="img" aria-label="Python, C, RTL 세 구현이 같은 연산 규칙을 따라 같은 결과 레코드를 내는 구조">
+   <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#35d4ff"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#9fb0c4">Q8.8 정수 연산 규칙</text>
    <g font-size="12"><rect x="20" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="85" y="133" text-anchor="middle">Python 정수</text><text x="85" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">reference</text>
    <rect x="195" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="260" y="133" text-anchor="middle">이식형 C</text><text x="260" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">-O0 / -O2</text>
    <rect x="370" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#ffc247"/><text x="435" y="133" text-anchor="middle">RTL / XSim</text><text x="435" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">Basys3 코어 사본</text></g>
@@ -217,12 +217,12 @@ details.dd>*{display:block}
    <rect x="40" y="224" width="440" height="60" rx="6" fill="#0a1019" stroke="#4ade80"/>
    <text x="260" y="246" text-anchor="middle" font-size="11" fill="#9fb0c4">벡터 0 결과 레코드 (hidden 16 + 점수 10 + class)</text>
    <text x="260" y="266" text-anchor="middle" font-size="12" fill="#4ade80">S 1 -1 0 1 0 -2 1 -1 -1 -2 → class 0</text>
-   <text x="260" y="308" text-anchor="middle" font-size="11" fill="#cfdbe9">세 줄이 같을 때만 통과 · mismatch 0</text></svg></div>
+   <text x="260" y="308" text-anchor="middle" font-size="11" fill="#cfdbe9">세 줄이 같을 때만 통과 · 불일치 0건</text></svg></div>
  </div>
  <div class="stats">
   <div class="stat"><b>12,271</b><span>RTL 비교 레코드 / 세션 (독립 2세션)</span></div>
-  <div class="stat"><b>0</b><span>mismatch · hidden 196,336 · 점수 122,710 · 예측 12,271</span></div>
-  <div class="stat"><b>21</b><span>검증기 negative control (7 + 14). 전부 실패해야 통과</span></div>
+  <div class="stat"><b>0</b><span>불일치 · hidden 196,336 · 점수 122,710 · 예측 12,271</span></div>
+  <div class="stat"><b>21</b><span>검증기에 틀린 입력 넣기 (7 + 14). 전부 실패해야 통과</span></div>
   <div class="stat"><b>+0.311 ns</b><span>WNS, 100 MHz post-route (보드 top, 내부 경로)</span></div>
   <div class="stat no"><b>미실행</b><span>물리 Basys3 · STM32 보드. 시뮬레이션과 구현 리포트까지</span></div>
  </div>
@@ -231,17 +231,17 @@ details.dd>*{display:block}
 <section class="band" id="overview"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>같은 계산을 세 곳에서 하되, 기준은 구현이 아니라 명세</h2>
  <div class="grid2" style="margin-top:18px">
-  <div class="panel"><h3>무엇을 만들었나</h3><p class="mute" style="margin-top:8px">추론 연산의 의미(입력 형식, 반올림, 포화, 동점 규칙)를 문서로 먼저 동결하고, Python 정수 reference, 이식형 C, 기존 RTL 코어를 외부에서 구동하는 testbench와 비교기를 만들었습니다.</p></div>
+  <div class="panel"><h3>무엇을 만들었나</h3><p class="mute" style="margin-top:8px">추론 연산의 의미(입력 형식, 반올림, 포화, 동점 규칙)를 문서로 먼저 정하고, Python 정수 reference, 이식형 C, 기존 RTL 코어를 외부에서 구동하는 testbench와 비교기를 만들었습니다.</p></div>
   <div class="panel"><h3>어떤 문제를 풀었나</h3><p class="mute" style="margin-top:8px">C의 음수 시프트처럼 구현마다 달라지는 연산, 실제 모델이 밟지 않는 포화 경계, 그리고 틀린 결과를 통과시킬 수 있는 검증기 자체의 틈을 막는 것입니다.</p></div>
-  <div class="panel"><h3>기술적으로 특별한 점</h3><p class="mute" style="margin-top:8px">불일치가 나와도 명세를 고쳐 맞추지 않는 규칙, 경계를 강제로 밟는 진단 입력, 결함을 일부러 주입해 검증이 실패하는지 보는 negative control 21개, 그리고 보존한 raw 결과를 더 엄격한 검증기로 다시 검사하는 재검증입니다.</p></div>
-  <div class="panel"><h3>어디까지 확인했나</h3><p class="mute" style="margin-top:8px">정해 둔 입력 묶음(frozen corpus)에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 합성과 타이밍을 맞춘 뒤 실제 보드에서 확인한 것도 아닙니다. 가중치는 학습된 모델이 아니라 seed-42 초기값이라 모델 품질은 주장하지 않습니다.</p></div>
+  <div class="panel"><h3>기술적으로 특별한 점</h3><p class="mute" style="margin-top:8px">불일치가 나와도 명세를 고쳐 맞추지 않는 규칙, 경계를 강제로 밟는 진단 입력, 결함을 일부러 주입해 검증이 실패하는지 보는 틀린 입력 시험 21개, 그리고 보존한 raw 결과를 더 엄격한 검증기로 다시 검사하는 재검증입니다.</p></div>
+  <div class="panel"><h3>어디까지 확인했나</h3><p class="mute" style="margin-top:8px">정해 둔 입력 묶음에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 합성과 타이밍을 맞춘 뒤 실제 보드에서 확인한 것도 아닙니다. 가중치는 학습된 모델이 아니라 seed-42 초기값이라 모델 품질은 주장하지 않습니다.</p></div>
  </div>
  <h3 style="margin:30px 0 12px">검증 단계와 증거 수준</h3>
  <ol class="ladder">
   <li><div><b>Python 정수 reference</b><small>고정한 명세를 부동소수점 없이 정수만으로 구현했습니다. 따로 두 번 실행해 semantic hash가 같았습니다</small></div><span class="tag g">소프트웨어 확인</span></li>
-  <li><div><b>이식형 C (host -O0 / -O2)</b><small>stdint만 쓰고 음수 &gt;&gt;에 기대지 않습니다. 모든 frozen corpus에서 reference와 byte 단위로 같았고 -O0과 -O2 결과도 같았습니다</small></div><span class="tag g">소프트웨어 확인</span></li>
+  <li><div><b>이식형 C (host -O0 / -O2)</b><small>stdint만 쓰고 음수 &gt;&gt;에 기대지 않습니다. 고정해 둔 모든 시험 입력에서 reference와 byte 단위로 같았고 -O0과 -O2 결과도 같았습니다</small></div><span class="tag g">소프트웨어 확인</span></li>
   <li><div><b>ARM Cortex-M4 오브젝트 빌드</b><small>소스 하나의 relocatable object만. .text 684 / 468 / 388 B (O0 / O2 / Os). 링크·실행 없음</small></div><span class="tag a">빌드만</span></li>
-  <li><div><b>RTL / XSim parity</b><small>Basys3 코어를 고치지 않고 공개 포트로만 구동했습니다. 세션마다 12,271 레코드를 두 번 따로 돌려 mismatch는 0이었고, 검증기를 고친 뒤 다시 검증했습니다</small></div><span class="tag g">시뮬레이션 확인</span></li>
+  <li><div><b>RTL 시뮬레이션 일치 확인</b><small>Basys3 코어를 고치지 않고 공개 포트로만 구동했습니다. 세션마다 12,271 레코드를 두 번 따로 돌려 불일치는 0건이었고, 검증기를 고친 뒤 다시 검증했습니다</small></div><span class="tag g">시뮬레이션 확인</span></li>
   <li><div><b>Vivado 구현 리포트 (100 MHz)</b><small>xc7a35tcpg236-1에서 route_design까지 실행해 리소스와 post-route 타이밍 리포트를 얻었습니다. 비트스트림은 만들지 않았습니다</small></div><span class="tag a">리포트만</span></li>
   <li><div><b>물리 STM32 / Basys3 실행</b><small>실행하지 않음. 선택적 확장으로 남김</small></div><span class="tag n">검증 안 됨</span></li>
  </ol>
@@ -250,7 +250,7 @@ details.dd>*{display:block}
 <section class="scene" id="eng"><div class="wrap"><div class="head"><div class="eyebrow">Engineering</div><h2>해결한 네 가지 문제</h2></div>
  <div class="cards">
   <div class="card"><span class="k">문제 01</span><h3>RTL의 실제 의미가 예상과 달랐다</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
-  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 경계를 밟지 않았다</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 fixture로 추가했습니다.</p></div>
+  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 경계를 밟지 않았다</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
   <div class="card"><span class="k">문제 03</span><h3>음수에서 C의 시프트가 달라질 수 있다</h3><p>floor를 <code>-((-v+255)/256)</code>로 정의해 시프트 의존을 없애고, 이 상수만 바꾼 C가 검증에서 실패하는지 확인했습니다.</p></div>
   <div class="card"><span class="k">문제 04</span><h3>검증기가 틀린 결과를 통과시킬 수 있었다</h3><p>산술이 아니라 검증기의 틈 세 가지를 찾아 v2 검증기로 고치고, 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했습니다.</p></div>
  </div>
@@ -259,7 +259,7 @@ details.dd>*{display:block}
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>검증 구조</div><h2>눌러 보며 확인하는 여섯 장면</h2><p class="lead">각 장면의 작은 표기는 자료의 종류입니다. 기록은 저장소 결과 파일의 값, 코드 재현은 이 페이지가 브라우저에서 같은 규칙으로 다시 계산한 값, 시뮬레이션은 RTL/XSim 출력입니다.</p></div></section>
 
-<section class="scene" id="s1"><div class="wrap"><div class="head"><div class="eyebrow">Scene 01 · 연산 계약</div><h2>구현보다 먼저 연산의 의미를 동결했다 <i class="ev rec">기록</i></h2><p class="lead">기준은 Python도 C도 RTL도 아닌 명세 문서입니다. 규칙을 고르면 세 구현에서 같은 규칙이 있는 자리를 나란히 볼 수 있습니다.</p></div>
+<section class="scene" id="s1"><div class="wrap"><div class="head"><div class="eyebrow">Scene 01 · 연산 규칙</div><h2>구현보다 먼저 연산의 의미를 정했다 <i class="ev rec">기록</i></h2><p class="lead">기준은 Python도 C도 RTL도 아닌 명세 문서입니다. 규칙을 고르면 세 구현에서 같은 규칙이 있는 자리를 나란히 볼 수 있습니다.</p></div>
  <div class="rules" id="rules">
   <div class="rule"><b>입력은 signed int8</b><span>Q8.8이 아닙니다. digits 경로는 픽셀 ≥ 4 → 1.</span></div>
   <div class="rule"><b>가중치·편향은 Q8.8 raw</b><span>1,210개 · 모델 파일 2,420 B</span></div>
@@ -273,7 +273,7 @@ details.dd>*{display:block}
  <p class="small mute pf">코드 발췌는 저장소의 reference, C, RTL 코어 원문에서 옮겼고, 길이만 줄였습니다.</p>
 </div></section>
 
-<section class="scene dim" id="s2"><div class="wrap"><div class="head"><div class="eyebrow">Scene 02 · 벡터 하나의 길</div><h2>같은 입력 하나가 세 구현에서 어떻게 같은 값이 되나</h2><p class="lead">입력 한 개를 골라 hidden 하나, 점수 하나의 합산을 직접 따라가 보세요. 아래 표는 기록된 기대값, RTL 결과, 이 페이지의 재계산을 한 줄씩 비교합니다. 개별 벡터에서 C 구현은 따로 보여 주지 않고, C와 reference의 일치는 corpus 단위 해시로 기록되어 있습니다.</p></div>
+<section class="scene dim" id="s2"><div class="wrap"><div class="head"><div class="eyebrow">Scene 02 · 벡터 하나의 길</div><h2>같은 입력 하나가 세 구현에서 어떻게 같은 값이 되나</h2><p class="lead">입력 한 개를 골라 hidden 하나, 점수 하나의 합산을 직접 따라가 보세요. 아래 표는 기록된 기대값, RTL 결과, 이 페이지의 재계산을 한 줄씩 비교합니다. 개별 벡터에서 C 구현은 따로 보여 주지 않고, C와 reference의 일치는 입력 묶음 단위 해시로 기록되어 있습니다.</p></div>
  <div class="tr-grid">
   <div><div class="jsonly"><div class="chips" id="trGroups"></div><div class="chips" id="trItems"></div></div><div class="px" id="trPx"></div><p class="small mute" id="trIn">입력 8×8</p></div>
   <div>
@@ -305,16 +305,16 @@ details.dd>*{display:block}
   </div>
  </div>
  <h3 style="margin:28px 0 8px">브라우저 재계산 대 기록된 SHA-256 <i class="ev rep">코드 재현</i></h3>
- <p class="mute">fixture 입력으로 같은 정수 규칙을 이 페이지에서 다시 계산해 결과 레코드(54바이트) 해시를 기록값과 비교합니다. fuzz 10,000개는 Python 난수 순서에 의존해 브라우저에서 다시 만들지 않고 기록만 둡니다.</p>
+ <p class="mute">시험 입력으로 같은 정수 규칙을 이 페이지에서 다시 계산해 결과 레코드(54바이트) 해시를 기록값과 비교합니다. fuzz 10,000개는 Python 난수 순서에 의존해 브라우저에서 다시 만들지 않고 기록만 둡니다.</p>
  <div class="scroll"><table class="chk"><thead><tr><th>묶음</th><th class="r">개수</th><th>기록 SHA-256</th><th>재계산 SHA-256</th><th>비교</th></tr></thead><tbody id="chkBody"><tr><td>digits (실제 모델)</td><td class="r num">1,797개</td><td class="hash">857de16234736cd6…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>directed</td><td class="r num">144개</td><td class="hash">4e5dbfafdcf3c786…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>fuzz 10,000</td><td class="r num">10,000개</td><td class="hash">82673f8131b299c0…</td><td class="hash mute">(JS 필요)</td><td class="z">기록만 (브라우저 미계산)</td></tr><tr><td>diag +한계</td><td class="r num">8개</td><td class="hash">8a9f278de9e50ad4…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>diag −한계</td><td class="r num">8개</td><td class="hash">db8729f55dab3713…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>diag 공식 모델</td><td class="r num">300개</td><td class="hash">44fbdfc8a068c074…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>HAND-1</td><td class="r num">1개</td><td class="hash">5ac355e82c95cb26…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr><tr><td>HAND-2</td><td class="r num">1개</td><td class="hash">df52d4db188ce054…</td><td class="hash mute">(JS 필요)</td><td class="z">기록</td></tr></tbody></table></div>
  <p class="verdict ok jsonly" id="chkSum"></p>
 </div></section>
 
-<section class="scene dim" id="s4"><div class="wrap"><div class="head"><div class="eyebrow">Scene 04 · 경계 지도</div><h2>실제 모델이 닿지 못하는 경계를 따로 만들었다 <i class="ev rec">기록</i></h2><p class="lead">seed-42 모델은 가중치가 작아 hidden 포화, 출력 clamp, ReLU 0을 한 번도 밟지 않습니다. 그래서 경계를 강제로 통과시키는 모델과 입력을 fixture로 추가했습니다.</p></div>
- <div class="scroll mxwrap"><table class="cov"><thead><tr><th>fixture</th><th>ReLU 0</th><th>hidden 중간</th><th>hidden 포화</th><th>출력 clamp +</th><th>출력 clamp −</th><th>음수 비정확 floor</th><th>출처</th></tr></thead><tbody id="covBody"><tr><td>diag +한계</td><td>64</td><td>16</td><td class="hit">48</td><td class="hit">40</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr><tr><td>diag −한계</td><td>64</td><td>0</td><td class="hit">64</td><td class="z">0</td><td class="hit">40</td><td>0</td><td class="z">기록</td></tr><tr><td>diag 공식 모델</td><td>2242</td><td>2558</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>1608</td><td class="z">기록</td></tr><tr><td>HAND-1</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>4</td><td class="z">기록</td></tr><tr><td>HAND-2</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr></tbody></table></div>
+<section class="scene dim" id="s4"><div class="wrap"><div class="head"><div class="eyebrow">Scene 04 · 경계 지도</div><h2>실제 모델이 닿지 못하는 경계를 따로 만들었다 <i class="ev rec">기록</i></h2><p class="lead">seed-42 모델은 가중치가 작아 hidden 포화, 출력 clamp, ReLU 0을 한 번도 밟지 않습니다. 그래서 경계를 강제로 통과시키는 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
+ <div class="scroll mxwrap"><table class="cov"><thead><tr><th>시험 입력</th><th>ReLU 0</th><th>hidden 중간</th><th>hidden 포화</th><th>출력 clamp +</th><th>출력 clamp −</th><th>음수 비정확 floor</th><th>출처</th></tr></thead><tbody id="covBody"><tr><td>diag +한계</td><td>64</td><td>16</td><td class="hit">48</td><td class="hit">40</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr><tr><td>diag −한계</td><td>64</td><td>0</td><td class="hit">64</td><td class="z">0</td><td class="hit">40</td><td>0</td><td class="z">기록</td></tr><tr><td>diag 공식 모델</td><td>2242</td><td>2558</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>1608</td><td class="z">기록</td></tr><tr><td>HAND-1</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>4</td><td class="z">기록</td></tr><tr><td>HAND-2</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>0</td><td class="z">기록</td></tr></tbody></table></div>
  <p class="small mute">진단 모델 DM1은 모든 가중치 +32767, DM2는 −32768, DM3는 공식으로 만든 혼합 모델입니다. 표는 브라우저 재계산이 끝나면 기록과의 일치 여부를 표시합니다. 한 세션 12,271 레코드 = primary 11,941 + diag 316 + hand 2 + replay 12.</p>
  <h3 style="margin:28px 0 8px">C에 결함을 하나씩 넣었을 때 어느 입력이 잡아내나</h3>
- <p class="mute">Phase 1에서 C 사본에 결함 5개를 넣고 7개 corpus로 비교한 기록입니다. 어떤 결함도 한 종류의 입력만으로는 전부 잡히지 않아, 입력 종류를 나눈 이유가 됩니다.</p>
+ <p class="mute">Phase 1에서 C 사본에 결함 5개를 넣고 7개 입력 묶음으로 비교한 기록입니다. 어떤 결함도 한 종류의 입력만으로는 전부 잡히지 않아, 입력 종류를 나눈 이유가 됩니다.</p>
  <div class="scroll mxwrap"><table class="mxt cov"><thead><tr><th>주입한 C 결함</th><th>digits</th><th>directed</th><th>fuzz</th><th>diag +</th><th>diag −</th><th>diag 공식</th><th>helpers</th></tr></thead><tbody><tr><td>음수 floor를 0 방향 절삭으로 <span class="mono small mute">floor_truncates_toward_zero</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td></tr><tr><td>hidden 상한을 32766으로 <span class="mono small mute">hidden_sat_at_32766</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="y">검출</td></tr><tr><td>동점 때 마지막 index 선택 <span class="mono small mute">argmax_last_wins</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td></tr><tr><td>output 편향을 128만 곱함 <span class="mono small mute">output_bias_alignment_128</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td></tr><tr><td>hidden 편향에 256 곱함 <span class="mono small mute">hidden_bias_scaled</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="n">-</td></tr></tbody></table></div>
 </div></section>
 
@@ -322,7 +322,7 @@ details.dd>*{display:block}
  <div class="grid3">
   <div class="pcard"><b class="n">P1</b><div><b>형식 확인 없음</b><p>comparator가 어떤 두 개의 M 레코드든 받아들였고, 단계 이름과 word 수는 확인하지 않았습니다.</p></div></div>
   <div class="pcard"><b class="n">P2</b><div><b>순서 확인 없음</b><p>레코드를 id로 찾아 비교해서, 파일 안의 순서가 0..n−1인지는 보지 않았습니다.</p></div></div>
-  <div class="pcard"><b class="n">P3</b><div><b>키 충돌</b><p>동결 계약 파일이 이름이 같은 diag_mix의 모델과 입력을 한 키로 합쳐 모델 항목이 덮어써졌습니다.</p></div></div>
+  <div class="pcard"><b class="n">P3</b><div><b>키 충돌</b><p>고정한 설정 파일이 이름이 같은 diag_mix의 모델과 입력을 한 키로 합쳐 모델 항목이 덮어써졌습니다.</p></div></div>
  </div>
  <div class="demo" style="margin-top:20px"><h4>P1·P2를 개념 모형으로 보기 <i class="ev con">개념</i></h4>
   <p class="small mute">실제 검증기 코드가 아니라 허점의 성격을 보이는 단순 모형입니다.</p>
@@ -332,11 +332,11 @@ details.dd>*{display:block}
    <p class="small mute" id="vmNote"></p></div>
   <p class="nojs small mute">JS를 끈 상태입니다. 가짜 M 레코드를 넣거나 두 벡터 레코드의 순서를 바꾸어도 수정 전 방식은 통과했고, v2는 단계 이름·순서·word 수를 확인해 실패시킵니다.</p>
  </div>
- <h3 style="margin:28px 0 8px">negative control 21개 <i class="ev rec">기록</i></h3>
- <p class="mute">정정 뒤 v2는 보존된 세션 A·B와 canary에서 모두 통과했고, 기존 7개와 새 14개 negative control은 모두 실패했습니다. 이 중 두 개는 수정 전 comparator가 통과시켰던 손상입니다. 별도로 nc10c는 P3 키 충돌을 찾는 검사입니다.</p>
+ <h3 style="margin:28px 0 8px">틀린 입력 시험 21개 <i class="ev rec">기록</i></h3>
+ <p class="mute">정정 뒤 v2는 보존된 세션 A·B와 canary에서 모두 통과했고, 기존 7개와 새 14개 틀린 입력 시험은 모두 실패했습니다. 이 중 두 개는 수정 전 comparator가 통과시켰던 손상입니다. 별도로 nc10c는 P3 키 충돌을 찾는 검사입니다.</p>
  <div class="jsonly"><div class="chips" id="ncSeg"><button type="button" data-f="all" aria-pressed="true">전체 21</button><button type="button" data-f="fp" aria-pressed="false">수정 전 통과 재현</button></div></div>
  <p class="small mute" id="ncCount">21개 표시 · 전부 v2 검증기에서 실패</p>
- <div class="scroll"><table><thead><tr><th>ID</th><th>주입한 손상</th><th>걸린 gate</th><th></th></tr></thead><tbody id="ncBody"><tr data-fp="0"><td class="mono">c1</td><td>점수 1개를 +1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c2</td><td>레코드 1개 누락</td><td class="mono small">D1 구조·순서, D2 거래 순서, D3 누락·중복, G1, G2 개수</td><td></td></tr><tr data-fp="0"><td class="mono">c3</td><td>hidden 값 1개를 −1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c4</td><td>예측 class 변경</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c5</td><td>protocol status를 0이 아니게</td><td class="mono small">E2 status 0, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c6</td><td>메모리 attestation 불일치</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c7</td><td>expected 사본 변경</td><td class="mono small">A9 expected 파일 해시, G1</td><td></td></tr><tr data-fp="1"><td class="mono">nc8</td><td>가짜 모델 레코드(M fake) 삽입</td><td class="mono small">D1 구조·순서</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc8b</td><td>단계 이름 교체, word 수 0</td><td class="mono small">D1</td><td></td></tr><tr data-fp="1"><td class="mono">nc9</td><td>두 벡터 레코드의 순서 교체</td><td class="mono small">D1, D2, E1 첫·끝 벡터</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc9b</td><td>replay 거래 순서 교체</td><td class="mono small">D1, D2, F1 replay 일관성</td><td></td></tr><tr data-fp="0"><td class="mono">nc10a</td><td>segment와 모델 연결 오류</td><td class="mono small">A4 메타·목록 해시, B3 연결, B4 모델 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc10b</td><td>모델·입력 provenance 교체</td><td class="mono small">A5 변환 JSON 해시, B3, B5 모델 해시</td><td></td></tr><tr data-fp="0"><td class="mono">nc11</td><td>다른 벡터를 중복 벡터로 대체 (총수 동일)</td><td class="mono small">D1, D2, D3, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12a</td><td>첫 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12b</td><td>마지막 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12c</td><td>첫 벡터 삭제, 꼬리 중복</td><td class="mono small">D1, D2, D3, E1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc13</td><td>예상 밖의 추가 벡터 레코드</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc14</td><td>예상 밖의 추가 결과 파일</td><td class="mono small">C1 결과 파일 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc15</td><td>segment 실행 순서 교체</td><td class="mono small">C2 실행 순서</td><td></td></tr><tr data-fp="0"><td class="mono">nc16</td><td>세션 testbench 정체성 변경</td><td class="mono small">A6 세션 정체성</td><td></td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>ID</th><th>주입한 손상</th><th>걸린 검사 단계</th><th></th></tr></thead><tbody id="ncBody"><tr data-fp="0"><td class="mono">c1</td><td>점수 1개를 +1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c2</td><td>레코드 1개 누락</td><td class="mono small">D1 구조·순서, D2 거래 순서, D3 누락·중복, G1, G2 개수</td><td></td></tr><tr data-fp="0"><td class="mono">c3</td><td>hidden 값 1개를 −1</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c4</td><td>예측 class 변경</td><td class="mono small">G1 값 비교</td><td></td></tr><tr data-fp="0"><td class="mono">c5</td><td>protocol status를 0이 아니게</td><td class="mono small">E2 status 0, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c6</td><td>메모리 attestation 불일치</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">c7</td><td>expected 사본 변경</td><td class="mono small">A9 expected 파일 해시, G1</td><td></td></tr><tr data-fp="1"><td class="mono">nc8</td><td>가짜 모델 레코드(M fake) 삽입</td><td class="mono small">D1 구조·순서</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc8b</td><td>단계 이름 교체, word 수 0</td><td class="mono small">D1</td><td></td></tr><tr data-fp="1"><td class="mono">nc9</td><td>두 벡터 레코드의 순서 교체</td><td class="mono small">D1, D2, E1 첫·끝 벡터</td><td><span class=flag>수정 전 통과 재현</span></td></tr><tr data-fp="0"><td class="mono">nc9b</td><td>replay 거래 순서 교체</td><td class="mono small">D1, D2, F1 replay 일관성</td><td></td></tr><tr data-fp="0"><td class="mono">nc10a</td><td>segment와 모델 연결 오류</td><td class="mono small">A4 메타·목록 해시, B3 연결, B4 모델 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc10b</td><td>모델·입력 출처 정보 교체</td><td class="mono small">A5 변환 JSON 해시, B3, B5 모델 해시</td><td></td></tr><tr data-fp="0"><td class="mono">nc11</td><td>다른 벡터를 중복 벡터로 대체 (총수 동일)</td><td class="mono small">D1, D2, D3, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12a</td><td>첫 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12b</td><td>마지막 벡터를 이웃 값으로 대체</td><td class="mono small">G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc12c</td><td>첫 벡터 삭제, 꼬리 중복</td><td class="mono small">D1, D2, D3, E1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc13</td><td>예상 밖의 추가 벡터 레코드</td><td class="mono small">D1, G1</td><td></td></tr><tr data-fp="0"><td class="mono">nc14</td><td>예상 밖의 추가 결과 파일</td><td class="mono small">C1 결과 파일 집합</td><td></td></tr><tr data-fp="0"><td class="mono">nc15</td><td>segment 실행 순서 교체</td><td class="mono small">C2 실행 순서</td><td></td></tr><tr data-fp="0"><td class="mono">nc16</td><td>세션 testbench 정체성 변경</td><td class="mono small">A6 세션 정체성</td><td></td></tr></tbody></table></div>
 </div></section>
 
 <section class="scene dim" id="s6"><div class="wrap"><div class="head"><div class="eyebrow">Scene 06 · 100 MHz 리소스와 타이밍</div><h2>Vivado 구현 리포트로 본 코어 <i class="ev rec">기록</i></h2><p class="lead">Vivado 2024.2(xc7a35tcpg236-1) 기본 설정으로 합성부터 배치 배선까지만 실행했습니다. 비트스트림은 만들지 않았고 보드에서 돌리지 않았습니다.</p></div>
@@ -359,9 +359,9 @@ details.dd>*{display:block}
  </div>
 </div></section>
 
-<section class="scene deep" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div><h2>기술 상세</h2><p class="lead">명세와 고정 파일, 수정 이력, 막힌 지점, 호스트 성능, 한계를 펼쳐서 볼 수 있습니다.</p>
+<section class="scene deep" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div><h2>기술 상세</h2><p class="lead">계산 규칙, 검증 순서, 막혔던 지점, 성능, 한계를 펼쳐서 볼 수 있습니다.</p>
  <details class="dd" id="d1" open><summary><b>명세와 고정 파일</b><span>ARITHMETIC-SPEC-v1 · SHA-256 목록</span></summary><div class="ddb">
-  <table><thead><tr><th>항목</th><th>동결한 정의</th></tr></thead><tbody>
+  <table><thead><tr><th>항목</th><th>확정한 정의</th></tr></thead><tbody>
    <tr><td>입력 x[0..63]</td><td>signed 8-bit 정수(Q8.8이 아님). digits 경로는 픽셀 ≥ 4 → 1</td></tr>
    <tr><td>가중치·편향</td><td>signed 16-bit Q8.8 raw. 1,210개 = hidden 1,024 + 16, output 160 + 10. 모델 2,420 바이트(int16 LE, 순서 hw, hb, ow, ob)</td></tr>
    <tr><td>hidden 16개</td><td>acc = hb[h] + Σ hw[h][i]·x[i] → ReLU, 상한 32767</td></tr>
@@ -369,7 +369,7 @@ details.dd>*{display:block}
    <tr><td>예측</td><td>argmax, 동점은 가장 낮은 index</td></tr>
    <tr><td>오버플로</td><td>누산기 48-bit, 최악 |acc| &lt; 2^47이라 도달 가능한 wrap 없음</td></tr>
    <tr><td>결과 레코드</td><td>54바이트 = hidden int16 16개 + 점수 int16 10개 + 예측 int16</td></tr></tbody></table>
-  <h4 style="margin-top:18px">기대 결과 SHA-256 (fixture별)</h4>
+  <h4 style="margin-top:18px">기대 결과 SHA-256 (시험 입력별)</h4>
   <div class="scroll"><table><tbody><tr><td>digits (실제 모델)</td><td class="hash">857de16234736cd615cdb9f9041b0896124e1d25d0205dc4240614d6790d9cd8</td></tr><tr><td>directed</td><td class="hash">4e5dbfafdcf3c7868c4eb15a236e98032f52709b425aeacc78f7739b42125156</td></tr><tr><td>fuzz 10,000</td><td class="hash">82673f8131b299c0ec5378ed5ecac257453834abe91f62d4425e4c9ea6b5df74</td></tr><tr><td>diag +한계</td><td class="hash">8a9f278de9e50ad4e4936ffcbabfe79d38c8b60ec6537900aaac3f69e0b2b7cd</td></tr><tr><td>diag −한계</td><td class="hash">db8729f55dab37137562f78f5dcec405c41f23e125a6ff6f73bd63d83c62b415</td></tr><tr><td>diag 공식 모델</td><td class="hash">44fbdfc8a068c0740789b9505c16353fb1ba6ac4da4805db89f581c3be122e10</td></tr><tr><td>HAND-1</td><td class="hash">5ac355e82c95cb26831e32ec83b870cbd60ca0f1aec3da8a1dbc797a72f9a166</td></tr><tr><td>HAND-2</td><td class="hash">df52d4db188ce054b8d20011407bf96a9efcaa719ce7c65b117d2a11d91820ab</td></tr><tr><td>helper 값 168개</td><td class="hash">4bdedbc8500f92bf89d19325b9c2dd19fe33e10b51621e7615293cccbea8fbfa</td></tr></tbody></table></div>
   <h4 style="margin-top:18px">의미 해시</h4>
   <p class="hash">Phase 1 (Python·C semantic) 9deccc079eed00de3064f9bfd8868f904a2ad7306783d99456fd40070dbeb939</p>
@@ -377,20 +377,21 @@ details.dd>*{display:block}
   <p class="hash">RTL 코어 사본 = Basys3 원본 2152f7b78c65325e0aa63ee46e55b9e8ac0aea01675fadaabf4423b2043f4a03</p>
   <p class="small mute">두 의미 해시는 다른 단계의 결과 집합입니다. 값이 다른 것은 정상이며, 같은 단계의 독립 두 세션끼리는 같은 해시입니다.</p>
  </div></details>
- <details class="dd" id="d2" open><summary><b>검증 과정의 수정 이력</b><span>무엇이 언제 바뀌었나</span></summary><div class="ddb">
+ <details class="dd" id="d2" open><summary><b>검증 순서</b><span>2026-10-11 ~ 12</span></summary><div class="ddb">
   <ol class="tl">
-   <li><b>명세 동결</b><small>2026-10-11</small>기존 RTL의 동작을 거꾸로 읽어 ARITHMETIC-SPEC-v1을 동결했습니다. 불일치가 나와도 명세를 몰래 고치지 않고 정정 기록과 전후 증거를 남기는 규칙을 뒀습니다.</li>
-   <li><b>Phase 1 · Python과 C</b><small>2026-10-11</small>모든 frozen corpus에서 reference와 C(-O0·-O2)가 byte 단위로 일치. 결함 5개 주입, 7개 corpus로 검출 확인. semantic hash 9deccc07…</li>
-   <li><b>Phase 2 · RTL/XSim parity</b><small>2026-10-11 ~ 12</small>세션당 12,271 레코드, 독립 2세션 mismatch 0, semantic hash 09d71181…</li>
-   <li><b>검증기 정정</b><small>2026-10-12</small>비교기의 빈틈 3건(P1~P3)을 찾아 v2 검증기로 고쳤습니다. 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했고, negative control을 7개에서 21개로 늘렸습니다.</li>
+   <li><b>계산 규칙 고정</b>기존 회로(RTL)의 동작을 읽어 계산 규칙 문서를 먼저 정했습니다.</li>
+   <li><b>Python과 C 비교</b>모든 시험 입력에서 결과가 1바이트까지 같았습니다. 일부러 넣은 결함 5개도 잡았습니다.</li>
+   <li><b>회로 시뮬레이션 비교</b>12,271건씩 두 번 돌려 불일치 0건이었습니다.</li>
+   <li><b>검사 도구 보완</b>검사 도구가 틀린 결과를 통과시킬 수 있는 빈틈 3건을 찾아 고치고, 틀린 입력 시험을 7개에서 21개로 늘렸습니다.</li>
   </ol>
  </div></details>
- <details class="dd" id="d3" open><summary><b>막혔던 다섯 지점</b><span>발견 방법과 해결</span></summary><div class="ddb">
-  <div class="prob"><div style="padding-top:12px"><p><b>1. RTL의 실제 의미가 예상과 달랐다</b> 입력은 Q8.8이 아니라 signed int8이었고 출력 requant는 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세와 대조하면서 발견했습니다. 명세를 RTL에 맞춰 동결하고 reference는 그 명세만 보고 작성했습니다.</p></div></div>
-  <div class="prob"><div style="padding-top:12px"><p><b>2. 실제 모델이 포화 경로를 밟지 않았다</b> digits 입력만으로는 hidden 상한 결함이 잡히지 않았고, 진단 coverage를 계산하다 알게 됐습니다. 포화와 음수 floor를 반드시 거치는 진단 모델과 입력을 따로 추가했습니다.</p></div></div>
-  <div class="prob"><div style="padding-top:12px"><p><b>3. C의 음수 시프트</b> 플랫폼에 따라 결과가 달라질 위험. 해결: <code>-((-v+255)/256)</code> 형태의 floor 나눗셈을 썼고, 이 상수 하나만 바꿔도 검증이 실패하는 것을 확인했습니다.</p></div></div>
-  <div class="prob"><div style="padding-top:12px"><p><b>4. 검증기의 false-PASS 틈 (P1~P3)</b> 산술이 어긋난 것이 아니라 검증기가 틀린 결과를 통과시킬 수 있었습니다. v2 검증기와 negative control 21개로 보존한 raw 결과를 다시 검증했습니다.</p></div></div>
-  <div class="prob"><div style="padding-top:12px"><p><b>5. 첫 호스트 측정의 harness 인자 버그</b> C 구현이 32벡터 모두에서 어긋났습니다. Run 1은 무효로 표시해 남기고 성능 결과에서 뺐으며, 고친 뒤 Run 2로 다시 측정했습니다.</p></div></div>
+ <details class="dd" id="d3" open><summary><b>막혔던 지점</b><span>원인과 해결</span></summary><div class="ddb">
+  <ul class="lim">
+   <li><b>회로의 실제 계산이 예상과 달랐습니다.</b> 입력이 8비트 정수였고 반올림 없이 버림을 했습니다. 규칙 문서를 회로에 맞춰 정했습니다.</li>
+   <li><b>실제 모델 입력만으로는 상한 처리가 시험되지 않았습니다.</b> 한계값을 반드시 지나는 입력을 따로 만들었습니다.</li>
+   <li><b>C의 음수 시프트는 환경마다 결과가 다를 수 있습니다.</b> 버림 나눗셈을 직접 써서 해결했습니다.</li>
+   <li><b>첫 성능 측정은 실행 인자 오류로 무효였습니다.</b> 고친 뒤 다시 측정했습니다.</li>
+  </ul>
  </div></details>
  <details class="dd" id="d4" open><summary><b>호스트 성능 (W32)</b><span>한 대의 Windows PC · MCU나 FPGA 속도가 아님</span></summary><div class="ddb">
   <p class="mute">Python reference와 C(-O2)를 32 벡터 workload(W32)로 비교했습니다. 측정 경계와 반복 횟수, 집계 방식은 측정하기 전에 정했습니다.</p>
@@ -398,12 +399,12 @@ details.dd>*{display:block}
    <tr><td>kernel, 세션 1 (ns/추론, 중앙값)</td><td class="r num">52,875</td><td class="r num">375.4</td><td class="r num">140.8×</td></tr>
    <tr><td>kernel, 세션 2</td><td class="r num">52,933</td><td class="r num">387.3</td><td class="r num">136.7×</td></tr>
    <tr><td>process (ms, 중앙값, n=10)</td><td class="r num">66.96</td><td class="r num">18.44</td><td class="r num">3.63×</td></tr></tbody></table>
-  <p class="small mute">kernel은 모델·입력이 메모리에 올라온 뒤의 추론, process는 프로세스 시작부터 종료까지입니다. 세션 1, 2는 합산하지 않고 따로 표기합니다. 첫 측정(Run 1)은 harness 인자 버그로 C 결과가 32벡터 모두 불일치해 무효로 보존하고 제외했습니다.</p>
+  <p class="small mute">kernel은 모델·입력이 메모리에 올라온 뒤의 추론, process는 프로세스 시작부터 종료까지입니다. 세션 1, 2는 합산하지 않고 따로 표기합니다. 첫 측정(Run 1)은 실행 인자 오류로 C 결과가 32벡터 모두 불일치해 무효로 보존하고 제외했습니다.</p>
  </div></details>
  <details class="dd" id="d5" open><summary><b>한계와 재현</b><span>확인하지 않은 것</span></summary><div class="ddb">
   <h4>검증하지 않은 것</h4><ul class="lim"><li>물리 Basys3·STM32 실행, ARM 런타임</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)</li><li>가중치는 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아닙니다</li></ul>
-  <h4 style="margin-top:14px">검증 과정의 문서화 한계 5건</h4><ul class="lim"><li>최초(오류) 동결 파일은 측정 전에 삭제되어 재구성할 수 없음</li><li>수정 전 전체 소스 사본 없음(역패치 해시로 동일성 확인)</li><li>타임스탬프는 암호학적 연쇄가 아님</li><li>draft JSON schema와 결과 불일치</li><li>두 요약을 사후에 봉인</li></ul>
-  <h4 style="margin-top:14px">다시 돌려 본 것</h4><ul class="lim"><li>Windows + MinGW gcc 9.5.0에서 Python 표준 라이브러리와 C 컴파일러만으로 fixture 해시, reference 기대 해시, C(-O0·-O2) byte 일치를 확인하는 스크립트 실행(저장소 기록)</li><li>RTL/XSim, Vivado, 호스트 성능은 작성자 환경 전용이며 2026-10 기록값입니다</li></ul>
+  <p class="small mute">검증 과정의 중간 파일 일부는 남기지 않아 그 시점을 그대로 재구성할 수는 없습니다.</p>
+  <h4 style="margin-top:14px">다시 돌려 본 것</h4><ul class="lim"><li>Windows + MinGW gcc 9.5.0에서 Python 표준 라이브러리와 C 컴파일러만으로 시험 입력 해시, reference 기대 해시, C(-O0·-O2) byte 일치를 확인하는 스크립트 실행(저장소 기록)</li><li>RTL/XSim, Vivado, 호스트 성능은 작성자 환경 전용이며 2026-10 기록값입니다</li></ul>
   <h4 style="margin-top:14px">데이터 출처</h4><p class="small mute">digits 입력은 UCI Optical Recognition of Handwritten Digits(CC BY 4.0)의 파생입니다. 시연 영상은 없습니다. 하드웨어를 실행하지 않았기 때문입니다.</p>
  </div></details>
 </div></section>

@@ -71,11 +71,11 @@
   <p class="lead">먼저 “소리의 어떤 성질을 형태의 어떤 성질에 연결할지”를 규칙으로 정했고, 그 규칙이 <b>프레임률과 장치에 흔들리지 않게</b> 만든 것입니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>53,740</b></dd><dt>GPU 입자<small>매듭 51,840(720×72) + 먼지 1,900</small></dt></div>
-   <div><dd class="num"><b>34<small>/34</small></b></dd><dt>브라우저 자동 점검<small>원본 기록 · headed Chrome 157</small></dt></div>
+   <div><dd class="num"><b>34<small>/34</small></b></dd><dt>브라우저 자동 점검<small>headed Chrome 157</small></dt></div>
    <div><dd class="num"><b>7<small>/7</small></b></dd><dt>신호 처리 단위 테스트<small>Node 테스트 러너</small></dt></div>
    <div><dd class="num"><b>1</b></dd><dt>런타임 의존성<small>Three.js 0.185.1 (MIT, 저장소에 포함)</small></dt></div>
   </dl>
-  <p class="small mute">수치는 프로젝트 README의 원본 기록(2026-11-15)과 2026-12-04 부분 재현 기록입니다. 이 페이지를 만들면서 새로 측정한 값은 없습니다.<i class="ev rec">기록</i></p>
+  <p class="small mute">수치는 2026-11-15에 잰 값이며, 일부는 2026-12-04에 다시 확인했습니다.<i class="ev rec">기록</i></p>
 
   <div class="grid2 facts" style="margin-top:22px">
    <div class="panel">
@@ -109,7 +109,7 @@
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">기록</i> 실제 실행 결과·원본 측정 기록</span>
+   <span><i class="ev rec">기록</i> 실제 실행 결과·측정 결과</span>
    <span><i class="ev cr">코드 재현</i> 실제 소스의 식·값을 그대로 옮긴 계산</span>
    <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
@@ -184,7 +184,7 @@
     <h3>같은 입력, 두 프레임률 <i class="ev cr">코드 재현</i></h3>
     <p class="small mute" style="margin-top:0">입력(점선)이 1/6초에 켜지고 5/6초에 꺼질 때(각 프레임은 직전 간격 동안의 목표값을 따라감) 30 fps와 144 fps의 출력을 <code>smooth()</code> 그대로 계산했습니다. 두 시각이 겹치는 지점의 값 차이를 아래에 표시합니다.</p>
     <p class="out live" id="so" aria-live="polite"></p>
-    <div class="nojs"><p class="small mute">식: 값 = 현재 + (목표 − 현재) × (1 − e<sup>−dt/τ</sup>). 테스트에서 1초 동안 30프레임으로 감쇠한 값과 144프레임으로 감쇠한 값의 차이가 1e−10 미만임을 확인합니다(기록).</p></div>
+    <div class="nojs"><p class="small mute">식: 값 = 현재 + (목표 − 현재) × (1 − e<sup>−dt/τ</sup>). 테스트에서 1초 동안 30프레임으로 감쇠한 값과 144프레임으로 감쇠한 값의 차이가 1e−10 미만임을 확인합니다.</p></div>
    </div>
    <figure class="chart live">
     <svg viewBox="0 0 660 230" role="img" aria-labelledby="smT"><title id="smT">입력 펄스와 30 fps, 144 fps 평활 결과 곡선</title>
@@ -212,13 +212,13 @@
    <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><b>고음</b>6,500 Hz 입력: AIR 막대.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
-   <thead><tr><th>입력</th><th>저음</th><th>중음</th><th>고음</th><th>렌더 파라미터(기록)</th></tr></thead>
+   <thead><tr><th>입력</th><th>저음</th><th>중음</th><th>고음</th><th>렌더 파라미터</th></tr></thead>
    <tbody>
-    <tr><td data-l="입력">82 Hz</td><td data-l="저음" class="num">0.4346</td><td data-l="중음">≤ 0.009</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터(기록)" class="num">매듭 배율 1.0695</td></tr>
-    <tr><td data-l="입력">750 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음" class="num">0.5602</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터(기록)" class="num">리본 폭 0.4232</td></tr>
-    <tr><td data-l="입력">6,500 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음">≤ 0.009</td><td data-l="고음" class="num">0.7723</td><td data-l="렌더 파라미터(기록)" class="num">블룸 1.0654</td></tr>
+    <tr><td data-l="입력">82 Hz</td><td data-l="저음" class="num">0.4346</td><td data-l="중음">≤ 0.009</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터" class="num">매듭 배율 1.0695</td></tr>
+    <tr><td data-l="입력">750 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음" class="num">0.5602</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터" class="num">리본 폭 0.4232</td></tr>
+    <tr><td data-l="입력">6,500 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음">≤ 0.009</td><td data-l="고음" class="num">0.7723</td><td data-l="렌더 파라미터" class="num">블룸 1.0654</td></tr>
    </tbody></table></div>
-  <p class="small mute src">원본 기록의 수치입니다.<i class="ev rec">기록</i> 위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
+  <p class="small mute src"><i class="ev rec">기록</i> 위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
  </div>
 </section>
 
@@ -226,7 +226,7 @@
  <div class="wrap">
   <div class="eyebrow">장면 5</div>
   <h2 id="h-s5">문제와 해결</h2>
-  <p class="lead">개발 기록에 남은 실제 수정 이력입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
+  <p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
   <div class="gal">
    <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더</b>점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
    <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간</b>입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
@@ -300,8 +300,8 @@ result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' 
     <div class="panel">
      <h4>확인된 기록</h4>
      <ul class="tick">
-      <li>단위 테스트 7/7 <span class="ok">통과</span> (2026-12-04 재실행 기록 포함)</li>
-      <li>브라우저 점검 34/34 <span class="ok">통과</span>: 콘솔 오류와 요청 실패, 외부 요청이 모두 0건이었습니다(원본 기록, headed Chrome 157)</li>
+      <li>단위 테스트 7/7 <span class="ok">통과</span> (2026-12-04 재실행 포함)</li>
+      <li>브라우저 점검 34/34 <span class="ok">통과</span>: 콘솔 오류와 요청 실패, 외부 요청이 모두 0건이었습니다(headed Chrome 157)</li>
       <li>프레임 간격: 데모 재생, 1600×1000, Intel UHD 장치에서 10초 동안 1,072프레임, 평균 9.338 ms, 95퍼센타일 15.6 ms, 최대 17.0 ms (rAF 간격이며 GPU 처리 시간이 아님)</li>
      </ul>
     </div>
@@ -313,12 +313,11 @@ result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' 
       <li>모바일 기기·Safari·Firefox·터치(390px 점검은 데스크톱 Chrome의 창 크기 변경)</li>
       <li>바닥 반사는 연출이며 물리 기반 반사가 아님</li>
       <li>성능은 한 장치 10초 측정이며 60 FPS 보장이 아님</li>
-      <li>작품에 대한 사용자 수용 판단은 아직 내려지지 않음</li>
+      <li>작품성 평가는 아직 받지 않음</li>
      </ul>
     </div>
    </div>
    <div class="panel" style="margin-top:18px"><h4>출처·라이선스</h4><p class="small mute" style="margin:0">외부 코드는 소스에 함께 넣은 Three.js 0.185.1(MIT)뿐입니다. 폰트와 음원, 이미지, 3D 모델은 가져오지 않았고 데모 음악은 코드로 만들었습니다. 이 작품의 공개 라이선스는 아직 정하지 않았습니다.</p></div>
-   <p class="small mute src">근거: 프로젝트 README와 THIRD_PARTY.md, <code>src/*.js</code>, <code>tests/signal.test.mjs</code>, <code>tools/browser-verify.mjs</code>, 개발 중 캡처한 화면.</p>
   </article>
  </div>
 </section>

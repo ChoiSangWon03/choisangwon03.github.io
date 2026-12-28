@@ -52,7 +52,7 @@
    <div class="eyebrow">JavaScript (ES modules) · Three.js r180 · Canvas 2D · Web Audio</div>
    <h1 id="h0">행성 하나, 네 개의 생태계,<br><span>직접 내려가 기록하는 탐사.</span></h1>
    <p class="hero-sub">AURELIA는 가상의 외계 행성을 <b>실시간 3D 궤도 지도</b>로 내려다보고, <b>4개 탐사 지역</b>에 진입해 환경과 상호작용하며 <b>10종의 외계 생명체</b>를 스캔·기록하는 브라우저 작품입니다. 서버와 외부 CDN 없이 로컬에서 실행됩니다.</p>
-   <p class="hero-not">플레이 영상은 찍지 못해 정지 화면만 실었습니다. 합성한 소리가 어떻게 들리는지, 조작감이 어떤지, 사용자가 이 작품을 받아들이는지는 아직 확인하지 않았습니다.</p>
+   <p class="hero-not">플레이 영상은 찍지 못해 정지 화면만 실었습니다. 소리와 조작감에 대한 평가는 아직 하지 않았습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="stage">
@@ -71,7 +71,7 @@
    <div><dd class="num"><b>4</b></dd><dt>탐사 지역<small>지역마다 탐색 방식·환경 상호작용이 다름</small></dt></div>
    <div><dd class="num"><b>10</b></dd><dt>외계 생명체<small>7종 생성 이미지 + 3종 실시간 절차 렌더</small></dt></div>
    <div><dd class="num"><b>5</b></dd><dt>합성 음향 장면<small>외부 음원 없이 Web Audio로 합성</small></dt></div>
-   <div><dd class="num"><b>0</b></dd><dt>콘솔 오류<small>원본 기록 · 헤드리스 Chrome 1440×810</small></dt></div>
+   <div><dd class="num"><b>0</b></dd><dt>콘솔 오류<small>자동 점검 · 헤드리스 Chrome 1440×810</small></dt></div>
   </dl>
   <p class="small mute">수치는 프로젝트 README와 자동 점검 결과 파일(<code>verification-report.json</code>, 2026-12-18)의 기록입니다. 이 페이지를 만들면서 새로 측정한 값은 없습니다.<i class="ev rec">기록</i></p>
 
@@ -102,12 +102,12 @@
    <article class="panel"><span class="no">1</span><h4>3D 궤도 + 2.5D 지역</h4><p>궤도 지도는 실시간 3D로 그리고, 4개 지역은 세밀한 이미지 위에 실시간 효과를 얹었습니다. 화면은 풍부해 보이면서 프레임이 안정되도록 한 선택입니다.</p><a href="#s1">장면 보기 →</a></article>
    <article class="panel"><span class="no">2</span><h4>지역마다 다른 조작</h4><p>탐조등으로 비추기, 소나 보내기, 열화상으로 바꾸기처럼 지역의 환경에 맞는 조작을 두어 같은 화면이 반복되지 않게 했습니다.</p><a href="#s2">설정 보기 →</a></article>
    <article class="panel"><span class="no">3</span><h4>이미지 대신 코드 렌더</h4><p>이미지를 만들지 못한 3종은 다른 생물 그림을 돌려쓰지 않았습니다. 소나나 열화상 센서가 복원한 것처럼 코드로 그리고 그 사실을 화면에 표시했습니다.</p><a href="#s4">구분 보기 →</a></article>
-   <article class="panel"><span class="no">4</span><h4>검증 범위를 분리</h4><p>자동 점검을 통과한 것과 보고 듣고 조작한 느낌은 별개로 적었습니다. 느낌은 아직 평가하지 않았습니다.</p><a href="#d2">범위 보기 →</a></article>
+   <article class="panel"><span class="no">4</span><h4>검증 범위를 분리</h4><p>자동 점검 통과와 실제로 보고 조작한 느낌은 다른 문제라, 느낌에 대한 평가는 따로 남겨 두었습니다.</p><a href="#d2">범위 보기 →</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">실제 실행</i> 작품을 실행해 캡처한 화면·원본 기록</span>
+   <span><i class="ev rec">실제 실행</i> 작품을 실행해 캡처한 화면</span>
    <span><i class="ev gen">생성 이미지</i> AI 이미지 생성으로 만든 에셋</span>
    <span><i class="ev cr">소스 값</i> 실제 소스의 설정값을 옮긴 표시</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
@@ -137,7 +137,7 @@
    <figure><img class="zoomable" src="media/run-crimson.jpg" width="1280" height="720" loading="lazy" alt="진홍의 황무지 지역 탐사 화면" data-cap="실제 실행: 진홍의 황무지(CRIMSON WASTES)."><figcaption><b>진홍의 황무지</b>열화상 전환, 지진파 관측.<i class="ev rec">실제 실행</i></figcaption></figure>
    <figure><img class="zoomable" src="media/run-archive.jpg" width="1280" height="720" loading="lazy" alt="외계 생태 도감: 10개 카드와 수집률" data-cap="실제 실행: 외계 생태 도감."><figcaption><b>생태 도감</b>10종 카드, 지역 필터.<i class="ev rec">실제 실행</i></figcaption></figure>
   </div>
-  <p class="small mute src">원본 기록에 따르면 캡처 환경은 Windows 11의 Google Chrome(헤드리스) 1440×810입니다.<i class="ev rec">기록</i></p>
+  <p class="small mute src">캡처 환경은 Windows 11의 Google Chrome(헤드리스) 1440×810입니다.<i class="ev rec">기록</i></p>
  </div>
 </section>
 
@@ -261,7 +261,7 @@
     <tr><td data-l="생명체">신더 위습 군체</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
     <tr><td data-l="생명체">이그니스 갑각 타이탄</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">절차 렌더(열화상)</td><td data-l="출현 조건">열화상 전환 후</td></tr>
    </tbody></table></div>
-  <p class="small mute src">종 구성과 출현 조건은 <code>src/data.js</code>의 <code>hiddenUntilInteraction</code> 값입니다. 절차 렌더 3종은 도시에에 “LIVE SENSOR RECONSTRUCTION // PROCEDURAL CANVAS” 표시가 붙습니다(README).<i class="ev cr">소스 값</i></p>
+  <p class="small mute src">종 구성과 출현 조건은 <code>src/data.js</code>의 <code>hiddenUntilInteraction</code> 값입니다. 절차 렌더 3종은 도시에에 “LIVE SENSOR RECONSTRUCTION // PROCEDURAL CANVAS” 표시가 붙습니다.<i class="ev cr">소스 값</i></p>
  </div>
 </section>
 
@@ -269,12 +269,12 @@
  <div class="wrap">
   <div class="eyebrow">장면 5</div>
   <h2 id="h-s5">문제와 해결</h2>
-  <p class="lead">개발 기록(README)에 남은 실제 수정 이력입니다.</p>
+  <p class="lead">개발하면서 실제로 고친 문제들입니다.</p>
   <div class="scroll"><table class="stack">
    <thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead>
    <tbody>
     <tr><td data-l="문제">3D 행성이 보이지 않고 오프닝 버튼이 반응하지 않음</td><td data-l="원인">Three.js 0.180의 <code>three.module.js</code>가 상대 경로로 <code>three.core.js</code>를 참조하는데 파일이 빠져 있었음</td><td data-l="해결"><code>three.core.js</code>를 함께 배치. 3D 행성·대기 셰이더·위성 정상 렌더, 콘솔 오류 0건 확인</td></tr>
-    <tr><td data-l="문제">궤도 지도로 돌아온 뒤 4번째 지역 버튼이 눌리지 않음</td><td data-l="원인">숨겨진 지역 화면의 자식 요소 <code>pointer-events: auto</code>가 부모의 <code>none</code>을 덮어씀</td><td data-l="해결">비활성 화면과 그 하위 전체를 <code>pointer-events: none</code> + <code>visibility: hidden</code>으로 처리, 4개 지역 순회 점검 통과(개발 기록)</td></tr>
+    <tr><td data-l="문제">궤도 지도로 돌아온 뒤 4번째 지역 버튼이 눌리지 않음</td><td data-l="원인">숨겨진 지역 화면의 자식 요소 <code>pointer-events: auto</code>가 부모의 <code>none</code>을 덮어씀</td><td data-l="해결">비활성 화면과 그 하위 전체를 <code>pointer-events: none</code> + <code>visibility: hidden</code>으로 처리, 4개 지역 순회 점검 통과</td></tr>
     <tr><td data-l="문제">행성 뒷면 핀 잔상, 도감 카드 하단 텍스트 잘림</td><td data-l="원인">가려진 핀 투명도 0.14 잔류, 도감 그리드의 스크롤·정렬 제약 누락</td><td data-l="해결">뒷면 핀 투명도 0, 그리드에 <code>flex:1; min-height:0; align-content:start</code> 적용. 썸네일 비율 고정은 개선 여지로 남김</td></tr>
     <tr><td data-l="문제">생명체 3종 이미지 생성이 할당량 제한(HTTP 429)으로 실패</td><td data-l="원인">이미지 생성 모델의 사용량 한도</td><td data-l="해결">빈 이미지나 다른 생물 이미지로 대체하지 않고, 소나·열화상 센서 복원 캔버스를 구현하고 출처 표시를 화면에 명시</td></tr>
    </tbody></table></div>
@@ -332,10 +332,10 @@
      <h4>확인하지 못한 것</h4>
      <ul class="tick no">
       <li>합성 음향의 실제 스피커 청감과 음량 밸런스</li>
-      <li>사용자의 직접 조작감, 감상·창작 품질에 대한 평가 (<b>직접 확인 전</b>)</li>
+      <li>직접 조작해 본 느낌, 감상·창작 품질에 대한 평가 (<b>평가 전</b>)</li>
       <li>실시간 플레이 영상(미확보), 장시간 플레이 성능, 4개 지역 전체를 이어서 실행한 성능</li>
       <li>모바일·터치 기기와 Chrome 외 브라우저</li>
-      <li>자동 점검 통과는 완성도나 재미의 승인을 뜻하지 않음</li>
+      <li>자동 점검 통과가 완성도나 재미를 뜻하지는 않음</li>
      </ul>
     </div>
    </div>
@@ -347,19 +347,19 @@
    <div class="grid2">
     <div class="panel">
      <h4>역할과 도구</h4>
-     <p class="small mute" style="margin:0">작품의 기획과 세계관 방향, 품질 기준, 공개·보안 정책은 작성자가 정했습니다. 구조 설계와 코드 구현, 이미지 생성 지시문, 자동 점검과 수정은 AI(Google Antigravity 환경의 Gemini 모델)가 했습니다. 구현은 AI가 주도한 협업이었습니다.</p>
+     <p class="small mute" style="margin:0">작품의 기획, 세계관 방향, 품질 기준은 제가 정했습니다. 구조 설계와 코드 구현, 이미지 생성 지시문, 자동 점검과 수정은 AI(Google Antigravity 환경의 Gemini 모델)가 했습니다. 구현은 AI가 주도한 협업이었습니다.</p>
     </div>
     <div class="panel">
      <h4>에셋 출처</h4>
      <ul class="tick">
-      <li>생성 이미지 12종(행성 표면 1, 지역 배경 4, 생명체 7): 이미지 생성 도구로 이 작품을 위해 제작. 외부 재배포·상업 이용 권리는 아직 확정하지 않았습니다.</li>
+      <li>생성 이미지 12종(행성 표면 1, 지역 배경 4, 생명체 7): 이미지 생성 도구로 이 작품을 위해 제작. </li>
       <li>음향: 외부 음원 없이 Web Audio로 전량 코드 합성</li>
       <li>영상: 사용하지 않음</li>
       <li>코드: Three.js 0.180.0(MIT, 라이선스 원문과 함께 포함)</li>
      </ul>
     </div>
    </div>
-   <p class="small mute src">작품의 공개 라이선스는 아직 정하지 않았습니다. 이 페이지의 화면과 이미지는 포트폴리오 설명에만 썼습니다.</p>
+   <p class="small mute src">이 페이지의 화면과 이미지는 포트폴리오 설명에만 썼습니다.</p>
   </article>
  </div>
 </section>

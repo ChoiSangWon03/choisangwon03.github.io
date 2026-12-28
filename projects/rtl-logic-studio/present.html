@@ -89,14 +89,14 @@
     <g class="lb"><text x="128" y="36" text-anchor="middle">같은 Net의 분기</text><text x="128" y="172" text-anchor="middle" class="s">원형 점</text>
      <text x="380" y="36" text-anchor="middle">Bus의 한 비트를 꺼냄</text><text x="380" y="172" text-anchor="middle" class="s">사각형 점(Bus Tap)</text>
      <text x="632" y="36" text-anchor="middle">서로 다른 Net의 교차</text><text x="632" y="172" text-anchor="middle" class="s">점 없음</text></g>
-   </svg><figcaption><span class="ev concept">개념도</span> 실제 분기점 계산은 junctions.js가 수행하며 검사 12개가 있습니다(개발 기록).</figcaption></figure>
+   </svg><figcaption><span class="ev concept">개념도</span> 실제 분기점 계산은 junctions.js가 수행하며 검사 12개가 있습니다.</figcaption></figure>
 </div></div></section>
 
 <section class="scene" id="speed" data-appendix data-title="고속 진행" data-steps="3"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">04 · 성능</p><h2>Clock마다 통신하지 않습니다</h2><p class="lead">독립 Counter를 12 Clock 진행해 DUT 값과 시각(130 ns)이 같은지 확인하고 엔진 시간을 비교했습니다.</p></header>
  <ul class="bars"><li><span>일반</span><i style="--w:100%"></i><b>0.761초</b></li><li data-step="1" class="hi"><span>고속</span><i style="--w:6.3%"></i><b>0.048초</b></li></ul>
  <ul class="cards" style="--n:2"><li data-step="2"><strong>15.9×</strong><p>줄어든 것은 엔진 시간입니다. 앱 전체 응답 시간이나 모든 HDL의 성능을 보장하지는 않습니다.</p></li><li data-step="3"><strong>207,000,000</strong><p>Clock 주기를 100 ns → 10 ns로 바꿀 때 생긴 여분의 에지를 고친 뒤 DUT 카운터가 일치했습니다.</p></li></ul>
- <p class="small"><span class="ev meas">개발 기록</span> Windows · Vivado/XSim 2024.2. 이 화면을 만들며 다시 측정하지 않았습니다.</p>
+ <p class="small"><span class="ev meas">기록</span> Windows · Vivado/XSim 2024.2. 이 화면을 만들며 다시 측정하지 않았습니다.</p>
 </div></div></section>
 
 <section class="scene" id="bugs" data-title="문제 해결" data-steps="0"><div class="wrap"><div class="stage">
@@ -107,7 +107,7 @@
 </div></div></section>
 
 <section class="scene" id="verify" data-title="검증 범위" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">Evidence</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <header><p class="eyebrow">확인 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
  <div class="cols half">
   <div><h3>실제 XSim 연동으로 확인 <span class="ev rec">기록</span></h3><ul class="plain"><!--DOC-->
       <li>독립 UART를 Windows 앱에서 1 Mbaud로 시험했습니다. 25 µs 순간 입력을 32회 넣었고, 터미널을 닫았다 열어도 기록이 남았습니다. 50 µs를 진행할 때 앱 응답은 183–380 ms(평균 309 ms)였습니다.</li>
@@ -118,7 +118,7 @@
    <h3>XSim 없이 검사</h3><ul class="plain"><!--DOC-->
       <li>JavaScript 검사: UART 해석, 분기점 계산, 입력 시퀀스, 학습 뷰 규칙 등 (<code>tests/*.test.mjs</code>)</li>
       <li>Python 단위 검사: 분석·지속 시뮬레이션·시뮬레이션 (<code>tests/test_*.py</code>)</li>
-      <li>해당 변경 시점 기록: 관련 JavaScript 검사 31개, Python 단위 검사 3개 통과</li>
+      <li>마지막 변경 때: 관련 JavaScript 검사 31개, Python 단위 검사 3개 통과</li>
      <!--/DOC--></ul></div>
   <div><h3>측정·보장하지 않는 것</h3><ul class="plain"><!--DOC-->
       <li>전체 앱 메모리(WebView2·XSim 자식 프로세스 포함), 장시간 UI 응답</li>

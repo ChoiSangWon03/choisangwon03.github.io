@@ -73,7 +73,7 @@ section.s>h2{margin-bottom:14px}section.s>h2+p{color:var(--ink2);max-width:68ch}
 <section class="s" id="limits"><h2>검증 범위와 한계</h2><div class="cols"><div class="box yes"><h3>확인</h3><ul><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div class="box no"><h3>한계와 다음</h3><ul><li>얼마나 멀리 가는지, 얼마나 틀리는지, 모터 회전수는 재지 않았습니다.</li><li>답 신호의 높낮음이 설계와 같은지는 더 확인해야 합니다.</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div></section>
 </div>
 </main>
-<footer class="foot"><div class="wrap">근거 자료: LuxBit 팀 발표 자료와 웹 발표 자료 검증 기록. <a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">← 포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script>
 const lb=document.getElementById('lb');document.querySelectorAll('.zoomable').forEach(i=>{i.tabIndex=0;const o=()=>{document.getElementById('lbImg').src=i.src;document.getElementById('lbImg').alt=i.alt;document.getElementById('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');document.getElementById('lbX').focus()};i.addEventListener('click',o);i.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});

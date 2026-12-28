@@ -69,7 +69,7 @@
 </div></div></section>
 
 <section class="scene" id="video" data-title="실물 터치" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">실물 기록</p><h2>같은 동작, 실제 하드웨어</h2><p class="lead">과거 촬영본입니다. 현재 소스와 같은 펌웨어라는 기록은 없습니다.</p></header>
+ <header><p class="eyebrow">실물 기록</p><h2>같은 동작, 실제 하드웨어</h2><p class="lead">예전 촬영본이라 현재 소스와 같은 펌웨어인지는 확인하지 못했습니다.</p></header>
  <div class="cols half vids">
   <figure><video src="media/touch-servo-demo.mp4" poster="media/touch-servo-poster.jpg" muted loop playsinline controls preload="none" aria-label="TFT를 누르면 서보가 벽 스위치를 누르는 시연"></video><figcaption><span class="ev rec">기록</span> 로컬 경로 — TFT 터치 → 서보</figcaption></figure>
   <figure><video src="media/gui-and-robot.mp4" poster="media/gui-and-robot-poster.jpg" muted loop playsinline controls preload="none" aria-label="노트북 GUI 명령으로 로봇 표정이 바뀌고 서보가 동작하는 시연"></video><figcaption><span class="ev rec">기록</span> 원격 경로 — GUI → Wi-Fi → 로봇 (접속 주소는 가림)</figcaption></figure>
@@ -119,10 +119,10 @@
 </div></div></section>
 
 <section class="scene" id="verify" data-title="검증 범위" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">Evidence</p><h2>확인한 것과 확인하지 않은 것</h2></header>
+ <header><p class="eyebrow">확인 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
  <ul class="cards" style="--n:3"><li><b>시연 기록으로 확인</b><p>LCD 표시, 터치 버튼, 서보 ON/OFF·중앙 복귀, Wi-Fi·TCP 명령 수신</p></li><li><b>부분 확인</b><p>ACK/STATE는 대표 PC 명령만. 수신 링 버퍼는 소스에만 있음</p></li><li><b>미확인</b><p>펌웨어 전체 빌드, tick·복귀 시간 실측, 지연·처리량</p></li></ul>
   <div><h3>한계와 후속 개선</h3>
-  <ul class="plain limits"><!--DOC--><li>시연 영상은 과거 촬영본이며 현재 소스(UART1 수신 링 버퍼 128 B 포함)와 같은 펌웨어라는 기록이 없습니다. 링 버퍼는 소스에만 구현했고 실물 검증 전입니다.</li><li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li><li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li><li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li><li>평문 TCP이며 인증·암호화가 없는 신뢰된 시연 LAN 전제입니다.</li><li>서보의 실제 위치·조명 상태를 되먹임하는 센서가 없습니다.</li><li>자동 TCP 재연결은 구현돼 있으나 메인 루프에서 호출하지 않아 비활성입니다.</li><li>LCD 밝기 제어와 설정 저장(EEPROM)은 구현하지 않았습니다.</li><!--/DOC--></ul></div>
+  <ul class="plain limits"><!--DOC--><li>시연 영상은 예전 촬영본이라 현재 소스(UART1 수신 링 버퍼 128 B 포함)와 같은 펌웨어인지는 확인하지 못했습니다. 링 버퍼는 소스에만 구현했고 실물 검증 전입니다.</li><li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li><li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li><li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li><li>평문 TCP이며 인증·암호화가 없는 신뢰된 시연 LAN 전제입니다.</li><li>서보의 실제 위치·조명 상태를 되먹임하는 센서가 없습니다.</li><li>자동 TCP 재연결은 구현돼 있으나 메인 루프에서 호출하지 않아 비활성입니다.</li><li>LCD 밝기 제어와 설정 저장(EEPROM)은 구현하지 않았습니다.</li><!--/DOC--></ul></div>
 </div></div></section>
 
 <section class="scene" id="wifi" data-title="Wi-Fi 제어 영상" data-steps="0"><div class="wrap"><div class="stage">
@@ -133,7 +133,7 @@
  <header><p class="eyebrow">마무리</p><h2>두 손길이 만나는 하나의 서보</h2></header>
  <div class="cols half">
   <div><h3>다음 과제</h3><p>다음에는 AT 통신을 비차단 상태 기계로 바꾸고 명령 framing과 재전송, 위치 되먹임을 더한 뒤 타이밍을 실측하려고 합니다.</p></div>
-  <div><h3>담당 범위</h3><p>3인 팀 프로젝트입니다. 최종 발표 자료에 기록된 본인 담당은 <b>소프트웨어 및 하드웨어 작업</b>입니다. 데이터시트 분석 일부와 발표 자료·발표는 다른 팀원이 맡았습니다.</p></div>
+  <div><h3>담당 범위</h3><p>3인 팀 프로젝트이며 저는 <b>소프트웨어와 하드웨어 작업</b>을 맡았습니다. 데이터시트 분석 일부와 발표 자료·발표는 다른 팀원이 맡았습니다.</p></div>
  </div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">기술 문서·PDF</a></div>
 </div></div></section>

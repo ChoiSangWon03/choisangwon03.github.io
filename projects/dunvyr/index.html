@@ -71,11 +71,11 @@
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">현재 상태</h2>
   <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 확인하지 못한 것을 나눠 적었습니다.</p>
-  <p class="lead">최근 기록(2026-12-26): 다층 월드, 채굴·전력·층간 물류, 보스·침공·포탑 방어, 세 캐릭터의 네 방향·11동작을 연결한 <b>통합 시험판</b>까지 만들었습니다. 그림과 수치는 개발용 임시입니다. 아래 화면은 P1(2026-12-13) 때의 것입니다.</p>
+  <p class="lead">2026-12-26 기준: 다층 월드, 채굴·전력·층간 물류, 보스·침공·포탑 방어, 세 캐릭터의 네 방향·11동작을 연결한 <b>통합 시험판</b>까지 만들었습니다. 그림과 수치는 개발용 임시입니다. 아래 화면은 P1(2026-12-13) 때의 것입니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>456</b></dd><dt>Rust 테스트<small>2026-12-26 통합 기록</small></dt></div>
    <div><dd class="num"><b>2,087</b></dd><dt>합성 입력 검사<small>Godot 53종 · 2026-12-26, 사람이 플레이한 결과 아님</small></dt></div>
-   <div><dd class="num"><b>21.9 → 6.9ms</b></dd><dt>창 모드 평균 프레임<small>설비 462개, 이 PC 한 대 · P1 기록</small></dt></div>
+   <div><dd class="num"><b>21.9 → 6.9ms</b></dd><dt>창 모드 평균 프레임<small>설비 462개, 이 PC 한 대 · 2026-12-13</small></dt></div>
    <div><dd class="num"><b>3 / 3</b></dd><dt>새 캐시 Smoke<small>import 크래시 수정 후</small></dt></div>
   </dl>
   <div class="grid2 facts">
@@ -96,13 +96,13 @@
      <li>채굴기·컨베이어·분기기·합류기·제련기·가공기·저장소</li>
      <li>저장 슬롯, 자동 저장, 손상 파일 백업 복구</li>
     </ul>
-    <p class="small mute">수제 던전 방 3개, 아이템 6종, 레시피 4종 수준이었습니다. 이후 추가한 것은 위 최근 기록에 적었고, 아트·수치·던전 규모는 확정되지 않았습니다.</p>
+    <p class="small mute">수제 던전 방 3개, 아이템 6종, 레시피 4종 수준이었습니다. 이후 추가한 것은 위에 적었고, 아트·수치·던전 규모는 확정되지 않았습니다.</p>
    </div>
   </div>
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
    <span><i class="ev shot">테스트 캡처</i> 합성 입력 테스트가 실행 중 남긴 화면</span>
-   <span><i class="ev rec">기록</i> README·검증 로그의 수치</span>
+   <span><i class="ev rec">기록</i> 검증에서 나온 수치</span>
    <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
   </div>
  </div>
@@ -134,7 +134,7 @@
     <g class="bx"><rect x="295" y="140" width="170" height="44" rx="8"/><text x="380" y="167" text-anchor="middle">game/data/*.json</text></g>
     <path class="w d" d="M380 110V140"/>
    </svg></div>
-   <figcaption>개념 그림 — docs/DESIGN.md의 책임 분리 표를 옮겨 그렸습니다.<i class="ev con">개념</i></figcaption>
+   <figcaption>책임 분리를 그린 그림입니다.<i class="ev con">개념</i></figcaption>
   </figure>
  </div>
 </section>
@@ -161,21 +161,21 @@
 
   <div class="dsec" id="d1">
    <h3>검증 기록</h3>
-   <div class="scroll"><table class="stack"><thead><tr><th>단계(기록 날짜)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
+   <div class="scroll"><table class="stack"><thead><tr><th>단계(날짜)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
     <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI Smoke, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
     <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
     <tr><td data-l="단계">Foundation-1</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
     <tr><td data-l="단계">P1 (2026-12-13)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
     <tr><td data-l="단계">통합 시험판 (2026-12-26)</td><td data-l="Rust">456개</td><td data-l="통합">Godot 53종 2,087개 검사 통과</td></tr>
    </tbody></table></div>
-   <p class="small mute">수치는 모두 프로젝트 README와 evidence 폴더에서 가져왔고, 이 페이지를 만들면서 다시 실행하지 않았습니다.<i class="ev rec">기록</i></p>
+   <p class="small mute">수치는 각 단계에서 검증한 값입니다.<i class="ev rec">기록</i></p>
   </div>
 
   <div class="dsec" id="d2">
    <h3>문제 해결</h3>
    <div class="grid2">
     <div class="panel"><h4>새 캐시 import 크래시</h4>
-     <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 Smoke를 돌려 3/3 통과를 기록했습니다.</p></div>
+     <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 Smoke를 돌려 3/3 통과했습니다.</p></div>
     <div class="panel"><h4>Godot 쪽 프레임 시간</h4>
      <p>설비 462개를 놓은 맵에서 평균 프레임 시간이 창 모드는 21.9ms에서 6.9ms로, 헤드리스는 12.9ms에서 7.7ms로 줄었습니다. 원인은 설비 목록을 프레임마다 여러 번 받아 오고 모든 설비를 매번 다시 그리는 것이었습니다. 목록은 프레임마다 한 번만 받고, 설비는 배치가 바뀔 때만 다시 그리게 고쳤습니다. 지금 가장 큰 비용은 목록을 한 번 받는 약 1~2.4ms입니다.</p></div>
     <div class="panel"><h4>거래로 골드가 늘지 않는 규칙</h4>
@@ -202,7 +202,7 @@
       <li>던전 규모와 콘텐츠, 라이선스(미정, 외부 에셋은 권리 확인 전 넣지 않음)</li>
      </ul></div>
    </div>
-   <p class="small mute src">근거: 프로젝트 README(P1·Foundation-1·M00·기준선 검증 기록), <code>docs/DESIGN.md</code>, <code>evidence/</code> 로그와 화면. 화면 이미지는 <code>evidence/p1/screens-release</code>의 테스트 캡처입니다.</p>
+   <p class="small mute src">화면 이미지는 2026-12-13 빌드의 테스트 캡처입니다.</p>
   </div>
  </div>
 </section>

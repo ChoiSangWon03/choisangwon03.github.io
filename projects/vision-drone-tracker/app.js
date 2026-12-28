@@ -6,7 +6,7 @@ $('printBtn').addEventListener('click',function(){window.print()});
 window.addEventListener('beforeprint',function(){$$('details').forEach(function(d){d.dataset.was=d.open?'1':'0';d.open=true})});
 window.addEventListener('afterprint',function(){$$('details').forEach(function(d){d.open=d.dataset.was==='1'})});
 
-/* ---- 지표 데이터: 개발 기록의 표 ---- */
+/* ---- 지표 데이터: 버전별 지표 ---- */
 var V=['V1','V2','V2.1','V2.2','V2.3'];
 var M=[[45.8,13.3,13.2,7.6],[93.2,91.2,92.2,60.8],[92.4,88.5,92.1,59.0],[97.7,92.0,96.5,67.2],[96.9,93.8,96.9,66.9]];
 var cur='V2.3',metric=2;
@@ -85,7 +85,7 @@ var ad=$('almDemo');
 if(ad){
   var S={
     MONITORING:{n:'두 카메라를 감시합니다. 취소 직후에는 재경고 쿨다운 2.5초가 있습니다.',b:[['드론이 2.0초 이상 지속 검출됨','ALERT','PC → ALERT,1,ON','LED 점멸·버저, 붉은 테두리와 [요격]·[취소] 표시. 추적은 계속됩니다.']]},
-    ALERT:{n:'경고 중입니다. 사용자가 고르거나, 드론이 2.0초 이상 보이지 않으면 자동 취소됩니다.',al:1,b:[
+    ALERT:{n:'경고 중입니다. 직접 고르거나, 드론이 2.0초 이상 보이지 않으면 자동 취소됩니다.',al:1,b:[
       ['[취소]','CANCEL_HOME','PC → CANCEL,1','Arduino가 HOME 우선 복귀를 시작합니다.'],
       ['2.0초 이상 재탐지 없음 (자동 취소)','CANCEL_HOME','PC → CANCEL,1','수동 취소와 같은 경로로 처리합니다.'],
       ['[요격] (시뮬레이션)','SERVO','PC → INTERCEPT,1','서보1 90° → 약 1초 → 서보2 90° → 약 1초.']]},

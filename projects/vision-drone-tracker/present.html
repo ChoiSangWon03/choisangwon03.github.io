@@ -18,7 +18,7 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">YOLO26n · OPENCV · ARDUINO · ACCELSTEPPER</p><h1>틀린 장면을 모아<br>다시 가르쳤습니다.</h1><p class="lead">웹캠으로 드론을 찾고, 화면 중심과의 오차를 시리얼 명령으로 바꿔 Arduino 스테퍼가 카메라를 좌우로 돌립니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 도구 도움을 받아 만들었습니다</li><li data-step="1"><b>학습 이미지</b>103장 → 5,414장 (기록)</li><li data-step="2"><b>배치 환경 오탐</b>52장 중 22장 → 0장 (같은 개발 세션)</li><li data-step="3"><b>구성</b>카메라 2대 · 스테퍼 2축 · 서보 2개</li></ul></div>
+ <div class="otxt"><p class="eyebrow">YOLO26n · OPENCV · ARDUINO · ACCELSTEPPER</p><h1>틀린 장면을 모아<br>다시 가르쳤습니다.</h1><p class="lead">웹캠으로 드론을 찾고, 화면 중심과의 오차를 시리얼 명령으로 바꿔 Arduino 스테퍼가 카메라를 좌우로 돌립니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 도구 도움을 받아 만들었습니다</li><li data-step="1"><b>학습 이미지</b>103장 → 5,414장 </li><li data-step="2"><b>배치 환경 오탐</b>52장 중 22장 → 0장 (같은 개발 세션)</li><li data-step="3"><b>구성</b>카메라 2대 · 스테퍼 2축 · 서보 2개</li></ul></div>
  <figure class="ofig"><img src="../../assets/hub/thumbs/drone-tracker.jpg" alt="Vision Drone Tracker 설명 이미지" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="layers" data-title="세 층" data-steps="0"><div class="wrap"><div class="stage">
@@ -34,7 +34,7 @@
  <table class="kv"><tbody><tr><th scope="row">V1 · 103장</th><td>전체 흐름이 동작하는 것을 스마트폰 화면의 드론 이미지로 확인했고, 데이터가 적을 때의 한계도 알게 됐습니다</td></tr><tr><th scope="row">V2 · 공개 데이터셋</th><td>Seraphim 드론 데이터셋으로 전이학습했습니다. 웹캠에서는 오탐이 나고 먼 드론을 놓쳤습니다</td></tr><tr><th scope="row">V2.1 · 실패 161장</th><td>Hard Negative 95장 + Hard Positive 66장. 평가 지표는 소폭 하락</td></tr><tr><th scope="row">V2.2 · 5,210장</th><td>50 epoch, 입력 640, RTX 4060 Laptop GPU 약 2.8시간</td></tr><tr><th scope="row">V2.3 · 5,414장</th><td>배치 환경의 오탐 256장을 모아 204장은 학습에 쓰고 52장은 따로 남겼습니다</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="a2" data-title="버전별 지표" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">개발 기록의 값</p><h2>다섯 번의 되먹임</h2></header>
+ <header><p class="eyebrow">개선 과정</p><h2>다섯 번의 되먹임</h2></header>
  <table class="kv"><tbody><tr><th scope="row">V1 · 103장</th><td>Precision 45.8 · Recall 13.3 · mAP50 13.2 (%)</td></tr><tr><th scope="row">V2 · 공개 데이터</th><td>93.2 · 91.2 · 92.2</td></tr><tr><th scope="row">V2.1 · 실패 161장</th><td>92.4 · 88.5 · 92.1 (소폭 하락)</td></tr><tr><th scope="row">V2.2 · 5,210장</th><td>97.7 · 92.0 · 96.5</td></tr><tr><th scope="row">V2.3 · 5,414장</th><td>96.9 · 93.8 · 96.9</td></tr></tbody></table>
  <p class="verdict">버전 사이 평가 세트가 같다는 보장은 확인하지 못해 추세로만 봅니다.</p>
 </div></div></section>
@@ -49,7 +49,7 @@
 <section class="scene" id="score" data-title="지표" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">STANDARD TEST · 기록값</p><h2>점수는 조금 양보하고, 오탐은 0으로</h2></header>
  <table class="kv"><tbody><tr><th scope="row">V2.2</th><td>Precision 97.7% · Recall 92.0% · mAP50 96.5% · mAP50-95 67.2%</td></tr><tr><th scope="row">V2.3</th><td>Precision 96.9% · Recall 93.8% · mAP50 96.9% · mAP50-95 66.9%</td></tr><tr><th scope="row">보관 52장 (드론 없음)</th><td>오탐 이미지 22장 → 0장</td></tr></tbody></table>
- <p class="verdict">같은 개발·촬영 세션의 평가 세트 기준이며 일반화 성능이 아닙니다. 이번에 다시 측정하지 않았습니다.</p>
+ <p class="verdict">같은 개발·촬영 세션의 평가 세트 기준이며 일반화 성능이 아닙니다.</p>
 </div></div></section>
 <section class="scene" id="pipe" data-title="동작 흐름" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">카메라에서 모터까지</p><h2>한 줄 명령으로 연결합니다</h2></header>

@@ -41,7 +41,7 @@ function work(p) {
 const home = document.createElement('div');
 home.className = 'hm noprint'; home.id = 'home';
 home.innerHTML =
-  '<aside class="hm-side"><div><h1>최상원</h1><p class="hm-one">생산 현장을 아는 임베디드 엔지니어</p>' +
+  '<aside class="hm-side"><div><h1>최상원</h1><p class="hm-one">생산 현장 경험에 AI 활용을 더한 임베디드 엔지니어</p>' +
   '<nav aria-label="이 페이지"><a href="#about">소개</a><a href="#work">대표작</a><a href="archive.html">전체 작업</a></nav></div>' +
   '<div class="hm-foot"><dl class="hm-contact"><dt>이메일</dt><dd><a href="mailto:choisangwon03@gmail.com">choisangwon03@gmail.com</a></dd><dt>GitHub</dt><dd><a href="https://github.com/ChoiSangWon03" target="_blank" rel="noopener">github.com/ChoiSangWon03</a></dd></dl><div class="hm-tools"></div></div></aside>' +
   '<div class="hm-main">' +

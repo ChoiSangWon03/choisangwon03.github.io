@@ -91,7 +91,7 @@
   <div class="scroll"><table>
    <thead><tr><th>기술</th><th>이 프로젝트에서 맡은 일</th></tr></thead>
    <tbody>
-    <tr><td>Unity 6000.6.0f1 · URP 17.6.0</td><td>3D 라인 렌더링, 6개 카메라, HUD, URP 재질과 조명. 로봇 팔은 순기구학(FK) 방식으로 움직입니다.</td></tr>
+    <tr><td>Unity 6000.6.0f1 · URP 17.6.0</td><td>3D 라인 렌더링, 6개 카메라, HUD, URP 재질과 조명. 로봇 팔은 Base·Shoulder·Elbow·Wrist 관절 계층으로 만들고, 목표 위치는 2링크 해석적 역기구학으로 풀어 움직입니다. 닿을 수 없는 위치면 FAULT입니다.</td></tr>
     <tr><td>C# · asmdef (Runtime / Editor / Tests 분리)</td><td>라인 상태 머신(<code>ProductionLine</code>)과 장부(<code>ProductionLedger</code>)를 구현하고, 시험 코드를 실행 코드에서 분리했습니다.</td></tr>
     <tr><td>Unity Test Framework</td><td>EditMode로 규칙을 단위 검증하고, PlayMode로 실제 GPU에서 Scene 연결을 확인합니다.</td></tr>
     <tr><td>Blender → FBX</td><td>외관을 개선하면서(Visual Upgrade) 로봇 팔과 컨베이어 셀, 환경 모델을 만들었습니다. 원래의 제어 구조는 건드리지 않았습니다.</td></tr>
@@ -239,7 +239,7 @@
   <h2 id="h5s">한 프로젝트 안의 세 단계</h2>
   <p class="lead">셀 하나로 시작해 외관을 보강한 뒤 여러 스테이션으로 늘렸습니다. 단계마다 시험 구성이 달라 아래 숫자는 서로 합치지 않았습니다. <span class="ev rec">기록</span></p>
   <ul class="vers">
-   <li><span class="tag">M01 · 단일 셀</span><h3>분류 셀</h3><ul><li>로봇 팔(FK), 컨베이어, 분류 로직, HUD</li><li>Editor 생성기</li></ul><div class="tests">EditMode 26/26<br>PlayMode 1/1<br>Runtime 12/12<br>빌드 0 / 0</div></li>
+   <li><span class="tag">M01 · 단일 셀</span><h3>분류 셀</h3><ul><li>로봇 팔(2링크 역기구학), 컨베이어, 분류 로직, HUD</li><li>Editor 생성기</li></ul><div class="tests">EditMode 26/26<br>PlayMode 1/1<br>Runtime 12/12<br>빌드 0 / 0</div></li>
    <li><span class="tag">Visual Upgrade</span><h3>외관 보강</h3><ul><li>Blender FBX 3개, URP 재질, 조명·카메라 보정</li><li>원본 M01의 263개 파일 SHA와 12개 런타임 소스가 그대로임을 확인</li></ul><div class="tests">EditMode 40/40<br>GPU PlayMode 3/3 (TopFix 포함 4/4)<br>Runtime 26/26 (자동 명령)</div></li>
    <li><span class="tag">M02 · 다중 스테이션</span><h3>생산 라인</h3><ul><li>검사·공급·로봇·슬라이더·클램프·프레스·QC·배출</li><li>ProductionLine, ProductionLedger</li></ul><div class="tests">EditMode 60/60<br>GPU PlayMode 8/8<br>Runtime 21/21<br>빌드 0 / 0</div></li>
   </ul>
@@ -256,7 +256,7 @@
   <div class="scroll"><table>
    <thead><tr><th>위치</th><th>내용</th></tr></thead>
    <tbody>
-    <tr><td><code>Assets/Factory/</code></td><td>M01 단일 셀: 로봇 팔(FK), 컨베이어, 분류 로직, HUD, Editor 생성기</td></tr>
+    <tr><td><code>Assets/Factory/</code></td><td>M01 단일 셀: 로봇 팔(2링크 역기구학), 컨베이어, 분류 로직, HUD, Editor 생성기</td></tr>
     <tr><td><code>Assets/VisualUpgrade/</code></td><td>Blender FBX(로봇 팔·컨베이어 셀·환경), URP 재질, 카메라·조명 보정</td></tr>
     <tr><td><code>Assets/MultiStation/</code></td><td>M02: <code>ProductionLine</code>(검사·공급·로봇·슬라이더·클램프·프레스·QC·배출), <code>ProductionLedger</code>, 연출, Scene</td></tr>
     <tr><td><code>docs/</code>, <code>evidence/</code></td><td>공정 규칙, 단계별 결과 보고서, NUnit XML·빌드 결과·Runtime JSON</td></tr>

@@ -36,7 +36,7 @@
   </div>
   <div class="scope"><b>범위.</b> 이 페이지의 모든 결과와 영상은 <b>MuJoCo 시뮬레이션</b>입니다. 실제 Franka 로봇, 모터·센서·TCP·안전 제어는 사용하지 않았고 검증하지 않았습니다.</div>
   <div class="spec"><div class="hl"><b>20/20</b><span>PPO 성공 (목표 20개)</span></div><div><b>0/20</b><span>무작위 제어 성공</span></div><div><b>1.20 mm</b><span>PPO 평균 최종 거리</span></div><div><b>461.6 mm</b><span>무작위 평균 최종 거리</span></div><div><b>512k</b><span>PPO 학습 스텝 (seed 0 한 번)</span></div></div>
-  <p class="specnote">수치는 평가 결과 파일의 값입니다. 상단 영상은 seed 1000 한 건의 시뮬레이션 렌더이며 전체 성능이 아니라 정량 평가는 20개 목표 전체입니다.</p>
+  <p class="specnote">수치는 평가 결과 파일의 값입니다. 상단 영상은 목표 seed 1000 한 건의 시뮬레이션 렌더이고, 정량 평가는 목표 20개 전체로 했습니다.</p>
  </div>
 </section>
 <nav class="chips noprint" aria-label="섹션"><div class="wrap" id="chips"></div></nav>
@@ -126,7 +126,7 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
  <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
  <tr><td>학습 로그만으로 성능을 주장하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>
- <tr><td>무작위 제어와의 공정한 비교</td><td>같은 20개 목표 seed로 PPO와 무작위 제어을 쌍으로 평가</td><td><code>evaluation_r2.json</code>, <code>baseline_random.json</code></td></tr>
+ <tr><td>무작위 제어와의 공정한 비교</td><td>같은 20개 목표 seed로 PPO와 무작위 제어를 쌍으로 평가</td><td><code>evaluation_r2.json</code>, <code>baseline_random.json</code></td></tr>
  <tr><td>재현성과 외부 모델 변경 위험</td><td>Menagerie 특정 commit 고정, 설정 파일별 SHA-256 검증</td><td><code>environment_config.json</code>, <code>CONTRACT_R2.sha256</code></td></tr>
 </tbody></table></div>
 </section>

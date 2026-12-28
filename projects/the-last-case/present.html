@@ -34,7 +34,7 @@
  <table class="kv"><tbody><tr><th scope="row">모으면 자동 해결</th><td>수집·연결 추론·최종 제출을 분리, 잘못된 28쌍 거부 시험</td></tr><tr><th scope="row">조사 중 물체 이동</th><td>복사본을 별도 무대에서 렌더, 닫으면 사라지는지 시험</td></tr><tr><th scope="row">첫 안내가 가려짐</th><td>키보드와 마우스로 직접 해 보니 열린 문짝이 증거를 가려서, 첫 안내를 앞방의 키 대장으로 바꿨습니다</td></tr><tr><th scope="row">긴 프레임 513~516 ms</th><td>원인은 확인하지 못함</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="g2" data-title="초반 개선" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">Gameplay & Quality #01</p><h2>처음 몇 분을 다시 손봤습니다</h2></header>
+ <header><p class="eyebrow">첫 화면 품질 보강</p><h2>처음 몇 분을 다시 손봤습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">공간</th><td>복제한 재질과 새 텍스처, 천장등·벽등·보조광</td></tr><tr><th scope="row">도입</th><td>긴 설명을 사건의 질문 중심으로 줄임</td></tr><tr><th scope="row">안내</th><td>가려지지 않은 미수집 기록만 표시</td></tr><tr><th scope="row">지킨 것</th><td>증거 본문·정답·판정 코드는 그대로, 충돌체 59개 불변</td></tr><tr><th scope="row">남은 것</th><td>어두운 가구와 빈 벽, 재미 평가 전</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s2" data-title="화면" data-steps="0"><div class="wrap"><div class="stage">
@@ -46,12 +46,12 @@
  <ul class="trio"><li style="--c:var(--a1)"><small>01</small><h3>CaseModel</h3><p>순수 C#. 제출 실패 이유를 서로 다른 메시지로 돌려줍니다.</p></li><li style="--c:var(--a2)"><small>02</small><h3>조사 시점</h3><p>물체를 복제해 별도 무대에 그립니다. 현장은 움직이지 않습니다.</p></li><li style="--c:var(--a3)"><small>03</small><h3>투시 없음</h3><p>벽에 가린 기록은 “미조사” 표시를 하지 않습니다.</p></li></ul>
 </div></div></section>
 <section class="scene" id="g3" data-title="부정 시험" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">EditMode 37개 · M01</p><h2>틀린 답이 통과하지 않는지 봅니다</h2></header>
+ <header><p class="eyebrow">EditMode 규칙 테스트 37개</p><h2>틀린 답이 통과하지 않는지 봅니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">대상</th><td>초기 상태, 중복 수집, 같은 증거 두 번, 잘못된 질문</td></tr><tr><th scope="row">조합</th><td>정답이 아닌 모든 증거 쌍</td></tr><tr><th scope="row">제출</th><td>누락 단서, 틀린 인물·방법·시각, 부적절한 근거</td></tr><tr><th scope="row">기준</th><td>정답 조건을 시험 코드에 따로 적어 둠</td></tr><tr><th scope="row">실패 안내</th><td>정답 이름을 알려주지 않음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="g4" data-title="두 가지 확인" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 기록</p><h2>자동 검사와 직접 조작을 나눴습니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">GPU 자동 실행</th><td>46/46, 버튼은 코드로 눌러 확인</td></tr><tr><th scope="row">PlayMode</th><td>10/10</td></tr><tr><th scope="row">실제 키보드·마우스</th><td>시작 → 문 → 대장 조사 → 기록 → 수첩 → 종료</td></tr><tr><th scope="row">하지 않음</th><td>증거 8개를 모두 손으로 모아 완주</td></tr><tr><th scope="row">재실행</th><td>품질 개선 때 EditMode 37개는 다시 돌리지 않음</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">GPU 자동 실행</th><td>46/46, 버튼은 코드로 눌러 확인</td></tr><tr><th scope="row">PlayMode</th><td>10/10</td></tr><tr><th scope="row">실제 키보드·마우스</th><td>시작 → 문 → 대장 조사 → 기록 → 수첩 → 종료</td></tr><tr><th scope="row">하지 않음</th><td>증거 8개를 모두 손으로 모아 완주</td></tr><tr><th scope="row">재실행</th><td>품질 개선 때 판정 코드(CaseModel)는 바뀌지 않아 EditMode 37개는 다시 돌리지 않음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b2" data-title="모듈" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">시스템 구조 · 설명용 도식</p><h2>판정은 화면과 분리했습니다</h2></header>

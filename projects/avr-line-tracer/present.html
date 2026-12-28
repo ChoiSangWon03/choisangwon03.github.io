@@ -18,7 +18,7 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">AVR C · TIMER0 · FSM · SOFTWARE PWM</p><h1>달렸던 코드를<br>다시 읽었습니다.</h1><p class="lead">2024년에 직접 짠 라인트레이서는 출발선에서 결승선까지 달렸습니다. 이번에는 회전이 거칠고 결승선에서 멈추지 않던 원인을 다시 찾았습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</li><li data-step="1"><b>2024 원본</b>실제 하드웨어 주행 성공 (저장소 기록)</li><li data-step="2"><b>2026 개선판</b>구조 개선 코드, 실차 재검증 전</li><li data-step="3"><b>상태 플래그</b>17개 → 4단계 상태 하나</li></ul></div>
+ <div class="otxt"><p class="eyebrow">AVR C · TIMER0 · FSM · SOFTWARE PWM</p><h1>달렸던 코드를<br>다시 읽었습니다.</h1><p class="lead">2024년에 직접 짠 라인트레이서는 출발선에서 결승선까지 달렸습니다. 이번에는 회전이 거칠고 결승선에서 멈추지 않던 원인을 다시 찾았습니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</li><li data-step="1"><b>2024 원본</b>실제 하드웨어 주행 성공 (당시 기록)</li><li data-step="2"><b>2026 개선판</b>구조 개선 코드, 실차 재검증 전</li><li data-step="3"><b>상태 플래그</b>17개 → 4단계 상태 하나</li></ul></div>
  <figure class="ofig"><img src="../../assets/hub/thumbs/avr.jpg" alt="AVR Line Tracer 대표 화면" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="s1" data-title="구성" data-steps="0"><div class="wrap"><div class="stage">
@@ -32,7 +32,7 @@
 </div></div></section>
 <section class="scene" id="s2" data-title="비교" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">비교</p><h2>같은 일을 다르게 하는 두 코드</h2></header>
- <table class="kv"><tbody><tr><th scope="row">상태</th><td>플래그 17개 → 4단계 FSM</td></tr><tr><th scope="row">회전</th><td>한쪽 모터 OFF → Software PWM 차동 (안쪽 바퀴 0% → 40%)</td></tr><tr><th scope="row">Timer0</th><td>분주비 설정 정정 (저장소 문서와 데이터시트 해석이 달라 실측 전)</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">상태</th><td>플래그 17개 → 4단계 FSM</td></tr><tr><th scope="row">회전</th><td>한쪽 모터 OFF → Software PWM 차동 (안쪽 바퀴 0% → 40%)</td></tr><tr><th scope="row">Timer0</th><td>1 ms 기준으로 다시 설정 (문서와 데이터시트 해석이 달라 실측 전)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="a2" data-title="결승선 문제" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">문제 해결</p><h2>왜 멈추지 않을 수 있었나</h2></header>
@@ -55,7 +55,7 @@ else if (sensors &amp; (SENSOR_LEFT_OUTER | SENSOR_LEFT_INNER)) {
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>2024 원본의 실제 하드웨어 출발→결승 주행 (저장소 기록)</li><li>원본·개선 소스를 읽어 확인한 구조 차이</li><li>원본은 AI 코드 생성 도움 없이 직접 작성 (저장소 기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>2026 개선판의 실차 주행</li><li>표시 스캔의 delay 때문에 센서를 읽는 주기가 약 12 ms 이상으로 느려질 수 있습니다</li><li>Software PWM 약 100 Hz, 10단계</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>2024 원본의 실제 하드웨어 출발→결승 주행 (당시 기록)</li><li>원본·개선 소스를 읽어 확인한 구조 차이</li><li>원본은 AI 코드 생성 도움 없이 직접 작성 (저장소 기록)</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>2026 개선판의 실차 주행</li><li>표시 스캔의 delay 때문에 센서를 읽는 주기가 약 12 ms 이상으로 느려질 수 있습니다</li><li>Software PWM 약 100 Hz, 10단계</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">상세 문서·PDF</a></div>
 </div></div></section>
 

@@ -68,7 +68,7 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">한눈에 보기</h2>
-  <p class="lead">지지 규칙은 직접 만들고 물리 계산은 엔진에 맡겼습니다. 성능은 헤드리스가 아니라 <b>실제로 화면에 떠 있는 Chrome 창</b>에서도 쟀습니다.</p>
+  <p class="lead">지지 규칙은 프로젝트 코드로 만들고, 물리 계산은 엔진에 맡겼습니다. 성능은 헤드리스가 아니라 <b>실제로 화면에 떠 있는 Chrome 창</b>에서도 쟀습니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>139.7<small>FPS</small></b></dd><dt>실제 창 30초 평균<small>1920×1080 캔버스 · 4,191개 프레임 간격</small></dt></div>
    <div><dd class="num"><b>13.9<small>ms</small></b></dd><dt>프레임 간격 99백분위<small>95백분위 7.1 ms · 최장 27.8 ms</small></dt></div>
@@ -230,7 +230,7 @@
     <label for="coreN">코어가 얹힌 탑의 칸 수</label>
     <select id="coreN"><option value="4">4칸 (01 · 03 측면 탑)</option><option value="5">5칸 (02 교량 탑)</option><option value="6">6칸 (03 중앙 탑)</option></select>
     <p class="out" id="stepOut" aria-live="polite"></p>
-    <p class="small mute">프레임 간격은 최대 0.1초로 제한하고 누적 시간을 1/60초씩 소비합니다. 지연이 0.1초를 넘으면 게임 시계가 실제보다 느려집니다. 낙하 시간은 중력 17 m/s²에서 코어 중심이 2.45 m 아래로 내려오면 제거되는 규칙으로 계산한 충돌 없는 하한이며, 실제 낙하는 접촉에 따라 더 걸릴 수 있습니다.</p>
+    <p class="small mute">프레임 간격은 최대 0.1초로 제한하고 누적 시간을 1/60초씩 소비합니다. 지연이 0.1초를 넘으면 게임 시계가 실제보다 느려집니다. 낙하 시간은 중력 17 m/s²에서 코어 중심 높이가 2.45 m보다 낮아지면 제거되는 규칙으로 계산한 충돌 없는 하한이며, 실제 낙하는 접촉에 따라 더 걸릴 수 있습니다.</p>
    </div>
   </div>
   <div class="nojs panel"><p class="small mute">시연 없이 규칙만: 밀기 +16, 당기기 −13(표적 기준), 이웃 부재는 (1 − 거리/5)배. 중력 17 m/s², 물리 스텝 1/60초, 프레임 간격 상한 0.1초, 코어 중심이 2.45 m 아래이면 제거.</p></div>

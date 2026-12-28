@@ -72,12 +72,12 @@
    <div class="vcard v26">
     <h3>2026 개선판</h3>
     <p class="st">구조 개선 코드 · 실차 재검증 전</p>
-    <p>4단계 FSM과 Software PWM 차동 구동을 쓰고 Timer0 설정을 바로잡았습니다. 같은 하드웨어를 가정해 다시 쓴 비교용 코드이며 실물에서는 아직 달려 보지 않았습니다.<i class="ev cr">소스 직접 확인</i></p>
+    <p>4단계 FSM과 Software PWM 차동 구동을 쓰고 Timer0을 1 ms 기준으로 다시 설정했습니다(분주비 해석은 MCU 확인 전). 같은 하드웨어를 가정해 다시 쓴 비교용 코드이며 실물에서는 아직 달려 보지 않았습니다.<i class="ev cr">소스 직접 확인</i></p>
    </div>
   </div>
   <dl class="stats">
    <div><dd class="num"><b>17</b>→<b>1</b></dd><dt>상태 플래그 → 상태 enum<small>st·right·left·start·end 등 17개를 4단계 하나로</small></dt></div>
-   <div><dd class="num"><b>2</b>가지</dd><dt>Timer0 분주비 해석<small>저장소 문서 ÷256 · 데이터시트 후보 표 ÷64 (실측 전)</small></dt></div>
+   <div><dd class="num"><b>2</b>가지</dd><dt>Timer0 분주비 해석<small>개선 노트 ÷256 · ATmega128 데이터시트 표 ÷64 (실측 전)</small></dt></div>
    <div><dd class="num"><b>0%</b>→<b>40%</b></dd><dt>회전 시 안쪽 바퀴 출력<small>한쪽 OFF → duty 4/10</small></dt></div>
    <div><dd class="num"><b>364</b>/<b>762</b></dd><dt>소스 줄 수(주석 포함)<small>original_2024.c / improved_fsm.c</small></dt></div>
   </dl>

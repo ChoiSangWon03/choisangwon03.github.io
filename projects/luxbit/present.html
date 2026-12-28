@@ -108,7 +108,7 @@ parameter integer SAMPLE_CYCLES = 1000000;  // 100 MHz</code></pre>
 </div></div></section>
 <section class="scene" id="fix" data-title="문제 해결" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">문제 해결</p><h2>멀어지면 0으로 읽혔습니다</h2></header>
- <div class="cols half"><div><h3>수신 감도</h3><ul class="list"><li>LED와 센서가 멀어지면 빛이 있어도 0으로 읽혔습니다.</li><li>계산해 보니 10 kΩ 저항에서는 전압이 너무 낮게 걸렸습니다.</li><li>저항을 100 kΩ으로 바꿨습니다.</li><li>바꾼 뒤에는 더 먼 거리에서도 읽혔습니다.</li></ul></div><div><h3>채널 간 간섭</h3><ul class="list"><li>옆 LED의 빛이 옆 센서에도 들어갔습니다.</li><li>꺼진 채널이 켜진 것으로 읽힐 수 있는 문제였습니다.</li><li>골판지로 센서 사이와 바깥을 막았습니다.</li></ul></div></div>
+ <div class="cols half"><div><h3>수신 감도</h3><ul class="list"><li>LED와 센서가 멀어지면 빛이 있어도 0으로 읽혔습니다.</li><li>계산해 보니 10 kΩ 저항에서는 게이트 전압이 0.55 V로 너무 낮았습니다(100 kΩ이면 2.20 V, CdS 50 kΩ 가정).</li><li>저항을 100 kΩ으로 바꿨습니다.</li><li>바꾼 뒤에는 더 먼 거리에서도 읽혔습니다.</li></ul></div><div><h3>채널 간 간섭</h3><ul class="list"><li>옆 LED의 빛이 옆 센서에도 들어갔습니다.</li><li>꺼진 채널이 켜진 것으로 읽힐 수 있는 문제였습니다.</li><li>골판지로 센서 사이와 바깥을 막았습니다.</li></ul></div></div>
 </div></div></section>
 <section class="scene" id="demo" data-title="시연 · 통신" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">시스템 시연</p><h2>실제로 주고받는 영상</h2></header>
@@ -124,7 +124,7 @@ parameter integer SAMPLE_CYCLES = 1000000;  // 100 MHz</code></pre>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증</p><h2>확인한 것과 재지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div><h3>한계와 다음</h3><ul class="list"><li>얼마나 멀리 가는지, 얼마나 틀리는지, 모터가 몇 바퀴 도는지는 재지 않았습니다.</li><li>이론 전송률 16 bit/s</li><li>답 신호의 높낮음이 설계와 같은지는 더 확인해야 합니다.</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div><h3>한계와 다음</h3><ul class="list"><li>얼마나 멀리 가는지, 얼마나 틀리는지, 모터가 몇 바퀴 도는지는 재지 않았습니다.</li><li>이론 전송률 16 bit/s</li><li>ACK 신호가 켜졌을 때 1로 읽히는지(극성)는 영상으로 확인하지 못해, 추가 측정이 필요합니다.</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a></div>
 </div></div></section>
 

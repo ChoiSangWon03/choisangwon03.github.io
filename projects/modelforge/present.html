@@ -18,7 +18,7 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">TRIPOSR · OLLAMA · THREE.JS · NODE.JS</p><h1>사진 한 장이<br>3D 메시가 됩니다.</h1><p class="lead">이미지를 PC 밖으로 보내지 않고 내 PC의 NVIDIA GPU로 GLB를 만듭니다. 생성에 실패하면 다른 도형을 대신 보여 주지 않고 오류를 알립니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>생성 시간</b>11.4–11.7 s (기록 3건)</li><li data-step="2"><b>최대 GPU 메모리</b>3,359 MiB</li><li data-step="3"><b>출력</b>정점 85,656 · 삼각형 171,302</li></ul></div>
+ <div class="otxt"><p class="eyebrow">TRIPOSR · OLLAMA · THREE.JS · NODE.JS</p><h1>사진 한 장이<br>3D 메시가 됩니다.</h1><p class="lead">이미지를 PC 밖으로 보내지 않고 내 PC의 NVIDIA GPU로 GLB를 만듭니다. 생성에 실패하면 다른 도형을 대신 보여 주지 않고 오류를 알립니다.</p><ul class="facts"><li><b>제작</b>1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</li><li data-step="1"><b>생성 시간</b>11.4–11.7 s (같은 이미지, 기록 3곳)</li><li data-step="2"><b>최대 GPU 메모리</b>3,359 MiB</li><li data-step="3"><b>출력</b>정점 85,656 · 삼각형 171,302</li></ul></div>
  <figure class="ofig"><img src="media/modelforge-landing.jpg" alt="ModelForge 대표 화면" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="s1" data-title="파이프라인" data-steps="0"><div class="wrap"><div class="stage">
@@ -34,8 +34,8 @@
  <table class="kv"><tbody><tr><th scope="row">TripoSR</th><td>CUDA 추론으로 GLB 메시 생성. 화면에 뜨는 결과의 원천</td></tr><tr><th scope="row">Ollama · Qwen3-VL</th><td>이미지를 부품 목록과 생성 계획으로 해석. 메시는 만들지 않음</td></tr><tr><th scope="row">img2threejs</th><td>명세 검증과 절차형 Three.js 소스. 보조 산출물</td></tr><tr><th scope="row">Three.js 뷰어</th><td>회전·와이어프레임 확인과 내보내기</td></tr><tr><th scope="row">작업 서버</th><td>GPU 작업 직렬 큐, 재시작 시 중단 작업을 다시 큐에 넣음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="e2" data-title="Windows 호환" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">패치 문서 · 버전 관리되는 패치 파일</p><h2>설치가 막힌 세 곳을 바꿨습니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">torchmcubes</th><td>빌드 도구가 없어 컴파일에 실패해, 표면 추출만 CPU의 skimage로 바꿨습니다</td></tr><tr><th scope="row">배경 제거</th><td>Windows 정책이 numba를 차단해 공식 옵션 --no-remove-bg를 썼습니다</td></tr><tr><th scope="row">출력 폴더</th><td>없으면 만들도록 수정</td></tr><tr><th scope="row">적용 조건</th><td>git apply --check를 통과할 때만 패치</td></tr><tr><th scope="row">보안 설정</th><td>Smart App Control은 끄지 않음</td></tr></tbody></table>
+ <header><p class="eyebrow">패치 문서 · 버전 관리되는 패치 파일</p><h2>Windows에서 설치가 막힌 세 곳을 패치했습니다</h2></header>
+ <table class="kv"><tbody><tr><th scope="row">torchmcubes</th><td>빌드 도구가 없어 컴파일에 실패해, 표면 추출만 CPU의 skimage로 바꿨습니다</td></tr><tr><th scope="row">배경 제거</th><td>Windows 정책이 numba를 차단해, rembg를 필요할 때만 불러오도록 바꾸고 공식 옵션 --no-remove-bg를 썼습니다</td></tr><tr><th scope="row">출력 폴더</th><td>이미지별 출력 폴더가 없으면 만들도록 수정(배경 제거를 켜든 끄든)</td></tr><tr><th scope="row">적용 조건</th><td>git apply --check를 통과할 때만 패치</td></tr><tr><th scope="row">보안 설정</th><td>Smart App Control은 끄지 않음</td></tr></tbody></table>
  <p class="verdict">신경망 추론과 밀도장 생성은 그대로 GPU에서 실행합니다.</p>
 </div></div></section>
 <section class="scene" id="s2" data-title="기능" data-steps="0"><div class="wrap"><div class="stage">

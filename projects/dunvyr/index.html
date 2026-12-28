@@ -56,7 +56,7 @@
    <h1 id="h0">DUNVYR,<br><span>규칙은 Rust로, 화면은 Godot로.</span></h1>
    <p class="hero-sub">던전을 정복해 채굴장·생산 시설·자동화 공장으로 바꿔 나가는 Windows 오프라인 싱글플레이 게임의 <b>초기 기반</b>입니다. 게임 규칙을 Rust로 작성해 Godot에서 부르는 구조 위에 월드·공장·전투 기반과 캐릭터 체계를 만들었습니다. 완성된 게임은 아닙니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
-   <p class="hero-not">장르 목표: Dungeon Crawler · Action RPG · Mining · Factory Automation. 탐험, 전투, 정복, 채굴, 건설, 자동화로 이어지는 목표 흐름은 기획이며 아직 모두 구현하지는 않았습니다.</p>
+   <p class="hero-not">장르 목표: 던전 탐험 · 액션 RPG · 채굴 · 공장 자동화. 탐험, 전투, 정복, 채굴, 건설, 자동화로 이어지는 목표 흐름은 기획이며 아직 모두 구현하지는 않았습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구조와 화면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#d3">미검증 항목</a></div>
   </div>
   <figure class="shot" aria-labelledby="heroCap">
@@ -96,7 +96,7 @@
      <li>채굴기·컨베이어·분기기·합류기·제련기·가공기·저장소</li>
      <li>저장 슬롯, 자동 저장, 손상 파일 백업 복구</li>
     </ul>
-    <p class="small mute">수제 던전 방 3개, 아이템 6종, 레시피 4종 수준이었습니다. 이후 추가한 것은 위에 적었고, 아트·수치·던전 규모는 확정되지 않았습니다.</p>
+    <p class="small mute">직접 배치한 던전 방 3개, 아이템 6종, 레시피 4종 수준이었습니다. 이후 추가한 것은 위에 적었고, 아트·수치·던전 규모는 확정되지 않았습니다.</p>
    </div>
   </div>
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -165,7 +165,7 @@
     <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI 기본 실행 시험, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
     <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
     <tr><td data-l="단계">Foundation-1</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
-    <tr><td data-l="단계">P1 (2026-12-13)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
+    <tr><td data-l="단계">P1 (2026-12-13, 장비·기술 트리·상점 추가)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
     <tr><td data-l="단계">통합 시험판 (2026-12-26)</td><td data-l="Rust">456개</td><td data-l="통합">Godot 53종 2,087개 검사 통과</td></tr>
    </tbody></table></div>
    <p class="small mute">수치는 각 단계에서 검증한 값입니다.<i class="ev rec">기록</i></p>
@@ -177,7 +177,7 @@
     <div class="panel"><h4>새 캐시 import 크래시</h4>
      <p>새 <code>.godot</code> 캐시에서 <code>--import</code>를 실행하면 끝날 때 Godot이 비정상 종료(0xC0000005)했습니다. Rust 클래스 등록과 시작 직후의 종료가 겹칠 때 재현돼 import 방식을 바꿨습니다. 그 뒤 캐시를 새로 만들어 기본 실행 시험을 돌려 3/3 통과했습니다.</p></div>
     <div class="panel"><h4>Godot 쪽 프레임 시간</h4>
-     <p>설비 462개를 놓은 맵에서 평균 프레임 시간이 창 모드는 21.9ms에서 6.9ms로, 헤드리스는 12.9ms에서 7.7ms로 줄었습니다. 원인은 설비 목록을 프레임마다 여러 번 받아 오고 모든 설비를 매번 다시 그리는 것이었습니다. 목록은 프레임마다 한 번만 받고, 설비는 배치가 바뀔 때만 다시 그리게 고쳤습니다. 지금 가장 큰 비용은 목록을 한 번 받는 약 1~2.4ms입니다.</p></div>
+     <p>설비 462개를 놓은 맵에서 평균 프레임 시간이 창 모드는 21.9ms에서 6.9ms로, 헤드리스는 12.9ms에서 7.7ms로 줄었습니다. 원인은 설비 목록을 프레임마다 여러 번 받아 오고 모든 설비를 매번 다시 그리는 것이었습니다. 목록은 프레임마다 한 번만 받고, 설비는 배치가 바뀔 때만 다시 그리게 고쳤습니다. P1 당시 남은 가장 큰 비용은 목록을 한 번 받는 약 1~2.4ms였습니다.</p></div>
     <div class="panel"><h4>거래로 골드가 늘지 않는 규칙</h4>
      <p>구매가가 판매가보다 낮은 데이터는 거부해 사고팔기만으로 골드가 늘지 않게 했습니다. 판매와 구매, 제작, 장비 교체가 중간에 끊기지 않고 한 번에 처리되는지 테스트합니다.</p></div>
     <div class="panel"><h4>저장 호환과 손상 복구</h4>
@@ -198,7 +198,7 @@
     <div class="panel"><h4>아직 정해지지 않은 것</h4>
      <ul class="tick no">
       <li>그래픽과 모든 수치(임시 값)</li>
-      <li>Perk Selection의 수치·희귀도·경험치 규칙(레벨업 시 능력 3개 중 1개 선택은 확정 요구)</li>
+      <li>레벨업 능력 선택(Perk Selection)의 수치·희귀도·경험치 규칙(레벨업 때 무작위 능력 3개 중 1개를 고르는 방식 자체는 확정)</li>
       <li>던전 규모와 콘텐츠, 라이선스(미정, 외부 에셋은 권리 확인 전 넣지 않음)</li>
      </ul></div>
    </div>

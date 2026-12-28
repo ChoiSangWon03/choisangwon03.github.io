@@ -74,14 +74,14 @@
  <div class="row js-only"><button type="button" id="slowBtn" aria-pressed="false">Pane 2 소비 지연</button><button type="button" id="stepBtn">+5초 진행</button><button type="button" id="flowReset">처음부터</button></div>
  <div class="cols half">
   <div class="lane"><h3>전: 선로 하나 <span class="ev concept">개념 모델</span></h3><p>Pane 1이 받은 출력</p><i><u id="ab1"></u></i><p class="num" id="a1">0 KB</p></div>
-  <div class="lane after"><h3>후: 세션별 허용량 <span class="ev code">코드 재현</span></h3><p>Pane 1이 받은 출력</p><i><u id="bb1"></u></i><p class="num" id="b1">0 KB</p><p class="small" id="b2">Pane 2 남은 허용량 2,560 KB</p></div>
+  <div class="lane after"><h3>후: 세션별 허용량 <span class="ev code">코드 재현</span></h3><p>Pane 1이 받은 출력</p><i><u id="bb1"></u></i><p class="num" id="b1">0 KB</p><p class="small" id="b2">Pane 2 남은 허용량 2,560 KiB</p></div>
  </div>
  <p class="lead">실제 부하 시험 기록(ACK를 5초 보류한 CMD 3개): 빠른 Pane 출력 <b>0 → 1,691,354바이트</b>, 세 번째 셸 echo 왕복 <b>3,033 → 14.9 ms</b>. <span class="ev meas">기록 · 합성 부하</span></p>
  <p class="small">막대는 규칙을 보이는 시뮬레이션이며 위 측정값이 아닙니다.</p>
 </div></div></section>
 
 <section class="scene" id="hook" data-appendix data-title="수집 최소화" data-steps="1"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">05 · 대화는 저장하지 않기</p><h2>네 칸만 기록합니다</h2><p class="lead">Claude Hook 입력에는 프롬프트와 응답이 들어 있습니다. 최상위 값 네 개만 골라 저장합니다.</p></header>
+ <header><p class="eyebrow">05 · 대화는 저장하지 않기</p><h2>네 값과 시각만 기록합니다</h2><p class="lead">Claude Hook 입력에는 프롬프트와 응답이 들어 있습니다. 최상위 값 네 개만 골라 저장합니다.</p></header>
  <div class="cols half code-panes">
   <div><h3>Hook이 받는 JSON (시험 입력)</h3><pre id="hkin">{
   "session_id": "s9",
@@ -109,7 +109,7 @@
 <section class="scene" id="fix" data-title="문제 해결" data-steps="3"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">개발 과정</p><h2>증상에서 원인까지</h2></header>
  <div class="cols c37"><div class="tabs vert js-only" role="group" aria-label="문제 선택"><button type="button" data-tab="0" aria-pressed="true">Ctrl+C가 안 먹힘</button><button type="button" data-tab="1" aria-pressed="false">한 Pane이 전체를 멈춤</button><button type="button" data-tab="2" aria-pressed="false">정상 알림을 계정 변경으로 오판</button><button type="button" data-tab="3" aria-pressed="false">작업 전달 기능 4회 실패</button></div>
- <div class="panes"><div class="pane" data-pane="0"><h3>Ctrl+C가 안 먹힘</h3><div class="case"><div><b>증상</b>실행 중 ping.exe에 CTRL_C_EVENT가 가지 않음</div><div><b>원인</b>부모의 Ctrl+C 무시 상태가 ConPTY 자식에게 상속</div><div><b>대응</b>셸을 만들기 전에 무시 상태를 해제했고 시험 도구에서 중단되는 것을 확인했습니다. 사람이 직접 키를 눌러 보지는 않았습니다.</div></div></div><div class="pane" data-pane="1" data-off><h3>한 Pane이 전체를 멈춤</h3><div class="case"><div><b>증상</b>줄이 누락되는 것처럼 보임</div><div><b>원인</b>줄 누락은 측정 오차였고, 실제 결함은 통신 선로 하나가 전체를 막는 것이었습니다.</div><div><b>대응</b>세션별 OUTPUT_FLOW / OUTPUT_ACK 허용량</div></div></div><div class="pane" data-pane="2" data-off><h3>정상 알림을 계정 변경으로 오판</h3><div class="case"><div><b>증상</b>Codex App Server 연결 실패</div><div><b>원인</b>알림이 계정 확인보다 먼저 오면 앱이 “미확인”을 “변경”으로 판단했습니다. 따옴표가 붙은 키를 처리하는 결함도 있었습니다.</div><div><b>대응</b>두 상태의 판정을 분리하고 따옴표 없는 키만 허용한 뒤 실제 프로필로 확인했습니다.</div></div></div><div class="pane" data-pane="3" data-off><h3>작업 전달 기능 4회 실패</h3><div class="case"><div><b>증상</b>Claude 입력줄에 지시를 넣지 못함</div><div><b>원인</b>포커스와 마우스 보고 신호를 화면 변화로 잘못 세고 있었습니다.</div><div><b>대응</b>고친 뒤에도 화면 판별은 도구 버전에 크게 좌우돼 미완성 상태로 개발을 멈췄습니다.</div></div></div></div></div>
+ <div class="panes"><div class="pane" data-pane="0"><h3>Ctrl+C가 안 먹힘</h3><div class="case"><div><b>증상</b>실행 중 ping.exe에 CTRL_C_EVENT가 가지 않음</div><div><b>원인</b>부모의 Ctrl+C 무시 상태가 ConPTY 자식에게 상속</div><div><b>대응</b>셸을 만들기 전에 무시 상태를 해제했고 시험 도구에서 중단되는 것을 확인했습니다. 사람이 직접 키를 눌러 보지는 않았습니다.</div></div></div><div class="pane" data-pane="1" data-off><h3>한 Pane이 전체를 멈춤</h3><div class="case"><div><b>증상</b>줄이 누락되는 것처럼 보임</div><div><b>원인</b>줄 누락은 측정 오차였고, 실제 결함은 통신 선로 하나가 전체를 막는 것이었습니다.</div><div><b>대응</b>세션별 OUTPUT_FLOW / OUTPUT_ACK 허용량</div></div></div><div class="pane" data-pane="2" data-off><h3>정상 알림을 계정 변경으로 오판</h3><div class="case"><div><b>증상</b>Codex App Server 연결 실패</div><div><b>원인</b>알림이 계정 확인보다 먼저 오면 앱이 “미확인”을 “변경”으로 판단했습니다. MCP를 끄는 설정을 따옴표 붙은 키로 보내 Codex가 시작하지 못하는 결함도 있었습니다.</div><div><b>대응</b>두 상태의 판정을 분리하고 따옴표 없는 키만 허용한 뒤 실제 프로필로 확인했습니다.</div></div></div><div class="pane" data-pane="3" data-off><h3>작업 전달 기능 4회 실패</h3><div class="case"><div><b>증상</b>Claude 입력줄에 지시를 넣지 못함</div><div><b>원인</b>포커스와 마우스 보고 신호를 화면 변화로 잘못 세고 있었습니다.</div><div><b>대응</b>고친 뒤에도 화면 판별은 도구 버전에 크게 좌우돼 미완성 상태로 개발을 멈췄습니다.</div></div></div></div></div>
 </div></div></section>
 
 <section class="scene" id="verify" data-title="검증 범위" data-steps="2"><div class="wrap"><div class="stage">

@@ -40,14 +40,14 @@
 </div></div></section>
 <section class="scene" id="b1" data-title="장비 인계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">설계 판단 · 저장소 설계 문서</p><h2>웨이퍼는 확인된 자리에서만 넘어갑니다</h2></header>
- <table class="kv"><tbody><tr><th scope="row">도메인</th><td>Unity에 의존하지 않는 C#입니다. 웨이퍼와 Lot ID, 8영역 층, 장비 예약과 점유, 이력, 판정을 관리합니다</td></tr><tr><th scope="row">인계 조건</th><td>갠트리가 픽업·도착 위치를 10 mm 안에서 확인해야 소유권 이전</td></tr><tr><th scope="row">거부하는 것</th><td>순서가 틀린 단계, 중복 인계, 완료 중복</td></tr><tr><th scope="row">장비 재사용</th><td>Track은 도포·현상, Wet Bench는 세정·PR 제거</td></tr><tr><th scope="row">범위</th><td>웨이퍼 2개를 순차 처리. 팹 스케줄러가 아님</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">도메인</th><td>Unity에 의존하지 않는 C#입니다. 웨이퍼와 Lot ID, 8영역 층, 장비 예약과 점유, 이력, 판정을 관리합니다</td></tr><tr><th scope="row">인계 조건</th><td>웨이퍼 전용 XY/Z 이송 장치가 집기·내려놓기 위치를 10 mm 안에서 확인해야 소유권 이전</td></tr><tr><th scope="row">거부하는 것</th><td>순서가 틀린 단계, 중복 인계, 완료 중복</td></tr><tr><th scope="row">장비 재사용</th><td>Track은 도포·현상, Wet Bench는 세정·PR 제거</td></tr><tr><th scope="row">범위</th><td>웨이퍼 2개를 순차 처리. 팹 스케줄러가 아님</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s2" data-title="클린룸" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">클린룸</p><h2>Unity 플레이어 캡처</h2></header>
  <div class="gal" style="--n:2;--h:380px"><figure><img src="media/foup-closeup.jpg" alt="FOUP" loading="lazy"><figcaption>FOUP</figcaption></figure><figure><img src="media/finished-lot.jpg" alt="완료된 lot" loading="lazy"><figcaption>완료된 lot</figcaption></figure></div>
 </div></div></section>
 <section class="scene" id="b2" data-title="외형 개선" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">원본을 보존한 별도 작업본 · Unity 캡처</p><h2>같은 모델, 다른 겉모습</h2><p class="lead">제어 좌표와 공정·판정 코드는 그대로 두고 외장, 재질, 조명, 카메라만 고쳤습니다.</p></header>
+ <header><p class="eyebrow">첫 버전과 외형 개선본 비교 · Unity 캡처</p><h2>같은 모델, 다른 겉모습</h2><p class="lead">제어 좌표와 공정·판정 코드는 그대로 두고 외장, 재질, 조명, 카메라만 고쳤습니다.</p></header>
  <div class="gal" style="--n:2;--h:470px"><figure><img src="media/v2-before.jpg" alt="개선 전 (첫 버전)" loading="lazy"><figcaption>개선 전 (첫 버전)</figcaption></figure><figure><img src="media/v2-after.jpg" alt="개선 후 — 서비스 배관, 장비 외장, 조명" loading="lazy"><figcaption>개선 후 — 서비스 배관, 장비 외장, 조명</figcaption></figure></div>
 </div></div></section>
 <section class="scene" id="b3" data-title="장비 상세" data-steps="0"><div class="wrap"><div class="stage">

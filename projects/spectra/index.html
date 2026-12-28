@@ -51,7 +51,7 @@
   <div class="hero-txt">
    <div class="eyebrow">JavaScript (ES modules) · Three.js 0.185 · GLSL · Web Audio</div>
    <h1 id="h0">소리가 머무는 형태,<br><span>5만 개의 빛 입자.</span></h1>
-   <p class="hero-sub">SPECTRA는 어두운 공간에 떠 있는 빛의 매듭 하나를 <b>53,740개의 GPU 입자</b>와 이어진 빛의 섬유로 그리고, 음악의 저음·중음·고음에 반응하게 만든 브라우저 작품입니다. 서버나 계정 없이 브라우저 안에서 동작하며, 번들러 없이 ES module만 썼습니다.</p>
+   <p class="hero-sub">SPECTRA는 어두운 공간에 떠 있는 빛의 매듭 하나를 <b>53,740개의 GPU 입자</b>와 이어진 빛의 섬유로 그리고, 음악의 저음·중음·고음에 반응하게 만든 브라우저 작품입니다. 서버나 계정 없이 브라우저 안에서 동작하며, 번들러 없이 ES module만 썼습니다. 음악이 형태를 가질 때 필요한 신호 처리, GPU 렌더링, 오디오 자원 관리를 빌드 도구 없이 끝까지 구현해 보려고 만들었습니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <p class="hero-not">영상에는 소리가 없습니다. 청각 경험, 실제 스피커 출력, 모바일·Safari·Firefox 동작은 확인하지 못했습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면 ↓</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
@@ -301,7 +301,7 @@ result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' 
      <h4>확인된 기록</h4>
      <ul class="tick">
       <li>단위 테스트 7/7 <span class="ok">통과</span> (2026-12-04 재실행 포함)</li>
-      <li>브라우저 점검 34/34 <span class="ok">통과</span>: 콘솔 오류와 요청 실패, 외부 요청이 모두 0건이었습니다(headed Chrome 157)</li>
+      <li>브라우저 점검 34/34 <span class="ok">통과</span>: 콘솔 오류와 요청 실패, 외부 요청이 모두 0건이었습니다(화면을 띄운 Chrome 157)</li>
       <li>프레임 간격: 데모 재생, 1600×1000, Intel UHD 장치에서 10초 동안 1,072프레임, 평균 9.338 ms, 95퍼센타일 15.6 ms, 최대 17.0 ms (rAF 간격이며 GPU 처리 시간이 아님)</li>
      </ul>
     </div>

@@ -165,7 +165,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <p class="lead">PDF 데이터시트에서 전원 범위, 핀 기능, 전기적 특성을 찾을 때 모델이 답을 지어낸 뒤 출처를 붙이지 않고, <b>검색된 근거를 먼저 확보한 뒤 인용(citation)의 페이지와 발췌를 서버가 직접 통제</b>하도록 만든 근거를 먼저 찾는 질의응답 도구입니다. 기본 모드는 API key 없이 동작합니다.</p>
   <ul class="pv" aria-label="핵심 가치">
    <li><b>근거가 먼저</b><span>검색된 근거를 확보한 뒤에만 답을 만듭니다.</span></li>
-   <li><b>인용은 서버가 통제</b><span>인용 페이지·발췌는 허용한 근거 ID 목록로 서버가 정합니다.</span></li>
+   <li><b>인용은 서버가 통제</b><span>인용 페이지·발췌는 허용한 근거 ID 목록으로 서버가 정합니다.</span></li>
    <li><b>없으면 “확인되지 않음”</b><span>근거가 없으면 지어내지 않고 "확인되지 않음"으로 응답합니다.</span></li>
   </ul>
   <p class="pwho">대상: 데이터시트에서 값·핀·타이밍을 자주 확인하는 전자·임베디드 개발자 · 구성: Python · FastAPI · SQLite FTS5 · PyMuPDF · Ollama(선택)</p>
@@ -186,7 +186,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 </section>
 
 <div class="body">
- <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 허브로</a></aside>
+ <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">← 포트폴리오</a></aside>
  <article id="art">
 
 <section id="summary" data-t="요약">
@@ -194,7 +194,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
  <p>데이터시트 질의응답에서는 답이 문서의 어디에서 나왔는지가 가장 중요하다고 봤고, 이 부분을 프로그램 구조로 보장하려고 했습니다.</p>
  <div class="cols">
-  <div class="box yes"><h3>구현한 것</h3><ul><li>PyMuPDF 페이지 단위 추출과 SQLite FTS5 / BM25 색인</li><li>근거 없으면 답하지 않는 <code>unsupported</code> 응답</li><li>허용한 근거 ID 목록로 인용을 서버가 통제</li><li>API key 없는 발췌(Extractive) 기본 모드, Ollama·Hybrid·Hybrid+Embedding 선택 모드</li><li>인용을 누르면 원문 페이지를 보여 주는 소스 뷰어</li></ul></div>
+  <div class="box yes"><h3>구현한 것</h3><ul><li>PyMuPDF 페이지 단위 추출과 SQLite FTS5 / BM25 색인</li><li>근거 없으면 답하지 않는 <code>unsupported</code> 응답</li><li>허용한 근거 ID 목록으로 서버가 인용을 통제</li><li>API key 없는 발췌(Extractive) 기본 모드, Ollama·Hybrid·Hybrid+Embedding 선택 모드</li><li>인용을 누르면 원문 페이지를 보여 주는 소스 뷰어</li></ul></div>
   <div class="box no"><h3>하지 않은 것</h3><ul><li>답변 텍스트의 정확성 보증</li><li>표 구조를 복원하는 추출 (텍스트를 선형으로 추출)</li><li>여러 문서 동시 검색, 사용자 계정, 클라우드 배포</li><li>프롬프트 인젝션이 완전히 해결되었다는 주장</li><li>모델 기반 benchmark 수치를 결정적 보증처럼 쓰는 것</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
@@ -210,7 +210,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <ul>
   <li>검색 결과가 없으면 근거 없는 답을 만들지 않습니다.</li>
   <li>인용 페이지를 LLM이 직접 정하지 않습니다.</li>
-  <li>LLM이 고른 evidence id는 서버의 화이트리스트를 통과해야 합니다.</li>
+  <li>LLM이 고른 근거 ID는 서버의 허용 목록을 통과해야 합니다.</li>
   <li>단어가 정확히 일치하는 결과가 있으면 embedding을 호출하지 않습니다.</li>
   <li>의미 검색은 단어 검색을 대체하지 않고, 어휘 불일치나 넓은 질문을 보완하는 용도로만 씁니다.</li>
   <li>사용자 PDF와 로컬 색인·캐시는 Git 저장소에 넣지 않습니다.</li>
@@ -259,7 +259,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <ol class="reg">
   <li class="good"><b>6/11</b>발췌 방식 기준. 인용 페이지 정확도 6/11, Recall@5 9/11.</li>
   <li class="bad"><b>1/11</b>원문 질문과 재작성 용어의 검색 결과를 “몇 개의 질의가 찾았는가”로 합치자 인용 정확도가 급락. “pin”, “function” 같은 일반적인 재작성 용어가 정확한 원문 매치를 밀어냈습니다.</li>
-  <li class="good"><b>9/11</b>“원문 단어 검색 우선, 약할 때만 재작성이 빈자리를 채움”으로 변경하고, 단일 exact 매치가 있으면 재작성을 생략해 Recall@5를 Extractive와 같은 9/11로 복구.</li>
+  <li class="good"><b>9/11</b>“원문 단어 검색 우선, 약할 때만 재작성이 빈자리를 채움”으로 바꿔 인용 정확도 급락을 대부분 되돌렸고, 정확히 일치하는 결과가 하나라도 있으면 재작성을 건너뛰게 해 Recall@5도 Extractive와 같은 9/11로 맞췄습니다.</li>
   <li class="bad"><b>0/2 → 2/2</b>재작성 용어의 hit를 exact와 같은 신뢰도로 취급해 답 없는 질문까지 “근거를 찾았음”으로 올리는 문제도 benchmark로 찾았고, 원인 단계에서 고쳐 답 없음 거절 2/2로 복구.</li>
  </ol>
 </section>

@@ -97,7 +97,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <div><h3>무엇을 만들었나</h3><p><b>STM32 + ESP32-CAM + PC GUI</b>로 이루어진 통합 시스템. 4륜 주행, 4축 로봇팔, 팔 끝 카메라 영상, 한 화면 조작.</p></div>
    <div><h3>어떤 문제를 풀었나</h3><p>무선 로봇은 정상 동작보다 <b>끊겼을 때</b>가 문제입니다. 짧고 정확해야 하는 제어와 크고 불안정한 영상을 한 연결에 섞으면 서로를 지연시킵니다.</p></div>
    <div><h3>기술적으로 특별한 점</h3><p>제어(TCP 9000)와 영상(HTTP 81)의 <b>경로·Task 분리</b>, CRC16 자체 프레임, 계층별 감시(450 ms·500 ms·0.8 s), 보정점 기반 2-Link 역기구학.</p></div>
-   <div><h3>구현 성과</h3><p>실물 주행·로봇팔 시연 영상, STM32 빌드·링크, ESP32 컴파일, <b>Python 테스트 49개</b> 통과. Wi-Fi 끊김 같은 장애 시험은 결과를 남기지 않아 시뮬레이션으로 표시했습니다.</p></div>
+   <div><h3>구현 성과</h3><p>실물 주행·로봇팔 시연 영상, STM32 빌드·링크, ESP32 컴파일, <b>Python 테스트 49개</b> 통과. Wi-Fi 끊김 같은 장애 시험은 결과 기록이 없어, 이 페이지에서는 코드 규칙을 옮긴 시뮬레이션으로 보여 줍니다.</p></div>
   </div>
   <table class="roles scroll" aria-label="사용 기술과 시스템에서의 역할">
    <thead><tr><th>기술</th><th>이 시스템에서 맡은 일</th><th>소스</th></tr></thead>
@@ -122,7 +122,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b> 실제 결과물</div>
   <h2 id="hreal">실물이 움직입니다</h2>
-  <p class="lead">외부에서 촬영한 시연 영상입니다. 소리는 제거했습니다. 영상 아래 띠는 그 조작 하나가 지나가는 단계를 순서대로 짚습니다 <span class="ev con">개념 · 영상과 시각을 맞춘 것은 아님</span></p>
+  <p class="lead">외부에서 촬영한 시연 영상입니다. 소리는 제거했습니다. 영상 아래 띠는 조작 하나가 시스템을 거치는 단계를 순서대로 보여 줍니다 <span class="ev con">개념 · 영상과 시각을 맞춘 것은 아님</span></p>
   <div class="real" style="margin-top:22px">
    <figure class="vid" style="margin:0">
     <video id="vDrive" src="media/drive-demo.mp4" poster="media/drive-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="로버가 바닥에서 방향을 바꾸며 주행하는 영상. 위에서 내려다본 시점."></video>
@@ -508,12 +508,12 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
     <thead><tr><th>판단</th><th>이유</th><th>대가·한계</th></tr></thead>
     <tbody>
      <tr><td>제어와 영상을 다른 연결·Task로 분리</td><td>영상 수신이 늦어져도 제어 루프는 밀리지 않습니다. 카메라를 복구하는 동안에도 <code>loop()</code>의 조종 명령은 계속 지나갑니다.</td><td>그 대가로 GUI가 영상 상태를 확인해 조작을 직접 차단해야 합니다.</td></tr>
-     <tr><td>범위 밖 명령은 보정하지 않고 거부</td><td>서보마다 움직일 범위를 PC와 보드 양쪽에 넣었습니다. 두 값이 같은지는 시험으로 확인했습니다.</td><td>틀린 입력을 비슷한 값으로 바꿔 실행하지 않습니다.</td></tr>
+     <tr><td>범위 밖 명령은 보정하지 않고 거부</td><td>서보마다 움직일 범위를 PC와 보드 양쪽에 넣었습니다. 두 값이 같은지는 시험으로 확인했습니다.</td><td>범위를 조금만 넘어도 명령 전체가 거부됩니다.</td></tr>
      <tr><td>IK 해가 없으면 관절을 따로 자르지 않음</td><td>관절 값을 잘라 맞추면 팔이 엉뚱한 자세가 되어 위험합니다.</td><td>이 때문에 동작 범위 경계에 가까운 목표는 거부됩니다.</td></tr>
      <tr><td>ARM 허가 = 유효한 DRIVE heartbeat</td><td>팔을 움직이는 동안에도 GUI는 P 기어 DRIVE를 계속 보냅니다. STM32는 이 heartbeat가 살아 있을 때만 팔 명령을 받습니다.</td><td>영상 문제로 PC가 팔 조작만 막은 상황은 보드가 알지 못합니다.</td></tr>
      <tr><td>장애 시 서보 PWM은 끊지 않고 목표 = 현재</td><td>팔이 힘을 잃고 떨어지지 않게 했습니다. 복구된 뒤에 이전 목표로 다시 가지 않습니다.</td><td>실제 관절 위치는 측정하지 않음</td></tr>
      <tr><td>재출발 잠금</td><td>통신이 끊겼다가 돌아오면 가속과 브레이크에서 손을 뗄 때까지 움직이지 않습니다.</td><td>복구 직후 D 기어는 다시 500 ms 대기</td></tr>
-     <tr><td>전원 분리 + 공통 기준 접지</td><td>서보는 움직이기 시작하고 멈출 때 전류를 많이 씁니다.</td><td>이것 때문에 영상이 끊겼는지는 확인하지 못했습니다.</td></tr>
+     <tr><td>전원 분리 + 공통 기준 접지</td><td>서보는 움직이기 시작하고 멈출 때 전류를 많이 씁니다.</td><td>이 전원 구성이 영상 끊김과 관련 있었는지는 확인하지 못했습니다.</td></tr>
     </tbody></table></div>
   </div></details>
 

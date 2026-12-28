@@ -39,7 +39,7 @@
 </div></div></section>
 <section class="scene" id="b1" data-title="커넥터 문제" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">문제 해결</p><h2>DRC 규칙은 그대로 두고 부품을 바꿨습니다</h2></header>
- <ol class="steps" style="--n:5"><li><b>증상</b><p>USB-C 주변 hole_clearance 위반 4건</p></li><li><b>조사</b><p>대체 커넥터들을 land 치수로 비교</p></li><li><b>원인</b><p>부품의 공식 land와 프로젝트 간격 규칙이 맞지 않음</p></li><li><b>조치</b><p>GCT USB4085 footprint를 도면대로 만들어 J1만 교체</p></li><li><b>검증</b><p>check-09에서 DRC 위반 0 · 미연결 0 · 불일치 0</p></li></ol>
+ <ol class="steps" style="--n:5"><li><b>증상</b><p>USB-C 주변 hole_clearance 위반 4건</p></li><li><b>조사</b><p>대체 커넥터들을 land 치수로 비교</p></li><li><b>원인</b><p>부품의 공식 land와 프로젝트 간격 규칙이 맞지 않음</p></li><li><b>조치</b><p>GCT USB4085 footprint를 도면대로 만들어 J1만 교체</p></li><li><b>검증</b><p>아홉 번째 DRC 검사에서 위반 0 · 미연결 0 · 불일치 0</p></li></ol>
  <p class="verdict">남은 한계: 구리 간격 여유 0.000 mm. 제조 공차 통과와 신호 무결성은 주장하지 않습니다.</p>
 </div></div></section>
 <section class="scene" id="b2" data-title="Buck 배치" data-steps="0"><div class="wrap"><div class="stage">
@@ -49,7 +49,7 @@
 </div></div></section>
 <section class="scene" id="a2" data-title="실패와 수정" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">문제 해결</p><h2>실제로 막힌 다섯 지점</h2></header>
- <table class="kv"><tbody><tr><th scope="row">USB-C 구멍 간격</th><td>DRC 4건 (0.194 mm < 0.25 mm) → 규칙은 두고 커넥터 교체. 구리 간격 여유는 0.000 mm</td></tr><tr><th scope="row">Buck 입력 루프</th><td>배치와 구리만 고쳤습니다. SW→L1은 4.690 → 2.751 mm, C1→U2는 5.500 → 2.525 mm가 됐습니다</td></tr><tr><th scope="row">세라믹 유효 용량</th><td>자료가 없어 UNKNOWN으로 두었고 부품을 키우지 않았습니다</td></tr><tr><th scope="row">검증 도구 오류</th><td>KiCad Python API 3곳 → CAD는 두고 도구를 수정</td></tr><tr><th scope="row">USB 전송과 저전력</th><td>CDC 전송이 끝나지 않으면 Stop 진입 보류</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">USB-C 구멍 간격</th><td>DRC 4건(0.194 mm, 기준 0.25 mm 미만) → 규칙은 두고 커넥터 교체. 구리 간격 여유는 0.000 mm</td></tr><tr><th scope="row">Buck 입력 루프</th><td>배치와 구리만 고쳤습니다. SW→L1은 4.690 → 2.751 mm, C1→U2는 5.500 → 2.525 mm가 됐습니다</td></tr><tr><th scope="row">세라믹 유효 용량</th><td>자료가 없어 UNKNOWN으로 두었고 부품을 키우지 않았습니다</td></tr><tr><th scope="row">검증 도구 오류</th><td>KiCad Python API 3곳 → CAD는 두고 도구를 수정</td></tr><tr><th scope="row">USB 전송과 저전력</th><td>CDC 전송이 끝나지 않으면 Stop 진입 보류</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="a3" data-title="전원 잠금" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">펌웨어 · rl_power</p><h2>허가 전에는 출력이 켜지지 않습니다</h2></header>
@@ -58,11 +58,11 @@
 </div></div></section>
 <section class="scene" id="b3" data-title="검증 기록" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">KiCad 10.0.7 · 저장소 기록</p><h2>무엇을 어떻게 확인했는가</h2></header>
- <table class="kv"><tbody><tr><th scope="row">ERC</th><td>6개 시트 위반 0</td></tr><tr><th scope="row">DRC + 일치 검사</th><td>위반 0 / 미연결 0 / 불일치 0 (설정상 무시 5종 있음)</td></tr><tr><th scope="row">Netlist</th><td>82 부품 · 92 net · 293 핀-net</td></tr><tr><th scope="row">연결 요구 조건</th><td>257/257 (이전 단계)</td></tr><tr><th scope="row">검증 안 함</th><td>SPICE, 실물 USB 열거, C1·C2 유효 용량(UNKNOWN)</td></tr></tbody></table>
+ <table class="kv"><tbody><tr><th scope="row">ERC</th><td>6개 시트 위반 0</td></tr><tr><th scope="row">DRC + 일치 검사</th><td>위반 0 / 미연결 0 / 불일치 0 (설정상 무시 5종 있음)</td></tr><tr><th scope="row">Netlist</th><td>82 부품 · 92 net · 293 핀-net</td></tr><tr><th scope="row">연결 요구 조건</th><td>257/257 (이전 단계 기록을 다시 사용)</td></tr><tr><th scope="row">검증 안 함</th><td>SPICE, 실물 USB 열거, C1·C2 유효 용량(UNKNOWN)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>KiCad ERC·DRC 위반 0</li><li>설계 요구 조건 대조: net 257/257, MCU 64/64</li><li>PC 모의 펌웨어 시험</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>기판 제작과 실측 없음</li><li>SPICE 유효 실행 0회</li><li>상태는 조건부 확정, 제작 보류</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>KiCad ERC·DRC 위반 0</li><li>설계 요구 조건 대조: net 257/257 (이전 단계 기록을 다시 사용), MCU 64/64</li><li>PC 모의 펌웨어 시험</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>기판 제작과 실측 없음</li><li>SPICE 유효 실행 0회</li><li>상태는 조건부 확정, 제작 보류</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">상세 문서·PDF</a></div>
 </div></div></section>
 

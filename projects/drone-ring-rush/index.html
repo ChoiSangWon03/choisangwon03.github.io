@@ -217,7 +217,7 @@
    <tr><td data-l="영역">링 · 환경</td><td data-l="V3">단순 토러스, 평평한 초록 바닥, 주황 블록</td><td data-l="V3.1">링 키트·환경 키트, 통과 링 라임 / 미통과 링 밝은 파랑</td></tr>
    <tr><td data-l="영역">Ghost</td><td data-l="V3">가산 청록, 밝은 곳에서 뭉개짐</td><td data-l="V3.1">알파 + 림 보라색 윤곽, 콜라이더 없음</td></tr>
    <tr><td data-l="영역">렌더링 비용</td><td data-l="V3">66 렌더러 · 66 그림자 캐스터</td><td data-l="V3.1">161 렌더러 · 그림자 캐스터 122 → 51</td></tr>
-   <tr><td data-l="영역">저장</td><td data-l="V3">실제 저장소 사용</td><td data-l="V3.1">격리 company/product, 3겹 가드</td></tr>
+   <tr><td data-l="영역">저장</td><td data-l="V3">실제 저장소 사용</td><td data-l="V3.1">저장 위치를 나누는 별도 앱 식별자(company/product)와 3겹 가드</td></tr>
    <tr><td data-l="영역">게임플레이</td><td data-l="V3">—</td><td data-l="V3.1">변경 없음(콜라이더 19개, 판정, 점수, 입력, 물리)</td></tr>
   </tbody></table></div>
   <p class="small mute">정적 수치는 에디터 기준이며 런타임 PerfProbe의 삼각형 집계는 중복 집계 문제로 사용하지 않았습니다.</p>
@@ -235,9 +235,9 @@
    <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>조사·설계</th><th>검증 / 남은 한계</th></tr></thead><tbody>
     <tr><td data-l="문제">개발 확인 주행이 실제 Ghost 저장 파일을 덮어쓴 사고</td><td data-l="조사·설계">저장 ID 분리, <code>PersistenceGuard</code>, 실저장 경로 차단, 확인 실행은 메모리 저장</td><td data-l="검증 / 한계">격리 테스트 통과(음성 대조 포함). 사고 전 Ghost(24.45초)는 복구되지 않았고 OS 수준 차단은 없음</td></tr>
     <tr><td data-l="문제">밝은 배경에서 Ghost 윤곽이 흰색으로 뭉개짐</td><td data-l="조사·설계">가산 표현 대신 알파 블렌딩·림 셰이더·거리 보정</td><td data-l="검증 / 한계">V3.1 렌더로 확인(<code>V31_GhostRim</code>)</td></tr>
-    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용 증가</td><td data-l="조사·설계">그림자 캐스터 122 → 51, Ultra 캐스케이드 4 → 2, 그림자 거리 150 → 90</td><td data-l="검증 / 한계">GhostProof 대비 교대 A/B 3쌍 평균 약 9.2% 프레임 시간 감소. V3보다는 느림</td></tr>
+    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용 증가</td><td data-l="조사·설계">그림자 캐스터 122 → 51, Ultra 캐스케이드 4 → 2, 그림자 거리 150 → 90</td><td data-l="검증 / 한계">그림자 정리 전 빌드(GhostProof)와 번갈아 3쌍 비교해 평균 프레임 시간 약 9.2% 감소. V3보다는 느림</td></tr>
     <tr><td data-l="문제">재현 가능한 확인 주행 필요</td><td data-l="조사·설계">격리 EXE에서 2바퀴·10링·Ghost 로드 결과 기록</td><td data-l="검증 / 한계">링 10/10 × 2바퀴, 벌점 0 (10.970초 / 11.477초)</td></tr>
-    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외 처리</td><td data-l="검증 / 한계">공식 경로 최소 검증: batch 호출 모두 예외, 파일 변화 없음</td></tr>
+    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외 처리</td><td data-l="검증 / 한계">최종 폴더에서 확인: 옛 생성 메뉴를 배치 모드로 불러도 모두 예외로 멈추고 파일은 바뀌지 않음</td></tr>
    </tbody></table></div>
   </div>
 
@@ -255,7 +255,7 @@
      <ul class="tick no">
       <li>V3.1 PlayMode 테스트(V3 원본은 PlayMode 43/45, 2건 inconclusive)</li>
       <li>Unity 프로파일러 Draw Call 측정</li>
-      <li>공식 경로에서의 Windows 재빌드·EXE 재실행</li>
+      <li>최종 프로젝트 폴더에서의 Windows 재빌드·EXE 재실행</li>
      </ul></div>
    </div>
    <h3 class="sub">프레임 시간(1280×720, Ultra, VSync 0, 한 대의 노트북 PC)</h3>
@@ -290,7 +290,7 @@
      <ul class="tick no">
       <li>V3 대비 프레임 시간 증가, V3 기준선 1회, 한 PC 결과</li>
       <li>저장 격리는 경로 분리와 가드 코드이며 OS 수준 차단·모든 우회 경로 보장이 아님</li>
-      <li>사고 전 Ghost는 복구 불가, 실제 Personal Best 값의 의미는 확인하지 못함</li>
+      <li>사고 전 Ghost는 복구 불가, 사고 뒤 남은 개인 최고 기록(Personal Best)이 실제 기록인지는 확인하지 못함</li>
       <li>원본 프로젝트(V3)에는 V3.1을 통합하지 않았고, V3 아카이브 EXE는 실제 저장 데이터를 덮어쓸 수 있어 실행하지 않음</li>
      </ul></div>
     <div class="panel"><h4>자료 출처</h4>

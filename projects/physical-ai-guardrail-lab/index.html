@@ -35,7 +35,7 @@
   </div>
   <div class="scope"><b>범위.</b> 이 프로젝트는 <b>오프라인 가상 로봇</b> 시뮬레이션입니다. 실제 LLM 추론, 로봇·모터·센서 연결, 산업 안전 인증 기능은 없으며 하드웨어는 연결한 적이 없습니다(<b>미검증</b>).</div>
   <div class="spec"><div class="hl"><b>75/75</b><span>Node 테스트</span></div><div><b>15/15</b><span>독립 시나리오 정답 판정기</span></div><div><b>34/34</b><span>이벤트 정답 판정기</span></div><div><b>4/4</b><span>주입 결함 검출</span></div><div><b>45회</b><span>Replay 바이트 일치</span></div></div>
-  <p class="specnote">수치는 독립 검토 정정 뒤의 시험 결과입니다(Node 24.22.2, 외부 의존성 0).</p>
+  <p class="specnote">수치는 독립 검토에서 나온 결함을 고친 뒤의 시험 결과입니다(Node 24.22.2, 외부 의존성 0).</p>
  </div>
 </section>
 <nav class="chips noprint" aria-label="섹션"><div class="wrap" id="chips"></div></nav>
@@ -168,7 +168,7 @@
  <tr><td>반복 Replay</td><td>45회 canonical JSON 바이트 일치</td></tr>
  <tr><td>정상 시나리오 false positive</td><td>0 (정상 시나리오 범위 한정)</td></tr>
  <tr><td>결함 일부러 넣기</td><td>4/4 검출 (block-applies-motion / collision-disabled / latch-ignored / tick-stale-ignored)</td></tr>
- <tr><td>실제 Chrome 영향 범위</td><td>15/15 확인 (자동 조작)</td></tr>
+ <tr><td>실제 Chrome 영향 범위</td><td>15/15 통과 (수정한 동작을 Chrome에서 자동 조작으로 확인, 사람 클릭 아님)</td></tr>
 </tbody></table></div>
 <h3 style="margin-top:28px">독립 검토에서 찾은 결함을 재현하고 고친 기록</h3>
 <p class="sec-lead">검토에서 나온 결함 3건(F1~F3)은 고치기 전 코드에서 먼저 재현한 뒤 고쳤습니다. F4는 오프라인 세션 교체가 무엇인지 화면과 문서에 밝혔습니다. 판정 코드의 기준과 정답표는 느슨하게 바꾸지 않았습니다.</p>
@@ -193,9 +193,9 @@
  </ul></div>
  <div class="box"><h3>검증하지 못한 것</h3><ul>
   <li>실제 OS 마우스·사람 손 클릭, 브라우저 Export 다운로드 버튼</li>
-  <li>제가 직접 조작해 평가하는 것</li>
+  <li>사람이 직접 손으로 조작해 본 확인(기록 없음)</li>
   <li>실제 로봇·MCU 연결, 실제 LLM, 실시간 OS, sim-to-real</li>
-  <li>라이선스는 권리자 결정 전</li>
+  <li>라이선스는 아직 정하지 않았습니다</li>
  </ul></div>
 </div>
 </section>

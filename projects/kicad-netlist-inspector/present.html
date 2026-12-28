@@ -43,7 +43,7 @@
  <p class="verdict">사전에 정의한 합성 회로 결과이며 현장 검출률이 아닙니다.</p>
 </div></div></section>
 <section class="scene" id="e3" data-title="버전 호환" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">M02 결과 기록</p><h2>진짜 내보내기를 넣자 먼저 막혔습니다</h2></header>
+ <header><p class="eyebrow">M02 결과 기록</p><h2>실제 KiCad 내보내기 파일을 넣자 처음엔 판정을 못 했습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">증상</th><td>KiCad 10.0.7의 XML 버전 E를 두 회로 모두 UNKNOWN 처리</td></tr><tr><th scope="row">원인</th><td>검사기가 버전 D만 지원한다고 정해 둠</td></tr><tr><th scope="row">재현</th><td>고치기 전에 실패하는 시험을 먼저 추가</td></tr><tr><th scope="row">수정 뒤</th><td>버전 E 지원, M02 시험 43개 통과</td></tr><tr><th scope="row">유지</th><td>그보다 새로운 버전은 계속 UNKNOWN</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s3" data-title="원칙" data-steps="0"><div class="wrap"><div class="stage">

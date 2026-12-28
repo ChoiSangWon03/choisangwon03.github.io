@@ -34,7 +34,7 @@
  <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">트랙</b><ol><li><strong>제어점 12개</strong><span>Catmull-Rom 곡선</span></li><li><strong>중심선</strong><span>거리·좌우 오프셋·방향</span></li><li><strong>도로·난간·게이트</strong><span>같은 선에서 생성</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">주행</b><ol><li><strong>고정 시간 계산</strong><span>물리 틱에서만</span></li><li><strong>상태 보간</strong><span>렌더링 때 이전·현재 사이</span></li><li><strong>체크포인트</strong><span>순서·방향·속도 조건</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="g2" data-title="주행 모델" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">M00 결과 기록</p><h2>타이어 시뮬레이터가 아닌 아케이드 모델</h2></header>
+ <header><p class="eyebrow">주행 모델 기록</p><h2>타이어 시뮬레이터가 아닌 아케이드 모델</h2></header>
  <table class="kv"><tbody><tr><th scope="row">방식</th><td>지면에 붙인 차를 고정 시간 간격으로 계산</td></tr><tr><th scope="row">조향</th><td>속도가 높을수록 최대 회전 속도를 낮춤</td></tr><tr><th scope="row">레일</th><td>도로 좌표로 막고 속도를 반사·감속</td></tr><tr><th scope="row">체크포인트</th><td>순서·방향·폭·이동량을 함께 검사</td></tr><tr><th scope="row">없는 것</th><td>휠 콜라이더와 서스펜션, AI 경쟁 차량</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s2" data-title="판단" data-steps="0"><div class="wrap"><div class="stage">

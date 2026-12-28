@@ -28,7 +28,7 @@
 </div></div></section>
 <section class="scene" id="b1" data-title="데이터 흐름" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">시스템 구조 · 가상 장치 · 설명용 도식</p><h2>장치가 보낸 값을 서버가 다시 판정합니다</h2></header>
- <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">장치</b><ol><li><strong>시뮬레이터</strong><span>가상 장치 5대, 스레드 5개</span></li><li><strong>HTTP/JSON</strong><span>실제 장치와 같은 API</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">서버</b><ol><li><strong>검증</strong><span>Pydantic 형식 검사</span></li><li><strong>상태 판정</strong><span>값과 수신 시각으로 계산</span></li><li><strong>오프라인 감시</strong><span>20초 미수신, 2초마다 확인</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">저장</b><ol><li><strong>현재 값</strong><span>devices</span></li><li><strong>이력</strong><span>추가 전용</span></li><li><strong>이벤트</strong><span>상태가 바뀔 때만</span></li></ol></div></div>
+ <div class="flowd"><div class="fr"><b class="fl" style="--c:var(--a1)">장치</b><ol><li><strong>시뮬레이터</strong><span>가상 장치 5대, 스레드 5개</span></li><li><strong>HTTP/JSON</strong><span>실제 장치와 같은 API</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a2)">서버</b><ol><li><strong>검증</strong><span>Pydantic 형식 검사</span></li><li><strong>상태 판정</strong><span>값과 마지막 샘플 시각으로 계산</span></li><li><strong>오프라인 감시</strong><span>20초 미수신, 2초마다 확인</span></li></ol></div><div class="fr"><b class="fl" style="--c:var(--a3)">저장</b><ol><li><strong>현재 값</strong><span>devices</span></li><li><strong>이력</strong><span>추가 전용</span></li><li><strong>이벤트</strong><span>상태가 바뀔 때만</span></li></ol></div></div>
 </div></div></section>
 <section class="scene" id="b2" data-title="복귀 판정" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">상태 전이 · 설명용</p><h2>끊겼다 돌아온 장치</h2></header>
@@ -45,7 +45,7 @@
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>Ruff 0건, 엄격한 Mypy 소스 9개 0건 </li><li>모든 시험은 가상 장치 기준</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>ESP32·STM32 펌웨어와 실물 연동 없음</li><li>장치 인증·TLS 없음</li><li>부하 시험이나 장시간 실행 기록은 없습니다. 대시보드는 5초마다 다시 조회합니다</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>pytest 12/12, 분기 커버리지 81%, Ruff 0건, 엄격한 Mypy 소스 9개 0건 </li><li>모든 시험은 가상 장치 기준</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>ESP32·STM32 펌웨어와 실물 연동 없음</li><li>장치 인증·TLS 없음</li><li>부하 시험이나 장시간 실행 기록은 없습니다. 대시보드는 5초마다 다시 조회합니다</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">상세 문서·PDF</a></div>
 </div></div></section>
 

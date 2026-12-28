@@ -55,12 +55,12 @@
  <p class="verdict">원본은 그대로 두고 버릴 복사본만 고쳤습니다.</p>
 </div></div></section>
 <section class="scene" id="c5" data-title="검토와 수정" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">문제 해결 · 독립 검토 뒤 수정 기록</p><h2>검토에서 나온 결함은 먼저 재현했습니다</h2></header>
+ <header><p class="eyebrow">문제 해결 · 별도 AI 검토 뒤 수정 기록</p><h2>검토에서 나온 결함은 먼저 재현했습니다</h2></header>
  <table class="kv"><tbody><tr><th scope="row">기록이 부풂</th><td>이벤트마다 지금까지의 ID 전체를 다시 저장하고 있었습니다. 개수와 원래 명령만 저장하고 재생할 때 다시 만들도록 바꿨습니다</td></tr><tr><th scope="row">초기화가 안전장치를 지움</th><td>Reset이 관측·시간·명령 번호까지 삭제 → 위치만 되돌림</td></tr><tr><th scope="row">모름이 동작 중으로 표시</th><td>장애를 해제한 뒤 화면이 ACTIVE로 나왔습니다. 상태를 명시적으로 매핑해 UNKNOWN을 유지하게 했습니다</td></tr><tr><th scope="row">결과</th><td>75/75 통과, 정책 코드와 정답표는 바꾸지 않음</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="end" data-title="검증과 한계" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">검증 범위</p><h2>확인한 것과 확인하지 않은 것</h2></header>
- <div class="cols half"><div><h3>확인</h3><ul class="list"><li>자동 시험과 재계산</li><li>독립 검토에서 찾은 결함 3건을 재현 후 수정</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 LLM·로봇·모터·센서 연결 없음</li><li>산업 안전 인증 기능이 아님</li><li>관성·제동거리·센서 잡음은 모델에 없음</li></ul></div></div>
+ <div class="cols half"><div><h3>확인</h3><ul class="list"><li>자동 시험과 재계산</li><li>별도 AI 검토에서 찾은 결함 3건을 재현 후 수정</li></ul></div><div><h3>확인하지 않음·한계</h3><ul class="list"><li>실제 LLM·로봇·모터·센서 연결 없음</li><li>산업 안전 인증 기능이 아님</li><li>관성·제동거리·센서 잡음은 모델에 없음</li></ul></div></div>
  <div class="row"><a class="btnlike pri" href="#open" data-goto="open">처음부터</a><a class="btnlike" href="../../index.html#index">다른 프로젝트</a><a class="btnlike" href="index.html">상세 문서·PDF</a></div>
 </div></div></section>
 

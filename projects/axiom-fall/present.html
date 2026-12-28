@@ -18,7 +18,7 @@
 <main>
 
 <section class="scene" id="open" data-title="오프닝" data-steps="3"><div class="wrap"><div class="stage open">
- <div class="otxt"><p class="eyebrow">THREE.JS · RAPIER · BLENDER · WEBGL 2</p><h1>어느 기둥을<br>먼저 끊을까요.</h1><p class="lead">부재가 지지를 잃었는지는 직접 만든 규칙으로 판정하고, 낙하와 충돌은 Rapier 물리 엔진이 계산합니다. 쏘는 순서에 따라 잔해 모양이 달라집니다.</p><ul class="facts"><li data-step="1"><b>완주</b>세 구역 자동 완주</li><li data-step="2"><b>실제 창</b>평균 139.7 FPS (PC 1대, 30초)</li><li data-step="3"><b>상태</b>개발 빌드 · 평가 전</li></ul></div>
+ <div class="otxt"><p class="eyebrow">THREE.JS · RAPIER · BLENDER · WEBGL 2</p><h1>어느 기둥을<br>먼저 끊을까요.</h1><p class="lead">부재가 지지를 잃었는지는 이 프로젝트의 규칙(AI 구현)으로 판정하고, 낙하와 충돌은 Rapier 물리 엔진이 계산합니다. 쏘는 순서에 따라 잔해 모양이 달라집니다.</p><ul class="facts"><li data-step="1"><b>완주</b>세 구역 자동 완주</li><li data-step="2"><b>실제 창</b>평균 139.7 FPS (PC 1대, 30초)</li><li data-step="3"><b>상태</b>개발 빌드 · 평가 전</li></ul></div>
  <figure class="ofig"><img src="media/poster.jpg" alt="Axiom Fall 대표 화면" loading="lazy"></figure>
 </div></div></section>
 <section class="scene" id="s1" data-title="영상" data-steps="0"><div class="wrap"><div class="stage">
@@ -34,7 +34,7 @@
  <table class="kv"><tbody><tr><th scope="row">이동</th><td>WASD · Shift 질주 · Space 점프</td></tr><tr><th scope="row">절단</th><td>좌클릭 충격파, 우클릭 인력파</td></tr><tr><th scope="row">살펴보기</th><td>C를 누르면 화면을 확대해 남은 하단 연결부를 보여 줍니다.</td></tr><tr><th scope="row">중력 반전</th><td>E, 반경 13 m · 재충전 7초</td></tr><tr><th scope="row">모드</th><td>R 구역 재시작, H 극한 모드(제한 시간 절반)</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="b1" data-title="지지 규칙" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">직접 만든 규칙 · 계산은 Rapier</p><h2>부모가 모두 끊겨야 떨어집니다</h2></header>
+ <header><p class="eyebrow">자체 규칙 · 계산은 Rapier</p><h2>부모가 모두 끊겨야 떨어집니다</h2></header>
  <ol class="steps" style="--n:4"><li><b>스캔</b><p>남은 하단 연결부 표시</p></li><li><b>절단</b><p>연결부를 끊음</p></li><li><b>붕괴</b><p>지지해 주던 부재가 모두 끊어지면 그 부재를 동적 강체로 바꿉니다.</p></li><li><b>회수</b><p>코어가 바닥에 닿으면 신호 열림</p></li></ol>
  <p class="verdict">측정: 실제 창 30초 평균 139.7 FPS (개발 PC 1대, 1920×1080 캔버스)</p>
 </div></div></section>
@@ -55,8 +55,8 @@
  <table class="kv"><tbody><tr><th scope="row">첫 평가</th><td>처음에는 기본 도형 위주라 장면이 어색해 보였습니다.</td></tr><tr><th scope="row">전부 흰색</th><td>여러 재질이 든 배열에 하나짜리 변환을 적용한 것이 원인이었습니다.</td></tr><tr><th scope="row">바닥 반사</th><td>배경이 표적보다 눈에 띄어 거칠기와 마모 표현을 더했습니다.</td></tr><tr><th scope="row">GPU 선택</th><td>브라우저가 내장 GPU를 써서 고성능 GPU를 요청하고 사용 중인 렌더러를 기록했습니다.</td></tr><tr><th scope="row">남은 것</th><td>개선판에 대한 평가는 아직</td></tr></tbody></table>
 </div></div></section>
 <section class="scene" id="s5" data-title="역할 분담" data-steps="0"><div class="wrap"><div class="stage">
- <header><p class="eyebrow">역할 분담</p><h2>규칙은 직접, 계산은 엔진</h2></header>
- <div class="cols half"><div><h3>직접 만든 규칙</h3><ul class="list"><li>지지 부모 목록과 연쇄 해제</li><li>사격 광선과 충격 계수</li><li>중력 반전과 코어 회수</li></ul></div><div><h3>Rapier에 맡김</h3><ul class="list"><li>강체 적분과 충돌</li><li>연속 충돌 검출</li><li>광선 질의</li></ul></div></div>
+ <header><p class="eyebrow">역할 분담</p><h2>규칙은 자체 코드, 계산은 엔진</h2></header>
+ <div class="cols half"><div><h3>자체 규칙 (AI 구현)</h3><ul class="list"><li>지지 부모 목록과 연쇄 해제</li><li>사격 광선과 충격 계수</li><li>중력 반전과 코어 회수</li></ul></div><div><h3>Rapier에 맡김</h3><ul class="list"><li>강체 적분과 충돌</li><li>연속 충돌 검출</li><li>광선 질의</li></ul></div></div>
 </div></div></section>
 <section class="scene" id="g4" data-title="측정" data-steps="0"><div class="wrap"><div class="stage">
  <header><p class="eyebrow">표시 중인 Chrome 창 · RTX 4060 Laptop</p><h2>한 PC에서 30초를 쟀습니다</h2></header>

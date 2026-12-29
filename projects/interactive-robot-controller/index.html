@@ -346,8 +346,8 @@ window.__FX=fx;window.__REDUCED=r;})();
     <tr><td><code>driver/ili9341.c</code></td><td>LCD 초기화, 사각형·원·둥근 사각형(프레임버퍼 없음)</td><td>RGB565 · 쓰기 전용</td></tr>
     <tr><td><code>driver/xpt2046.c</code></td><td>터치 RAW 읽기, 중앙값, 보정</td><td>PA2(CS)·PA3(IRQ)</td></tr>
     <tr><td><code>driver/servo.c</code></td><td>Timer1 Fast PWM 설정, 각도 → OCR1A</td><td>ICR1 = 4999</td></tr>
-    <tr><td><code>driver/esp01s.c</code></td><td>AT 명령, Wi-Fi/TCP 상태 추적, +IPD 수신 조립</td><td>한 번 호출에 프레임 1개, 호출 쪽 버퍼 40바이트</td></tr>
-    <tr><td><code>driver/uart.c</code></td><td>UART0(디버그)·UART1(ESP). 수신은 RXC1 플래그 폴링</td><td>U2X=1, UBRR=16, 수신 링 버퍼 없음</td></tr>
+    <tr><td><code>driver/esp01s.c</code></td><td>AT 명령, Wi-Fi/TCP 상태 추적, +IPD 수신 조립</td><td>한 번에 명령 하나, 버퍼 40바이트</td></tr>
+    <tr><td><code>driver/uart.c</code></td><td>UART0(디버그)·UART1(ESP). 수신은 폴링</td><td>U2X=1, UBRR=16</td></tr>
     <tr><td><code>driver/system_tick.c</code></td><td>Timer0 CTC 인터럽트로 32비트 tick</td><td>SREG 보호 읽기</td></tr>
     <tr><td><code>server.py</code></td><td>PC TCP 서버와 Tkinter GUI</td><td>accept·수신 스레드, 줄 단위 상태 파싱</td></tr>
    </tbody></table></div>
@@ -360,9 +360,9 @@ window.__FX=fx;window.__REDUCED=r;})();
     <li><b>2</b>ESP-01S: <code>AT</code>(최대 5회 재시도) → <code>ATE0</code> → <code>AT+CWMODE=1</code> → <code>AT+CWAUTOCONN=1</code> → <code>AT+RST</code> 후 <code>ready</code> 대기 → <code>ATE0</code> 재설정. 에코를 꺼 두어 Wi-Fi 비밀번호가 디버그 로그에 남지 않게 합니다.</li>
     <li><b>3</b>접속된 SSID를 읽어(<code>AT+CWJAP?</code>) 서버 주소를 고르고, <code>AT+CIPMUX=0</code> → <code>AT+CIPSTART="TCP",&lt;서버&gt;,5000</code>으로 PC 서버에 연결합니다.</li>
     <li><b>4</b>송신은 <code>AT+CIPSEND=&lt;길이&gt;</code> → <code>&gt;</code> 프롬프트 대기 → 데이터 → <code>SEND OK</code> 대기 순서입니다.</li>
-    <li><b>5</b>수신은 메인 루프가 매번 부르는 <code>esp01sReceive()</code>가 UART1을 폴링하며 한 글자씩 <code>+IPD,&lt;길이&gt;:</code> 머리를 따라가고, 선언된 길이만큼 읽으면 프레임 하나를 돌려줍니다. 길이 범위는 검사하지 않고, 호출 쪽 버퍼(40바이트)를 넘는 글자는 버립니다.</li>
+    <li><b>5</b>받는 쪽은 <code>esp01sReceive()</code>가 맡습니다. 메인 루프가 돌 때마다 UART1을 직접 읽어 <code>+IPD,&lt;길이&gt;:</code> 뒤의 명령을 꺼냅니다. 버퍼가 40바이트라 그보다 긴 명령은 뒤가 잘립니다.</li>
    </ol>
-   <p>수신 링 버퍼나 UART 인터럽트는 없습니다. 메인 루프가 화면을 그리거나 AT 응답을 기다리는 동안 들어온 바이트는 놓칠 수 있습니다.</p>
+   <p>수신용 링 버퍼나 인터럽트는 따로 두지 않았습니다. 그래서 화면을 그리거나 ESP 응답을 기다리는 동안 들어온 데이터는 놓칠 수 있습니다.</p>
   </article>
 
   <article id="d3" class="dsec"><h3>통신 프로토콜</h3>
@@ -395,7 +395,7 @@ window.__FX=fx;window.__REDUCED=r;})();
     <div><h4>확인된 범위</h4><div class="scroll"><table id="vt"><thead><tr><th>기능</th><th>상태</th></tr></thead><tbody></tbody></table></div></div>
     <div><h4>한계와 후속 개선</h4>
      <ul class="plain">
-      <li>시연 영상은 예전 촬영본이라 저장소의 현재 소스와 같은 펌웨어인지는 확인하지 못했습니다.</li>
+      <li>시연 영상은 예전에 찍은 것이라, 지금 저장소 코드와 같은 펌웨어인지는 확인하지 못했습니다.</li>
       <li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li>
       <li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li>
       <li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li>
@@ -416,7 +416,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX" aria-label="닫기">닫기</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 <script src="core.js"></script>
-<script src="app.js?v=repo1"></script>
+<script src="app.js?v=repo2"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>
 </html>

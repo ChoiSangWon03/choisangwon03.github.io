@@ -207,7 +207,7 @@ fsm();
   const H = 56, P = { loc: ['L1', 'L2', 'L3', 'L4', 'M1', 'M2', 'M3'], rem: ['R1', 'R2', 'R3', 'R4', 'R5', 'M1', 'M2', 'M3'] };
   const TX = {
     loc: ['손가락이 TFT 위의 저항막 패널을 누릅니다.', 'XPT2046이 PENIRQ를 LOW로 내립니다. AVR은 PA3를 폴링합니다.', 'SPI를 1 MHz로 낮춰 X·Y ADC를 읽고, 유효 5개의 중앙값을 선형 보정합니다.', 'FACE이면 KIOSK로, KIOSK이면 눌린 버튼에 맞는 Light·Face 함수를 직접 호출합니다.', '두 경로가 같은 API에서 합류합니다. 터치 쪽은 명령 문자열을 만들지 않습니다.', 'servoSetAngle()이 OCR1A를 갱신합니다.', 'OC1A의 펄스 폭이 바뀌고 서보 혼이 스위치를 누릅니다.'],
-    rem: ['GUI 버튼이 "LIGHT:ON" 같은 문자열을 소켓으로 보냅니다(줄바꿈 없음).', 'PC 서버(0.0.0.0:5000)에 로봇이 TCP 클라이언트로 붙어 있습니다.', 'ESP-01S가 수신 데이터에 "+IPD,<길이>:" 머리를 붙여 UART1로 전달합니다.', 'esp01sReceive()가 UART1을 폴링하며 한 글자씩 머리를 따라가고, 선언된 길이만큼 읽으면 프레임 하나를 돌려줍니다.', 'commandParse()가 14개 문자열과 정확 일치를 비교하고 handleCommand()가 실행한 뒤 ACK와 STATE를 돌려보냅니다.', '터치 경로와 같은 lightControlOn/Off()로 합류합니다.', 'servoSetAngle() → OCR1A.', 'OC1A 펄스가 서보를 움직여 스위치를 누릅니다.']
+    rem: ['GUI 버튼이 "LIGHT:ON" 같은 문자열을 소켓으로 보냅니다(줄바꿈 없음).', 'PC 서버(0.0.0.0:5000)에 로봇이 TCP 클라이언트로 붙어 있습니다.', 'ESP-01S가 수신 데이터에 "+IPD,<길이>:" 머리를 붙여 UART1로 전달합니다.', 'esp01sReceive()가 UART1을 직접 읽어 "+IPD,<길이>:" 뒤의 명령을 꺼냅니다.', 'commandParse()가 14개 문자열과 정확 일치를 비교하고 handleCommand()가 실행한 뒤 ACK와 STATE를 돌려보냅니다.', '터치 경로와 같은 lightControlOn/Off()로 합류합니다.', 'servoSetAngle() → OCR1A.', 'OC1A 펄스가 서보를 움직여 스위치를 누릅니다.']
   };
   const c = id => { const n = N[id]; return { x: n[0], y: n[1], w: n[2] }; };
   const anchor = (a, b) => { const A = c(a), B = c(b); if (Math.abs(A.y - B.y) < 20) { const right = B.x > A.x; return [right ? A.x + A.w : A.x, A.y + H / 2, right ? B.x : B.x + B.w, B.y + H / 2, 'h']; } const down = B.y > A.y; return [A.x + A.w / 2, down ? A.y + H : A.y, B.x + B.w / 2, down ? B.y : B.y + H, 'v']; };
@@ -261,7 +261,7 @@ fsm();
     const L = cmd.length, cmdIn = L > 39 ? cmd.slice(0, 39) : cmd, ok = RC.parse(cmdIn);
     if (!cmd) { res.className = 'cmdres bad'; res.textContent = '빈 문자열은 보낼 데이터가 없어 +IPD 프레임이 생기지 않습니다.'; pc.innerHTML = ''; ack.textContent = ''; return; }
     const frame = RC.ipdFrame(cmd); parser(frame);
-    pn.textContent = L > 39 ? `페이로드 ${L}바이트 — 호출 쪽 버퍼(40바이트)에는 앞 39자만 담기고 나머지는 버려집니다.` : `전달 프레임 ${frame.length}바이트: 머리 "+IPD,${L}:" + 페이로드 ${L}바이트. 데이터 단계는 선언된 길이만큼만 읽습니다.`;
+    pn.textContent = L > 39 ? `명령 ${L}바이트 — 버퍼가 40바이트라 앞 39자만 남고 뒤는 잘립니다.` : `전달 프레임 ${frame.length}바이트: 머리 "+IPD,${L}:" + 페이로드 ${L}바이트. 데이터 단계는 선언된 길이만큼만 읽습니다.`;
     const out = R.command(cmdIn), lines = out.lines.join('');
     res.className = 'cmdres ' + (ok ? 'ok' : 'bad'); res.textContent = ok ? `✔ 정확히 일치: ${cmdIn} → handleCommand() 실행` : `✘ 일치하는 명령 없음 → ACK:ERROR:UNKNOWN`;
     ack.innerHTML = `<span class="${ok ? 'a' : 'e'}">${out.ack.trim()}</span>\n${lines.trim()}`;

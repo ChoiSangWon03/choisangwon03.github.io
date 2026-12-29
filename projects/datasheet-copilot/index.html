@@ -206,20 +206,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="principles" data-t="설계 원칙"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>설계 원칙</div>
- <h2>"출처를 나중에 붙이는" 구조를 피한 이유</h2>
- <p>보통의 PDF 챗봇은 모델이 답을 먼저 만들고 출처를 붙입니다. 저는 순서를 바꿨습니다. 아래는 제가 정한 원칙입니다.</p>
- <ul>
-  <li>검색 결과가 없으면 근거 없는 답을 만들지 않습니다.</li>
-  <li>인용 페이지를 LLM이 직접 정하지 않습니다.</li>
-  <li>LLM이 고른 근거 ID는 서버의 허용 목록을 통과해야 합니다.</li>
-  <li>단어가 정확히 일치하는 결과가 있으면 embedding을 호출하지 않습니다.</li>
-  <li>의미 검색은 단어 검색을 대신하지 않고, 단어가 안 맞거나 넓은 질문에만 보완으로 씁니다.</li>
-  <li>사용자 PDF와 로컬 색인·캐시는 Git 저장소에 넣지 않습니다.</li>
- </ul>
-</div></section>
 
-<section class="scene" id="journey" data-t="질문의 여정"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>질문의 여정</div>
+
+<section class="scene dim" id="journey" data-t="질문의 여정"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>질문의 여정</div>
  
  <h2>질문 하나가 인용이 되기까지, 또는 “확인되지 않음”이 되기까지</h2>
  <p>같은 합성 문서(ACME AX100, 5페이지)에 던진 질문 세 가지를 단계별로 따라갑니다. 1·2번은 실제 앱 화면의 결과이고, 3번은 같은 문서에서 관찰한 검색 실패 사례입니다. 단계를 눌러 이동하세요.</p>
@@ -233,7 +222,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </div>
 </div></section>
 
-<section class="scene dim" id="screens" data-t="실제 화면"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>실제 화면</div>
+<section class="scene" id="screens" data-t="실제 화면"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>실제 화면</div>
  
  <h2>합성 문서에서 실행한 앱 화면</h2>
  <p>가상 부품(ACME AX100) 5페이지 합성 PDF로 앱을 실행해 찍은 화면입니다. 실제 벤더 데이터시트나 사용자 문서는 쓰지 않았습니다. Ollama가 없는 환경에서 실행했습니다.</p>
@@ -245,7 +234,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note warn"><b>관찰된 한계(합성 문서).</b> 같은 합성 문서에서 "What is the function of pin 3?"를 Extractive로 물었을 때 근거를 찾지 못하고 <code>unsupported</code>가 반환됐습니다(문서 3페이지에 "Pin 3: USART1_TX"가 있음). 질문에 쓰인 단어가 문서에 거의 없는 짧은 질문에서 단어 검색이 놓치는 사례입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다. 위 “질문의 여정” 3번이 이 사례입니다.</p>
 </div></section>
 
-<section class="scene" id="bench" data-t="질문별 benchmark"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>질문별 benchmark</div>
+<section class="scene dim" id="bench" data-t="질문별 benchmark"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>질문별 benchmark</div>
  
  <h2>provider 4종을 질문 단위로 펼쳐 보기</h2>
  <p>LM358/LM358B 공개 데이터시트(TI, SLOS068AB)에 대한 질문 11개(답 있음)와 2개(답 없음)를 provider별 기록 결과 그대로 옮겼습니다. 평균 수치만 보면 보이지 않는 것, 즉 <b>어느 질문에서 왜 틀렸는지</b>를 볼 수 있습니다. 질문을 누르면 세부 값이 열립니다.</p>
@@ -261,9 +250,22 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <ol class="reg">
   <li class="good"><b>6/11</b>발췌 방식 기준. 인용 페이지 정확도 6/11, Recall@5 9/11.</li>
   <li class="bad"><b>1/11</b>원문 질문과 재작성 용어의 검색 결과를 “몇 개의 질의가 찾았는가”로 합치자 인용 정확도가 급락. “pin”, “function” 같은 일반적인 재작성 용어가 정확한 원문 매치를 밀어냈습니다.</li>
-  <li class="good"><b>9/11</b>“원문 단어 검색 우선, 약할 때만 재작성이 빈자리를 채움”으로 바꿔 인용 정확도 급락을 대부분 되돌렸고, 정확히 일치하는 결과가 하나라도 있으면 재작성을 건너뛰게 해 Recall@5도 Extractive와 같은 9/11로 맞췄습니다.</li>
+  <li class="good"><b>9/11</b>Recall@5 기준. “원문 단어 검색 우선, 약할 때만 재작성이 빈자리를 채움”으로 바꿔 인용 정확도 급락을 대부분 되돌렸고, 정확히 일치하는 결과가 하나라도 있으면 재작성을 건너뛰게 해 Recall@5를 Extractive와 같은 9/11로 맞췄습니다.</li>
   <li class="bad"><b>0/2 → 2/2</b>재작성 용어의 hit를 exact와 같은 신뢰도로 취급해 답 없는 질문까지 “근거를 찾았음”으로 올리는 문제도 benchmark로 찾았고, 원인 단계에서 고쳐 답 없음 거절 2/2로 복구.</li>
  </ol>
+</div></section>
+
+<section class="scene" id="principles" data-t="설계 원칙"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>설계 원칙</div>
+ <h2>"출처를 나중에 붙이는" 구조를 피한 이유</h2>
+ <p>보통의 PDF 챗봇은 모델이 답을 먼저 만들고 출처를 붙입니다. 저는 순서를 바꿨습니다. 아래는 제가 정한 원칙입니다.</p>
+ <ul>
+  <li>검색 결과가 없으면 근거 없는 답을 만들지 않습니다.</li>
+  <li>인용 페이지를 LLM이 직접 정하지 않습니다.</li>
+  <li>LLM이 고른 근거 ID는 서버의 허용 목록을 통과해야 합니다.</li>
+  <li>단어가 정확히 일치하는 결과가 있으면 embedding을 호출하지 않습니다.</li>
+  <li>의미 검색은 단어 검색을 대신하지 않고, 단어가 안 맞거나 넓은 질문에만 보완으로 씁니다.</li>
+  <li>사용자 PDF와 로컬 색인·캐시는 Git 저장소에 넣지 않습니다.</li>
+ </ul>
 </div></section>
 
 <section class="scene dim" id="arch" data-t="구조"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>구조</div>

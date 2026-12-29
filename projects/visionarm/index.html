@@ -7,7 +7,7 @@
 <meta name="description" content="PC GUI에서 보낸 한 줄의 명령이 Wi-Fi TCP, ESP32-CAM, UART, STM32 PWM을 거쳐 서보 6개를 움직이는 직접 제작 로봇팔. STM32F411 · ESP32-CAM · Python.">
 <title>VisionArm — 한 줄의 명령으로 움직이는 6서보 로봇팔</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="page.css?v=silver1">
+<link rel="stylesheet" href="page.css?v=silver2">
 <link rel="stylesheet" href="style.css?v=silver1">
 <script type="importmap">{ "imports": { "three": "../../assets/vendor/three/three.module.min.js" } }</script>
 <script>
@@ -448,7 +448,7 @@ RX  OK: SERVO</pre>
   <figure class="diagram">
    <svg viewBox="0 0 960 330" role="img" aria-labelledby="archT archD" class="arch">
     <title id="archT">VisionArm 시스템 구조</title><desc id="archD">PC의 Python GUI가 Wi-Fi TCP 3333으로 ESP32-CAM에 명령을 보내고, ESP32-CAM은 UART 115200으로 STM32에 중계한다. STM32는 6채널 50Hz PWM으로 서보를 구동한다. 카메라 영상은 HTTP 81 MJPEG로 PC에 따로 간다.</desc>
-    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
     <g class="bx"><rect x="10" y="110" width="170" height="110" rx="10"/><text x="95" y="150" class="t1">PC</text><text x="95" y="174" class="t2">Python Tkinter GUI</text><text x="95" y="196" class="t2">Pillow · 영상 스레드</text></g>
     <g class="bx"><rect x="270" y="110" width="170" height="110" rx="10"/><text x="355" y="150" class="t1">ESP32-CAM</text><text x="355" y="174" class="t2">TCP 서버 · 브리지</text><text x="355" y="196" class="t2">OV2640 · MJPEG</text></g>
     <g class="bx"><rect x="530" y="110" width="170" height="110" rx="10"/><text x="615" y="150" class="t1">STM32F411RE</text><text x="615" y="174" class="t2">NUCLEO · HAL</text><text x="615" y="196" class="t2">USART1 · TIM3/4/11</text></g>

@@ -302,3 +302,7 @@ html.fx .scrollhint.fxonly { display: block; }
 
 /* 다른 구간의 폭 지정(44vw)이 이 상자까지 좁히지 않게 */
 @media screen and (max-width:1000px){.grid2 .panel,.panel.src{width:auto}}
+/* 시스템 구조도: 명령 경로는 주황, 영상 경로는 파랑 */
+.arch .ln .o{stroke:#d49a52}
+.arch .ln .b{stroke:#6ea0dc;color:#6ea0dc}
+.arch .t3.b{fill:#6ea0dc}

@@ -201,13 +201,13 @@ fsm();
   const svg = $('arch'); if (!svg) return;
   const N = {
     L1: [10, 40, 112, '손가락', '저항막 패널'], L2: [140, 40, 150, 'XPT2046', 'PENIRQ(PA3) · 1 MHz'], L3: [310, 40, 170, 'touchRead()', '중앙값 5개 → 보정'], L4: [500, 40, 220, 'kioskUiHandleTouch()', '버튼 히트 테스트'],
-    R1: [10, 360, 100, 'PC GUI', 'Tkinter'], R2: [125, 360, 95, 'TCP :5000', 'Wi-Fi'], R3: [235, 360, 110, 'ESP-01S', 'AT · UART1'], R4: [360, 360, 125, 'esp01sRxFeed()', '+IPD 파서'], R5: [500, 360, 220, 'commandParse()', '→ handleCommand()'],
+    R1: [10, 360, 100, 'PC GUI', 'Tkinter'], R2: [125, 360, 95, 'TCP :5000', 'Wi-Fi'], R3: [235, 360, 110, 'ESP-01S', 'AT · UART1'], R4: [360, 360, 125, 'esp01sReceive()', '+IPD 파서'], R5: [500, 360, 220, 'commandParse()', '→ handleCommand()'],
     M1: [500, 200, 220, 'lightControlOn/Off()', 'robotFace*() · 두 경로 합류'], M2: [750, 200, 160, 'servoSetAngle()', 'Timer1 OC1A (PB5)'], M3: [930, 200, 100, '벽 스위치', '서보가 누름']
   };
   const H = 56, P = { loc: ['L1', 'L2', 'L3', 'L4', 'M1', 'M2', 'M3'], rem: ['R1', 'R2', 'R3', 'R4', 'R5', 'M1', 'M2', 'M3'] };
   const TX = {
     loc: ['손가락이 TFT 위의 저항막 패널을 누릅니다.', 'XPT2046이 PENIRQ를 LOW로 내립니다. AVR은 PA3를 폴링합니다.', 'SPI를 1 MHz로 낮춰 X·Y ADC를 읽고, 유효 5개의 중앙값을 선형 보정합니다.', 'FACE이면 KIOSK로, KIOSK이면 눌린 버튼에 맞는 Light·Face 함수를 직접 호출합니다.', '두 경로가 같은 API에서 합류합니다. 터치 쪽은 명령 문자열을 만들지 않습니다.', 'servoSetAngle()이 OCR1A를 갱신합니다.', 'OC1A의 펄스 폭이 바뀌고 서보 혼이 스위치를 누릅니다.'],
-    rem: ['GUI 버튼이 "LIGHT:ON" 같은 문자열을 소켓으로 보냅니다(줄바꿈 없음).', 'PC 서버(0.0.0.0:5000)에 로봇이 TCP 클라이언트로 붙어 있습니다.', 'ESP-01S가 수신 데이터에 "+IPD,<길이>:" 머리를 붙여 UART1로 전달합니다.', 'esp01sRxFeed()가 한 글자씩 상태 전이로 머리를 검증하고 페이로드를 프레임 큐에 넣습니다.', 'commandParse()가 14개 문자열과 정확 일치를 비교하고 handleCommand()가 실행한 뒤 ACK와 STATE를 돌려보냅니다.', '터치 경로와 같은 lightControlOn/Off()로 합류합니다.', 'servoSetAngle() → OCR1A.', 'OC1A 펄스가 서보를 움직여 스위치를 누릅니다.']
+    rem: ['GUI 버튼이 "LIGHT:ON" 같은 문자열을 소켓으로 보냅니다(줄바꿈 없음).', 'PC 서버(0.0.0.0:5000)에 로봇이 TCP 클라이언트로 붙어 있습니다.', 'ESP-01S가 수신 데이터에 "+IPD,<길이>:" 머리를 붙여 UART1로 전달합니다.', 'esp01sReceive()가 UART1을 폴링하며 한 글자씩 머리를 따라가고, 선언된 길이만큼 읽으면 프레임 하나를 돌려줍니다.', 'commandParse()가 14개 문자열과 정확 일치를 비교하고 handleCommand()가 실행한 뒤 ACK와 STATE를 돌려보냅니다.', '터치 경로와 같은 lightControlOn/Off()로 합류합니다.', 'servoSetAngle() → OCR1A.', 'OC1A 펄스가 서보를 움직여 스위치를 누릅니다.']
   };
   const c = id => { const n = N[id]; return { x: n[0], y: n[1], w: n[2] }; };
   const anchor = (a, b) => { const A = c(a), B = c(b); if (Math.abs(A.y - B.y) < 20) { const right = B.x > A.x; return [right ? A.x + A.w : A.x, A.y + H / 2, right ? B.x : B.x + B.w, B.y + H / 2, 'h']; } const down = B.y > A.y; return [A.x + A.w / 2, down ? A.y + H : A.y, B.x + B.w / 2, down ? B.y : B.y + H, 'v']; };
@@ -258,13 +258,12 @@ fsm();
   }
   function send() {
     cmd = free.value; ci = Math.min(ci, Math.max(0, cmd.length - 1)); chars(); drawWave();
-    const ok = RC.parse(cmd), L = cmd.length;
-    if (!cmd) { res.className = 'cmdres bad'; res.textContent = '빈 문자열은 +IPD 길이 규칙(1–32)에 맞지 않아 프레임이 만들어지지 않습니다.'; pc.innerHTML = ''; ack.textContent = ''; return; }
+    const L = cmd.length, cmdIn = L > 39 ? cmd.slice(0, 39) : cmd, ok = RC.parse(cmdIn);
+    if (!cmd) { res.className = 'cmdres bad'; res.textContent = '빈 문자열은 보낼 데이터가 없어 +IPD 프레임이 생기지 않습니다.'; pc.innerHTML = ''; ack.textContent = ''; return; }
     const frame = RC.ipdFrame(cmd); parser(frame);
-    pn.textContent = L > 32 ? `페이로드 ${L}바이트 — 수신 프레임 길이 허용 범위(1–32)를 넘어 드라이버가 프레임을 버립니다.` : `전달 프레임 ${frame.length}바이트: 머리 "+IPD,${L}:" + 페이로드 ${L}바이트. 데이터 단계는 선언된 길이만큼만 읽습니다.`;
-    if (L > 32) { res.className = 'cmdres bad'; res.textContent = '프레임 거부 (길이 > 32)'; ack.textContent = ''; an.textContent = ''; return; }
-    const out = R.command(cmd), lines = out.lines.join('');
-    res.className = 'cmdres ' + (ok ? 'ok' : 'bad'); res.textContent = ok ? `✔ 정확히 일치: ${cmd} → handleCommand() 실행` : `✘ 일치하는 명령 없음 → ACK:ERROR:UNKNOWN`;
+    pn.textContent = L > 39 ? `페이로드 ${L}바이트 — 호출 쪽 버퍼(40바이트)에는 앞 39자만 담기고 나머지는 버려집니다.` : `전달 프레임 ${frame.length}바이트: 머리 "+IPD,${L}:" + 페이로드 ${L}바이트. 데이터 단계는 선언된 길이만큼만 읽습니다.`;
+    const out = R.command(cmdIn), lines = out.lines.join('');
+    res.className = 'cmdres ' + (ok ? 'ok' : 'bad'); res.textContent = ok ? `✔ 정확히 일치: ${cmdIn} → handleCommand() 실행` : `✘ 일치하는 명령 없음 → ACK:ERROR:UNKNOWN`;
     ack.innerHTML = `<span class="${ok ? 'a' : 'e'}">${out.ack.trim()}</span>\n${lines.trim()}`;
     const bytes = out.ack.length + lines.length;
     an.textContent = ok ? `응답 ${bytes}바이트(ACK + STATE 6줄). STATE:LIGHT는 마지막 ON/OFF 명령이며 광센서 값이 아닙니다.` : `응답 ${bytes}바이트. 대소문자·공백·줄바꿈이 다르면 모두 UNKNOWN입니다.`;
@@ -343,7 +342,7 @@ fsm();
   ];
   const pr = $('probs'); if (!pr) return;
   pr.innerHTML = P.map((p, i) => `<details class="prob"${i === 0 ? ' open' : ''}><summary><span class="n">${p[0]}</span><b>${p[1]}</b><span class="s">${p[2]} <em class="ev k-${p[3]}">${p[3] === 'rec' ? '기록' : '코드 재현'}</em></span></summary><div class="in"><div><h4>${p[4]}</h4>${p[5]}</div><div><h4>${p[6]}</h4>${p[7]}</div><div><h4>${p[8]}</h4>${p[9]}</div></div></details>`).join('');
-  const V = [['LCD 얼굴·KIOSK 표시', 'ok', '하드웨어 시연 기록'], ['터치 좌표 → 버튼 동작', 'ok', '하드웨어 시연 기록'], ['서보 ON/OFF · 자동 중앙 복귀', 'ok', '영상 기록(복귀 시간은 측정 안 함)'], ['ESP-01S Wi-Fi · TCP 연결과 명령 수신', 'ok', '영상 기록'], ['PC GUI ↔ 로봇 ACK/STATE 동기화', 'part', '대표 PC 명령(조명 ON/OFF, 기본 표정)의 ACK/STATE 응답은 시연 영상으로 확인. 7종 표정 전체, 모든 GUI 버튼 조합, 설정 토글, 장시간 동작은 전수 검증하지 않음'], ['UART1 수신 링 버퍼 · +IPD 프레임 큐', 'part', '소스에만 구현, 실물 검증 전'], ['자동 TCP 재연결', 'part', '구현됨 · 호출 비활성'], ['펌웨어 전체 빌드(avr-gcc)', 'off', '확인되지 않음'], ['Timer0 주기 · 서보 복귀 시간 실측', 'off', '측정하지 않음(이론 0.5 ms)'], ['전송 지연 · 처리량', 'off', '측정하지 않음']];
+  const V = [['LCD 얼굴·KIOSK 표시', 'ok', '하드웨어 시연 기록'], ['터치 좌표 → 버튼 동작', 'ok', '하드웨어 시연 기록'], ['서보 ON/OFF · 자동 중앙 복귀', 'ok', '영상 기록(복귀 시간은 측정 안 함)'], ['ESP-01S Wi-Fi · TCP 연결과 명령 수신', 'ok', '영상 기록'], ['PC GUI ↔ 로봇 ACK/STATE 동기화', 'part', '대표 PC 명령(조명 ON/OFF, 기본 표정)의 ACK/STATE 응답은 시연 영상으로 확인. 7종 표정 전체, 모든 GUI 버튼 조합, 설정 토글, 장시간 동작은 전수 검증하지 않음'], ['자동 TCP 재연결', 'part', '구현됨 · 호출 비활성'], ['펌웨어 전체 빌드(avr-gcc)', 'off', '확인되지 않음'], ['Timer0 주기 · 서보 복귀 시간 실측', 'off', '측정하지 않음(이론 0.5 ms)'], ['전송 지연 · 처리량', 'off', '측정하지 않음']];
   const L = { ok: '확인', part: '부분', off: '미확인' };
   document.querySelector('#vt tbody').innerHTML = V.map(v => `<tr><td>${v[0]}</td><td><span class="st ${v[1]}">${L[v[1]]}</span> ${v[2]}</td></tr>`).join('');
 })();

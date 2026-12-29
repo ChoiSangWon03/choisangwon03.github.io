@@ -1,0 +1,14 @@
+/* 사례연구형 큰 페이지를 공통 양식으로 맞출 때 마지막에 덧씌우는 규칙. 페이지 자체 CSS보다 뒤에 로드합니다. */
+.body{display:block!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important}
+.toc,nav.chips{display:none!important}
+#art{max-width:none!important;margin:0!important;padding:0!important}
+#art>section.scene{padding:clamp(56px,8vw,112px) 0!important;margin:0!important;border-top:1px solid var(--rule);border-bottom:0!important;max-width:none!important}
+#art>section.scene.dim{background:var(--bg2)}
+#art>section.scene>.wrap>h2{font-size:clamp(26px,3.6vw,42px);margin-bottom:14px}
+.lvl{display:block}
+.hero{padding:calc(var(--top) + 40px) 0 56px!important}
+.hero .hero-grid{display:grid}
+.hpair .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.hpair figure{margin:0}
+.hero .notice b{color:var(--ink)}
+@media print{.hero{padding:0 0 4mm!important}#art>section.scene{padding:5mm 0!important;background:none!important}}

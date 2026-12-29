@@ -8,7 +8,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/css/ds.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/case-ds.css?v=2">
 <script src="../../assets/hub/theme.js"></script>
 <link rel="stylesheet" href="mf.css?v=silver1">
 <style>
@@ -106,47 +108,53 @@ article h2+p{color:var(--ink2);max-width:66ch}
  .spec{grid-template-columns:repeat(5,1fr)}.cols4{grid-template-columns:repeat(4,1fr)}.stg{grid-template-columns:repeat(3,1fr)}}
 </style>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 </head>
 <body>
+<a class="skip" href="#summary">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#summary">요약</a>
-  <a class="hide-s" href="#problems">기술 상세</a>
+  <a class="hide-s" href="#perf">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#pipeline"><b>·</b>처리 파이프라인</a><a href="#ui"><b>·</b>화면과 기능</a><p>LEVEL 03 · 기술 상세</p><a href="#perf"><b>·</b>측정 기록</a><a href="#runs"><b>·</b>실행 기록</a><a href="#problems"><b>·</b>엔지니어링 판단</a><a href="#evidence"><b>·</b>동작 근거</a><a href="#limits"><b>·</b>한계와 다음 단계</a><a href="#license"><b>·</b>출처와 라이선스</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-
 <main id="top">
-<section class="hero">
- <div class="wrap">
-  <div class="k"><span>로컬 AI · 3D 웹 앱</span><span class="ev sw" title="소프트웨어를 실행해 기록한 결과(README·문서 기준)">소프트웨어 실행 기록</span><span>TripoSR · Ollama · Three.js · Node.js</span></div>
-  <h1>사진 한 장을 내 PC의 GPU에서 3D 메시로 만들고 브라우저에서 확인하는 앱</h1>
-  <p class="lead">ModelForge는 사진 한 장을 받아 내 PC의 NVIDIA GPU에서 TripoSR로 3D 메시(GLB)를 만들고, 검증한 뒤 Three.js 화면에 띄웁니다. 이미지와 결과물은 PC 밖으로 나가지 않으며 유료 API나 API 키를 쓰지 않습니다. 결과가 비었거나 실패하면 그럴듯한 도형을 대신 보여 주지 않고 오류를 알리도록 설계했습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
-  <figure>
+<section class="hero"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">로컬 AI · 3D 웹 앱 · TripoSR · Ollama · Three.js · Node.js</div>
+   <h1>사진 한 장을 내 PC의 GPU에서 3D 메시로 만들고 브라우저에서 확인하는 앱</h1>
+   <p class="hero-sub">ModelForge는 사진 한 장을 받아 내 PC의 NVIDIA GPU에서 TripoSR로 3D 메시(GLB)를 만들고, 검증한 뒤 Three.js 화면에 띄웁니다. 이미지와 결과물은 PC 밖으로 나가지 않으며 유료 API나 API 키를 쓰지 않습니다. 결과가 비었거나 실패하면 그럴듯한 도형을 대신 보여 주지 않고 오류를 알리도록 설계했습니다.</p>
+   
+   <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="evline"><span class="ev sw" title="소프트웨어를 실행해 기록한 결과(README·문서 기준)">소프트웨어 실행 기록</span></p>
+   <div class="cta"><a class="btn pri" href="#pipeline">구현 보기</a><a class="btn" href="#perf">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig">
    <div class="plate"><img class="zoomable" src="media/modelforge-landing.jpg" alt="ModelForge 랜딩 화면: 'Turn a single image into a printable 3D model.' 제목과 업로드 버튼" data-cap="로컬 서버(127.0.0.1:3000)에서 실행 중인 ModelForge 랜딩 화면 캡처. 상단의 브라우저 번역 팝업이 찍혀 있던 부분은 잘라냈습니다. 이 화면은 생성 결과가 아니라 앱의 첫 화면입니다."></div>
    <figcaption><b>실제 실행 화면(랜딩).</b> 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
-  <div class="spec">
-   <div class="hl"><b>11.4–11.7 s</b><span>같은 테스트 이미지의 생성 시간 (기록 3곳)</span></div>
-   <div><b>3,359 MiB</b><span>최대 GPU 메모리 (VRAM 8,188 MiB)</span></div>
-   <div><b>85,656</b><span>정점 · 삼각형 171,302</span></div>
-   <div><b>3.27 MB</b><span>출력 GLB (3,427,148 B)</span></div>
-   <div><b>12 MB</b><span>업로드 제한 · PNG/JPEG/WebP</span></div>
-  </div>
-  <p class="specnote">재는 지점에 따라 값이 조금 다릅니다. 서버 작업 로그의 메시 생성 단계는 11.363 s, 독립 실행 전체는 약 11.7 s입니다. 모두 <b>테스트 이미지 한 장을 RTX 4060 Laptop GPU</b>에서 돌린 값이라 다른 이미지나 장비에서는 다를 수 있습니다. 28회 실행의 분포는 아래에 있습니다.</p>
  </div>
-</section>
+ 
+ <dl class="stats"><div><dt>같은 테스트 이미지의 생성 시간 (기록 3곳)</dt><dd>11.4–11.7 s</dd></div><div><dt>최대 GPU 메모리 (VRAM 8,188 MiB)</dt><dd>3,359 MiB</dd></div><div><dt>정점 · 삼각형 171,302</dt><dd>85,656</dd></div><div><dt>출력 GLB (3,427,148 B)</dt><dd>3.27 MB</dd></div><div><dt>업로드 제한 · PNG/JPEG/WebP</dt><dd>12 MB</dd></div></dl>
+ <p class="stats-note">재는 지점에 따라 값이 조금 다릅니다. 서버 작업 로그의 메시 생성 단계는 11.363 s, 독립 실행 전체는 약 11.7 s입니다. 모두 <b>테스트 이미지 한 장을 RTX 4060 Laptop GPU</b>에서 돌린 값이라 다른 이미지나 장비에서는 다를 수 있습니다. 28회 실행의 분포는 아래에 있습니다.</p>
+</div></section>
+
 
 <div class="body">
  <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html#work">대표 작업으로</a></aside>
  <article id="art">
 
-<section id="summary" data-t="요약">
- <span class="lv">LEVEL 01 · 요약</span>
+<section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
+ 
  <h2>무엇을, 왜 이렇게 만들었나</h2>
  <p>이미지를 3D로 바꾸는 데모 중에는 처리를 외부 API에 맡기고, 실패해도 그럴듯한 기본 도형을 보여 주는 경우가 있습니다. ModelForge에서는 이미지가 어디에 저장되는지, 지금 어느 단계인지, 화면의 메시가 정말 모델이 만든 것인지 사용자가 확인할 수 있게 하려 했습니다.</p>
  <div class="cols4">
@@ -160,10 +168,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td data-l="실행 환경">실행 환경</td><td data-l="내용">Windows 11과 RTX 4060 Laptop GPU에서 확인했습니다. 다른 GPU나 CPU만 쓰는 추론은 검증하지 않았습니다.</td></tr>
   <tr><td data-l="이 프로젝트가 아닌 것">이 프로젝트가 아닌 것</td><td data-l="내용">상용 CAD가 아닙니다. 한 장의 이미지로 가려진 면을 정확히 복원하지 못하며, 제작·3D 프린팅 전에 메시 보정이 필요할 수 있습니다.</td></tr>
  </tbody></table>
-</section>
+</div></section>
 
-<section id="pipeline" data-t="처리 파이프라인">
- <span class="lv">LEVEL 02 · 구조</span>
+<section class="scene dim" id="pipeline" data-t="처리 파이프라인"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>처리 파이프라인</div>
+ 
  <h2>이미지 한 장이 GLB가 되기까지</h2>
  <p>작업 하나는 로컬 서버가 아래 단계를 순서대로 처리합니다. 단계를 누르면 그 단계가 하는 일, 사용하는 도구, 실패했을 때의 동작이 나옵니다.</p>
  <div class="tool">
@@ -190,10 +198,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <path class="w d" d="M620 190H700V92"/>
   <text class="m" x="640" y="232" text-anchor="middle" style="text-anchor:start">리뷰 결과·경고만 전달, GLB는 수정하지 않음</text>
  </svg></div></div>
-</section>
+</div></section>
 
-<section id="ui" data-t="화면과 기능">
- <span class="lv">LEVEL 02 · 화면</span>
+<section class="scene" id="ui" data-t="화면과 기능"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>화면과 기능</div>
+ 
  <h2>작업 화면에서 할 수 있는 것</h2>
  <p>앱은 랜딩 화면에서 이미지를 받고, 작업 화면에서 결과를 확인합니다. 아래에서 뷰어의 조작 방식을 같은 Three.js로 직접 해 볼 수 있습니다.</p>
  <div class="cols">
@@ -212,10 +220,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="fmt"><div><b class="num" id="fmName" style="font-size:26px"></b><p class="mute" id="fmDesc" style="margin-top:6px"></p></div><dl id="fmDl"></dl></div>
  </div>
  <p class="note">GLB·GLTF·OBJ·STL은 현재 Three.js 장면을 브라우저에서 내보냅니다. STL이 watertight(밀폐)이거나 바로 출력 가능하다는 보장은 없습니다.</p>
-</section>
+</div></section>
 
-<section id="perf" data-t="측정 기록">
- <span class="lv">LEVEL 03 · 근거</span>
+<section class="scene dim" id="perf" data-t="측정 기록"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>측정 기록</div>
+ 
  <h2>측정값이 말해 주는 것과 아닌 것</h2>
  <p>독립 실행 테스트 1회의 결과입니다. 나눠 재지 않은 구간은 빗금입니다.</p>
  <div class="tool">
@@ -231,10 +239,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td data-l="항목">메시 상태</td><td data-l="기록" class="num">watertight 아님 · 연결 요소 17개</td><td data-l="해석">출력하기 전에 보정이 필요하다는 근거입니다. 얼굴, 머리카락, 가느다란 부분은 약했습니다.</td></tr>
  </tbody></table></div>
  <p class="note warn">메시의 정확도, 다른 물체나 장비에서의 속도, 다른 서비스와의 비교는 재지 않았습니다.</p>
-</section>
+</div></section>
 
-<section id="runs" data-t="실행 기록">
- <span class="lv">LEVEL 03 · 근거</span>
+<section class="scene" id="runs" data-t="실행 기록"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>실행 기록</div>
+ 
  <h2>내 PC에서 실제로 돌린 56건의 작업 기록</h2>
  <p>앱이 작업마다 남기는 <code>job.json</code>(상태)과 <code>job.log</code>(단계 기록)를 모아 셌습니다. 입력 이미지와 생성물은 쓰지 않고 숫자만 읽었으며, 개발하면서 여러 상태와 입력으로 쌓인 값이라 성능 벤치마크는 아닙니다.</p>
  <div class="runs-sum">
@@ -263,31 +271,31 @@ mesh vertices: 85656    mesh faces: 171302
 mesh generation ms: 11363
 upstream img2threejs validation: pass</div>
  <p class="note warn">이 입력 이미지의 해상도는 447×447이고 프로브가 &ldquo;low resolution&rdquo; 경고를 남겼습니다. 입력 품질별 결과 차이는 비교하지 않았습니다.</p>
-</section>
+</div></section>
 
-<section id="problems" data-t="엔지니어링 판단">
- <span class="lv">LEVEL 03 · 판단</span>
+<section class="scene dim" id="problems" data-t="엔지니어링 판단"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>엔지니어링 판단</div>
+ 
  <h2>설계하면서 내린 판단과 막혔던 지점</h2>
  <p>제목을 누르면 상황, 판단, 남은 한계가 열립니다. </p>
  <div class="probs" id="probs"></div>
-</section>
+</div></section>
 
-<section id="evidence" data-t="동작 근거">
- <span class="lv">LEVEL 03 · 근거</span>
+<section class="scene" id="evidence" data-t="동작 근거"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>동작 근거</div>
+ 
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
  <div class="scroll"><table class="ev-t stack"><thead><tr><th>항목</th><th>소스 확인</th><th>실행 기록</th><th>비고</th></tr></thead><tbody id="evT"></tbody></table></div>
-</section>
+</div></section>
 
-<section id="limits" data-t="한계와 다음 단계">
- <span class="lv">LEVEL 03 · 한계</span>
+<section class="scene dim" id="limits" data-t="한계와 다음 단계"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>한계와 다음 단계</div>
+ 
  <h2>아직 하지 못한 것</h2>
  <div class="cols">
   <div class="box no"><h3>현재 한계</h3><ul><li>단일 시점 이미지로는 가려진 형상을 정확히 복원할 수 없음</li><li>출력이 분리되거나 watertight가 아니고 표면 노이즈가 있을 수 있음</li><li>얼굴 세부, 머리카락, 바퀴살, 가는 관, 작은 기계 부품에 약함</li><li>배경 제거는 가장자리와 이어진 거의 흰 배경만 처리(코드 기준)</li><li>NVIDIA GPU 고정. 다른 GPU·CPU 전용 추론은 미검증</li><li>최초 설치는 오프라인이 아님(uv, 패키지, 체크포인트 다운로드)</li><li>Windows Smart App Control이 서드파티 Python 네이티브 확장을 막을 수 있음</li></ul></div>
   <div class="box yes"><h3>다음 단계 (계획, 미구현)</h3><ul><li>Smart App Control과 호환되는 서명된 Python 런타임 경로 검증</li><li>완료된 단계를 다시 계산하지 않는 단계별 재개</li><li>다중 시점 참조 이미지 입력</li><li>토폴로지 보정과 출력 가능성 보고</li><li>명시적 보존 설정이 있는 작업 라이브러리</li><li>재배포 가능한 샘플 이미지 기반 종단 간 자동 테스트</li></ul></div>
  </div>
-</section>
+</div></section>
 
-<section id="license" data-t="출처와 라이선스">
+<section class="scene" id="license" data-t="출처와 라이선스"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>출처와 라이선스</div>
  <h2>가져다 쓴 것과 새로 만든 것</h2>
  <p>ModelForge의 자체 소스는 MIT License입니다. 아래 구성 요소는 각자의 라이선스를 따르며, ModelForge는 두 업스트림 프로젝트의 저작권을 주장하지 않습니다.</p>
  <div class="scroll"><table class="lic stack"><thead><tr><th>구성 요소</th><th>라이선스</th><th>통합 방식</th></tr></thead><tbody>
@@ -297,7 +305,7 @@ upstream img2threejs validation: pass</div>
   <tr><td data-l="구성 요소">Ollama · Qwen3-VL</td><td data-l="라이선스">각 배포처 조건</td><td data-l="통합 방식">사용자가 로컬에 따로 설치. 저장소에 포함하지 않음.</td></tr>
  </tbody></table></div>
  <p class="note">모델 가중치의 라이선스 조건과 재배포 범위는 각 배포처의 문서를 확인해야 합니다.</p>
-</section>
+</div></section>
  </article>
 </div>
 </main>

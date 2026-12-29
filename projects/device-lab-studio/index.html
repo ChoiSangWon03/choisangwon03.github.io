@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/css/ds.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/case-ds.css?v=2">
 <script src="../../assets/hub/theme.js"></script>
 <style>
 /* Device Lab Studio case study only. 공통 토큰·컴포넌트는 assets/css/ds.css */
@@ -122,48 +124,53 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 </head>
 <body>
+<a class="skip" href="#summary">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#arch">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#timeline"><b>·</b>명령 타임라인</a><a href="#screens"><b>·</b>실제 화면</a><a href="#real"><b>·</b>Mock과 실물</a><p>LEVEL 03 · 기술 상세</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#proto"><b>·</b>핵심 판단</a><a href="#challenges"><b>·</b>문제 해결</a><a href="#verify"><b>·</b>검증과 한계</a><a href="#role"><b>·</b>AI 활용</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-
 <main id="top">
-<section class="hero">
- <div class="wrap">
-  <div class="k"><span>소프트웨어·시스템</span><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">소프트웨어 실행</span><span class="ev sim" title="대부분 로컬 Mock 장치로 확인">Mock 중심 · 실물 부분 확인</span><span>Electron · React · TypeScript</span></div>
-  <h1>임베디드 장치와 주고받은 명령·응답·상태를 기록하고 다시 분석하는 데스크톱 작업대</h1>
-  <p class="lead">Interactive Robot Controller에 TCP 명령을 보내고, 장치의 응답(ACK)과 장치가 보고한 상태(STATE)를 따로 보여 줍니다. 세션은 저장해 다시 재생하거나 두 개를 비교할 수 있고, 지연 분석 보고서도 만듭니다. 개발과 검증은 대부분 PC 안의 Mock Robot으로 했으며 실물 장치는 일부만 확인했습니다.</p>
+<section class="hero"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">소프트웨어·시스템 · Electron · React · TypeScript</div>
+   <h1>임베디드 장치와 주고받은 명령·응답·상태를 기록하고 다시 분석하는 데스크톱 작업대</h1>
+   <p class="hero-sub">Interactive Robot Controller에 TCP 명령을 보내고, 장치의 응답(ACK)과 장치가 보고한 상태(STATE)를 따로 보여 줍니다. 세션은 저장해 다시 재생하거나 두 개를 비교할 수 있고, 지연 분석 보고서도 만듭니다. 개발과 검증은 대부분 PC 안의 Mock Robot으로 했으며 실물 장치는 일부만 확인했습니다.</p>
+   
    <p class="who-line">1인 · AI 적극 활용</p>
-  <figure>
+   <p class="evline"><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">소프트웨어 실행</span> <span class="ev sim" title="대부분 로컬 Mock 장치로 확인">Mock 중심 · 실물 부분 확인</span></p>
+   <div class="cta"><a class="btn pri" href="#timeline">구현 보기</a><a class="btn" href="#arch">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig">
    <div class="plate shot"><img class="zoomable" src="media/live-active.jpg" alt="Device Lab Studio 실제 앱 창: 로컬 Mock 연결, 장치 상태, 명령 데스크, 프로토콜 저널" data-cap="M05 마일스톤 시점의 실제 Electron 앱 창(로컬 Mock 연결, 127.0.0.1). 표시된 장치는 PC 안의 Mock Robot입니다."></div>
    <figcaption><b>실제 앱 창 캡처(소프트웨어 실행).</b> 화면의 장치는 앱 안의 로컬 Mock Robot이며 실물 장치가 아닙니다. 상단 표시도 “LOCAL MOCK LAB”입니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
-  <div class="scope"><b>범위 명시.</b> 확인된 대부분의 동작은 <b>PC 안의 로컬 Mock Robot과 합성 세션</b>에서 나온 것입니다. 실물 ESP-01S/TFT는 2026-10-18 H3 시험(개발 5단계 M05 빌드)에서 FACE 명령 7종을 한 번씩 보내 ACK와 STATE를 7/7 확인했고, 화면이 바뀌는 것은 눈으로 확인했습니다. 그 전 시험에서 가끔 응답이 빠졌던 원인은 아직 풀지 못해 전체 판정은 <b>일부 확인</b>입니다. 서보와 LIGHT는 실물로 시험하지 않았습니다. 상용 제품이 아니고 라이선스도 정하지 않았습니다.</div>
-  <div class="spec">
-   <div class="hl"><b>118/118</b><span>단위 테스트 (M07 기록)</span></div>
-   <div><b>11/11</b><span>실제 앱 창 실행 시험</span></div>
-   <div><b>14/14</b><span>PC 안 네트워크 시험</span></div>
-   <div><b>14</b><span>UX 감사 대상 실제 화면 상태</span></div>
-   <div><b>7/7</b><span>실물 FACE 명령 ACK·STATE (10/18 H3)</span></div>
-  </div>
-  <p class="specnote">수치는 2026-10-18 전후에 확인한 값입니다. 기술 환경은 다음과 같습니다. Electron 44.7.2 · React 19.3.1 · TypeScript 6.0.3 · Vite 8.3.4, Windows · Node 24.18.1.</p>
  </div>
-</section>
+ <p class="notice"><b>범위 명시.</b> 확인된 대부분의 동작은 <b>PC 안의 로컬 Mock Robot과 합성 세션</b>에서 나온 것입니다. 실물 ESP-01S/TFT는 2026-10-18 H3 시험(개발 5단계 M05 빌드)에서 FACE 명령 7종을 한 번씩 보내 ACK와 STATE를 7/7 확인했고, 화면이 바뀌는 것은 눈으로 확인했습니다. 그 전 시험에서 가끔 응답이 빠졌던 원인은 아직 풀지 못해 전체 판정은 <b>일부 확인</b>입니다. 서보와 LIGHT는 실물로 시험하지 않았습니다. 상용 제품이 아니고 라이선스도 정하지 않았습니다.</p>
+ <dl class="stats"><div><dt>단위 테스트 (M07 기록)</dt><dd>118/118</dd></div><div><dt>실제 앱 창 실행 시험</dt><dd>11/11</dd></div><div><dt>PC 안 네트워크 시험</dt><dd>14/14</dd></div><div><dt>UX 감사 대상 실제 화면 상태</dt><dd>14</dd></div><div><dt>실물 FACE 명령 ACK·STATE (10/18 H3)</dt><dd>7/7</dd></div></dl>
+ <p class="stats-note">수치는 2026-10-18 전후에 확인한 값입니다. 기술 환경은 다음과 같습니다. Electron 44.7.2 · React 19.3.1 · TypeScript 6.0.3 · Vite 8.3.4, Windows · Node 24.18.1.</p>
+</div></section>
+
 
 <div class="body">
  <aside class="toc noprint" aria-label="목차"><b>목차</b><ol id="toc"></ol><a class="back" href="../../index.html">포트폴리오로 돌아가기</a></aside>
  <article id="art">
 
-<section id="summary" data-t="요약">
- <div class="lvl"><b>LEVEL 01</b>요약</div>
+<section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
+ 
  <h2>무엇을 만들었고, 무엇은 확인하지 못했나</h2>
  <p>장치를 개발할 때 명령을 보낸 것과 응답이 온 것, 장치가 실제로 바뀐 것은 서로 다릅니다. 이 도구는 화면과 기록에서 셋을 구분해 보여 줍니다.</p>
  <div class="cols">
@@ -175,10 +182,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>기본 동작</td><td>이 PC 안에서만 동작하는 가상 장치(Mock). Hardware LAN은 사용자가 명시적으로 켜야 함</td></tr>
   <tr><td>현재 단계</td><td>개발 7단계(M07)까지 PC 안에서 쓰는 기능 완료, 실물 검증은 일부. 소스 저장소는 비공개</td></tr>
  </tbody></table>
-</section>
+</div></section>
 
-<section id="timeline" data-t="명령 타임라인">
- <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+<section class="scene dim" id="timeline" data-t="명령 타임라인"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>명령 타임라인</div>
+ 
  <h2>버튼 한 번이 TCP, ACK, STATE, 화면, 재생까지 가는 길</h2>
  <p>명령을 고르고 단계를 눌러 보면, 단계별 처리와 <b>화면 값이 바뀌는 시점</b>을 볼 수 있습니다. 규칙은 PROTOCOL.md와 원본 소스 대조 기록 기준이며, 아래 얼굴 그림은 앱 안의 상징적 일러스트입니다.</p>
  <div class="tl" id="tl">
@@ -192,10 +199,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <div class="nav2"><button type="button" class="btn" id="tlPrev">이전 단계</button><button type="button" class="btn pri" id="tlNext">다음 단계</button></div>
   <noscript><p class="small mute">JavaScript를 켜면 단계별로 볼 수 있습니다. 순서: 클릭 → IPC → TCP 송신(LF 없음, 3초 타이머) → 장치 ACK → STATE 6줄 → 검증된 STATE만 화면 갱신 → 저널·분석·Replay(재송신 없음).</p></noscript>
  </div>
-</section>
+</div></section>
 
-<section id="screens" data-t="실제 화면">
- <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+<section class="scene" id="screens" data-t="실제 화면"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>실제 화면</div>
+ 
  <h2>실제 Electron 앱 창</h2>
  <p>모두 앱 창을 캡처한 것이고 장치는 Mock이거나 합성 세션입니다. 개발 단계(M02–M07)마다 남긴 것이라 찍은 시점은 서로 다릅니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
  <div class="gfil"><div class="seg" id="gSeg" role="group" aria-label="화면 분류"></div></div>
@@ -217,10 +224,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <div class="pt"><p id="baTxt"></p><p class="mute">같은 감사를 수정 후 다시 실행해 설명 누락·대비 미달·10px 미만 글자가 0이 된 것은 M07 기록값입니다.</p></div>
  </div>
  <p class="note">실물 시연 영상은 저장소에 없습니다.</p>
-</section>
+</div></section>
 
-<section id="real" data-t="Mock과 실물" >
- <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
+<section class="scene dim" id="real" data-t="Mock과 실물" ><div class="wrap"><div class="lvl"><b>LEVEL 02</b>Mock과 실물</div>
+ 
  <h2>어디까지가 시뮬레이션이고, 어디부터 실물인가</h2>
  <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. </p>
  <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>분류</th><th>확인된 내용</th></tr></thead><tbody>
@@ -230,10 +237,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">일부 확인</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 눈으로 확인. 앞선 시험의 간헐적 시간 초과는 미해결. 서보는 분리, LIGHT·서보 실물 시험 없음</td></tr>
  </tbody></table></div>
  <p class="note warn"><b>읽는 법.</b> “화면에 LOVE가 표시됨” 같은 장면은 Mock 응답에 대한 앱의 반응이며 실물 로봇의 얼굴이 아닙니다. 앱 안의 장치 일러스트도 “Illustration is symbolic”으로 표기되어 있습니다.</p>
-</section>
+</div></section>
 
-<section id="arch" data-t="시스템 구조">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<section class="scene" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>시스템 구조</div>
+ 
  <h2>명령 한 줄이 지나가는 길</h2>
  <p>메인 프로세스가 TCP·파일·보고서를 소유하고, 렌더러는 좁게 정의된 IPC로만 접근합니다.</p>
  <div class="demo">
@@ -247,10 +254,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <li><code>src/mock/robot/</code> 로컬 Mock, <code>src/renderer/</code> React UI</li>
  </ul>
  <p class="small mute">도식은 전체 구조를 이 페이지용으로 단순화한 것입니다.</p>
-</section>
+</div></section>
 
-<section id="proto" data-t="핵심 판단">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<section class="scene dim" id="proto" data-t="핵심 판단"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>핵심 판단</div>
+ 
  <h2>ACK와 STATE를 분리한 이유</h2>
  <p>원본 펌웨어는 명령마다 <code>ACK:&lt;명령&gt;</code> 한 줄과 여섯 줄의 STATE 보고를 돌려줍니다. 앱은 ACK만으로 장치 필드를 바꾸지 않고, 검증된 STATE가 올 때만 갱신합니다. 아래 “명령 타임라인”에서 세 가지 경우를 단계별로 볼 수 있습니다.</p>
  <h3 style="margin:36px 0 8px">TCP는 메시지 경계를 보존하지 않는다</h3>
@@ -269,10 +276,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>분석 지표 정의</td><td>평균·중앙값은 유효 ACK 지연 3개 이상, P90은 10개 이상일 때만 표시합니다. 부족하면 임의 수치 대신 N/A입니다.</td></tr>
   <tr><td>비교 보고서</td><td>보고서는 검증을 통과한 세션으로만 만듭니다. 통계적 유의성이나 원인, PASS/FAIL은 자동으로 판정하지 않습니다.</td></tr>
  </tbody></table>
-</section>
+</div></section>
 
-<section id="challenges" data-t="문제 해결">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<section class="scene" id="challenges" data-t="문제 해결"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>문제 해결</div>
+ 
  <h2>해결한 과제</h2>
  <ul>
   <li><b>보냈다고 바뀐 것은 아닙니다.</b> 장치가 상태를 보고했을 때만 화면 값을 바꾸고, 연결이 끊기면 "알 수 없음"으로 표시합니다.</li>
@@ -281,10 +288,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <li><b>오류 안내가 약했습니다.</b> 화면 14개 상태를 점검해 안내 위치, 글자 대비, 글자 크기를 고쳤습니다.</li>
   <li><b>실물 장치의 간헐적 무응답(미해결).</b> 초기 시험 13번 중 3번 응답이 없었고 원인을 찾지 못했습니다. 이후 시험에서는 7번 모두 응답했지만 고쳐졌다는 뜻은 아닙니다.</li>
  </ul>
-</section>
+</div></section>
 
-<section id="verify" data-t="검증과 한계">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<section class="scene dim" id="verify" data-t="검증과 한계"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 한계</div>
+ 
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
  <div class="tiers">
   <div class="box"><h3>① 자동 시험</h3><ul><li>코드 검사와 빌드 통과</li><li>단위 시험 118/118</li><li>PC 안에서 하는 네트워크 시험 14/14</li></ul></div>
@@ -298,21 +305,21 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <li>화면 읽기 프로그램 등 접근성은 직접 확인하지 않았습니다.</li>
   <li>여러 장치 동시 연결은 구현하지 않았습니다.</li>
  </ul>
-</section>
+</div></section>
 
-<section id="role" data-t="AI 활용">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<section class="scene" id="role" data-t="AI 활용"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>AI 활용</div>
+ 
  <h2>AI 도구를 쓴 방식</h2>
  <p>원본 펌웨어 읽기, UI 설계, 보안·코드 리뷰, 디버깅에 AI 코딩 도구를 썼습니다. 리뷰는 작업한 AI가 스스로 한 것이고 별도 검토는 아닙니다.</p>
-</section>
+</div></section>
 
-<section id="related" data-t="관련 프로젝트">
+<section class="scene dim" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
  <h2>함께 보면 좋은 사례</h2>
  <div class="rel"><div><h3>Interactive Robot Controller</h3><p class="mute" style="margin:6px 0 0">이 도구의 첫 어댑터가 다루는 원본 장치 프로젝트입니다.</p></div>
   <a class="btn" href="../interactive-robot-controller/index.html">사례 연구 보기</a></div>
  <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
   <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
-</section>
+</div></section>
  </article>
 </div>
 </main>

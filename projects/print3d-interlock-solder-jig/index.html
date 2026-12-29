@@ -13,7 +13,7 @@
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}</style>
+<style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}.poster-print{display:none}@media print{video,.shot video{display:none!important}.poster-print{display:block!important;max-width:36%;height:auto;margin:0 0 3mm;break-inside:avoid}}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -54,7 +54,7 @@
  <div class="lvl"><b>LEVEL 02</b>구현</div>
  <h2>어떻게 바뀌었나</h2>
 <div class="blk" id="s1"><h3>전: 세워 두고 납땜</h3><div class="duo even shot"><figure><img src="media/before-1.jpg" alt="작은 인터락을 세워 두고 인두를 대는 모습" loading="lazy"><figcaption>세워 두고 납땜</figcaption></figure><figure><img src="media/before-2.jpg" alt="옆으로 넘어진 인터락과 인두" loading="lazy"><figcaption>쉽게 넘어졌습니다</figcaption></figure></div></div>
-<div class="blk" id="s2"><h3>후: 꽂아 두고 납땜</h3><video controls muted playsinline preload="metadata" poster="media/after-poster.jpg" aria-label="지그에 인터락을 꽂고 납땜하면 위의 LED가 켜지는 영상"><source src="media/solder.mp4" type="video/mp4"></video><p>지그에 인터락을 꽂고 납땜하면, 잘 됐을 때 바로 위 LED가 켜집니다.</p></div>
+<div class="blk" id="s2"><h3>후: 꽂아 두고 납땜</h3><video controls muted playsinline preload="metadata" poster="media/after-poster.jpg" aria-label="지그에 인터락을 꽂고 납땜하면 위의 LED가 켜지는 영상"><source src="media/solder.mp4" type="video/mp4"></video><img class="poster-print" src="media/after-poster.jpg" alt="인터락을 꽂고 납땜하는 지그"><p>지그에 인터락을 꽂고 납땜하면, 잘 됐을 때 바로 위 LED가 켜집니다.</p></div>
 </div></section>
 
 <section class="scene" id="deep"><div class="wrap">

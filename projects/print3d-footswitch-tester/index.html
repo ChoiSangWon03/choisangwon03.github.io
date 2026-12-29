@@ -13,7 +13,7 @@
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}</style>
+<style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}.poster-print{display:none}@media print{video,.shot video{display:none!important}.poster-print{display:block!important;max-width:36%;height:auto;margin:0 0 3mm;break-inside:avoid}}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -53,7 +53,7 @@
 <section class="scene dim" id="showcase"><div class="wrap">
  <div class="lvl"><b>LEVEL 02</b>구현</div>
  <h2>어떻게 바뀌었나</h2>
-<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><ol class="flow"><li>꽂으면 초록 LED: 장비가 인식함</li><li class="ok">풋스위치를 누르면 빨간 LED: 정상 동작</li></ol></div>
+<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><img class="poster-print" src="media/poster.jpg" alt="LED가 켜진 풋스위치 동작 확인 지그"><ol class="flow"><li>꽂으면 초록 LED: 장비가 인식함</li><li class="ok">풋스위치를 누르면 빨간 LED: 정상 동작</li></ol></div>
 </div></section>
 
 <section class="scene" id="deep"><div class="wrap">

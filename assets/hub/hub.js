@@ -53,7 +53,7 @@ function card(p,opt){opt=opt||{};var href=p.href?esc(p.href):'';var tag=href?'a'
 function drawReps(k){var R=ROLES[k],g=$('#repGrid'),h='';
  R.reps.forEach(function(r,i){var p=P[r.id];if(!p)return;var it=ITEMS[r.id]||{};h+=card(p,{big:i===0,why:it.line||r.why,who:it.who,noRep:true})});
  g.innerHTML=h;g.dataset.n=R.reps.length;
- $('#repEye').textContent='대표 작업 · '+R.reps.length+(k==='all'?'':' · '+R.label);
+ $('#repEye').textContent='대표작 · '+R.reps.length+(k==='all'?'':' · '+R.label);
  $('#repFb').hidden=true}
 
 /* ===== 작품 갤러리 (게임·크리에이티브) ===== */
@@ -65,7 +65,7 @@ function galCard(p){var g=p.g||{},href=p.href?esc(p.href):'',tag=href?'a':'span'
  if(g.st)h+='<p class="gst">'+esc(g.st)+'</p>';
  if(g.scope)h+='<details class="gmore"><summary>구현 범위와 한계</summary><p>'+esc(g.scope)+'</p></details>';
  return h+'</div></article>'}
-function drawGallery(){var list=ORDER.concat(['vimm']).map(function(id){return P[id]}).filter(function(p){return p&&(p.c==='game'||p.c==='creative')});
+function drawGallery(){if(!$('#galGrid'))return;var list=ORDER.concat(['vimm']).map(function(id){return P[id]}).filter(function(p){return p&&(p.c==='game'||p.c==='creative')});
  var top=GTOP.filter(function(id){return P[id]});
  var rest=list.filter(function(p){return top.indexOf(p.id)<0});
  var h='<div class="galtop">'+top.map(function(id){return galCard(P[id])}).join('')+'</div>';
@@ -81,14 +81,14 @@ function applyRole(k,push){var R=ROLES[k];root.dataset.role=k;
  $$('.roles [data-role]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.role===k)});$('#roleSel').value=k;
  $('#roleStmt').textContent=R.statement;$('#rolePrint').textContent=k==='all'?'':'제출 관점: '+R.label;
  drawReps(k);
- $('#field').classList.toggle('hot',k==='production');
+ 
  if(push){var u=new URL(location.href);history.replaceState(null,'',u.pathname+(k==='all'?'':'?role='+k)+u.hash)}}
-$('.roles').addEventListener('click',function(e){var b=e.target.closest('[data-role]');if(b)applyRole(b.dataset.role,true)});
+if($('.roles'))$('.roles').addEventListener('click',function(e){var b=e.target.closest('[data-role]');if(b)applyRole(b.dataset.role,true)});
 $('#roleSel').addEventListener('change',function(e){applyRole(e.target.value,true)});
 
 /* ===== 역량 ↔ 프로젝트 ===== */
-function showCap(k){$$('#cappan .cap').forEach(function(c){c.classList.toggle('on',c.dataset.k===k)});$$('#capnav a').forEach(function(a){a.setAttribute('aria-pressed',a.dataset.k===k)})}
-$('#capnav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();showCap(a.dataset.k);
+function showCap(k){if(!$('#cappan'))return;$$('#cappan .cap').forEach(function(c){c.classList.toggle('on',c.dataset.k===k)});$$('#capnav a').forEach(function(a){a.setAttribute('aria-pressed',a.dataset.k===k)})}
+if($('#capnav'))$('#capnav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();showCap(a.dataset.k);
  if(innerWidth<1000)$('#cap-'+a.dataset.k).scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'})});
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-cap]');if(!a)return;e.preventDefault();showCap(a.dataset.cap);
  $('#caps').scrollIntoView({behavior:reduced.matches?'auto':'smooth'})});

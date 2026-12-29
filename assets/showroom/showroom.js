@@ -61,7 +61,7 @@ new MutationObserver(() => decorate(pgal, false)).observe(pgal, { childList: tru
 
 /* 게임·크리에이티브: 작품마다 큰 이미지의 가로 컬렉션. 공개 권리를 확인하지 못한 Codex Arena는 작은 목록에 그대로 둔다.
    AURELIA·AXIOM FALL은 원래도 큰 카드였고, 컬렉션 카드 폭을 그 크기에 맞춰 더 키우지 않는다. */
-const galGrid = $('#galGrid'), galRest = $('.galrest', galGrid), galTop = $('.galtop', galGrid);
+const galGrid = $('#galGrid'), galRest = galGrid && $('.galrest', galGrid), galTop = galGrid && $('.galtop', galGrid);
 if (galRest && galTop) {
   const gal = node('<div class="sr-rail sr-gal" tabindex="0" aria-label="게임·크리에이티브 작품 목록"></div>');
   galTop.replaceWith(gal);

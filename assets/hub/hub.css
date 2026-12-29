@@ -400,3 +400,9 @@ a.gt:hover{border-color:var(--cobalt)}
 .pc-who{font-size:13px;color:var(--ink2);margin:0 0 4px}
 @media print{#repLead,.repgrid .pc-d{display:none!important}.repgrid .pcard.big h3{font-size:10.5pt}.repgrid .pc-who{font-size:8.2pt;margin:0 0 .4mm}.repgrid .pc-why{font-weight:400}.repgrid .pc-t{display:flex!important;gap:0;margin:0}.repgrid .pc-t span{border:0;padding:0;font-size:7.6pt}.repgrid .pc-t span+span::before{content:" · "}}
 @media print{#repGrid{display:grid!important;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:stretch}#repGrid>*{grid-column:auto!important;grid-row:auto!important;break-inside:avoid;min-width:0}}
+
+/* 할 수 있는 일(정적 본문·인쇄) */
+.canlist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.canlist h3{margin:0 0 4px}.canlist p{margin:0 0 4px}.canlist .st,.canlist .rel{font-size:13px;color:var(--ink2)}
+html:not(.js) .ctl{display:none}
+@media print{.canlist{grid-template-columns:1fr 1fr;gap:2mm 8mm}.canlist li{break-inside:avoid}.canlist h3{font-size:9.5pt}.canlist p{font-size:8.2pt;margin:0}}

@@ -56,12 +56,7 @@ function card(p) {
 }
 
 /* 할 수 있는 일: 현장 경험 → 임베디드·FPGA → AI 순서. 문장은 각 작품 문서에 적힌 내용 안에서만 쓴다. */
-const CAN = [
-  ['mfg', '현장 제작·자동화', '검사 지그 · 납땜 · 전기 시퀀스', '납땜과 전기 시퀀스 제어부터 검사 지그·라벨 도구까지, 현장에서 바로 쓰는 것을 만듭니다.', ['mfg-shutter', 'mfg-udi']],
-  ['emb', '임베디드 제어', 'STM32 · ATmega128A · Arduino', '보드에서 모터·서보·센서를 직접 제어하고, 통신이 끊기면 멈추도록 안전 동작을 넣습니다.', ['visionrover', 'visionarm']],
-  ['fpga', 'FPGA·디지털 설계', 'Verilog · Vivado', 'FPGA 보드 안에서 신경망 학습까지 돌리고, 시뮬레이션 값으로 회로를 확인하는 도구를 만듭니다.', ['basys3', 'rtl']],
-  ['ai', 'AI 자동화·실용 앱', '개발 자동화 · 앱 제작', '만들 것은 제가 정하고, 코드는 AI 코딩 도구와 같이 짭니다. 필요한 도구와 앱은 직접 만들어 씁니다.', ['conflux', 'datasheet']]
-];
+const CAN = DATA.can.map(c => [c.g, c.t, c.k, c.p, c.ids]);
 function can(c) {
   const ids = c[4].filter(id => P[id]);
   const ev = ids.map(id => '<a href="' + esc(mainOf(P[id])) + '">' + esc(P[id].name) + '</a>').join('');
@@ -78,8 +73,8 @@ home.innerHTML =
   '<div class="hm-bar"><nav aria-label="이 페이지"><a href="#about">소개</a><a href="#can">할 수 있는 일</a><a href="#work">대표작</a><a href="#all">전체 작업</a></nav><div class="hm-tools"></div></div>' +
   '<section id="about" class="hm-hero" aria-label="소개"><canvas class="hm-wave" aria-hidden="true"></canvas>' +
   '<div class="hm-txt"><h1>최상원</h1>' +
-  '<p class="hm-one">생산 현장 경험에 AI 활용을 더한 임베디드 엔지니어</p>' +
-  '<p class="hm-intro">생산 현장에서 일하며 손으로 하던 검사와 라벨 작업을 지그와 프로그램으로 바꿨습니다. 지금은 그 경험을 바탕으로 STM32·FPGA 임베디드 시스템을 만들고, AI를 활용해 하드웨어부터 소프트웨어까지 여러 분야의 프로젝트를 진행하고 있습니다.</p>' +
+  '<p class="hm-one">' + esc($('#h1').textContent) + '</p>' +
+  '<p class="hm-intro">' + esc($('.hero-lead').textContent) + '</p>' +
   '<p class="hm-cta"><a class="pri" href="#work">대표작 보기</a><button type="button" class="hm-pdf">PDF 저장</button><a href="' + GH + '" target="_blank" rel="noopener">GitHub</a></p></div></section>' +
   '<section id="can" aria-labelledby="hm-can"><h2 id="hm-can" class="rv">할 수 있는 일</h2><ul class="hm-can">' + CAN.map(can).join('') + '</ul></section>' +
   '<section id="work" aria-labelledby="hm-h"><h2 id="hm-h" class="rv"></h2><div class="hm-list"></div></section>' +
@@ -125,7 +120,7 @@ cans.addEventListener('focusin', e => point(e.target.closest('.hm-can>li')));
 cans.addEventListener('focusout', () => point(null));
 
 /* 정적 대표 작업 구간의 #work 는 화면에서 이 구간이 대신한다 */
-const old = $('main #work'); if (old) old.id = 'work-print';
+['work', 'can'].forEach(k => { const old = $('main #' + k); if (old) old.id = k + '-print'; });
 $('main').prepend(home);
 document.documentElement.classList.add('hm-on');
 

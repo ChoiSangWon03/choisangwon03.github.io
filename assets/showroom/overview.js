@@ -60,7 +60,7 @@ const CAN = DATA.can.map(c => [c.g, c.t, c.k, c.p, c.ids]);
 function can(c) {
   const ids = c[4].filter(id => P[id]);
   const ev = ids.map(id => '<a href="' + esc(mainOf(P[id])) + '">' + esc(P[id].name) + '</a>').join('');
-  return '<li class="rv" data-g="' + c[0] + '" data-ids="' + ids.join(' ') + '"><h3>' + esc(c[1]) + '</h3><p class="hm-k">' + esc(c[2]) + '</p><p class="hm-p">' + esc(c[3]) + '</p><div class="hm-rel"><span>관련 :</span>' + ev + '</div></li>';
+  return '<li class="rv" data-g="' + c[0] + '" data-ids="' + ids.join(' ') + '"><h3>' + esc(c[1]) + '</h3><p class="hm-k">' + esc(c[2]) + '</p><p class="hm-p">' + esc(c[3]) + '</p>' + (ev ? '<div class="hm-rel"><span>관련 :</span>' + ev + '</div>' : '') + '</li>';
 }
 
 const MAIL = 'choisangwon03@gmail.com', GH = 'https://github.com/ChoiSangWon03';

@@ -180,7 +180,7 @@ html.fx .scrollhint.fxonly { display: block; }
 .arch .t3 { font: 13px var(--mono); fill: var(--ink2); text-anchor: middle; }
 .arch .t3.b { fill: var(--blu); } .arch .t3.g { fill: var(--ink2); }
 .arch .ln path { fill: none; stroke-width: 2.4; }
-.arch .ln .o { stroke: var(--acc); } .arch .ln .b { stroke: var(--blu); color: var(--blu); } .arch .ln .g { stroke: var(--ink2); color: var(--ink2); stroke-dasharray: 2 5; }
+.arch .ln .ctl { stroke: var(--acc); } .arch .ln .b { stroke: var(--blu); color: var(--blu); } .arch .ln .g { stroke: var(--ink2); color: var(--ink2); stroke-dasharray: 2 5; }
 .arch .ln .dash { stroke-dasharray: 7 5; }
 .diagram figcaption { font-size: 13.5px; color: var(--ink2); }
 .code-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
@@ -303,6 +303,6 @@ html.fx .scrollhint.fxonly { display: block; }
 /* 다른 구간의 폭 지정(44vw)이 이 상자까지 좁히지 않게 */
 @media screen and (max-width:1000px){.grid2 .panel,.panel.src{width:auto}}
 /* 시스템 구조도: 명령 경로는 주황, 영상 경로는 파랑 */
-.arch .ln .o{stroke:#d49a52}
+.arch .ln .ctl{stroke:#d49a52}
 .arch .ln .b{stroke:#6ea0dc;color:#6ea0dc}
 .arch .t3.b{fill:#6ea0dc}

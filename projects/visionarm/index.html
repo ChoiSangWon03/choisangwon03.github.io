@@ -7,7 +7,7 @@
 <meta name="description" content="PC GUI에서 보낸 한 줄의 명령이 Wi-Fi TCP, ESP32-CAM, UART, STM32 PWM을 거쳐 서보 6개를 움직이는 직접 제작 로봇팔. STM32F411 · ESP32-CAM · Python.">
 <title>VisionArm — 한 줄의 명령으로 움직이는 6서보 로봇팔</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="page.css?v=silver2">
+<link rel="stylesheet" href="page.css?v=silver3">
 <link rel="stylesheet" href="style.css?v=silver1">
 <script type="importmap">{ "imports": { "three": "../../assets/vendor/three/three.module.min.js" } }</script>
 <script>
@@ -453,11 +453,11 @@ RX  OK: SERVO</pre>
     <g class="bx"><rect x="270" y="110" width="170" height="110" rx="10"/><text x="355" y="150" class="t1">ESP32-CAM</text><text x="355" y="174" class="t2">TCP 서버 · 브리지</text><text x="355" y="196" class="t2">OV2640 · MJPEG</text></g>
     <g class="bx"><rect x="530" y="110" width="170" height="110" rx="10"/><text x="615" y="150" class="t1">STM32F411RE</text><text x="615" y="174" class="t2">NUCLEO · HAL</text><text x="615" y="196" class="t2">USART1 · TIM3/4/11</text></g>
     <g class="bx"><rect x="790" y="60" width="160" height="210" rx="10"/><text x="870" y="120" class="t1">서보 ×6</text><text x="870" y="146" class="t2">S1 S2 S3 S6 · MG996R</text><text x="870" y="168" class="t2">S4 S5 · SG90</text><text x="870" y="206" class="t3">외부 5 V 전원</text></g>
-    <g class="ln"><path d="M180 150H268" marker-end="url(#ar)" class="o dash"/><text x="224" y="138" class="t3">Wi-Fi TCP :3333</text>
-     <path d="M440 150H528" marker-end="url(#ar)" class="o"/><text x="484" y="138" class="t3">UART 115200 8N1</text>
-     <path d="M700 165H788" marker-end="url(#ar)" class="o"/><text x="744" y="153" class="t3">PWM 50 Hz</text>
+    <g class="ln"><path d="M180 150H268" marker-end="url(#ar)" class="ctl dash"/><text x="224" y="122" class="t3">Wi-Fi TCP</text><text x="224" y="139" class="t3">:3333</text>
+     <path d="M440 150H528" marker-end="url(#ar)" class="ctl"/><text x="484" y="122" class="t3">UART</text><text x="484" y="139" class="t3">115200 8N1</text>
+     <path d="M700 165H788" marker-end="url(#ar)" class="ctl"/><text x="744" y="137" class="t3">PWM</text><text x="744" y="154" class="t3">50 Hz</text>
      <path d="M355 220V290H95V222" marker-end="url(#ar)" class="b dash"/><text x="225" y="283" class="t3 b">HTTP :81/stream · MJPEG (영상)</text>
-     <path d="M528 190H442" marker-end="url(#ar)" class="g"/><text x="484" y="207" class="t3 g">RX / OK / ERR</text></g>
+     <path d="M528 190H442" marker-end="url(#ar)" class="g"/><text x="484" y="210" class="t3 g">RX/OK/ERR</text></g>
    </svg>
    <ol class="arch-m" aria-label="VisionArm 시스템 구조">
     <li><b>PC</b><span>Python Tkinter GUI · Pillow 영상 스레드</span></li>

@@ -11,6 +11,7 @@ h1{font-size:clamp(30px,4.4vw,42px);line-height:1.25;letter-spacing:-.035em;marg
 .lead{font-size:18px;color:var(--ink2)}
 .who{margin-top:14px;font-size:14px;color:var(--ink2)}
 .sum{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:4px}.sum dt{font-weight:700;font-size:14px;line-height:1.9}.sum dd{color:var(--ink2)}
+@media(max-width:560px){.sum{grid-template-columns:1fr;gap:0}.sum dt{margin-top:10px;line-height:1.6}}
 figure{margin-top:28px}figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
 figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.shots figure{margin:0;max-width:100%;break-inside:avoid}

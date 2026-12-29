@@ -7,7 +7,7 @@
 <meta name="description" content="하나씩 만들던 QR 라벨을, 시작·끝 번호만 넣으면 PDF 한 번으로 만듭니다.">
 <title>Cavity QR Label Generator | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=6">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=7">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
@@ -28,11 +28,13 @@
 <p class="who">1인 · AI 도움</p>
 <figure><img src="../../assets/hub/thumbs/mfg-cavity.jpg" alt="QR 라벨 배치와 생성 흐름 도식"></figure>
 
+<section><h2>왜 만들었나</h2><p>Cavity(챔버) 어셈블리에는 제품 번호와 안에 들어간 부품 두 개의 번호를 담은 라벨이 붙습니다.</p><p>전에는 번호를 확인해 QR을 하나씩 만들고 배치했습니다. 시간이 오래 걸렸고, 사람에 따라 적는 형식이 달라질 수 있었습니다.</p></section>
+<section><h2>프로그램 화면</h2><figure class="wide" style="max-width:547px"><img src="media/window.png" width="684" height="241" alt="제품 코드, 날짜, 번호 범위, 부품 번호 2개를 입력하는 창"><figcaption>원본 코드의 창을 다시 띄운 화면. 부품 이름과 입력값은 예시입니다.</figcaption></figure></section>
+<section><h2>만들어지는 라벨</h2><figure class="wide" style="max-width:460px"><img src="media/label-example.png" width="945" height="414" alt="제품 번호와 부품 번호 2개가 글자와 QR 코드 3개로 들어간 80×35 mm 라벨"><figcaption>원본 코드의 배치를 예시 번호로 다시 그린 라벨(80×35 mm). QR 3개는 읽어서 입력값과 같은지 확인했습니다.</figcaption></figure><div class="scroll"><table><thead><tr><th>항목</th><th>담긴 값</th></tr></thead><tbody><tr><td>QR 1</td><td>제품 일련번호 (제품 코드-날짜-번호)</td></tr><tr><td>QR 2 · 3</td><td>안에 들어가는 부품 2종의 일련번호</td></tr><tr><td>글자</td><td>같은 번호 3개를 사람이 읽을 수 있게 표시</td></tr></tbody></table></div></section>
 <section><h2>처리 흐름</h2><ol class="flow"><li>제품 코드·날짜·번호 범위 입력</li><li>부품 2종 일련번호 입력</li><li>값 확인</li><li>번호마다 QR 3개 생성</li><li>80×35 mm PDF 배치</li><li class="ok">제품별 폴더에 저장 → 인쇄</li></ol></section>
-<section><h2>라벨 한 장의 내용</h2><div class="scroll"><table><thead><tr><th>항목</th><th>담긴 값</th></tr></thead><tbody><tr><td>QR 1</td><td>제품 일련번호 (제품 코드-날짜-번호)</td></tr><tr><td>QR 2 · 3</td><td>안에 들어가는 부품 2종의 일련번호</td></tr><tr><td>글자</td><td>같은 번호 3개를 사람이 읽을 수 있게 표시</td></tr></tbody></table></div></section>
-<section><h2>구현</h2><ul><li>QR은 버전 2, 오류 정정 H로 고정해 크기가 늘 같습니다. 담을 수 있는 값은 14바이트까지입니다.</li><li>시작 번호만 넣으면 한 장, 끝 번호까지 넣으면 범위 전체를 만듭니다.</li><li>빈 값, 숫자가 아닌 번호, 거꾸로 된 범위는 PDF를 만들기 전에 막습니다.</li></ul></section>
+<section><h2>이렇게 정한 이유</h2><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>번호 범위를 넣으면 한 번에 만든다</td><td>하나씩 손으로 만들면 시간이 많이 들고 형식이 제각각이 되기 쉬웠습니다.</td></tr><tr><td>라벨 배치를 mm 단위로 코드에 고정한다</td><td>편집 프로그램에서 매번 위치를 맞추지 않아도 됩니다.</td></tr><tr><td>제품별 폴더에 나눠 저장한다</td><td>결과 파일을 손으로 정리하지 않아도 됩니다.</td></tr></tbody></table></div><p>QR은 버전 2, 오류 정정 H로 고정해 번호가 달라도 크기가 같습니다. 담을 수 있는 값은 14바이트까지입니다.</p></section>
 <section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>라벨 작업에 실제로 적용</li></ul></section>
-<section><h2>한계</h2><ul><li>라벨 모양과 제품 코드가 코드에 고정되어 있습니다.</li><li>이력 데이터베이스는 없고, 라벨을 같은 형식으로 만드는 도구입니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<section><h2>한계</h2><ul><li>라벨 모양과 제품 코드가 코드에 고정되어 있습니다.</li><li>이력 데이터베이스는 없고, 라벨을 같은 형식으로 만드는 도구입니다.</li><li>범위로 만들면 부품 번호는 입력한 값이 모든 라벨에 똑같이 들어갑니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 바탕으로 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
 <ul class="tags"><li>Python</li><li>QR 코드</li><li>PDF 생성</li></ul>
 </main>
 </div>

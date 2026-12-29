@@ -35,3 +35,12 @@ td{vertical-align:top;padding-right:12px}th{width:auto}thead th{color:var(--blue
 .note{margin-top:14px;font-size:13px;color:var(--ink2)}
 @media print{:root{color-scheme:light;--paper:#fff;--ink:#111;--ink2:#444;--rule:#bbb;--cobalt:#2d3138}
  @page{size:A4;margin:14mm}body{font-size:10.5pt}.wrap{width:auto}.top{display:none}h1{margin-top:0;font-size:20pt}figure{width:62%}h2{margin:18px 0 8px;break-after:avoid}.shots figure{width:auto!important}.shots figure img{width:auto;max-height:62mm}section:has(>ul){break-inside:avoid}}
+/* 제조 도구 상세: 도식 */
+svg.dia{display:block;width:100%;max-width:520px;height:auto;margin:20px auto 0;font-size:13px}
+.dia rect{fill:color-mix(in srgb,var(--blue) 10%,transparent);stroke:var(--blue);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.dia .hw{fill:color-mix(in srgb,var(--copper) 12%,transparent);stroke:var(--copper)}
+.dia .bad{fill:color-mix(in srgb,var(--bad) 14%,transparent);stroke:var(--bad)}
+.dia text{fill:var(--ink)}.dia .sub{fill:var(--ink2);font-size:11.5px}
+.dia .ln{fill:none;stroke:var(--ink2);stroke-width:1.5}.dia .tip{fill:var(--ink2);stroke:none}
+.dia .wave{fill:none;stroke:var(--copper);stroke-width:2}.dia .sig{fill:none;stroke:var(--blue);stroke-width:2}
+@media print{svg.dia{max-width:96mm;break-inside:avoid}figure.wide{width:88%}section{break-inside:avoid}.tags{margin-top:12px;break-before:avoid}}

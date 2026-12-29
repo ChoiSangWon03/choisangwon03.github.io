@@ -7,7 +7,7 @@
 <meta name="description" content="출고 소모품마다 반복하던 UDI 생성과 날짜 입력을, 제품·작업일·유효기간만 넣으면 끝나게 바꿨습니다.">
 <title>Packaging UDI Label Automation | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=6">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=7">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
@@ -28,10 +28,13 @@
 <p class="who">1인 · AI 도움</p>
 <figure><img src="../../assets/hub/thumbs/mfg-pack.jpg" alt="포장 라벨 생성 흐름 도식"></figure>
 
+<section><h2>전에는 어떻게 했나</h2><p>포장팀이 따로 내보내는 소모품은 주문이 들어올 때마다 아래 일을 처음부터 했습니다.</p><ol><li>발급 사이트에 접속해 로그인</li><li>제품 검색</li><li>UDI에 필요한 값 입력</li><li>UDI 이미지 생성</li><li>이미지 저장</li><li>작업일과 유효기간 넣어 편집</li><li>인쇄 크기에 맞게 배치</li><li>인쇄</li></ol></section>
+<section><h2>프로그램 화면</h2><p>제품을 고르고 날짜 두 개만 넣습니다.</p><figure class="wide" style="max-width:584px"><img src="media/window.png" width="730" height="318" alt="제품, 작업 일자, 유효기간, 속도를 입력하는 창"><figcaption>원본 코드의 창을 다시 띄운 화면. 제품·작업자 이름과 입력값은 예시입니다.</figcaption></figure></section>
 <section><h2>처리 흐름</h2><ol class="flow"><li>제품 선택, 작업일·유효기간 입력</li><li>값 확인</li><li>제품별 설정 읽기</li><li>브라우저 자동 조작으로 UDI 생성</li><li>UDI 이미지와 번호 가져오기</li><li>라벨 PDF 조립</li><li class="ok">사람이 확인한 뒤 인쇄</li></ol></section>
-<section><h2>구현</h2><ul><li>장비 라벨 프로그램과 분리해 포장팀에 필요한 입력만 남겼습니다.</li><li>UDI 이미지와 문자열을 함께 가져와 한 장에 배치합니다.</li><li>PDF 크기와 좌표를 제품별 설정 파일로 분리했습니다.</li><li>작업일과 유효기간이 6자리 숫자가 아니면 시작하지 않습니다.</li></ul></section>
+<section><h2>라벨 구성</h2><figure class="wide"><svg class="dia" viewBox="0 0 360 154" role="img" aria-label="라벨 한 장에 UDI 바코드, 작업일, 제조 번호, 유효기간, UDI 문자열이 들어가는 구성"><rect x="2" y="2" width="356" height="150" rx="10"/><rect class="hw" x="18" y="20" width="110" height="110" rx="4"/><text x="73" y="80" text-anchor="middle">UDI 바코드</text><text x="148" y="36">작업일</text><text x="148" y="58">제조 번호</text><text x="148" y="80">유효기간</text><path class="ln" d="M148 96H340"/><text class="sub" x="148" y="114">UDI 문자열</text><text class="sub" x="148" y="132">항목 번호마다 한 줄</text></svg><figcaption>라벨에 들어가는 항목 (설명용 도식. 실제 위치는 제품별 설정을 따릅니다)</figcaption></figure></section>
+<section><h2>이렇게 정한 이유</h2><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>장비 라벨 프로그램과 나눴다</td><td>소모품 UDI는 장비 본체 라벨과 관리 방식이 달랐습니다.</td></tr><tr><td>UDI 그림과 번호 글자를 함께 가져온다</td><td>그림만 저장하고 끝내지 않고 번호까지 라벨에 넣습니다.</td></tr><tr><td>크기와 좌표는 제품별 설정 파일에 둔다</td><td>제품이 달라도 코드를 크게 고치지 않고 배치를 바꿉니다.</td></tr></tbody></table></div><p>사이트 조작 속도는 5단계로 고를 수 있습니다. 바코드 이미지는 OpenCV로 코드 부분만 찾아 여백을 잘라낸 뒤 배치하고, 제품별 폴더에 작업일을 붙여 저장합니다.</p></section>
 <section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>포장팀 업무에 적용</li></ul></section>
-<section><h2>한계</h2><ul><li>발급 사이트의 화면 구조나 네트워크 상태에 따라 자동 조작이 실패할 수 있습니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<section><h2>한계</h2><ul><li>발급 사이트의 화면 구조나 네트워크 상태에 따라 자동 조작이 실패할 수 있습니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 바탕으로 정리했습니다. 화면은 원본 코드의 창만 지금 다시 띄운 것이고, 발급 사이트 접속부터 인쇄까지는 다시 실행해 확인하지 않았습니다.</p></section>
 <ul class="tags"><li>Python</li><li>Tkinter</li><li>Selenium</li><li>ReportLab</li><li>OpenCV</li></ul>
 </main>
 </div>

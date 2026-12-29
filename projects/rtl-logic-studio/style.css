@@ -1,8 +1,8 @@
 /* RTL Logic Studio showcase. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f5f8,#101010);--bg2:light-dark(#e8edf3,#181818);--panel:light-dark(#fff,#1b1f25);
---ink:light-dark(#1a1a1a,#e8ecf2);--ink2:light-dark(#53575d,#a5a9af);--rule:light-dark(#d5d9df,#2f3339);
---g:light-dark(#61656b,#a2a6ac);--g2:light-dark(#e2e6ec,#24282e);--on:light-dark(#fff,#101010);
+--bg:light-dark(#f3f5f8,#101010);--bg2:light-dark(#e8edf3,#181818);--panel:light-dark(#fff,#1f1f1f);
+--ink:light-dark(#1a1a1a,#e8ecf2);--ink2:light-dark(#53575d,#a5a9af);--rule:light-dark(#d5d9df,#333333);
+--g:light-dark(#61656b,#a2a6ac);--g2:light-dark(#e2e6ec,#282828);--on:light-dark(#fff,#101010);
 --am:light-dark(#61656b,#bec2c8);--rd:light-dark(#b3322e,#ff7a72);--ok:light-dark(#1a7a45,#5ee08f);
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --serif:var(--sans);
@@ -18,8 +18,8 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .eyebrow{font:600 13px var(--mono);letter-spacing:.08em;color:var(--g);text-transform:uppercase;margin-bottom:12px}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:66ch}
 .lvl b{background:var(--g);color:var(--on);padding:3px 9px;border-radius:3px;margin-right:10px;letter-spacing:.04em}
-.top{--bg:#131313;--bg2:#1e2228;--ink:#e8ecf2;--ink2:#aaaeb4;--rule:#31353b;color:var(--ink)}
-.brand i{width:14px;height:14px;border-radius:4px;display:block;background:linear-gradient(135deg,#8b8f95,#3e4248)}
+.top{--bg:#131313;--bg2:#222222;--ink:#e8ecf2;--ink2:#aaaeb4;--rule:#353535;color:var(--ink)}
+.brand i{width:14px;height:14px;border-radius:4px;display:block;background:linear-gradient(135deg,#8b8f95,#424242)}
 .menu .list{position:absolute;right:0;top:calc(100% + 8px);background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:6px;min-width:260px;max-height:calc(100vh - 90px);overflow:auto;display:grid;box-shadow:0 12px 40px #0004}
 .menu .list a{color:var(--ink)}
 .menu .list a b{font:600 12px var(--mono);color:var(--g);min-width:1.8em}
@@ -39,7 +39,7 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .tick{padding:0;margin:8px 0}.tick li{list-style:none;padding-left:20px;position:relative;margin:6px 0}
 .tick li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--g)}
-.hero{background:linear-gradient(160deg,#141414,#25292f 60%,#373b41);color:#ebeff5;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#ebeff5;--ink2:#b7bbc1;--rule:#42464c;--panel:#24282e}
+.hero{background:linear-gradient(160deg,#141414,#292929 60%,#3b3b3b);color:#ebeff5;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#ebeff5;--ink2:#b7bbc1;--rule:#464646;--panel:#282828}
 .hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .hero .eyebrow{color:#b5b9bf}

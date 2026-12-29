@@ -94,6 +94,18 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 </section>
 
 <div id="showcase"></div>
+<section class="scene" id="demo" aria-labelledby="hdemo">
+ <div class="wrap">
+  <div class="lvl"><b>LEVEL 02</b> 실제 동작</div>
+  <h2 id="hdemo">카메라 2대가 화면 속 드론을 따라갑니다</h2>
+  <p class="lead">실제 하드웨어를 연결해 찍은 56초 영상입니다. 왼쪽은 장치, 오른쪽은 카메라별 검출·추적 화면입니다. 표적은 스마트폰 화면의 드론 그림입니다.</p>
+  <style>.demo-still{display:none}@media print{#demo video{display:none!important}.demo-still{display:block!important;width:100%;height:auto;break-inside:avoid}}</style>
+  <video src="media/demo.mp4" poster="media/demo-poster.jpg" controls muted playsinline preload="metadata" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px" aria-label="두 카메라 화면에서 드론을 검출하고 스테퍼가 따라 움직이는 영상"></video>
+  <img class="demo-still" src="media/demo-poster.jpg" alt="검출 화면과 추적 장치를 함께 찍은 장면">
+  <p class="small mute">주변 사람을 가리려고 카메라 화면은 모자이크했고 소리는 뺐습니다.</p>
+ </div>
+</section>
+
 <section class="scene dim" id="s1" aria-labelledby="h1s">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 02</b> 구현 장면 1</div>

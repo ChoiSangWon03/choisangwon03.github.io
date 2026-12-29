@@ -124,18 +124,48 @@
 
 <h2>구조와 설계 판단</h2>
 <div class="ebrow"><span class="eb idea">개념(구조도)</span></div>
-<pre aria-label="구조도">고정 설정 (R0 환경 → R1 실행 → R2 학습, SHA-256)
-                 │
-MuJoCo Menagerie의 Franka 모델 (외부, 읽기 전용)
-                 │
-Gymnasium FrankaReachEnv ─── 목표 생성·거리·성공 판정
-      │ 23차원 관측                    ▲
-      ▼                               │
-VecNormalize (관측 통계 고정)          │
-      ▼                               │
-PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
-      │
-      └── 고정한 20개 seed 평가 ── 동일 목표 무작위 제어와 비교</pre>
+<style>
+.flow{display:block;width:100%;max-width:520px;height:auto;margin:14px auto 0;break-inside:avoid;font-family:inherit}
+.flow .n{fill:#fff;stroke:#555b64;stroke-width:1.2}.flow .d{stroke-dasharray:4 3}
+.flow text{text-anchor:middle;fill:#111}.flow .t{font-size:13px;font-weight:700}.flow .s{font-size:11px;fill:#444}
+.flow .l{fill:none;stroke:#555b64;stroke-width:1.4}.flow .h{fill:#555b64}
+@media print{.flow{max-width:290px}}
+@media screen{.flow .n{fill:#16181c;stroke:#6b717b}.flow text{fill:#eceef1}.flow .s{fill:#b3b9c2}.flow .l{stroke:#8b919b}.flow .h{fill:#8b919b}}
+</style>
+<svg class="flow" viewBox="0 0 360 502" role="img" aria-label="구조도: 고정 설정과 Menagerie의 Franka 모델로 FrankaReachEnv를 만들고, 23차원 관측이 VecNormalize를 거쳐 PPO 정책에 들어갑니다. 7개 action이 MuJoCo physics로 가고 결과가 환경으로 돌아옵니다. 고정한 20개 seed 평가에서 동일 목표 무작위 제어와 비교합니다.">
+  <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0 0L8 4L0 8Z"/></marker></defs>
+  <rect class="n" x="2" y="2" width="356" height="52" rx="8"/>
+  <text class="t" x="180" y="24">고정 설정</text>
+  <text class="s" x="180" y="41">R0 환경 → R1 실행 → R2 학습, SHA-256</text>
+  <rect class="n" x="2" y="78" width="356" height="52" rx="8"/>
+  <text class="t" x="180" y="100">MuJoCo Menagerie의 Franka 모델</text>
+  <text class="s" x="180" y="117">외부, 읽기 전용</text>
+  <rect class="n" x="2" y="154" width="190" height="72" rx="8"/>
+  <text class="t" x="97" y="177.5">Gymnasium</text>
+  <text class="s" x="97" y="194.5">FrankaReachEnv</text>
+  <text class="s" x="97" y="211.5">목표 생성·거리·성공 판정</text>
+  <rect class="n" x="2" y="268" width="190" height="52" rx="8"/>
+  <text class="t" x="97" y="290">VecNormalize</text>
+  <text class="s" x="97" y="307">관측 통계 고정</text>
+  <rect class="n" x="2" y="360" width="190" height="52" rx="8"/>
+  <text class="t" x="97" y="382">PPO 정책</text>
+  <text class="s" x="97" y="399">MLP 64×64</text>
+  <rect class="n" x="256" y="360" width="102" height="52" rx="8"/>
+  <text class="t" x="307" y="382">MuJoCo</text>
+  <text class="s" x="307" y="399">physics</text>
+  <rect class="n" x="2" y="454" width="190" height="40" rx="8"/>
+  <text class="t" x="97" y="478.5">고정한 20개 seed 평가</text>
+  <rect class="n d" x="226" y="448" width="132" height="52" rx="8"/>
+  <text class="t" x="292" y="470">동일 목표</text>
+  <text class="s" x="292" y="487">무작위 제어와 비교</text>
+  <path class="l" d="M97 54V78M97 130V154M192 474H226"/>
+  <path class="l" d="M192 386H256M97 412V454"/>
+  <path class="l" marker-end="url(#fa)" d="M97 226V267"/>
+  <path class="l" marker-end="url(#fa)" d="M97 320V359"/>
+  <path class="l" marker-end="url(#fa)" d="M307 360V190H193"/>
+  <text class="s" x="106" y="251" style="text-anchor:start">23차원 관측</text>
+  <text class="s" x="224" y="378">7개 action</text>
+</svg>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
  <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
  <tr><td>학습 로그만으로는 성능을 확인하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>

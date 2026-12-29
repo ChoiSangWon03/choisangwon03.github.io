@@ -158,3 +158,7 @@ td code,th code{white-space:nowrap}
 
 .stats dd{font-size:clamp(18px,1.9vw,26px)}
 .stats dd b{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+
+/* 숫자 줄 마지막 칸이 잘리지 않게 */
+.stats>*{min-width:0}
+.stats>* *{white-space:normal!important}

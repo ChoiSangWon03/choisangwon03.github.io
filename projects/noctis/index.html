@@ -7,19 +7,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/css/ds.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/case-ds.css?v=1">
 <script src="../../assets/hub/theme.js"></script>
 <style>
 .blank{font-size:var(--fs);color:var(--verm);border:1px dashed var(--verm);border-radius:4px;padding:1px 8px}
-.hero{padding:clamp(28px,4vw,56px) 0 0}
-.hero .k{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-bottom:14px}
-.hero h1{max-width:24ch}.hero .lead{margin-top:14px}.hero figure{margin-top:var(--s6)}
-.hero .plate img{aspect-ratio:16/9;object-fit:cover;height:auto}
-.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:var(--s6)}
-.spec div{padding:14px 14px 4px 0}.spec b{display:block;font:500 clamp(18px,2.2vw,24px)/1.2 var(--mono);letter-spacing:-.02em}
-.spec span{font-size:var(--fs);color:var(--ink2)}.specnote{font-size:var(--fs);color:var(--ink2);margin:8px 0 0}
-section.s{padding:56px 0 8px;border-bottom:1px solid var(--rule)}section.s:last-of-type{border-bottom:0}
-section.s>h2{margin-bottom:14px}section.s>h2+p{color:var(--ink2);max-width:68ch}
+
+
+
+
+
+
+
+
+
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
 .box{background:var(--panel);border-radius:var(--r);padding:18px 20px}
@@ -39,35 +41,64 @@ section.s>h2{margin-bottom:14px}section.s>h2+p{color:var(--ink2);max-width:68ch}
 .dgm .b rect{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.dgm .b.k rect{fill:var(--cobalt-bg);stroke:var(--cobalt)}
 .dgm text{font:12.5px var(--sans);fill:var(--ink)}.dgm text.m{font:11px var(--mono);fill:var(--ink2)}.dgm .w{stroke:var(--ink2);stroke-width:1.8;fill:none}
 .ev-t td:first-child{width:34%}
-@media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.spec{grid-template-columns:1fr 1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}}
-@media print{.tool .seg,.tool input{display:none}.hero figure img{aspect-ratio:auto}section.s{padding:6mm 0}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}}
+@media print{.tool .seg,.tool input{display:none}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 </head>
 <body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
-  <a class="hide-s" href="#top">요약</a>
-  <a class="hide-s" href="#problems">기술 상세</a>
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#systems"><b>·</b>구현</a><p>LEVEL 03 · 기술 상세</p><a href="#problems"><b>·</b>엔지니어링 문제와 대응</a><a href="#evidence"><b>·</b>검증 범위와 한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-<main id="top">
-<section class="hero"><div class="wrap">
- <div class="k"><span>우주 탐험 · 웹 3D</span><span class="ev sw" title="소프트웨어를 실행해 기록한 결과">소프트웨어 실행 기록</span><span>TypeScript · Three.js 0.180 · Vite</span></div>
- <h1>브라우저에서 조종석을 떠나 에어록을 지나 우주선 밖으로 나가는 1인칭 우주 탐험</h1>
- <p class="lead">NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다. 거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
- <p class="specnote">1인 · AI 적극 활용</p>
- <figure><div class="plate"><img class="zoomable" src="media/expedition-start.jpg" alt="NOCTIS 시작 화면: 조종석 창밖의 행성과 BEGIN EXPEDITION 버튼" data-cap=""></div><figcaption><b>실제 브라우저 캡처(시작 화면).</b> </figcaption></figure>
- <div class="spec"><div><b>99 / 99</b><span>테스트 통과 수(앞 단계 59개 + 이번 단계 추가 40개)</span></div><div><b>2 카메라</b><span>실내(미터)와 천체(표시 축척) 분리</span></div><div><b>0 ~ 0.6</b><span>Kepler 이심률 허용 범위</span></div><div><b>5 상태</b><span>조종석 · 실내 이동 · 에어록 · EVA · 복귀</span></div></div>
- <p class="specnote">오프라인 왕복 주행은 컨트롤러 입력으로 돌린 것이고 사람이 플레이한 결과는 아닙니다.</p>
+<main>
+<section class="hero" id="top"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">우주 탐험 · 웹 3D · TypeScript · Three.js 0.180 · Vite</div>
+   <h1>브라우저에서 조종석을 떠나 에어록을 지나 우주선 밖으로 나가는 1인칭 우주 탐험</h1>
+   <p class="hero-sub">NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다. 거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
+   <p class="who-line">1인 · AI 적극 활용</p>
+   <p class="evline"><span class="ev sw" title="소프트웨어를 실행해 기록한 결과">소프트웨어 실행 기록</span></p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/expedition-start.jpg" alt="NOCTIS 시작 화면: 조종석 창밖의 행성과 BEGIN EXPEDITION 버튼" data-cap=""></div><figcaption><b>실제 브라우저 캡처(시작 화면).</b> </figcaption></figure>
+ </div>
+ <dl class="stats"><div><dt>테스트 통과 수(앞 단계 59개 + 이번 단계 추가 40개)</dt><dd>99 / 99</dd></div><div><dt>실내(미터)와 천체(표시 축척) 분리</dt><dd>2 카메라</dd></div><div><dt>Kepler 이심률 허용 범위</dt><dd>0 ~ 0.6</dd></div><div><dt>조종석 · 실내 이동 · 에어록 · EVA · 복귀</dt><dd>5 상태</dd></div></dl>
+ <p class="stats-note">오프라인 왕복 주행은 컨트롤러 입력으로 돌린 것이고 사람이 플레이한 결과는 아닙니다.</p>
 </div></section>
-<div class="wrap"><section class="s" id="systems"><h2>구현</h2><div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody><tr><td data-l="구성">flight.ts</td><td data-l="역할">좌석·보행·에어록·EVA·복귀 상태 전이, 충돌, 상대 속도</td></tr><tr><td data-l="구성">flight-space.ts · orbital.ts</td><td data-l="역할">천체 프레임과 로컬 위치 변환, Kepler 계산</td></tr><tr><td data-l="구성">explorer.ts · ship.ts</td><td data-l="역할">입력 연결, 카메라, 두 렌더 패스, 절차적 실내·외부 메시</td></tr><tr><td data-l="구성">scene.ts · shaders.ts</td><td data-l="역할">Three.js 행성 표현, 대기·고리·표면 셰이더</td></tr></tbody></table></div><p style="margin-top:16px">입력 → 비행 상태·충돌 → 천체 프레임 변환 → 외부·실내 렌더링 순서입니다.</p><div class="tool"><div class="hd"><b>궤도 계산 체험</b><span class="explain">설명용 계산기 · 앱 실제 값 아님</span></div><label>이심률 e <b id="keV"></b><input id="ke" type="range" min="0" max="0.6" step="0.01" value="0.3"></label><label style="display:block;margin-top:10px">평균 근점이각 M <b id="kMV"></b><input id="kM" type="range" min="0" max="360" step="1" value="60"></label><div class="out" id="kOut" aria-live="polite" style="margin-top:12px"></div></div><p class="note">주기는 2π√(a³/μ), E − e sin(E) = M을 Newton 반복으로 풀며, 유효하지 않은 입력이나 비수렴은 오류로 처리합니다. 실제 천체력이나 NASA 실측 데이터가 아닌 가상의 항성계입니다.</p></section><section class="s" id="problems"><h2>엔지니어링 문제와 대응</h2><p>남은 검증 칸은 아직 확인하지 못한 부분입니다.</p><div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>구현상 대응</th><th>남은 검증</th></tr></thead><tbody><tr><td data-l="문제">천체 거리와 좁은 실내를 한 화면에 표현</td><td data-l="구현상 대응">물리 거리와 표시 축척을 따로 누적합니다. 시선과 FOV가 같은 카메라 두 대를 두고 실내를 그리기 전에 깊이 버퍼를 비웁니다</td><td data-l="남은 검증">전체 브라우저 경로·장시간 GPU 성능 미검증</td></tr><tr><td data-l="문제">에어록 문이 보이는 상태와 통과 가능 여부가 어긋남</td><td data-l="구현상 대응">문 개방량 하나를 메시 이동과 충돌 판정이 함께 읽음</td><td data-l="남은 검증">조작감 평가 전</td></tr><tr><td data-l="문제">항행 후 남은 입력 때문에 생기는 드리프트</td><td data-l="구현상 대응">도착하면 입력을 잠그고 플레이어가 조작을 놓을 때까지 기다립니다. 처음 시험에서 항행이 끝난 뒤에도 누르고 있던 추진 입력 때문에 도착 위치가 어긋나 94개 중 1개가 실패했고, 이 처리로 고쳤습니다</td><td data-l="남은 검증">오프라인 입력 기반 검증과 실제 플레이는 구분</td></tr></tbody></table></div></section><section class="s" id="evidence"><h2>검증 범위와 한계</h2><div class="cols"><div class="box yes"><h3>확인한 것</h3><ul><li>원본의 타입 검사·빌드, 테스트 99개</li><li>컨트롤러 입력으로 조종석 → 비행·안정화 → 실내 보행 → 에어록 → EVA → 복귀 → 재탑승 → 목적지 4곳 방문까지 한 번에 통과한 기록(매 단계 에어록 문 상태 확인, 브라우저·GPU 실행은 아님)</li><li>Node에서 <code>npm test</code>로 테스트 실행 가능</li></ul></div><div class="box no"><h3>확인되지 않은 것</h3><ul><li>조작감과 시각 품질: 평가 전</li><li>실제 궤도 비행 모델: 아님. 비행은 연출용 로컬 근사</li><li>장시간 GPU 성능, 전체 브라우저 조작 경로</li><li>독립 클론에서의 소스 빌드(별도 로컬 SDK 필요, 미검증)</li></ul></div></div><div class="cols"><div class="box "><h3>라이선스</h3><p>Three.js는 MIT(고지문 포함). 프로젝트 자체 라이선스는 지정되어 있지 않습니다.</p></div></div></section></div>
+
+<section class="scene" id="overview"><div class="wrap">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을 만들었고, 어디까지 확인했나</h2>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다. 거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 적극 활용</p></div><div class="card"><div class="kv">검증 범위와 한계</div><p>원본의 타입 검사·빌드, 테스트 99개</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>TypeScript</li><li>Three.js 0.180</li><li>Vite</li></ul></div></div>
+</div></section>
+
+<section class="scene dim" id="showcase"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현</div>
+ <h2>어떻게 만들었나</h2>
+<div class="blk" id="systems"><h3>구현</h3><div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody><tr><td data-l="구성">flight.ts</td><td data-l="역할">좌석·보행·에어록·EVA·복귀 상태 전이, 충돌, 상대 속도</td></tr><tr><td data-l="구성">flight-space.ts · orbital.ts</td><td data-l="역할">천체 프레임과 로컬 위치 변환, Kepler 계산</td></tr><tr><td data-l="구성">explorer.ts · ship.ts</td><td data-l="역할">입력 연결, 카메라, 두 렌더 패스, 절차적 실내·외부 메시</td></tr><tr><td data-l="구성">scene.ts · shaders.ts</td><td data-l="역할">Three.js 행성 표현, 대기·고리·표면 셰이더</td></tr></tbody></table></div><p style="margin-top:16px">입력 → 비행 상태·충돌 → 천체 프레임 변환 → 외부·실내 렌더링 순서입니다.</p><div class="tool"><div class="hd"><b>궤도 계산 체험</b><span class="explain">설명용 계산기 · 앱 실제 값 아님</span></div><label>이심률 e <b id="keV"></b><input id="ke" type="range" min="0" max="0.6" step="0.01" value="0.3"></label><label style="display:block;margin-top:10px">평균 근점이각 M <b id="kMV"></b><input id="kM" type="range" min="0" max="360" step="1" value="60"></label><div class="out" id="kOut" aria-live="polite" style="margin-top:12px"></div></div><p class="note">주기는 2π√(a³/μ), E − e sin(E) = M을 Newton 반복으로 풀며, 유효하지 않은 입력이나 비수렴은 오류로 처리합니다. 실제 천체력이나 NASA 실측 데이터가 아닌 가상의 항성계입니다.</p></div>
+</div></section>
+
+<section class="scene" id="deep"><div class="wrap">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>문제와 판단, 확인한 범위</h2>
+<div class="blk" id="problems"><h3>엔지니어링 문제와 대응</h3><p>남은 검증 칸은 아직 확인하지 못한 부분입니다.</p><div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>구현상 대응</th><th>남은 검증</th></tr></thead><tbody><tr><td data-l="문제">천체 거리와 좁은 실내를 한 화면에 표현</td><td data-l="구현상 대응">물리 거리와 표시 축척을 따로 누적합니다. 시선과 FOV가 같은 카메라 두 대를 두고 실내를 그리기 전에 깊이 버퍼를 비웁니다</td><td data-l="남은 검증">전체 브라우저 경로·장시간 GPU 성능 미검증</td></tr><tr><td data-l="문제">에어록 문이 보이는 상태와 통과 가능 여부가 어긋남</td><td data-l="구현상 대응">문 개방량 하나를 메시 이동과 충돌 판정이 함께 읽음</td><td data-l="남은 검증">조작감 평가 전</td></tr><tr><td data-l="문제">항행 후 남은 입력 때문에 생기는 드리프트</td><td data-l="구현상 대응">도착하면 입력을 잠그고 플레이어가 조작을 놓을 때까지 기다립니다. 처음 시험에서 항행이 끝난 뒤에도 누르고 있던 추진 입력 때문에 도착 위치가 어긋나 94개 중 1개가 실패했고, 이 처리로 고쳤습니다</td><td data-l="남은 검증">오프라인 입력 기반 검증과 실제 플레이는 구분</td></tr></tbody></table></div></div>
+<div class="blk" id="evidence"><h3>검증 범위와 한계</h3><div class="cols"><div class="box yes"><h3>확인한 것</h3><ul><li>원본의 타입 검사·빌드, 테스트 99개</li><li>컨트롤러 입력으로 조종석 → 비행·안정화 → 실내 보행 → 에어록 → EVA → 복귀 → 재탑승 → 목적지 4곳 방문까지 한 번에 통과한 기록(매 단계 에어록 문 상태 확인, 브라우저·GPU 실행은 아님)</li><li>Node에서 <code>npm test</code>로 테스트 실행 가능</li></ul></div><div class="box no"><h3>확인되지 않은 것</h3><ul><li>조작감과 시각 품질: 평가 전</li><li>실제 궤도 비행 모델: 아님. 비행은 연출용 로컬 근사</li><li>장시간 GPU 성능, 전체 브라우저 조작 경로</li><li>독립 클론에서의 소스 빌드(별도 로컬 SDK 필요, 미검증)</li></ul></div></div><div class="cols"><div class="box "><h3>라이선스</h3><p>Three.js는 MIT(고지문 포함). 프로젝트 자체 라이선스는 지정되어 있지 않습니다.</p></div></div></div>
+</div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>

@@ -43,6 +43,7 @@ function card(p,opt){opt=opt||{};var href=p.href?esc(p.href):'';var tag=href?'a'
  h+='<'+tag+' class="pc-img"'+(href?' href="'+href+'" tabindex="-1" aria-hidden="true"':'')+'>'+media(p,'pc-m')+'</'+tag+'>';
  h+='<div class="pc-b"><p class="pc-k"><span>'+esc(CATS[p.c]||'')+'</span>'+evb(p)+'</p>';
  h+='<h3>'+(href?'<a href="'+href+'">'+esc(p.t)+'</a>':esc(p.t))+'</h3>';
+ if(opt.who)h+='<p class="pc-who">'+esc(opt.who)+'</p>';
  if(opt.why)h+='<p class="pc-why">'+esc(opt.why)+'</p>';
  h+='<p class="pc-d">'+esc(p.d)+'</p>';
  if(p.tags.length&&!opt.noTags)h+='<p class="pc-t">'+p.tags.slice(0,4).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p>';
@@ -50,7 +51,7 @@ function card(p,opt){opt=opt||{};var href=p.href?esc(p.href):'';var tag=href?'a'
 
 /* ===== 대표 작업 (제출 관점별) ===== */
 function drawReps(k){var R=ROLES[k],g=$('#repGrid'),h='';
- R.reps.forEach(function(r,i){var p=P[r.id];if(!p)return;h+=card(p,{big:i===0,why:r.why,noRep:true})});
+ R.reps.forEach(function(r,i){var p=P[r.id];if(!p)return;var it=ITEMS[r.id]||{};h+=card(p,{big:i===0,why:it.line||r.why,who:it.who,noRep:true})});
  g.innerHTML=h;g.dataset.n=R.reps.length;
  $('#repEye').textContent='대표 작업 · '+R.reps.length+(k==='all'?'':' · '+R.label);
  $('#repFb').hidden=true}

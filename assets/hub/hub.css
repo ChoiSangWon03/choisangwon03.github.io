@@ -396,3 +396,7 @@ a.gt:hover{border-color:var(--cobalt)}
 /* 더 보기 버튼 */
 #moreBtn{display:block;margin:0 auto 10px;padding:10px 18px;font-size:14px}#moreBtn[hidden]{display:none}
 .galnojs{list-style:none;margin:0;padding:0;display:grid;gap:10px}.galnojs li{border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;font-size:14px;line-height:1.55}.galnojs small{color:var(--ink2)}
+/* 인쇄: 대표 카드는 담당 줄, 카드 문장, 기술 이름만. 한 쪽에 들어가게 첫 카드도 같은 크기 */
+.pc-who{font-size:13px;color:var(--ink2);margin:0 0 4px}
+@media print{#repLead,.repgrid .pc-d{display:none!important}.repgrid .pcard.big h3{font-size:10.5pt}.repgrid .pc-who{font-size:8.2pt;margin:0 0 .4mm}.repgrid .pc-why{font-weight:400}.repgrid .pc-t{display:flex!important;gap:0;margin:0}.repgrid .pc-t span{border:0;padding:0;font-size:7.6pt}.repgrid .pc-t span+span::before{content:" · "}}
+@media print{#repGrid{display:grid!important;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:stretch}#repGrid>*{grid-column:auto!important;grid-row:auto!important;break-inside:avoid;min-width:0}}

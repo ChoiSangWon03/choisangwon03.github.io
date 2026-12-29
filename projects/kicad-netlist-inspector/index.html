@@ -24,7 +24,7 @@
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 규칙 → 판정 → 근거</a>
    <p>LEVEL 02 · 구현 쇼케이스</p><a href="#erc"><b>·</b>ERC 0건, Inspector 8건</a><a href="#matrix"><b>·</b>합성 10개 판정 매트릭스</a><a href="#contract"><b>·</b>규칙 형식과 판정 원칙</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>입력 안전장치</a><a href="#d3"><b>·</b>한계</a><a href="#d4"><b>·</b>원본 도식·회로도</a><a href="#related"><b>·</b>관련 프로젝트</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>입력 안전장치</a><a href="#d3"><b>·</b>다음에 개선할 점</a><a href="#d4"><b>·</b>원본 도식·회로도</a><a href="#related"><b>·</b>관련 프로젝트</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
@@ -123,7 +123,7 @@
    <tr><td>GitHub용 사본 별도 실행</td><td><b>49/51 PASS, 2 FAIL</b></td><td>공개용 경로·텍스트 정리로 과거 해시/문자열 검사가 불일치</td></tr></tbody></table></div>
   <div class="note warn">현재 사본에서는 2건이 실패합니다(<code>test_historical_files_and_engine_unchanged</code>, <code>test_rendering_repeatability_and_live_cli_evidence</code>). 그래서 현재 사본의 전체 회귀가 51/51 PASS라고는 말할 수 없습니다. </div></div></details>
  <details class="dd" id="d2"><summary><b>입력 안전장치</b><span>XML 크기·깊이 제한, DTD 거부</span></summary><div><ul><li>XML 2 MiB·깊이 32·element 50,000 제한, DTD/사용자 entity·XInclude 거부</li><li>엔진은 네트워크나 subprocess를 호출하지 않고, 기존 보고서를 덮어쓰지 않습니다</li><li>보고서에 입력 SHA-256, 정렬된 그래프, rule별 expected/observed 기록</li></ul></div></details>
- <details class="dd" id="d3"><summary><b>한계</b><span>검증 범위 밖의 것</span></summary><div><ul><li>KiCad 10.0.7이 export한 XML E 두 회로 등 지원 범위 안에서만 검증. 모든 KiCad 버전·회로로 일반화하지 않음</li><li>가상 인터페이스 설계이며 실물·전기 안전 검증 아님</li><li>LLM 설명 단계·자동 수정은 구현하지 않음</li><li>라이선스: 정하지 않음</li></ul></div></details>
+ <details class="dd" id="d3"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul><li>다른 KiCad 버전·회로로 검증 넓히기(지금은 KiCad 10.0.7이 export한 XML E 두 회로 등)</li><li>실물과 전기 안전 확인(지금은 가상 인터페이스 설계)</li><li>LLM 설명 단계와 자동 수정 구현</li><li>라이선스 정하기</li></ul></div></details>
  <details class="dd" id="d4"><summary><b>원본 도식과 회로도 화면</b><span>저장소의 도식과 KiCad export 화면</span></summary><div class="shots">
   <figure class="fig"><div class="plate white"><img class="zoomable" src="media/architecture.svg" width="1000" height="330" alt="동작 구조: KiCad netlist와 wiring contract가 inspector engine을 거쳐 PASS / FAIL / UNKNOWN이 됨" data-cap="동작 구조(저장소의 설명용 도식)" loading="lazy"></div><figcaption><b>동작 구조</b><span class="explain">설명용 도식</span> 저장소의 도식.</figcaption></figure>
   <figure class="fig"><div class="plate white"><img class="zoomable" src="media/erc-vs-inspector.svg" width="800" height="400" alt="ERC와 Inspector가 보고한 개수 비교" data-cap="ERC와 Inspector 보고 개수 비교(M03). 설명용 도식." loading="lazy"></div><figcaption><b>보고 개수 비교</b><span class="explain">설명용 도식</span></figcaption></figure>

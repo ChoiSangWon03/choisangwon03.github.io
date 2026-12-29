@@ -24,7 +24,7 @@
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 규칙 → 판정 → 근거</a>
    <p>LEVEL 02 · 구현 쇼케이스</p><a href="#matrix"><b>·</b>합성 26개 판정 매트릭스</a><a href="#principle"><b>·</b>판정 원칙</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>구현 범위</a><a href="#d3"><b>·</b>한계</a><a href="#related"><b>·</b>관련 프로젝트</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>구현 범위</a><a href="#d3"><b>·</b>다음에 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
@@ -44,7 +44,7 @@
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">M01 14개와 M02 HAL C 12개를 실행한 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
   </div>
  </div>
- <div class="scope"><b>범위 명시.</b> 검증은 <b>합성 입력</b> 기준입니다. 컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드 동작, 전기적 안전은 검증하지 않았습니다. M03은 CubeMX가 만든 코드 자료가 없어 보류했습니다.</div>
+ <div class="scope"><b>범위.</b> 검증은 <b>합성 입력</b> 기준입니다. 컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드 동작, 전기적 안전 확인은 다음 단계입니다. M03은 CubeMX가 만든 코드 자료가 없어 보류했습니다.</div>
  <div class="spec"><div class="hl"><b>26</b><span>합성 케이스의 PASS/FAIL/UNKNOWN</span></div><div><b>55/55</b><span>M01 테스트</span></div><div><b>9</b><span>M01 검출한 오류 종류</span></div><div><b>4</b><span>M01 UNKNOWN 유지</span></div><div><b>37/37</b><span>M02 신규 테스트</span></div><div><b>36</b><span>M02 CLI 실행</span></div></div>
 </div></section>
 
@@ -106,12 +106,12 @@
   <li>입력: KiCad XML, 보드 배선 요구서 JSON, 펌웨어 선언 JSON 또는 지원 범위의 HAL C 초기화 코드</li>
   <li>프로필: DS10086 Rev 5 Preliminary와 RM0368에서 검토한 부분집합</li>
   <li>미지원 패턴(예: 매크로로 지정한 핀)은 추측하지 않고 UNKNOWN</li></ul></div></details>
- <details class="dd" id="d3"><summary><b>한계</b><span>검증 범위 밖의 것</span></summary><div><ul>
-  <li>합성 입력으로만 확인했으며, 컴파일된 펌웨어나 실제 MCU 레지스터, 실물 보드의 동작은 검증하지 않았습니다</li>
-  <li>핀 표는 Preliminary 문서에서 검토한 부분집합</li>
+ <details class="dd" id="d3"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul>
+  <li>컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드에서 확인하기(지금은 합성 입력)</li>
+  <li>핀 표를 정식 문서 전체로 넓히기(지금은 Preliminary 문서에서 검토한 부분)</li>
   <li><code>--debug-mode swd</code>는 사용자가 선언한 값</li>
   <li>M03은 HOLD(F401RET6용 CubeMX 코퍼스 없음)</li>
-  <li>라이선스: 정하지 않음</li></ul></div></details>
+  <li>라이선스 정하기</li></ul></div></details>
 </div></section>
 
 <section class="scene" id="related"><div class="wrap">

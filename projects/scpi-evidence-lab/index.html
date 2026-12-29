@@ -24,7 +24,7 @@
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 규칙 → 판정 → 근거</a>
    <p>LEVEL 02 · 구현 쇼케이스</p><a href="#matrix"><b>·</b>합성 24개 판정 매트릭스</a><a href="#negsec"><b>·</b>틀린 결과 거부 시험 3건</a><a href="#rules"><b>·</b>판정 규칙과 종료 코드</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>입력 안전장치</a><a href="#d2"><b>·</b>재현성</a><a href="#d3"><b>·</b>검증 기록</a><a href="#d4"><b>·</b>한계</a><a href="#related"><b>·</b>관련 프로젝트</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>입력 안전장치</a><a href="#d2"><b>·</b>재현성</a><a href="#d3"><b>·</b>검증 기록</a><a href="#d4"><b>·</b>다음에 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
@@ -44,7 +44,7 @@
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">이름을 붙인 24개 시험 입력의 실행 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
   </div>
  </div>
- <div class="scope"><b>범위 명시.</b> 실제 계측기에 연결하지 않고 <b>합성 응답을 재생</b>한 결과입니다. 실장비 호환, 교정·불확도, 현장 사용은 검증하지 않았습니다.</div>
+ <div class="scope"><b>범위.</b> 실제 계측기에 연결하지 않고 <b>합성 응답을 재생</b>한 결과입니다. 실장비 호환, 교정·불확도, 현장 사용 확인은 다음 단계입니다.</div>
  <div class="spec"><div class="hl"><b>24</b><span>시험용 입력의 판정</span></div><div><b>3</b><span>틀린 결과 거부 시험(모두 거부)</span></div><div><b>49/49</b><span>단위 테스트</span></div><div><b>73</b><span>CLI 별도 실행, 결정적 출력</span></div></div>
 </div></section>
 
@@ -114,10 +114,10 @@
   <li>단위 테스트 49/49 (2026-11-02, Python 3.12)</li>
   <li>시험용 입력 24개가 미리 적은 정답과 일치, CLI 별도 실행 73회의 결정적 출력</li>
   <li>변이 두 종류를 세 비교 시험에서 모두 거부</li></ul></div></details>
- <details class="dd" id="d4"><summary><b>한계</b><span>검증 범위 밖의 것</span></summary><div><ul>
-  <li>실제 계측기, 제조사 호환성, 교정·불확도, 실제 정확도, 현장 사용, 다른 운영체제는 <b>검증하지 않음</b></li>
-  <li>M02(후속 단계)는 제안만 있고 시작하지 않음</li>
-  <li>라이선스: 정하지 않음</li></ul></div></details>
+ <details class="dd" id="d4"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul>
+  <li><b>다음에 확인할 것:</b> 실제 계측기, 제조사 호환성, 교정·불확도, 실제 정확도, 현장 사용, 다른 운영체제</li>
+  <li>제안해 둔 후속 단계 M02 진행</li>
+  <li>라이선스 정하기</li></ul></div></details>
 </div></section>
 
 <section class="scene dim" id="related"><div class="wrap">

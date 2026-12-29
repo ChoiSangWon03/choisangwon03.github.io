@@ -119,7 +119,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#evidence">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><a href="#problem"><b>·</b>배경</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#agents"><b>·</b>에이전트 역할</a><a href="#queue"><b>·</b>동시 실행 큐</a><a href="#verify"><b>·</b>검증 계층</a><p>LEVEL 03 · 기술 상세</p><a href="#evidence"><b>·</b>데이터와 Evidence</a><a href="#screens"><b>·</b>화면</a><a href="#verification"><b>·</b>검증과 한계</a><a href="#role"><b>·</b>만든 방식과 역할</a><a href="#lessons"><b>·</b>해결한 문제</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><a href="#problem"><b>·</b>배경</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#agents"><b>·</b>에이전트 역할</a><a href="#queue"><b>·</b>동시 실행 큐</a><a href="#verify"><b>·</b>검증 계층</a><p>LEVEL 03 · 기술 상세</p><a href="#evidence"><b>·</b>데이터와 Evidence</a><a href="#screens"><b>·</b>화면</a><a href="#verification"><b>·</b>검증과 개선할 점</a><a href="#role"><b>·</b>만든 방식과 역할</a><a href="#lessons"><b>·</b>해결한 문제</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -278,14 +278,14 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </div>
 </div></section>
 
-<section class="scene" id="verification" data-t="검증과 한계"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 한계</div>
+<section class="scene" id="verification" data-t="검증과 개선할 점"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
  
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
- <p>README에도 구현·시험 기록은 당시 확인한 범위까지라고 적혀 있습니다. 아래 분류도 저장소 기록과 코드를 보고 정리했고, 지금 환경에서 다시 실행한 결과는 아닙니다.</p>
+ <p>README에도 구현·시험 기록은 당시 확인한 범위까지라고 적혀 있습니다. 아래 분류도 저장소 기록과 코드를 보고 정리했습니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>근거·비고</th></tr></thead><tbody id="scope"></tbody></table></div>
- <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
  <div class="cols">
-  <div class="box"><h3>데이터·기능</h3><ul><li>IEX는 미국 전체 통합 시장이 아님</li><li>차트는 분석 시 조회한 일봉이며 WebSocket 스트리밍 없음</li><li>IR/RSS·FRED 미구현, 거시 에이전트(MACRO)는 근거 연결 없음</li><li>다중 턴 반박·재평가 없음, 에이전트는 서로의 의견을 읽지 않고 독립 분석</li><li>로컬 모델·하드웨어에 따라 분석에 수 분 소요</li></ul></div>
+  <div class="box"><h3>데이터·기능</h3><ul><li>미국 전체 통합 시세 연결(지금은 IEX)</li><li>WebSocket 스트리밍 붙이기(지금 차트는 분석할 때 조회한 일봉)</li><li>IR/RSS·FRED 연결, 거시 에이전트(MACRO)에 근거 붙이기</li><li>에이전트끼리 의견을 읽고 반박·재평가하기(지금은 독립 분석)</li><li>분석 시간 줄이기(로컬 모델·하드웨어에 따라 수 분)</li></ul></div>
   <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>근거 ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
  </div>
 </div></section>

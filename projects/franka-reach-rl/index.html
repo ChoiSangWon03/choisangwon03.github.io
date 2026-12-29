@@ -27,7 +27,7 @@
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#design">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#compare"><b>·</b>PPO와 무작위 비교</a><a href="#learning"><b>·</b>학습 과정</a><p>LEVEL 03 · 기술 상세</p><a href="#design"><b>·</b>설계와 설정</a><a href="#verify"><b>·</b>검증과 한계</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#compare"><b>·</b>PPO와 무작위 비교</a><a href="#learning"><b>·</b>학습 과정</a><p>LEVEL 03 · 기술 상세</p><a href="#design"><b>·</b>설계와 설정</a><a href="#verify"><b>·</b>검증과 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -47,7 +47,7 @@
   </div>
   <div class="hfig hpair"><div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><b>PPO 학습 정책</b> <span class="simtag">MuJoCo 렌더</span> 목표 seed 1000</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><b>무작위 제어</b> <span class="simtag">MuJoCo 렌더</span> 같은 목표 seed 1000</figcaption></figure></div></div>
  </div>
- <p class="notice"><b>범위.</b> 이 페이지의 모든 결과와 영상은 <b>MuJoCo 시뮬레이션</b>입니다. 실제 Franka 로봇, 모터·센서·TCP·안전 제어는 사용하지 않았고 검증하지 않았습니다.</p>
+ <p class="notice"><b>범위.</b> 이 페이지의 모든 결과와 영상은 <b>MuJoCo 시뮬레이션</b>입니다. 실제 Franka 로봇, 모터·센서·TCP·안전 제어는 사용하지 않았습니다. 실물 확인은 다음 단계입니다.</p>
  <dl class="stats"><div><dt>PPO 성공 (목표 20개)</dt><dd>20/20</dd></div><div><dt>무작위 제어 성공</dt><dd>0/20</dd></div><div><dt>PPO 평균 최종 거리</dt><dd>1.20 mm</dd></div><div><dt>무작위 평균 최종 거리</dt><dd>461.6 mm</dd></div><div><dt>PPO 학습 스텝 (seed 0 한 번)</dt><dd>512k</dd></div></dl>
  <p class="stats-note">수치는 평가 결과 파일의 값입니다. 상단 영상은 목표 seed 1000 한 건의 시뮬레이션 렌더이고, 정량 평가는 목표 20개 전체로 했습니다.</p>
 </div></section>
@@ -76,7 +76,7 @@
   <li>학습(<code>train_ppo_r2.py</code>)과 평가(<code>evaluate_ppo_r2.py</code>)의 분리. 평가는 모델·정규화 통계를 고정한 채 실행</li>
  </ul></div>
  <div class="box no"><h3>하지 않은 것</h3><ul>
-  <li>실제 Franka Panda, 모터·센서·TCP·안전 제어 (검증하지 않음)</li>
+  <li>실제 Franka Panda, 모터·센서·TCP·안전 제어 (이 페이지 범위 밖)</li>
   <li>넓은 작업 공간, 장애물 회피, 잡기·조작</li>
   <li>여러 학습 seed에 걸친 통계적 일반화</li>
   <li>GPU 가속 학습과 그에 대한 성능 주장</li>
@@ -174,9 +174,9 @@
 </tbody></table></div>
 </div></section>
 
-<section class="scene" id="verify" data-t="검증과 한계" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 한계</div>
-<h2>기록된 평가와 한계</h2>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb lim">한계</span></div>
+<section class="scene" id="verify" data-t="검증과 개선할 점" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
+<h2>기록된 평가와 개선할 점</h2>
+<div class="ebrow"><span class="eb rec">기록</span><span class="eb lim">개선할 점</span></div>
 <p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 범위에서 한 번만 돌렸습니다. 독립적으로 20번 학습한 결과는 아닙니다.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>기록된 결과</th><th>근거</th></tr></thead><tbody>
  <tr><td>PPO 학습</td><td>512,000 / 512,000 스텝 정상 완료 (CPU, 학습 seed 0 한 번)</td><td><code>training_r2.json</code></td></tr>
@@ -186,11 +186,11 @@
  <tr><td>성공 규칙</td><td>목표 거리 ≤ 30 mm를 10 제어 스텝 연속 유지</td><td>환경 설정</td></tr>
 </tbody></table></div>
 <div class="cols">
- <div class="box no"><h3>한계</h3><ul>
-  <li><b>실물 로봇으로 검증하지 않음.</b> 시뮬레이터 hand-body 원점을 제어한 결과이며 실제 TCP가 아님</li>
-  <li>단일 학습 seed, 단일 평가 run, 목표 20개. 목표 범위는 home 기준 ±0.08 / ±0.10 / ±0.08 m 상자</li>
-  <li>Menagerie 모델이 저장소에 없고 WSL 절대 경로가 설정에 남아 있어, 내려받아 바로 재현되지는 않습니다.</li>
-  <li>라이선스는 아직 정하지 않았음</li>
+ <div class="box no"><h3>다음에 개선할 점</h3><ul>
+  <li><b>실물 로봇에서 확인하기.</b> 지금 결과는 시뮬레이터 hand-body 원점을 제어한 값이며 실제 TCP가 아님</li>
+  <li>학습 seed·평가 run·목표 수 늘리기(지금은 seed 1개, run 1회, 목표 20개). 목표 범위는 home 기준 ±0.08 / ±0.10 / ±0.08 m 상자</li>
+  <li>내려받아 바로 재현되게 하기: Menagerie 모델 안내를 넣고 설정의 WSL 절대 경로 정리</li>
+  <li>라이선스 정하기</li>
  </ul></div>
  <div class="box"><h3>검증하지 못한 것</h3><ul>
   <li>다른 환경에서의 재현, 여러 학습 seed에 걸친 일반화</li>

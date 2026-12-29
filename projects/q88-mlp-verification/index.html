@@ -191,7 +191,7 @@ details.dd>*{display:block}
   <details class="menu" id="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#eng"><b>·</b>해결한 엔지니어링 문제</a>
    <p>LEVEL 02 · 검증 구조</p><a href="#s1"><b>·</b>연산 규칙</a><a href="#s2"><b>·</b>벡터 하나의 길</a><a href="#s3"><b>·</b>음수 floor</a><a href="#s4"><b>·</b>경계 지도</a><a href="#s5"><b>·</b>검증기의 검증</a><a href="#s6"><b>·</b>100 MHz 리소스·타이밍</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>명세와 고정 파일</a><a href="#d2"><b>·</b>검증 순서</a><a href="#d3"><b>·</b>막힌 지점</a><a href="#d4"><b>·</b>호스트 성능</a><a href="#d5"><b>·</b>한계와 재현</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>명세와 고정 파일</a><a href="#d2"><b>·</b>검증 순서</a><a href="#d3"><b>·</b>막힌 지점</a><a href="#d4"><b>·</b>호스트 성능</a><a href="#d5"><b>·</b>재현 방법과 개선할 점</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn">PDF</button>
@@ -360,7 +360,7 @@ details.dd>*{display:block}
  </div>
 </div></section>
 
-<section class="scene deep" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div><h2>기술 상세</h2><p class="lead">계산 규칙, 검증 순서, 막혔던 지점, 성능, 한계를 펼쳐서 볼 수 있습니다.</p>
+<section class="scene deep" id="deep"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div><h2>기술 상세</h2><p class="lead">계산 규칙, 검증 순서, 막혔던 지점, 성능, 개선할 점을 펼쳐서 볼 수 있습니다.</p>
  <details class="dd" id="d1" open><summary><b>명세와 고정 파일</b><span>ARITHMETIC-SPEC-v1 · SHA-256 목록</span></summary><div class="ddb">
   <table><thead><tr><th>항목</th><th>확정한 정의</th></tr></thead><tbody>
    <tr><td>입력 x[0..63]</td><td>signed 8-bit 정수(Q8.8이 아님). digits 경로는 픽셀 ≥ 4 → 1</td></tr>
@@ -402,8 +402,8 @@ details.dd>*{display:block}
    <tr><td>process (ms, 중앙값, n=10)</td><td class="r num">66.96</td><td class="r num">18.44</td><td class="r num">3.63×</td></tr></tbody></table>
   <p class="small mute">kernel은 모델·입력이 메모리에 올라온 뒤의 추론, process는 프로세스 시작부터 종료까지입니다. 세션 1, 2는 합산하지 않고 따로 표기합니다. 첫 측정(Run 1)은 실행 인자 오류로 C 결과가 32벡터 모두 불일치해 무효로 보존하고 제외했습니다.</p>
  </div></details>
- <details class="dd" id="d5" open><summary><b>한계와 재현</b><span>확인하지 않은 것</span></summary><div class="ddb">
-  <h4>검증하지 않은 것</h4><ul class="lim"><li>물리 Basys3·STM32 실행, ARM 런타임</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)</li><li>가중치는 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아닙니다</li></ul>
+ <details class="dd" id="d5" open><summary><b>재현 방법과 개선할 점</b><span>다음에 확인할 것</span></summary><div class="ddb">
+  <h4>다음에 확인할 것</h4><ul class="lim"><li>물리 Basys3·STM32 실행, ARM 런타임</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)</li><li>학습한 가중치로도 확인하기(지금은 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아님)</li></ul>
   <p class="small mute">검증 과정의 중간 파일 일부는 남기지 않아 그 시점을 그대로 재구성할 수는 없습니다.</p>
   <h4 style="margin-top:14px">다시 돌려 본 것</h4><ul class="lim"><li>Windows + MinGW gcc 9.5.0에서 Python 표준 라이브러리와 C 컴파일러만으로 시험 입력 해시, reference 기대 해시, C(-O0·-O2) byte 일치를 확인하는 스크립트 실행(저장소 기록)</li><li>RTL/XSim, Vivado, 호스트 성능은 작성자 환경 전용이며 2026-10 기록값입니다</li></ul>
   <h4 style="margin-top:14px">데이터 출처</h4><p class="small mute">digits 입력은 UCI Optical Recognition of Handwritten Digits(CC BY 4.0)의 파생입니다. 시연 영상은 없습니다. 하드웨어를 실행하지 않았기 때문입니다.</p>

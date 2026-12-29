@@ -33,7 +33,7 @@
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>무엇을 확인하는 도구인가</a>
    <p>LEVEL 02 · 구현 쇼케이스</p><a href="#demo"><b>·</b>설정 → 파형 계산</a><a href="#evidence"><b>·</b>검증 기록 보드</a><a href="#problems"><b>·</b>문제와 해결</a><a href="#shots"><b>·</b>화면 기록</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>구현 범위</a><a href="#d2"><b>·</b>한계</a><a href="#d3"><b>·</b>제작 기록</a><a href="#related"><b>·</b>관련 프로젝트</a>
+   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>구현 범위</a><a href="#d2"><b>·</b>다음에 개선할 점</a><a href="#d3"><b>·</b>제작 기록</a><a href="#related"><b>·</b>관련 프로젝트</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
@@ -108,7 +108,7 @@
  <details class="dd" style="margin-top:14px"><summary><b>Python 독립 검증 18개</b><span>JS와 코드를 공유하지 않는 내보내기 검사기</span></summary><div><ul id="py"></ul></div></details>
  <div class="cols" style="margin-top:14px">
   <div class="box"><h3>Basys 3 핀</h3><p><span class="stamp ok">검증</span> Digilent 공식 XDC와 대조했습니다.</p></div>
-  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">UNKNOWN</span> ST 공식 문서와는 <b>재검증하지 않았습니다</b>(앱에도 “NOT re-verified”로 표시).</p></div>
+  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">UNKNOWN</span> ST 공식 문서와의 <b>재검증</b>은 다음 과제입니다(앱에도 “NOT re-verified”로 표시).</p></div>
  </div>
 </div></section>
 
@@ -137,11 +137,11 @@
   <li>정수 ps 시간 축, 이벤트 예산 실행당 400,000개·내보내기 transition 2,000,000개</li>
   <li>범위 밖 값은 이유와 함께 거부하고 조용히 보정하지 않음</li>
   <li>CSV·VCD는 내보낸 직후 다시 읽어 비교</li></ul></div></details>
- <details class="dd" id="d2"><summary><b>한계</b><span>검증 범위 밖의 것</span></summary><div><ul>
-  <li>STM32 핀·클럭 정보는 ST 공식 문서와 재검증하지 않음(UNKNOWN)</li>
-  <li>동작 모델이며 바운스·아날로그 특성 없음. Basys 3는 이상적인 0 ps 동기 논리</li>
-  <li>화면 기록은 스크립트로 구동한 Chromium. 콘솔에 favicon 404가 남아 있음</li>
-  <li>라이선스: 정하지 않음</li></ul></div></details>
+ <details class="dd" id="d2"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul>
+  <li>STM32 핀·클럭 정보를 ST 공식 문서와 대조하기(지금은 UNKNOWN)</li>
+  <li>동작 모델에 바운스·아날로그 특성 넣기(지금 Basys 3는 이상적인 0 ps 동기 논리)</li>
+  <li>콘솔의 favicon 404 정리하기(화면 기록은 스크립트로 구동한 Chromium)</li>
+  <li>라이선스 정하기</li></ul></div></details>
  <details class="dd" id="d3"><summary><b>제작 기록</b><span>역할 구분</span></summary><div><p>구현·테스트·브라우저 검증 스크립트를 AI 코딩 보조(Claude)가 제 요청과 승인 범위 안에서 수행했고, 범위 결정과 결과 평가는 제가 했습니다.</p></div></details>
 </div></section>
 

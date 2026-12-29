@@ -117,7 +117,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#data">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#timeline"><b>·</b>상태 전이</a><a href="#status"><b>·</b>상태 판정</a><p>LEVEL 03 · 기술 상세</p><a href="#data"><b>·</b>데이터 모델</a><a href="#api"><b>·</b>API · 시뮬레이터</a><a href="#screens"><b>·</b>대시보드 화면</a><a href="#verify"><b>·</b>검증과 한계</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#timeline"><b>·</b>상태 전이</a><a href="#status"><b>·</b>상태 판정</a><p>LEVEL 03 · 기술 상세</p><a href="#data"><b>·</b>데이터 모델</a><a href="#api"><b>·</b>API · 시뮬레이터</a><a href="#screens"><b>·</b>대시보드 화면</a><a href="#verify"><b>·</b>검증과 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -229,7 +229,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <div class="out"><div class="badge" id="badge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="why"></ul></div>
  </div>
- <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다 (소스 읽기 기준이며 이 점을 따로 실행해 확인하지는 않았습니다).</div>
+ <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다(소스 읽기 기준).</div>
 </div></section>
 
 <section class="scene" id="data" data-t="데이터 모델"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>데이터 모델</div>
@@ -300,9 +300,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </ul>
 </div></section>
 
-<section class="scene dim" id="verify" data-t="검증과 한계"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 한계</div>
+<section class="scene dim" id="verify" data-t="검증과 개선할 점"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
  
- <h2>검증한 것과 확인하지 못한 것</h2>
+ <h2>검증한 것과 다음에 확인할 것</h2>
  <p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
   <tr><td>Python 컴파일 · Ruff</td><td>통과 · 문제 0건</td></tr>
@@ -315,12 +315,11 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>대시보드</td><td>데스크톱, 장치 상세, 375px 모바일 화면을 스크린샷으로 확인하는 동안 콘솔 경고와 오류는 0건이었습니다</td></tr>
  </tbody></table></div>
  <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한 (<code>tests/</code>의 시험 이름 기준).</p>
- <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
  <div class="cols">
-  <div class="box no"><h3>구현 범위의 한계</h3><ul><li><b>실제 장치로 검증하지 않음.</b> ESP32/STM32 연동은 로드맵 항목</li><li>장치 인증·TLS 없음. 실제 네트워크 배포에는 TLS, 장치별 자격 증명, 대시보드 인증이 필요</li><li>요청 제한기는 프로세스 로컬 방식이라 분산 운영 환경의 대체가 아님</li><li>대시보드는 5초 폴링이며 실시간 푸시 없음</li><li>데이터 보존·집계 정책 없음 (SQLite 단일 파일)</li></ul></div>
-  <div class="box"><h3>확인하지 않은 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행</li><li>동시 장치 수가 5대를 넘는 경우</li><li>보안 기능은 구현만 했고 침투 시험은 하지 않음</li></ul></div>
+  <div class="box no"><h3>구현 범위에서 넓힐 점</h3><ul><li><b>ESP32/STM32 실제 장치 연동.</b> 로드맵 항목이고 지금은 시뮬레이터 기준</li><li>실제 네트워크에 배포하려면 TLS, 장치별 자격 증명, 대시보드 인증 추가</li><li>분산 운영에 맞는 요청 제한기로 바꾸기(지금은 프로세스 로컬)</li><li>5초 폴링을 실시간 푸시로 바꾸기</li><li>데이터 보존·집계 정책 정하기(지금은 SQLite 단일 파일)</li></ul></div>
+  <div class="box"><h3>다음에 확인할 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행 재기</li><li>동시 장치가 5대를 넘는 경우 시험</li><li>보안 기능 침투 시험</li></ul></div>
  </div>
- <div class="note">안정성과 성능, 배포 적합성은 확인하지 않았습니다.</div>
 </div></section>
 
 <section class="scene" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>

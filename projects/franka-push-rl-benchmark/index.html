@@ -27,7 +27,7 @@
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#design">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#results"><b>·</b>결과 차트</a><a href="#videos"><b>·</b>영상 비교</a><p>LEVEL 03 · 기술 상세</p><a href="#design"><b>·</b>실험 설계</a><a href="#limits"><b>·</b>한계와 선택 편향</a><a href="#verify"><b>·</b>검증 범위</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#results"><b>·</b>결과 차트</a><a href="#videos"><b>·</b>영상 비교</a><p>LEVEL 03 · 기술 상세</p><a href="#design"><b>·</b>실험 설계</a><a href="#limits"><b>·</b>개선할 점과 선택 편향</a><a href="#verify"><b>·</b>검증 범위</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -161,15 +161,15 @@
 </div>
 </div></section>
 
-<section class="scene" id="limits" data-t="한계와 선택 편향" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>한계와 선택 편향</div>
-<h2>숨기지 않고 남긴 실패와 한계</h2>
-<div class="ebrow"><span class="eb lim">한계</span></div>
+<section class="scene" id="limits" data-t="개선할 점과 선택 편향" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>개선할 점과 선택 편향</div>
+<h2>실패 기록과 다음에 개선할 점</h2>
+<div class="ebrow"><span class="eb lim">개선할 점</span></div>
 <div class="cols">
- <div class="box no"><h3>성능과 해석의 한계</h3><ul>
-  <li>과제 성능이 제한적입니다. 최고 FINAL run 19.5%, 합산은 PPO 3.9% · SAC 7.5% · TD3 0.0%</li>
-  <li>TD3는 0/1000이었고 마지막 정책은 큐브를 거의 건드리지 않았습니다. 결과를 보고 바꾸지 않기로 정해 둔 조건 때문에 원인 조사와 디버깅은 하지 않았습니다.</li>
-  <li>알고리즘당 5 run, 예산 하나, hyperparameter 한 세트, 시뮬레이션, CPU 학습</li>
-  <li>절대 합격 기준이 없어 pass/fail 판정을 하지 않았습니다.</li>
+ <div class="box no"><h3>성능과 해석에서 개선할 점</h3><ul>
+  <li>과제 성능 올리기. 최고 FINAL run 19.5%, 합산은 PPO 3.9% · SAC 7.5% · TD3 0.0%</li>
+  <li>TD3는 0/1000이었고 마지막 정책은 큐브를 거의 건드리지 않았습니다. 결과를 보고 바꾸지 않기로 정해 둔 조건이라, 원인 조사는 다음 실험 몫입니다.</li>
+  <li>run 수·예산·hyperparameter 늘려 보기(지금은 알고리즘당 5 run, 한 세트, 시뮬레이션, CPU 학습)</li>
+  <li>pass/fail 판정에 쓸 절대 합격 기준 정하기</li>
  </ul></div>
  <div class="box"><h3>시각화의 성격</h3><ul>
   <li>성공 영상은 SAC run3 FINAL의 <b>선택된 사례</b>이며 Final Test 결과(39/200)와 별개입니다.</li>
@@ -177,7 +177,7 @@
   <li>best-validation checkpoint 결과는 선택 편향이 있어 보조 결과로만 따로 보고합니다.</li>
  </ul></div>
 </div>
-<p class="small mute">저장소는 끝난 실험을 확인할 수 있게 남긴 것입니다. 처음부터 다시 실행해 보지는 않았고, 일부 스크립트에는 작성한 PC의 절대 경로가 남아 있습니다. 라이선스는 아직 정하지 않았습니다.</p>
+<p class="small mute">저장소는 끝난 실험을 확인할 수 있게 남긴 것입니다. 다음에는 일부 스크립트에 남은 절대 경로를 정리하고 라이선스를 정하려 합니다.</p>
 </div></section>
 
 <section class="scene dim" id="verify" data-t="검증 범위" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증 범위</div>

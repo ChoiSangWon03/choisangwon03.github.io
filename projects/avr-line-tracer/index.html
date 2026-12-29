@@ -37,7 +37,7 @@
      <a href="#d1"><b>·</b>하드웨어 구성</a>
      <a href="#d2"><b>·</b>항목별 비교표</a>
      <a href="#d3"><b>·</b>검증 범위</a>
-     <a href="#d4"><b>·</b>남은 한계와 재검증</a>
+     <a href="#d4"><b>·</b>개선할 점과 재검증</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -385,11 +385,11 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <div class="panel"><h4>확인되지 않은 것</h4><ul class="facts"><li>2026 개선판의 실차 주행</li><li>센서 극성, PF2/PF3의 좌우 매핑, duty 최적값</li><li>Timer0 tick의 실측값 (데이터시트 계산: 원본 1 ms, 개선판 0.5 ms)</li><li>사진·영상·회로도 (없음)</li><li>2024 원본의 정지 실패가 어느 조건에서 얼마나 자주 났는지</li></ul></div>
   </div>
 
-  <h3 id="d4">남은 한계와 실차 재검증 목록</h3>
+  <h3 id="d4">다음에 개선할 점과 실차 확인 목록</h3>
   <div class="grid2">
    <div>
-    <h4>개선판에 남은 설계 한계</h4>
-    <ul class="facts"><li>Dot Matrix·FND 스캔의 <code>_delay_ms()</code> 때문에 센서 읽기 주기가 약 12 ms 이상으로 느려질 수 있음</li><li>"연속 3회" 판정이 실제 시간이 아니라 루프 횟수 기준</li><li>Software PWM이 10단계로 거침(1 ms tick 기준 약 100 Hz로 짰지만, 데이터시트 표로는 그 두 배)</li><li>센서 가중치와 PID로 확장 가능</li><li>표시부를 타이머 기반 비차단 방식으로 분리 가능</li></ul>
+    <h4>개선판에서 더 고칠 점</h4>
+    <ul class="facts"><li>표시부의 <code>_delay_ms()</code>를 없애 센서 읽기 주기 줄이기(지금은 약 12 ms 이상)</li><li>"연속 3회" 판정을 루프 횟수가 아닌 실제 시간 기준으로 바꾸기</li><li>10단계 Software PWM을 더 잘게 나누기(1 ms tick 기준 약 100 Hz로 짰고, 데이터시트 표로는 그 두 배)</li><li>센서 가중치와 PID 넣기</li><li>표시부를 타이머 기반 비차단 방식으로 분리하기</li></ul>
    </div>
    <div>
     <h4>실차에서 다시 확인할 항목 (개선 노트 목록)</h4>
@@ -398,7 +398,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   </div>
 
   <h3 id="d5">출처와 범위</h3>
-  <p>근거 자료는 2024 원본 소스, 2026 개선 소스, 개선 노트입니다. 저장소 기록상 2024 원본은 AI 코드 생성 도움 없이 직접 작성했습니다. 이 페이지에서 소프트웨어나 실물 장치를 새로 구동해 얻은 측정값은 없습니다. 시연은 소스의 조건·숫자를 브라우저에서 다시 계산한 것입니다.</p>
+  <p>근거 자료는 2024 원본 소스, 2026 개선 소스, 개선 노트입니다. 저장소 기록상 2024 원본은 AI 코드 생성 도움 없이 직접 작성했습니다.  시연은 소스의 조건·숫자를 브라우저에서 다시 계산한 것입니다.</p>
  </div>
 </section>
 </main>

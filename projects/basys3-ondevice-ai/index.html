@@ -44,7 +44,7 @@ window.__FX=fx;})();
      <a href="#d2"><b>·</b>알고리즘과 연산 원리</a>
      <a href="#d3"><b>·</b>설계 판단과 실험</a>
      <a href="#d4"><b>·</b>개발 과정과 문제 해결</a>
-     <a href="#d5"><b>·</b>검증 범위와 한계</a>
+     <a href="#d5"><b>·</b>검증 범위와 개선할 점</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -463,12 +463,12 @@ window.__FX=fx;})();
    </div>
   </details>
 
-  <details class="dd" id="d5"><summary><b>검증 범위와 한계</b><span>확인된 항목, 한계, 후속 작업, 관련 소스</span></summary>
+  <details class="dd" id="d5"><summary><b>검증 범위와 개선할 점</b><span>확인된 항목, 개선할 점, 후속 작업, 관련 소스</span></summary>
    <div class="ddb">
     <p class="mute">64→16→10 구조에서 입력을 고정한 전체 흐름 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
     <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
     <div class="grid2" style="margin-top:20px">
-     <div class="panel"><h3>검증 범위와 한계</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고를 때와 정확도를 보고할 때 같은 시험 100장을 사용했습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산입니다. 온도나 전원을 바꿔 가며 한 시험은 아닙니다.</li><li>신호 모양과 클럭 수는 코드로 계산했고 보드에서 잰 값이 아닙니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치던 중간 단계의 값은 기록하지 않았습니다.</li><li>수치는 개발 당시의 값이며 타이밍 리포트 화면은 남겨 두지 못했습니다.</li></ul></div>
+     <div class="panel"><h3>검증 범위와 개선할 점</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. 다음에는 epoch를 고르는 시험 세트와 정확도를 보고하는 세트를 나누려 합니다(지금은 같은 시험 100장).</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산값입니다. 온도·전원을 바꾼 시험이 다음 과제입니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이고, 보드에서 재는 것이 다음 과제입니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치는 중간 단계 값도 기록하기.</li><li>타이밍 리포트 화면까지 남기기(수치는 개발 당시 값).</li></ul></div>
      <div class="panel rel"><div><span class="ev">후속 작업</span><h3 style="margin-top:8px">Q8.8 MLP Cross-Target Verification</h3><p class="mute small" style="margin:6px 0 0">최종 64→16→10 RTL 코어를 재사용해 Python 정수 기준 ↔ C ↔ RTL/XSim의 추론 산술 일치를 검증했습니다. 12,271레코드 × 2세션, 불일치 0. 물리 FPGA 실행은 없으며 목적과 가중치가 달라 이 페이지의 93%와 섞지 않습니다.</p></div>
       <a class="btn pri" href="../q88-mlp-verification/index.html">검증 사례 보기</a></div>
     </div>

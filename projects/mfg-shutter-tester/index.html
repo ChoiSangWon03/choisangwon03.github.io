@@ -23,7 +23,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><a href="#o2"><b>·</b>현장에서</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>실물</a><a href="#s2"><b>·</b>지그 안쪽</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>배선과 입출력</a><a href="#s5"><b>·</b>검사 흐름</a><a href="#s6"><b>·</b>판정 방법</a><a href="#s7"><b>·</b>실패한 채널 처리</a><a href="#s8"><b>·</b>작업자가 보는 것</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>프로그램 구조</a><a href="#d2"><b>·</b>핵심 코드</a><a href="#d3"><b>·</b>확인 방법</a><a href="#d4"><b>·</b>만들면서 처리한 것</a><a href="#d5"><b>·</b>막혔던 일</a><a href="#d6"><b>·</b>이렇게 정한 이유</a><a href="#d7"><b>·</b>담당 범위</a><a href="#d8"><b>·</b>한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><a href="#o2"><b>·</b>현장에서</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>실물</a><a href="#s2"><b>·</b>지그 안쪽</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>배선과 입출력</a><a href="#s5"><b>·</b>검사 흐름</a><a href="#s6"><b>·</b>판정 방법</a><a href="#s7"><b>·</b>실패한 채널 처리</a><a href="#s8"><b>·</b>작업자가 보는 것</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>프로그램 구조</a><a href="#d2"><b>·</b>핵심 코드</a><a href="#d3"><b>·</b>확인 방법</a><a href="#d4"><b>·</b>만들면서 처리한 것</a><a href="#d5"><b>·</b>막혔던 일</a><a href="#d6"><b>·</b>이렇게 정한 이유</a><a href="#d7"><b>·</b>담당 범위</a><a href="#d8"><b>·</b>다음에 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -66,7 +66,7 @@
 
 <section class="scene" id="deep"><div class="wrap">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>코드와 판단, 한계</h2>
+ <h2>코드와 판단, 개선할 점</h2>
 <div class="blk" id="d1"><h3>프로그램 구조</h3><div class="scroll"><table><thead><tr><th>상태</th><th>하는 일</th></tr></thead><tbody><tr><td>대기</td><td>1초마다 배터리 전압을 읽어 LCD에 잔량과 상태를 보여 줍니다.</td></tr><tr><td>시작</td><td>LED를 모두 끄고 센서 처음 상태를 확인합니다. 정상인 채널만 릴레이를 켭니다.</td></tr><tr><td>반복 4회</td><td>센서가 동작으로 바뀌었는지 보고 릴레이를 끈 뒤, 원래대로 돌아왔는지 봅니다.</td></tr><tr><td>마무리</td><td>릴레이를 모두 끄고 LED와 부저로 결과를 알린 뒤 대기로 돌아갑니다.</td></tr></tbody></table></div><p>채널마다 상태 값을 하나씩 두었습니다. 한 번 실패하면 0이 되고, 그 뒤 반복에서는 그 채널을 건너뜁니다.</p></div>
 <div class="blk" id="d2"><h3>핵심 코드</h3><h4>구동 확인 (채널 1)</h4><pre class="code" tabindex="0"><code>if (SENSOR_STATUS_1 == 1) {
   if (SENSOR_1_READ == 0) { digitalWrite(RELAY_1, LOW); }     // 동작함 → 해제
@@ -84,7 +84,7 @@
 <div class="blk" id="d5"><h3>막혔던 일</h3><p>솔레노이드를 끌 때 역기전력이 생긴다는 걸 이 지그 만들면서 처음 알았습니다.</p><p>그래서 역방향 다이오드를 달아 해결했습니다. 코일에 생긴 전압은 이 다이오드로 빠집니다.</p><figure class="photo"><img src="media/flyback-diode.jpg" alt="솔레노이드 배선에 거꾸로 납땜한 다이오드" loading="lazy"><figcaption>솔레노이드 배선에 단 역방향 다이오드</figcaption></figure></div>
 <div class="blk" id="d6"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>센서만 읽지 않고 직접 구동한다</td><td>실제로 움직이는 조건에서 동작과 복귀를 모두 확인합니다.</td></tr><tr><td>장비 조립 전 단계에서 검사한다</td><td>조립한 뒤에 발견하면 다시 작업해야 하고 안전 위험도 생깁니다.</td></tr><tr><td>눈 대신 센서로 판정한다</td><td>작업자가 눈으로 보고 판단하지 않게 했습니다.</td></tr><tr><td>외관을 직접 설계해 3D 프린터로 뽑았다</td><td>버튼·화면·커넥터·LED를 실제 작업 동선에 맞춰 한 상자에 모았습니다.</td></tr><tr><td>배터리로 움직인다</td><td>장비 전원 없이 검사할 수 있습니다.</td></tr></tbody></table></div></div>
 <div class="blk" id="d7"><h3>담당 범위</h3><ul><li>검사 방법, 합격 기준, 시험 순서</li><li>회로·배선 구성</li><li>외관과 전면 패널 3D 설계·출력</li><li>실제 부품 검사와 현장 적용</li></ul></div>
-<div class="blk" id="d8"><h3>한계</h3><ul><li>부품의 동작 여부를 보는 지그이고, 출력 장치 자체를 켜거나 제어하지는 않습니다.</li><li>센서 논리와 핀 배치는 이 지그의 하드웨어에 맞춰져 있습니다.</li><li>검사 중에는 순서대로 기다리며 돌기 때문에, 도중에 멈추는 버튼은 없습니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></div>
+<div class="blk" id="d8"><h3>다음에 개선할 점</h3><ul><li>출력 장치를 켜는 시험까지 넓히기(지금은 부품 동작 여부를 보는 지그)</li><li>센서 논리와 핀 배치를 다른 하드웨어에도 쓰기 쉽게 분리하기</li><li>검사 도중에 멈추는 버튼 넣기(지금은 순서대로 기다리며 동작)</li></ul></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

@@ -136,7 +136,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <a class="hide-s" href="#summary">요약</a>
   <a class="hide-s" href="#arch">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#timeline"><b>·</b>명령 타임라인</a><a href="#screens"><b>·</b>실제 화면</a><a href="#real"><b>·</b>Mock과 실물</a><p>LEVEL 03 · 기술 상세</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#proto"><b>·</b>핵심 판단</a><a href="#challenges"><b>·</b>문제 해결</a><a href="#verify"><b>·</b>검증과 한계</a><a href="#role"><b>·</b>AI 활용</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#timeline"><b>·</b>명령 타임라인</a><a href="#screens"><b>·</b>실제 화면</a><a href="#real"><b>·</b>Mock과 실물</a><p>LEVEL 03 · 기술 상세</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#proto"><b>·</b>핵심 판단</a><a href="#challenges"><b>·</b>문제 해결</a><a href="#verify"><b>·</b>검증과 개선할 점</a><a href="#role"><b>·</b>AI 활용</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -171,11 +171,11 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
- <h2>무엇을 만들었고, 무엇은 확인하지 못했나</h2>
+ <h2>무엇을 만들었고, 다음에 무엇을 확인할까</h2>
  <p>장치를 개발할 때 명령을 보낸 것과 응답이 온 것, 장치가 실제로 바뀐 것은 서로 다릅니다. 이 도구는 화면과 기록에서 셋을 구분해 보여 줍니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현해서 확인한 것</h3><ul><li>TCP 수신 프레임 처리, ACK/STATE 파서와 상태 reducer</li><li>최대 2,000개 이벤트 저널, 세션 JSON 내보내기·불러오기</li><li>오프라인 Replay (재생 중 송신 차단)</li><li>ACK 지연·STATE 확인율 분석, 두 세션 비교, Markdown 보고서</li><li>Electron 보안 경계와 실제 창 14개 상태의 UX 감사</li></ul></div>
-  <div class="box no"><h3>확인하지 못했거나 하지 않은 것</h3><ul><li>실물 장치 전체 동작 (서보·LIGHT 실물 시험 안 함)</li><li>실물 보드의 간헐적 응답 누락 원인 (미해결)</li><li>실물 하드웨어 A/B 세션 비교</li><li>설치 프로그램·코드 서명·상용 배포</li><li>인증·암호화·다중 장치 (미구현)</li></ul></div>
+  <div class="box no"><h3>다음에 확인할 것</h3><ul><li>서보·LIGHT를 포함한 실물 장치 전체 동작</li><li>실물 보드의 간헐적 응답 누락 원인 찾기</li><li>실물 하드웨어 A/B 세션 비교</li><li>설치 프로그램·코드 서명·상용 배포</li><li>인증·암호화·다중 장치 구현</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
   <tr><td>형태</td><td>Windows 데스크톱 앱(Electron). 첫 어댑터는 Interactive Robot Controller(ESP-01S 기반 TCP 프로토콜)</td></tr>
@@ -290,7 +290,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  </ul>
 </div></section>
 
-<section class="scene dim" id="verify" data-t="검증과 한계"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 한계</div>
+<section class="scene dim" id="verify" data-t="검증과 개선할 점"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
  
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
  <div class="tiers">
@@ -298,12 +298,12 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
   <div class="box"><h3>② 실제 앱 창 <span class="mute" style="font-weight:400;font-size:13px">가상 장치</span></h3><ul><li>실행 시험 11/11</li><li>작은 창(840×680)에서 화면이 넘치지 않음</li></ul></div>
   <div class="box"><h3>③ 실물 장치 <span class="mute" style="font-weight:400;font-size:13px">일부 확인</span></h3><ul><li>표정 명령 7종 응답 7/7 (10/18)</li><li>화면 변화는 눈으로 확인</li><li>서보·LIGHT는 시험하지 않음</li></ul></div>
  </div>
- <h3 style="margin:36px 0 8px">알려진 한계</h3>
+ <h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
  <ul>
-  <li>암호화와 인증이 없어 외부에 공개해 쓸 수 없습니다.</li>
-  <li>Windows 개발 환경에서만 확인했고 설치 프로그램은 없습니다.</li>
-  <li>화면 읽기 프로그램 등 접근성은 직접 확인하지 않았습니다.</li>
-  <li>여러 장치 동시 연결은 구현하지 않았습니다.</li>
+  <li>외부에서 쓰려면 암호화와 인증 붙이기</li>
+  <li>설치 프로그램 만들기(지금은 Windows 개발 환경에서 확인)</li>
+  <li>화면 읽기 프로그램 등 접근성 확인하기</li>
+  <li>여러 장치 동시 연결 지원하기</li>
  </ul>
 </div></section>
 

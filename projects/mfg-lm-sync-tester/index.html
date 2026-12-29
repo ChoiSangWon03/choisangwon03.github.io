@@ -22,7 +22,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><a href="#o2"><b>·</b>현장에서</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>실물</a><a href="#s2"><b>·</b>지그 안쪽</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>배선과 입출력</a><a href="#s5"><b>·</b>검사 흐름</a><a href="#s6"><b>·</b>상태 흐름</a><a href="#s7"><b>·</b>판정 원리</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>프로그램 구조</a><a href="#d2"><b>·</b>핵심 코드</a><a href="#d3"><b>·</b>확인 방법</a><a href="#d4"><b>·</b>만들면서 처리한 것</a><a href="#d5"><b>·</b>이렇게 정한 이유</a><a href="#d6"><b>·</b>담당 범위</a><a href="#d7"><b>·</b>한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><a href="#o2"><b>·</b>현장에서</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>실물</a><a href="#s2"><b>·</b>지그 안쪽</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>배선과 입출력</a><a href="#s5"><b>·</b>검사 흐름</a><a href="#s6"><b>·</b>상태 흐름</a><a href="#s7"><b>·</b>판정 원리</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>프로그램 구조</a><a href="#d2"><b>·</b>핵심 코드</a><a href="#d3"><b>·</b>확인 방법</a><a href="#d4"><b>·</b>만들면서 처리한 것</a><a href="#d5"><b>·</b>이렇게 정한 이유</a><a href="#d6"><b>·</b>담당 범위</a><a href="#d7"><b>·</b>다음에 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -64,7 +64,7 @@
 
 <section class="scene" id="deep"><div class="wrap">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>코드와 판단, 한계</h2>
+ <h2>코드와 판단, 개선할 점</h2>
 <div class="blk" id="d1"><h3>프로그램 구조</h3><div class="scroll"><table><thead><tr><th>함수</th><th>하는 일</th></tr></thead><tbody><tr><td>setup()</td><td>전류 센서가 인식될 때까지 기다린 뒤 핀을 설정합니다.</td></tr><tr><td>loop()</td><td>버튼을 기다립니다. 눌리면 정렬하고 전진·후진을 4번 반복합니다.</td></tr><tr><td>runTestStep()</td><td>한 번 이동하는 동안 t1과 t2를 잡고 시간 차를 판정합니다.</td></tr><tr><td>clearFlags()</td><td>측정용 변수와 LED를 지웁니다.</td></tr><tr><td>resetMeasurement()</td><td>모터와 부저를 끄고 처음 상태로 돌립니다.</td></tr></tbody></table></div><p>매 검사는 처음 상태로 되돌린 뒤 시작합니다. 앞 검사의 결과가 다음 검사에 남지 않게 하려는 것입니다.</p></div>
 <div class="blk" id="d2"><h3>핵심 코드</h3><h4>두 기준을 지나는 시각 잡기</h4><pre class="code" tabindex="0"><code>while (1) {
   CURRENT_SENSOR = ina219.getCurrent_mA();
@@ -91,7 +91,7 @@ if (TEST_RESULT == false) { /* 적색 LED, 부저 */ break; }</code></pre><p>방
 <div class="blk" id="d4"><h3>만들면서 처리한 것</h3><div class="scroll"><table><thead><tr><th>문제</th><th>처리</th></tr></thead><tbody><tr><td>모터를 켜는 순간 전류가 튀어 끝점으로 보일 수 있음</td><td>켠 직후에는 읽지 않고 잠깐 기다립니다.</td></tr><tr><td>모터를 켜고 끌 때 전압이 흔들림</td><td>커패시터를 달았습니다.</td></tr><tr><td>센서가 안 잡힌 채 검사하면 값이 의미 없음</td><td>INA219가 인식될 때까지 시작하지 않습니다.</td></tr></tbody></table></div></div>
 <div class="blk" id="d5"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>위치 센서 없이 전류로 도착을 안다</td><td>끝점에 닿으면 모터 전류가 오르는 것을 이용해, 센서를 더 달지 않고 이동이 끝난 시점을 알 수 있습니다.</td></tr><tr><td>눈 대신 시간값으로 판정한다</td><td>전류가 바뀌는 시점을 시간으로 바꿔 누가 검사해도 같은 기준으로 가립니다.</td></tr><tr><td>장비에 넣기 전에 따로 검사한다</td><td>새 조립 업체가 만든 부품의 동작 차이를 조립 전에 확인합니다.</td></tr><tr><td>모터를 켠 직후는 읽지 않는다</td><td>켜는 순간 튀는 전류를 피하려고 잠깐 기다립니다.</td></tr></tbody></table></div><p>측정한 전류와 시간 차는 시리얼 모니터에도 출력합니다. 전류를 자주 읽도록 I2C는 400 kHz로 설정했습니다.</p></div>
 <div class="blk" id="d6"><h3>담당 범위</h3><ul><li>검사 방법, 합격 기준, 시험 순서</li><li>회로 구성, 부품 실장·납땜</li><li>실제 부품으로 동작을 확인하며 기준값 설정</li><li>외관과 220 V 입력 전원부는 외주 제작</li></ul></div>
-<div class="blk" id="d7"><h3>한계</h3><ul><li>전류 센서가 하나라서 두 구동부의 도착 시각 차를 직접 잰 값은 아닙니다.</li><li>기준값은 그때의 모터·기구·전원에 맞춘 값이라 다른 부품에는 다시 정해야 합니다.</li><li>마찰, 전원 변동, 센서 오차가 결과에 영향을 줄 수 있습니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></div>
+<div class="blk" id="d7"><h3>다음에 개선할 점</h3><ul><li>두 구동부의 도착 시각 차를 직접 재기(지금은 전류 센서 하나로 판정)</li><li>부품이 바뀌어도 기준값을 쉽게 다시 정할 수 있게 하기(지금 값은 그때의 모터·기구·전원 기준)</li><li>마찰, 전원 변동, 센서 오차의 영향 줄이기</li></ul></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

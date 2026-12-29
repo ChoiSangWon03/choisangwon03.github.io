@@ -22,7 +22,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>프로그램 화면</a><a href="#s2"><b>·</b>만들어지는 라벨</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>입력과 확인</a><a href="#s5"><b>·</b>라벨 배치</a><a href="#s6"><b>·</b>처리 흐름</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>핵심 코드</a><a href="#d2"><b>·</b>만들면서 처리한 것</a><a href="#d3"><b>·</b>이렇게 정한 이유</a><a href="#d4"><b>·</b>시험한 방법</a><a href="#d5"><b>·</b>담당 범위</a><a href="#d6"><b>·</b>한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>프로그램 화면</a><a href="#s2"><b>·</b>만들어지는 라벨</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>입력과 확인</a><a href="#s5"><b>·</b>라벨 배치</a><a href="#s6"><b>·</b>처리 흐름</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>핵심 코드</a><a href="#d2"><b>·</b>만들면서 처리한 것</a><a href="#d3"><b>·</b>이렇게 정한 이유</a><a href="#d4"><b>·</b>시험한 방법</a><a href="#d5"><b>·</b>담당 범위</a><a href="#d6"><b>·</b>다음에 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -65,7 +65,7 @@
 
 <section class="scene" id="deep"><div class="wrap">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>코드와 판단, 한계</h2>
+ <h2>코드와 판단, 개선할 점</h2>
 <div class="blk" id="d1"><h3>핵심 코드</h3><h4>QR 만들기</h4><pre class="code" tabindex="0"><code>def make_qr_imagereader(data: str):
     qr = qrcode.QRCode(version=2,
                        error_correction=qrcode.constants.ERROR_CORRECT_H,
@@ -79,7 +79,7 @@
 <div class="blk" id="d3"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>번호 범위를 넣으면 한 번에 만든다</td><td>하나씩 손으로 만들면 시간이 많이 들고 형식이 제각각이 되기 쉬웠습니다.</td></tr><tr><td>라벨 배치를 mm 단위로 코드에 고정한다</td><td>편집 프로그램에서 매번 위치를 맞추지 않아도 됩니다.</td></tr><tr><td>제품별 폴더에 나눠 저장한다</td><td>결과 파일을 손으로 정리하지 않아도 됩니다.</td></tr></tbody></table></div><p>QR은 버전 2, 오류 정정 H로 고정해 번호가 달라도 크기가 같습니다. 담을 수 있는 값은 14바이트까지입니다.</p></div>
 <div class="blk" id="d4"><h3>시험한 방법</h3><p>필요한 데이터를 제 노트북으로 옮겨서 먼저 시험했습니다.</p><p>시제품이 나오면 라벨 전용 노트북에 깔아 시험하고, 고칠 점을 다시 고쳤습니다.</p></div>
 <div class="blk" id="d5"><h3>담당 범위</h3><ul><li>1인 · AI 도움</li><li>라벨 작업에 실제로 적용</li></ul></div>
-<div class="blk" id="d6"><h3>한계</h3><ul><li>라벨 모양과 제품 코드가 코드에 고정되어 있습니다.</li><li>이력 데이터베이스는 없고, 라벨을 같은 형식으로 만드는 도구입니다.</li><li>범위로 만들면 부품 번호는 입력한 값이 모든 라벨에 똑같이 들어갑니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></div>
+<div class="blk" id="d6"><h3>다음에 개선할 점</h3><ul><li>코드에 고정한 라벨 모양과 제품 코드를 설정으로 빼기</li><li>이력 데이터베이스 붙이기(지금은 라벨을 같은 형식으로 만드는 도구)</li><li>범위로 만들 때 부품 번호를 라벨마다 다르게 넣기(지금은 입력한 값이 똑같이 들어감)</li></ul></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

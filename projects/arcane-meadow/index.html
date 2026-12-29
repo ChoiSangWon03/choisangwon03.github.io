@@ -35,7 +35,7 @@
      <a href="#d1"><b>·</b>모듈 구조와 주요 소스</a>
      <a href="#d2"><b>·</b>코드 발췌</a>
      <a href="#d3"><b>·</b>문제와 해결</a>
-     <a href="#d4"><b>·</b>검증 범위와 한계</a>
+     <a href="#d4"><b>·</b>검증 범위와 개선할 점</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -244,7 +244,7 @@
      <li>24개는 설계 한계가 아니라 성능·가독성 상한</li>
      <li>길게(0.8초) 누르면 금색 강화 마법진(볼트 피해 46) 1개</li>
     </ul>
-    <p class="small mute">여러 마법진이 동시에 열리면 화면이 복잡해질 수 있다는 점은 알려진 한계입니다.</p>
+    <p class="small mute">여러 마법진이 동시에 열릴 때 화면을 정리하는 것이 다음에 할 일입니다.</p>
    </div>
   </div>
   <div class="nojs panel"><p class="small mute">시연 없이 규칙만: 6개까지 즉시, 이후 개당 0.14초, 안전 상한 24개, 20초 뒤 소멸.</p></div>
@@ -362,7 +362,7 @@ internal bool TrySpend(float now)
   </article>
 
   <article class="dsec" id="d4">
-   <h3>검증 범위와 한계</h3>
+   <h3>검증 범위와 개선할 점</h3>
    <div class="scroll"><table class="ev-t stack">
     <thead><tr><th>항목</th><th>기록</th><th>범위</th></tr></thead>
     <tbody>
@@ -374,16 +374,16 @@ internal bool TrySpend(float now)
     </tbody></table></div>
    <div class="grid2" style="margin-top:20px">
     <div class="panel">
-     <h4>알려진 한계</h4>
+     <h4>다음에 개선할 점</h4>
      <ul class="tick no">
-      <li>균형은 자동 조종 실행과 로그로만 맞췄음</li>
-      <li>여러 마법진이 동시에 열리면 화면이 복잡해질 수 있음</li>
-      <li>시작 직후 첫 몇 프레임에 로딩 정지가 있음(플레이 중 정지는 아님)</li>
-      <li>아주 가까이서 빙결 충격 고리가 터지면 잠깐 화면이 밝게 덮임</li>
-      <li>다리는 정확한 메시 대신 상자 충돌이라 교각 장식이 일부 겹쳐 지나갈 수 있음</li>
-      <li>저사양 PC 성능 미측정(측정 환경은 개발 PC 1대)</li>
-      <li>마왕 전투 없음 — 봉인된 내문 앞에서 끝남</li>
-      <li>움직이는 플레이 영상은 없고 실행 화면 캡처만 있음</li>
+      <li>사람이 직접 플레이하며 균형 맞추기(지금은 자동 조종 실행과 로그 기준)</li>
+      <li>마법진이 여러 개 열릴 때 화면 정리하기</li>
+      <li>시작 직후 첫 몇 프레임의 로딩 멈춤 없애기</li>
+      <li>가까이서 빙결 충격 고리가 터질 때 화면이 밝게 덮이는 것 줄이기</li>
+      <li>다리 충돌을 정확한 메시로 바꾸기(지금은 상자 충돌)</li>
+      <li>저사양 PC에서 성능 재기(지금 값은 개발 PC 1대)</li>
+      <li>마왕 전투 추가(지금은 봉인된 내문 앞에서 끝남)</li>
+      <li>플레이 영상 남기기(지금은 실행 화면 캡처)</li>
      </ul>
     </div>
     <div class="panel">

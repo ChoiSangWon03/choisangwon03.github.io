@@ -36,7 +36,7 @@
      <p>LEVEL 03 · 기술 상세</p>
      <a href="#d1"><b>·</b>검증 기록</a>
      <a href="#d2"><b>·</b>문제 해결</a>
-     <a href="#d3"><b>·</b>미검증과 한계</a>
+     <a href="#d3"><b>·</b>다음에 확인할 것</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -48,7 +48,7 @@
 <section class="hero" aria-labelledby="h0">
  <div class="wrap hero-grid">
   <div class="hero-txt">
-   <div class="state" role="note"><b>개발 초기</b><span>Godot와 Rust를 연결하는 기반 단계입니다. 그래픽과 수치는 임시이고 콘텐츠와 재미, 밸런스는 검증하지 않았습니다</span></div>
+   <div class="state" role="note"><b>개발 초기</b><span>Godot와 Rust를 연결하는 기반 단계입니다. 그래픽과 수치는 임시이고 콘텐츠와 재미, 밸런스 확인은 다음 단계입니다</span></div>
    <div class="eyebrow">Godot 4.8 · Rust · godot-rust 0.5.6</div>
    <h1 id="h0">DUNVYR,<br><span>규칙은 Rust로, 화면은 Godot로.</span></h1>
    <p class="hero-sub">던전을 정복해 채굴장·생산 시설·자동화 공장으로 바꿔 나가는 Windows 오프라인 싱글플레이 게임의 <b>초기 기반</b>입니다. 게임 규칙을 Rust로 작성해 Godot에서 부르는 구조 위에 월드·공장·전투 기반과 캐릭터 체계를 만들었습니다. 완성된 게임은 아닙니다.</p>
@@ -67,7 +67,7 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">현재 상태</h2>
-  <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 확인하지 못한 것을 나눠 적었습니다.</p>
+  <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 다음에 확인할 것을 나눠 적었습니다.</p>
   <p class="lead">2026-12-26 기준: 다층 월드, 채굴·전력·층간 물류, 보스·침공·포탑 방어, 세 캐릭터의 네 방향·11동작을 연결한 <b>통합 시험판</b>까지 만들었습니다. 그림과 수치는 개발용 임시입니다. 아래 화면은 P1(2026-12-13) 때의 것입니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>456</b></dd><dt>Rust 테스트<small>2026-12-26 통합 기록</small></dt></div>
@@ -154,7 +154,7 @@
 <section class="scene deep" id="deep" aria-labelledby="h3d">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
-  <h2 id="h3d">검증 기록, 문제 해결, 한계</h2>
+  <h2 id="h3d">검증 기록, 문제 해결, 개선할 점</h2>
 
   <div class="dsec" id="d1">
    <h3>검증 기록</h3>
@@ -183,11 +183,11 @@
   </div>
 
   <div class="dsec" id="d3">
-   <h3>미검증과 한계</h3>
+   <h3>다음에 확인할 것</h3>
    <div class="grid2">
-    <div class="panel"><h4>확인하지 못한 것</h4>
+    <div class="panel"><h4>다음에 확인할 것</h4>
      <ul class="tick no">
-      <li>사람이 직접 플레이한 결과. 합성 입력 테스트는 플레이 검증이 아닙니다.</li>
+      <li>사람이 직접 플레이한 결과(지금은 합성 입력 테스트)</li>
       <li>재미·조작감·난이도·경제 균형·아트 품질</li>
       <li>다른 PC, 실제 키보드 입력, Steam 배포</li>
       <li>Godot ↔ Rust 호출 비용(Foundation-1 단계에서는 미측정, P1에서는 설비 목록 1회 약 1~2.4ms만 확인)</li>

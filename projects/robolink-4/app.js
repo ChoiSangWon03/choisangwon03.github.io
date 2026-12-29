@@ -119,7 +119,7 @@ function Viewer(root,cfg){
 (function(){
  var root=$('#v-pow');if(!root)return;var v=Viewer(root,{mode:'layers'});
  var T=[
- {t:'USB-C VBUS 입력',nets:['VBUS_RAW'],ring:['J1','U6','F1'],d:'J1의 VBUS 핀 4개(A4·A9·B4·B9)가 한 net으로 모여 퓨즈 F1, ESD 보호 U6, 바이패스 C3, 분압 R64로 갑니다.',lim:'USB가 실제로 허가하는 전류와 이 보드의 부하 예산은 별개입니다. 설계 기준은 500 mA이지만 규격 적합성은 확인하지 않았습니다(compliance_verified = false).'},
+ {t:'USB-C VBUS 입력',nets:['VBUS_RAW'],ring:['J1','U6','F1'],d:'J1의 VBUS 핀 4개(A4·A9·B4·B9)가 한 net으로 모여 퓨즈 F1, ESD 보호 U6, 바이패스 C3, 분압 R64로 갑니다.',lim:'USB가 실제로 허가하는 전류와 이 보드의 부하 예산은 별개입니다. 설계 기준은 500 mA이지만 규격 적합성 확인이 다음 과제입니다(compliance_verified = false).'},
  {t:'F1 퓨즈',nets:['VBUS_FUSED'],ring:['F1','C50'],d:'F1(0.75 A hold, 제안 BOM)을 지나면 VBUS_FUSED입니다. 이 net은 아이디얼 다이오드 U8의 입력과 C50에만 연결됩니다.',lim:'퓨즈 정격은 제안 단계의 값이며 확정된 BOM이 아닙니다.'},
  {t:'U8 아이디얼 다이오드',nets:['VBUS_BLOCKED','DIODE_STATUS_N'],ring:['U8','C51'],d:'LM66100은 출력이 입력보다 높아질 때(역전류) 경로를 막습니다. 출력(VBUS_BLOCKED)은 U8의 CE 핀에도 연결되어 있고, 상태 핀 ST는 R69로 풀업만 되어 있어 관찰용입니다.',lim:'ST 신호(DIODE_STATUS_N)는 MCU에 연결되지 않은 수동 관찰 핀입니다.'},
  {t:'U7 전류 제한 스위치',nets:['+5V','PWR_FAULT_N'],ring:['U7','TP1'],d:'TPS2553이 VBUS_BLOCKED를 받아 +5V를 만듭니다. 전류 설정은 R62(61.9 kΩ), 이상이 생기면 FAULT가 MCU PC5(핀 25)로 전달됩니다. +5V는 U2의 입력(VIN)과 EN에 연결됩니다.',lim:'고정 과전류 보호이며 USB가 허가한 100/500 mA를 강제하는 장치가 아닙니다.'},
@@ -130,7 +130,7 @@ function Viewer(root,cfg){
  function go(i){cur=Math.max(0,Math.min(T.length-1,i));var s=T[cur];$$('button',tab).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===cur)});
   v.highlight(s.nets,s.ring);
   var pins=s.nets.filter(function(n){return RL.nl[n]}).map(function(n){return '<li><code>'+esc(n)+'</code> '+esc(RL.nl[n].join(' · '))+'</li>'}).join('');
-  out.innerHTML='<div><h3>'+(cur+1)+'. '+esc(s.t)+' <i class="ev cj">코드 재현</i></h3><p>'+esc(s.d)+'</p><p class="small"><b>한계</b> '+esc(s.lim)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>';
+  out.innerHTML='<div><h3>'+(cur+1)+'. '+esc(s.t)+' <i class="ev cj">코드 재현</i></h3><p>'+esc(s.d)+'</p><p class="small"><b>다음 과제</b> '+esc(s.lim)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>';
   $('#powcnt').textContent=(cur+1)+' / '+T.length}
  $$('button',tab).forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
  $('[data-act=prev]',root).addEventListener('click',function(){go(cur-1)});$('[data-act=next]',root).addEventListener('click',function(){go(cur+1)});
@@ -141,7 +141,7 @@ function Viewer(root,cfg){
 (function(){
  var root=$('#v-sig');if(!root)return;var v=Viewer(root,{mode:'layers'});
  var S=[
- {t:'USB 데이터',nets:['USB_DP','USB_DM','CC1','CC2'],path:'J1 (D+: A6/B6, D−: A7/B7) → U6 ESD 보호 → MCU PA12(핀 45) / PA11(핀 44)',note:'D+/D−의 일부 배선이 내층 In2.Cu를 지납니다. 이 경로의 신호 무결성과 EMI는 검증하지 않았습니다.'},
+ {t:'USB 데이터',nets:['USB_DP','USB_DM','CC1','CC2'],path:'J1 (D+: A6/B6, D−: A7/B7) → U6 ESD 보호 → MCU PA12(핀 45) / PA11(핀 44)',note:'D+/D−의 일부 배선이 내층 In2.Cu를 지납니다. 이 경로의 신호 무결성과 EMI는 다음에 확인할 것입니다.'},
  {t:'CAN 1',nets:['CAN1_TX','CAN1_RX','CAN1_STB','CAN1_H','CAN1_L','CAN1_TERM'],path:'MCU PB9(62) TX / PB8(61) RX → U3 → CAN1_H/L → D2 TVS → J2.  STB: PC0(8).  종단: R31 120 Ω + JP2',note:'종단 점퍼는 기본 OPEN입니다. 버스의 끝 노드일 때만 닫습니다.'},
  {t:'CAN 2',nets:['CAN2_TX','CAN2_RX','CAN2_STB','CAN2_H','CAN2_L','CAN2_TERM'],path:'MCU PB13(34) TX / PB12(33) RX → U4 → CAN2_H/L → D3 TVS → J3.  STB: PC1(9).  종단: R32 120 Ω + JP3',note:'CAN 1과 독립된 채널입니다.'},
  {t:'RS-485',nets:['RS485_TX','RS485_RX','RS485_DIR','RS485_RE_N','RS485_A','RS485_B','RS485_TERM','BIAS_UP','BIAS_DN'],path:'MCU PA2(16) TX → U5 DI, U5 RO → PA3(17) RX.  DE ← PA1(15),  ~RE ← PC3(11) → A/B → D4 → J4',note:'종단(R41 120 Ω + JP4)과 바이어스(R42/R43 330 Ω + JP5/JP6)는 모두 기본 OPEN입니다.'},

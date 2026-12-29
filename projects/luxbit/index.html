@@ -59,7 +59,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#system"><b>·</b>시스템 구조</a><a href="#mine"><b>·</b>본인 담당: Slave와 회로</a><a href="#demo"><b>·</b>실물 시연</a><a href="#web"><b>·</b>웹 발표 자료와 스마트폰 리모컨</a><p>LEVEL 03 · 기술 상세</p><a href="#fix"><b>·</b>문제 해결</a><a href="#limits"><b>·</b>검증 범위와 한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#system"><b>·</b>시스템 구조</a><a href="#mine"><b>·</b>본인 담당: Slave와 회로</a><a href="#demo"><b>·</b>실물 시연</a><a href="#web"><b>·</b>웹 발표 자료와 스마트폰 리모컨</a><p>LEVEL 03 · 기술 상세</p><a href="#fix"><b>·</b>문제 해결</a><a href="#limits"><b>·</b>검증 범위와 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -85,7 +85,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을 만들었고, 어디까지 확인했나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave 보드와 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">검증 범위와 한계</div><p>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave 보드와 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">검증 범위와 개선할 점</div><p>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap">
@@ -105,7 +105,7 @@
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
  <h2>문제와 판단, 확인한 범위</h2>
 <div class="blk" id="fix"><h3>문제 해결</h3><div class="cols"><div class="box"><h3>멀어지면 0으로 읽혔습니다</h3><p>계산해 보니 10 kΩ에선 게이트 전압이 0.55 V로 너무 낮았습니다. 100 kΩ으로 바꿨더니(같은 빛·CdS 50 kΩ 가정 시 2.20 V) 더 멀리서도 읽혔습니다.</p></div><div class="box"><h3>옆 채널의 빛이 들어왔습니다</h3><p>꺼진 채널이 켜진 것으로 읽힐 수 있어, 골판지로 센서 사이와 바깥을 막았습니다.</p></div></div><div class="gal"><figure><img class="zoomable" src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy" data-cap="DATA 광 링크"><figcaption>DATA 광 링크</figcaption></figure><figure><img class="zoomable" src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy" data-cap="골판지 차광 구조"><figcaption>골판지 차광 구조</figcaption></figure><figure><img class="zoomable" src="media/photo-receiver.jpg" alt="CdS 수신 회로" loading="lazy" data-cap="CdS 수신 회로"><figcaption>CdS 수신 회로</figcaption></figure></div></div>
-<div class="blk" id="limits"><h3>검증 범위와 한계</h3><div class="cols"><div class="box yes"><h3>확인</h3><ul><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div class="box no"><h3>한계와 다음</h3><ul><li>얼마나 멀리 가는지, 얼마나 틀리는지, 모터 회전수는 재지 않았습니다.</li><li>ACK 신호가 켜졌을 때 1로 읽히는지(극성)는 영상으로 확인하지 못해, 추가 측정이 필요합니다.</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div></div>
+<div class="blk" id="limits"><h3>검증 범위와 개선할 점</h3><div class="cols"><div class="box yes"><h3>확인</h3><ul><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div><div class="box no"><h3>다음에 개선할 점</h3><ul><li>통신 거리, 오류율, 모터 회전수 재기</li><li>ACK 신호가 켜졌을 때 1로 읽히는지(극성) 추가로 측정하기</li><li>다음에는 CRC와 재전송을 넣고 더 빠른 광센서를 써 보려고 합니다.</li></ul></div></div></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

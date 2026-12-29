@@ -45,7 +45,7 @@ window.__FX=fx;window.__REDUCED=r;})();
      <a href="#d3"><b>·</b>통신 프로토콜</a>
      <a href="#d4"><b>·</b>시간 기준과 타이밍</a>
      <a href="#d5"><b>·</b>문제 해결 과정</a>
-     <a href="#d6"><b>·</b>검증 범위와 한계</a>
+     <a href="#d6"><b>·</b>검증 범위와 개선할 점</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -119,7 +119,7 @@ window.__FX=fx;window.__REDUCED=r;})();
   <p class="lead">세 건은 실물에서 원인을 좁혔고, 한 건은 소스와 데이터시트를 대조하다 찾은 시간 기준 불일치입니다. 과정은 <a href="#d5">기술 상세</a>에 있습니다.</p>
   <ol class="eng">
    <li><span class="n">01</span><div><h3>터치 RAW 값이 계속 0 <em class="ev k-rec">기록</em></h3><p>LCD의 SDO와 터치의 T_DO가 같은 MISO(PB3) 선을 동시에 구동하고 있었습니다. LCD는 쓰기 전용이라 SDO를 떼어 해결했습니다. 마감 배선은 LCD SDO를 연결하지 않고 터치 T_DO만 MISO(PB3)에 둡니다.</p></div></li>
-   <li><span class="n">02</span><div><h3>서보가 움직이면 MCU 리셋 <em class="ev k-rec">기록</em></h3><p>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋됐습니다. 서보 3선을 분리하면 사라졌고, 외부 전원을 쓰자 동작 중 연결이 유지됐습니다. 공통 GND 등 전원 회로 전체는 검증하지 않았습니다.</p></div></li>
+   <li><span class="n">02</span><div><h3>서보가 움직이면 MCU 리셋 <em class="ev k-rec">기록</em></h3><p>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋됐습니다. 서보 3선을 분리하면 사라졌고, 외부 전원을 쓰자 동작 중 연결이 유지됐습니다. 공통 GND 등 전원 회로 전체 확인이 다음 과제입니다.</p></div></li>
    <li><span class="n">03</span><div><h3>재연결이 터치를 굼뜨게 함 <em class="ev k-rec">기록</em></h3><p>AT 명령이 blocking이라 재연결이 루프를 오래 잡았습니다. 기능 수보다 터치 반응성을 우선해 재연결 호출을 의도적으로 껐습니다.</p></div></li>
    <li><span class="n">04</span><div><h3>시간 기준이 주석의 절반 <em class="ev k-code">코드 재현</em></h3><p>Timer0 주석은 1 ms인데 레지스터 값(CS02:0 = 011)은 /32라 16 MHz에서 0.5 ms입니다. 데이터시트와 대조해 모든 tick 임계값의 실제 시간을 다시 계산했습니다.</p></div></li>
   </ol>
@@ -390,19 +390,19 @@ window.__FX=fx;window.__REDUCED=r;})();
    <div id="probs"></div>
   </article>
 
-  <article id="d6" class="dsec"><h3>검증 범위와 한계</h3>
+  <article id="d6" class="dsec"><h3>검증 범위와 개선할 점</h3>
    <div class="grid2">
     <div><h4>확인된 범위</h4><div class="scroll"><table id="vt"><thead><tr><th>기능</th><th>상태</th></tr></thead><tbody></tbody></table></div></div>
-    <div><h4>한계와 후속 개선</h4>
+    <div><h4>다음에 개선할 점</h4>
      <ul class="plain">
-      <li>시연 영상의 펌웨어가 지금 저장소 코드와 같은지는 확인하지 못했습니다.</li>
-      <li>독립 빌드 패키지가 아닙니다(전역 main() 없음, 호출하는 프로젝트가 필요). 현재 소스 전체의 빌드와 실물 재현은 확인하지 못했습니다.</li>
+      <li>지금 저장소 코드로 다시 빌드해 시연 영상과 맞춰 보기</li>
+      <li>혼자 빌드되는 패키지로 만들기(지금은 main()을 가진 프로젝트가 필요)하고, 전체 소스 빌드와 실물 재현 확인하기</li>
       <li>ESP 초기화·송신 경로가 blocking이라 그 동안 터치와 화면 갱신이 멈춥니다. 수신·송신·타임아웃을 포함한 비차단 상태 기계로 재설계할 계획입니다.</li>
-      <li>TCP 명령의 경계(framing)·요청 ID·재전송이 없습니다. 분할·병합 전달에서는 명령이 거부될 수 있습니다.</li>
-      <li>평문 TCP이며 인증·암호화가 없는 신뢰된 시연 LAN 전제입니다.</li>
-      <li>서보의 실제 위치·조명 상태를 되먹임하는 센서가 없습니다.</li>
-      <li>자동 TCP 재연결은 구현돼 있으나 메인 루프에서 호출하지 않아 비활성입니다.</li>
-      <li>LCD 밝기 제어와 설정 저장(EEPROM)은 구현하지 않았습니다.</li>
+      <li>TCP 명령에 경계(framing)·요청 ID·재전송 넣기(지금은 분할·병합되면 거부될 수 있음)</li>
+      <li>인증·암호화 붙이기(지금은 신뢰할 수 있는 시연 LAN에서 평문 TCP)</li>
+      <li>서보 위치·조명 상태를 읽는 센서 달기</li>
+      <li>구현해 둔 자동 TCP 재연결을 메인 루프에서 켜기</li>
+      <li>LCD 밝기 제어와 설정 저장(EEPROM) 구현</li>
      </ul></div>
    </div>
   </article>

@@ -22,7 +22,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>손 모양마다 다른 종목</a><a href="#s2"><b>·</b>손 모양이 TFT의 가격이 되기까지</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>인증 정보</a><a href="#d2"><b>·</b>확인한 것</a><a href="#d3"><b>·</b>확인하지 않은 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>손 모양마다 다른 종목</a><a href="#s2"><b>·</b>손 모양이 TFT의 가격이 되기까지</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>인증 정보</a><a href="#d2"><b>·</b>확인한 것</a><a href="#d3"><b>·</b>다음에 확인할 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -46,7 +46,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>웹캠에서 손 모양을 인식해 미리 지정해 둔 종목을 고르고, 토스증권 Open API로 조회한 현재가를 Arduino UNO의 2.8인치 TFT에 보냅니다. 시세 조회만 하며 계좌·주문 기능은 없습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Python 문법 검사(py_compile) 통과</p></div><div class="card"><div class="kv">확인하지 않은 것</div><p>하드웨어를 연결해 동작한 모습의 사진·영상 기록 없음</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Arduino</li><li>UART</li><li>REST API</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>웹캠에서 손 모양을 인식해 미리 지정해 둔 종목을 고르고, 토스증권 Open API로 조회한 현재가를 Arduino UNO의 2.8인치 TFT에 보냅니다. 시세 조회만 하며 계좌·주문 기능은 없습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Python 문법 검사(py_compile) 통과</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>하드웨어를 연결해 동작하는 사진·영상 남기기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Arduino</li><li>UART</li><li>REST API</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap">
@@ -61,7 +61,7 @@
  <h2>확인한 범위</h2>
 <div class="blk" id="d1"><h3>인증 정보</h3><p>API 접속 토큰은 파일에 저장하지 않고 메모리에만 두며, 401 응답이 오면 새로 받아 다시 요청합니다. 인증 정보는 .env에만 둡니다.</p></div>
 <div class="blk" id="d2"><h3>확인한 것</h3><ul><li>Python 문법 검사(py_compile) 통과</li><li>Python↔Arduino 형식과 9600 baud 설정의 정적 일치</li></ul></div>
-<div class="blk" id="d3"><h3>확인하지 않은 것</h3><ul><li>하드웨어를 연결해 동작한 모습의 사진·영상 기록 없음</li><li>펌웨어 컴파일 미수행</li><li>손 회전·가림에 오인식 가능</li></ul></div>
+<div class="blk" id="d3"><h3>다음에 확인할 것</h3><ul><li>하드웨어를 연결해 동작하는 사진·영상 남기기</li><li>펌웨어 컴파일 확인</li><li>손이 돌아가거나 가려질 때의 오인식 줄이기</li></ul></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

@@ -35,7 +35,7 @@
      <a href="#d1"><b>·</b>문제 해결 기록</a>
      <a href="#d2"><b>·</b>검증 결과와 성능</a>
      <a href="#d3"><b>·</b>직접 플레이 확인</a>
-     <a href="#d4"><b>·</b>한계와 자료 출처</a>
+     <a href="#d4"><b>·</b>개선할 점과 자료 출처</a>
     </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -180,7 +180,7 @@
   </div>
   <div class="grid2">
    <div class="panel"><h4>V3의 문제</h4><p>가산(additive) 청록 표현이 밝은 배경에서 흰색으로 뭉개져 윤곽이 보이지 않았습니다.</p></div>
-   <div class="panel"><h4>V3.1의 변경</h4><p>알파 블렌딩, 림 효과, 거리에 따른 투명도 보정으로 보라색 윤곽을 표현했습니다. 이 드론에는 콜라이더가 없습니다. 약 7m 이상 떨어지면 화면에서 작아지는 한계가 있습니다.</p></div>
+   <div class="panel"><h4>V3.1의 변경</h4><p>알파 블렌딩, 림 효과, 거리에 따른 투명도 보정으로 보라색 윤곽을 표현했습니다. 이 드론에는 콜라이더가 없습니다. 약 7m 이상 떨어지면 화면에서 작게 보여, 다음에 고칠 점입니다.</p></div>
   </div>
  </div>
 </section>
@@ -225,16 +225,16 @@
 <section class="scene deep" id="deep" aria-labelledby="h3d">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
-  <h2 id="h3d">문제, 검증, 한계</h2>
+  <h2 id="h3d">문제, 검증, 개선할 점</h2>
 
   <div class="dsec" id="d1">
    <h3>문제 해결 기록</h3>
-   <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>조사·설계</th><th>검증 / 남은 한계</th></tr></thead><tbody>
-    <tr><td data-l="문제">개발 확인 주행이 실제 Ghost 저장 파일을 덮어쓴 사고</td><td data-l="조사·설계">저장 ID 분리, <code>PersistenceGuard</code>, 실저장 경로 차단, 확인 실행은 메모리 저장</td><td data-l="검증 / 한계">격리 테스트 통과(음성 대조 포함). 사고 전 Ghost(24.45초)는 복구되지 않았고 OS 수준 차단은 없음</td></tr>
-    <tr><td data-l="문제">밝은 배경에서 Ghost 윤곽이 흰색으로 뭉개짐</td><td data-l="조사·설계">가산 표현 대신 알파 블렌딩·림 셰이더·거리 보정</td><td data-l="검증 / 한계">V3.1 렌더로 확인(<code>V31_GhostRim</code>)</td></tr>
-    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용 증가</td><td data-l="조사·설계">그림자 캐스터 122 → 51, Ultra 캐스케이드 4 → 2, 그림자 거리 150 → 90</td><td data-l="검증 / 한계">그림자 정리 전 빌드(GhostProof)와 번갈아 3쌍 비교해 평균 프레임 시간 약 9.2% 감소. V3보다는 느림</td></tr>
-    <tr><td data-l="문제">재현 가능한 확인 주행 필요</td><td data-l="조사·설계">격리 EXE에서 2바퀴·10링·Ghost 로드 결과 기록</td><td data-l="검증 / 한계">링 10/10 × 2바퀴, 벌점 0 (10.970초 / 11.477초)</td></tr>
-    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외 처리</td><td data-l="검증 / 한계">최종 폴더에서 확인: 옛 생성 메뉴를 배치 모드로 불러도 모두 예외로 멈추고 파일은 바뀌지 않음</td></tr>
+   <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>조사·설계</th><th>검증 / 다음에 할 일</th></tr></thead><tbody>
+    <tr><td data-l="문제">개발 확인 주행이 실제 Ghost 저장 파일을 덮어쓴 사고</td><td data-l="조사·설계">저장 ID 분리, <code>PersistenceGuard</code>, 실저장 경로 차단, 확인 실행은 메모리 저장</td><td data-l="검증 / 다음에 할 일">격리 테스트 통과(음성 대조 포함). 사고 전 Ghost(24.45초)는 복구되지 않았고 OS 수준 차단은 없음</td></tr>
+    <tr><td data-l="문제">밝은 배경에서 Ghost 윤곽이 흰색으로 뭉개짐</td><td data-l="조사·설계">가산 표현 대신 알파 블렌딩·림 셰이더·거리 보정</td><td data-l="검증 / 다음에 할 일">V3.1 렌더로 확인(<code>V31_GhostRim</code>)</td></tr>
+    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용 증가</td><td data-l="조사·설계">그림자 캐스터 122 → 51, Ultra 캐스케이드 4 → 2, 그림자 거리 150 → 90</td><td data-l="검증 / 다음에 할 일">그림자 정리 전 빌드(GhostProof)와 번갈아 3쌍 비교해 평균 프레임 시간 약 9.2% 감소. V3보다는 느림</td></tr>
+    <tr><td data-l="문제">재현 가능한 확인 주행 필요</td><td data-l="조사·설계">격리 EXE에서 2바퀴·10링·Ghost 로드 결과 기록</td><td data-l="검증 / 다음에 할 일">링 10/10 × 2바퀴, 벌점 0 (10.970초 / 11.477초)</td></tr>
+    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외 처리</td><td data-l="검증 / 다음에 할 일">최종 폴더에서 확인: 옛 생성 메뉴를 배치 모드로 불러도 모두 예외로 멈추고 파일은 바뀌지 않음</td></tr>
    </tbody></table></div>
   </div>
 
@@ -281,14 +281,14 @@
   </div>
 
   <div class="dsec" id="d4">
-   <h3>한계와 자료 출처</h3>
+   <h3>개선할 점과 자료 출처</h3>
    <div class="grid2">
-    <div class="panel"><h4>한계</h4>
+    <div class="panel"><h4>다음에 개선할 점</h4>
      <ul class="tick no">
-      <li>V3 대비 프레임 시간 증가, V3 기준선 1회, 한 PC 결과</li>
-      <li>저장 격리는 경로 분리와 가드 코드이며 OS 수준 차단·모든 우회 경로 보장이 아님</li>
-      <li>사고 전 Ghost는 복구 불가, 사고 뒤 남은 개인 최고 기록(Personal Best)이 실제 기록인지는 확인하지 못함</li>
-      <li>원본 프로젝트(V3)에는 V3.1을 통합하지 않았고, V3 아카이브 EXE는 실제 저장 데이터를 덮어쓸 수 있어 실행하지 않음</li>
+      <li>V3보다 늘어난 프레임 시간 줄이기(V3 기준선 1회, PC 1대 결과)</li>
+      <li>저장 격리를 OS 수준 차단까지 넓히기(지금은 경로 분리와 가드 코드)</li>
+      <li>개인 최고 기록(Personal Best)이 실제 기록인지 가려내기(사고 전 Ghost는 복구 불가)</li>
+      <li>V3.1을 원본 프로젝트(V3)에 통합하기(V3 아카이브 EXE는 저장 데이터를 덮어쓸 수 있어 실행하지 않음)</li>
      </ul></div>
     <div class="panel"><h4>자료 출처</h4>
      <p>프로젝트 README, <code>docs/V31-CLOSURE-REPORT.md</code>, <code>docs/history/HISTORY.md</code>, <code>evidence/v31/OFFICIAL-VERIFY.md</code>와 <code>docs/portfolio</code> 이미지. 게임 화면은 격리 빌드 확인 주행(자동 조종) 캡처입니다.</p></div>

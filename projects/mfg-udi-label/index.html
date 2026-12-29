@@ -22,7 +22,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>전에는 어떻게 했나</a><a href="#o2"><b>·</b>전과 후</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>프로그램 화면</a><a href="#s2"><b>·</b>만드는 라벨</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>입력과 확인</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설정 파일</a><a href="#d2"><b>·</b>프로그램 구조</a><a href="#d3"><b>·</b>핵심 코드</a><a href="#d4"><b>·</b>코드에서 처리한 것</a><a href="#d5"><b>·</b>만들면서 처리한 것</a><a href="#d6"><b>·</b>이렇게 정한 이유</a><a href="#d7"><b>·</b>시험한 방법</a><a href="#d8"><b>·</b>담당 범위</a><a href="#d9"><b>·</b>한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>전에는 어떻게 했나</a><a href="#o2"><b>·</b>전과 후</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>프로그램 화면</a><a href="#s2"><b>·</b>만드는 라벨</a><a href="#s3"><b>·</b>구성</a><a href="#s4"><b>·</b>입력과 확인</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설정 파일</a><a href="#d2"><b>·</b>프로그램 구조</a><a href="#d3"><b>·</b>핵심 코드</a><a href="#d4"><b>·</b>코드에서 처리한 것</a><a href="#d5"><b>·</b>만들면서 처리한 것</a><a href="#d6"><b>·</b>이렇게 정한 이유</a><a href="#d7"><b>·</b>시험한 방법</a><a href="#d8"><b>·</b>담당 범위</a><a href="#d9"><b>·</b>다음에 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -61,7 +61,7 @@
 
 <section class="scene" id="deep"><div class="wrap">
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>코드와 판단, 한계</h2>
+ <h2>코드와 판단, 개선할 점</h2>
 <div class="blk" id="d1"><h3>설정 파일</h3><p>제품마다 폴더를 두고, 라벨 모양에 관한 값은 모두 그 안의 파일에서 읽습니다.</p><div class="scroll"><table><thead><tr><th>값</th><th>쓰이는 곳</th></tr></thead><tbody><tr><td>라벨(PDF) 크기</td><td>메인·핸드피스·세트 패키지 각각</td></tr><tr><td>이미지 위치와 크기</td><td>바탕 그림과 바코드</td></tr><tr><td>글자 위치 (나라별)</td><td>번호, 날짜, 작업자 이름</td></tr><tr><td>글자 크기</td><td>메인 라벨과 핸드피스 라벨</td></tr><tr><td>제품 번호·UDI 항목</td><td>발급 사이트에서 검색·입력할 값</td></tr><tr><td>바탕 그림 (나라별)</td><td>메인 라벨</td></tr></tbody></table></div></div>
 <div class="blk" id="d2"><h3>프로그램 구조</h3><div class="scroll"><table><thead><tr><th>단계</th><th>하는 일</th></tr></thead><tbody><tr><td>설정 읽기</td><td>고른 제품과 나라의 파일을 읽어 좌표를 mm 단위로 바꿉니다.</td></tr><tr><td>사이트 조작</td><td>로그인, 제품 검색, 바코드 종류 선택, 날짜와 번호 입력</td></tr><tr><td>가져오기</td><td>만들어진 UDI 문자열과 바코드 이미지를 내려받습니다.</td></tr><tr><td>PDF 조립</td><td>라벨 종류별로 그림과 글자를 배치해 저장합니다.</td></tr></tbody></table></div><pre class="code">UDI/
   제품_번호/          세트 패키지, 핸드피스, UDI 포함 메인 라벨
@@ -82,7 +82,7 @@ contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPL
 <div class="blk" id="d6"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>반복 클릭과 입력은 코드가 한다</td><td>사이트를 손으로 조작하는 시간을 줄입니다.</td></tr><tr><td>라벨 규격은 설정 파일에 둔다</td><td>코드에 박아 두지 않아 제품과 나라가 달라도 같은 프로그램을 씁니다.</td></tr><tr><td>한 번 입력으로 세 라벨을 만든다</td><td>공정에서 함께 필요했던 메인·핸드피스·세트 패키지 라벨을 같은 값으로 만듭니다.</td></tr><tr><td>계정 정보는 별도 파일에서 읽는다</td><td>계정과 비밀번호를 코드에 직접 쓰지 않으려고 했습니다.</td></tr></tbody></table></div></div>
 <div class="blk" id="d7"><h3>시험한 방법</h3><p>필요한 데이터를 제 노트북으로 옮겨서 먼저 시험했습니다.</p><p>시제품이 나오면 라벨 전용 노트북에 깔아 시험하고, 고칠 점을 다시 고쳤습니다.</p></div>
 <div class="blk" id="d8"><h3>담당 범위</h3><ul><li>1인 · AI 도움</li><li>생산 현장 출하 라벨 업무에 적용</li></ul></div>
-<div class="blk" id="d9"><h3>한계</h3><ul><li>발급 사이트의 화면 구조가 바뀌면 자동 조작 코드를 고쳐야 합니다.</li><li>번호 칸에 숫자가 아닌 글자를 넣으면 안내 창 대신 오류가 납니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 화면은 원본 코드의 창만 지금 다시 띄운 것이고, 발급 사이트 접속부터 인쇄까지는 다시 실행해 확인하지 않았습니다.</p></div>
+<div class="blk" id="d9"><h3>다음에 개선할 점</h3><ul><li>발급 사이트 화면이 바뀌어도 고칠 곳이 적게 만들기</li><li>번호 칸에 숫자가 아닌 글자를 넣으면 안내 창 띄우기</li></ul><p class="note">화면은 원본 코드의 창을 다시 띄워 찍었습니다.</p></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

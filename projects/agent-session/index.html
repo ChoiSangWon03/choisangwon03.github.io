@@ -22,7 +22,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>선택한 폴더만 읽습니다</a><a href="#s2"><b>·</b>파일을 고치지도 실행하지도 않습니다</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>확인한 것</a><a href="#d2"><b>·</b>확인하지 않은 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>선택한 폴더만 읽습니다</a><a href="#s2"><b>·</b>파일을 고치지도 실행하지도 않습니다</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>확인한 것</a><a href="#d2"><b>·</b>다음에 확인할 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
@@ -45,7 +45,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</p></div><div class="card"><div class="kv">확인하지 않은 것</div><p>실제 개인 세션과의 호환은 확인하지 않음</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 개인 세션 파일로 호환 확인하기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap">
@@ -59,7 +59,7 @@
  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
  <h2>확인한 범위</h2>
 <div class="blk" id="d1"><h3>확인한 것</h3><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</li><li>typecheck·lint·build 통과 (저장된 기록)</li></ul></div>
-<div class="blk" id="d2"><h3>확인하지 않은 것</h3><ul><li>실제 개인 세션과의 호환은 확인하지 않음</li><li>비밀값 가리기는 알려진 형식만 가리는 보조 기능이며, 일반 비밀 탐지기가 아님</li><li>대용량 기록의 화면 반응은 미검증</li></ul></div>
+<div class="blk" id="d2"><h3>다음에 확인할 것</h3><ul><li>실제 개인 세션 파일로 호환 확인하기</li><li>비밀값 가리기 범위 넓히기(지금은 알려진 형식만 가리는 보조 기능)</li><li>대용량 기록에서 화면 반응 확인하기</li></ul></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

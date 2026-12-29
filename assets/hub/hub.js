@@ -75,7 +75,7 @@ function drawGallery(){if(!$('#galGrid'))return;var list=ORDER.concat(['vimm']).
  $('#galGrid').innerHTML=h}
 
 /* ===== 제출 관점 ===== */
-function paramRole(){var m=(location.search+'&'+location.hash.replace(/^#\??/,'')).match(/(?:^|[?&])role=([a-z]+)/);return m&&ROLES[m[1]]?m[1]:'all'}
+function paramRole(){var m=(location.search+'&'+location.hash.replace(/^#\??/,'')).match(/(?:^|[?&])role=([a-z0-9]+)/);return m&&ROLES[m[1]]?m[1]:'all'}
 var capOrder=null;
 function applyRole(k,push){var R=ROLES[k];root.dataset.role=k;
  $$('.roles [data-role]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.role===k)});$('#roleSel').value=k;
@@ -123,7 +123,7 @@ $('#evSel').addEventListener('change',function(e){st.ev=e.target.value;draw()});
 $('#repOnly').addEventListener('change',function(e){st.rep=e.target.checked;draw()});
 $('#vGal').addEventListener('click',function(){setView('gal')});$('#vList').addEventListener('click',function(){setView('list')});
 /* 분야 해시(#index?cat=game) */
-var cm=(location.search+'&'+location.hash.replace(/^#[^?]*\??/,'')).match(/(?:^|[?&])cat=([a-z]+)/);if(cm&&CATS[cm[1]])st.cat=cm[1];
+var cm=(location.search+'&'+location.hash.replace(/^#[^?]*\??/,'')).match(/(?:^|[?&])cat=([a-z0-9]+)/);if(cm&&CATS[cm[1]])st.cat=cm[1];
 
 /* 초기화 */
 root.classList.add('gal-on');

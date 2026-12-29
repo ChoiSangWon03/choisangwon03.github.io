@@ -11,7 +11,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function oldHash() {
   const h = location.hash.slice(1), name = h.split('?')[0];
   if (!['index', 'gallery', 'caps', 'field', 'map'].includes(name) && !name.startsWith('cap-')) return false;
-  const cat = (h.match(/cat=([a-z]+)/) || [])[1] || (name === 'gallery' ? 'game' : name === 'field' ? 'mfg' : '');
+  const cat = (h.match(/cat=([a-z0-9]+)/) || [])[1] || (name === 'gallery' ? 'game' : name === 'field' ? 'mfg' : '');
   location.replace('archive.html' + (cat ? '#cat=' + cat : ''));
   return true;
 }
@@ -27,7 +27,7 @@ $$('#rows tr').forEach(r => {
 
 /* 분야: 탭과 색 점에 같이 쓴다 */
 const GROUPS = [['all', '전체'], ['mfg', '제조·자동화', ['mfg']], ['emb', '임베디드·로보틱스', ['emb']], ['fpga', 'FPGA·전자', ['fpga']],
-  ['ai', 'AI·소프트웨어', ['ai']], ['sim', '시뮬레이션·CAD', ['sim', 'cad']], ['play', '게임·크리에이티브', ['game', 'creative']]];
+  ['ai', 'AI·소프트웨어', ['ai']], ['sim', '시뮬레이션·CAD', ['sim', 'cad']], ['print3d', '3D 프린팅', ['print3d']], ['play', '게임·크리에이티브', ['game', 'creative']]];
 const groupOf = cat => (GROUPS.find(g => g[2] && g[2].includes(cat)) || ['all'])[0];
 const picOf = p => p.hero || (p.img ? 'assets/hub/thumbs/' + p.img + '.jpg' : '');
 const mainOf = p => p.href;
@@ -65,7 +65,7 @@ function can(c) {
 
 const MAIL = 'choisangwon03@gmail.com', GH = 'https://github.com/ChoiSangWon03';
 /* 전체 탭은 실물 사진이 있는 임베디드·FPGA부터 보여 준다 */
-const all = ['emb', 'fpga', 'mfg', 'ai', 'sim', 'play'].flatMap(k => Object.values(P).filter(p => groupOf(p.cat) === k));
+const all = ['emb', 'fpga', 'mfg', 'ai', 'sim', 'print3d', 'play'].flatMap(k => Object.values(P).filter(p => groupOf(p.cat) === k));
 
 const home = document.createElement('div');
 home.className = 'hm noprint'; home.id = 'home';

@@ -101,7 +101,7 @@
 <div class="blk" id="evidence"><h3>검증 범위와 한계</h3><div class="cols"><div class="box yes"><h3>확인된 기록</h3><ul><li>EditMode 40/40, PlayMode 20/20</li><li>Windows 자동 플레이 응답·침묵 경로 각각 154/154</li><li>실패했던 검사 결과도 남겨 둠</li></ul></div><div class="box no"><h3>확인되지 않은 것·한계</h3><ul><li>사람이 플레이해 평가하는 단계는 아직</li><li>음성은 합성 신호와 자막, 더빙 미구현</li><li>응답·침묵은 사건 분기이며 완결된 엔딩 두 개는 미구현</li><li>배경음 복귀를 자동으로 잴 때 천둥 같은 일회성 소리가 섞였고, 다시 생기지 않는다는 근거는 아직 없습니다</li></ul></div></div><div class="cols"><div class="box "><h3>에셋 출처</h3><p>Blender 스크립트로 만든 소품·구조가 있습니다. </p></div></div></div>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap">근거: 실행 캡처와 자동 점검 로그(비공개 저장소). <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap">근거: 실행 캡처와 자동 점검 로그. <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script>
 const lb=document.getElementById('lb');document.querySelectorAll('.zoomable').forEach(i=>{i.tabIndex=0;const o=()=>{document.getElementById('lbImg').src=i.src;document.getElementById('lbImg').alt=i.alt;document.getElementById('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');document.getElementById('lbX').focus()};i.addEventListener('click',o);i.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});

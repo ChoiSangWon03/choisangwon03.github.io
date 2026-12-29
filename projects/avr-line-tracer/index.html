@@ -389,7 +389,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <div class="grid2">
    <div>
     <h4>개선판에 남은 설계 한계</h4>
-    <ul class="facts"><li>Dot Matrix·FND 스캔의 <code>_delay_ms()</code> 때문에 센서 읽기 주기가 약 12 ms 이상으로 느려질 수 있음</li><li>"연속 3회" 판정이 실제 시간이 아니라 루프 횟수 기준</li><li>Software PWM이 약 100 Hz, 10단계로 거침</li><li>센서 가중치와 PID로 확장 가능</li><li>표시부를 타이머 기반 비차단 방식으로 분리 가능</li></ul>
+    <ul class="facts"><li>Dot Matrix·FND 스캔의 <code>_delay_ms()</code> 때문에 센서 읽기 주기가 약 12 ms 이상으로 느려질 수 있음</li><li>"연속 3회" 판정이 실제 시간이 아니라 루프 횟수 기준</li><li>Software PWM이 10단계로 거침(1 ms tick 기준 약 100 Hz로 짰지만, 데이터시트 표로는 그 두 배)</li><li>센서 가중치와 PID로 확장 가능</li><li>표시부를 타이머 기반 비차단 방식으로 분리 가능</li></ul>
    </div>
    <div>
     <h4>실차에서 다시 확인할 항목 (개선 노트 목록)</h4>

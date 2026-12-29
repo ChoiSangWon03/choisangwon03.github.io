@@ -131,7 +131,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div>
    <div class="eyebrow">소프트웨어·AI · React · TypeScript · Node.js / Express · Ollama</div>
    <h1>실제 시장 데이터와 로컬 LLM 에이전트를 결합한 주식 리서치 워룸</h1>
-   <p class="hero-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다. 근거에 없는 숫자와 출처는 서버가 걸러 냅니다.</p>
+   <p class="hero-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다. 근거 묶음에 없는 근거 ID를 단 의견은 서버가 걸러 냅니다.</p>
    
    <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
    <p class="evline"><span class="ev sw" title="README·소스 코드·저장소 스크린샷 기준">소프트웨어(저장소 기록)</span> <span class="ev tbd" title="개인용 로컬 연구 프로젝트">개인 로컬 연구용</span></p>
@@ -155,7 +155,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
  <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
- <p>관점이 다른 AI 역할들이 같은 근거를 읽고 한 종목에 의견을 냅니다. 근거가 없는 말은 남지 않도록 코드에서 걸러 냅니다.</p>
+ <p>관점이 다른 AI 역할들이 같은 근거를 읽고 한 종목에 의견을 냅니다. 근거 ID가 없는 의견은 남지 않도록 코드에서 걸러 냅니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현된 것 (README·docs 기준)</h3><ul><li>Alpaca Basic IEX 스냅샷·일봉 OHLCV·거래량, SEC EDGAR 공시·XBRL 재무</li><li>URL·시각·해시를 가진 근거 묶음</li><li>Ollama <code>qwen3:8b</code> 기반 9개 전문 분석 + ATLAS 종합, 동시 실행 2개 큐</li><li>JSON Schema 출력, 시간 제한, 재시도, 파싱 오류 처리</li><li>VERIFY: 존재하지 않는 근거 ID를 쓴 finding 제외</li><li>Live 실패 후 Mock 자동 전환 금지, 근거 부족 시 <code>INSUFFICIENT_DATA</code></li><li>픽셀 오피스 UI, 에이전트별 보고서, 로컬 JSON 분석 기록</li></ul></div>
   <div class="box no"><h3>하지 않은 것 · 미구현</h3><ul><li>주문 실행·자동매매, 투자 자문</li><li>수익률·적중률·정확도의 측정이나 주장</li><li>미국 전체 통합(SIP) 시세 — IEX 단일 거래소만</li><li>WebSocket 실시간 스트리밍, 기업 IR·RSS, FRED 거시 시계열</li><li>에이전트 간 다중 턴 반박·재평가</li><li>자동화 테스트 스위트, 사용자 인증, 외부 배포 구성</li></ul></div>
@@ -219,7 +219,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
    <label for="qf">검증을 통과하지 못하는 역할 수: <b id="qfo">0</b>/9<input type="range" id="qf" min="0" max="9" value="0"></label>
    <label for="qt">그 역할들의 실패 방식<br><select id="qt"><option value="call">호출 실패 (시도 2회, 2단위 소요)</option><option value="id">없는 근거 ID 인용 (1회 응답, 1단위)</option></select></label>
   </div>
-  <div class="gantt"><svg id="qsvg" viewBox="0 0 760 170" role="img" aria-label="슬롯 2개에 아홉 개 전문 에이전트 요청이 순서대로 배치되고, 검증 통과가 5개 이상이면 마지막에 ATLAS가 실행되는 간트 도식"></svg></div>
+  <div class="gantt"><svg id="qsvg" viewBox="0 0 760 182" role="img" aria-label="슬롯 2개에 아홉 개 전문 에이전트 요청이 순서대로 배치되고, 검증 통과가 5개 이상이면 마지막에 ATLAS가 실행되는 간트 도식"></svg></div>
   <div class="qleg"><span style="color:var(--cobalt)">■ 정상 응답</span><span>■ 호출 1회차(실패)</span><span style="color:var(--verm)">■ 실패·미검증</span><span>■ ATLAS</span><span style="color:var(--verm)">┄ 보류</span></div>
   <div class="qsum" id="qsum" aria-live="polite"></div>
   <noscript><p class="note">JavaScript가 꺼져 있어 시뮬레이션을 표시하지 못했습니다. 규칙: 동시 2개, 시도당 90초·최대 2회 시도, 검증 통과 5개 이상일 때만 ATLAS 호출.</p></noscript>

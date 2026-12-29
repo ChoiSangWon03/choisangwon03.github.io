@@ -135,7 +135,7 @@ a{text-decoration:none}
 .lb{display:none!important}
 .poster-print{display:block!important}
 }
-.poster-print{display:none}
+.poster-print,.stage .poster-print{display:none}
 
 /* SPECTRA 전용 */
 .chart{margin:0}.chart svg{width:100%;height:auto;display:block}

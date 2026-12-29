@@ -179,3 +179,6 @@ a{text-decoration:none}
 table.ev-t td.num{white-space:nowrap}
 @media print{.sim svg{max-height:70mm}.seq{grid-template-columns:repeat(4,1fr)!important}.seq img{max-height:30mm}.cmp2 img{max-height:55mm}:root,.hero{--hot:#62666c;--hot2:#60646a}.sim .blk.joint rect{fill:#d6dae0}.sim .blk rect{fill:#e6e8ea}.sim .blk.loose rect{fill:#fff}.perf .bar{fill:#5e6268}}
 @media print{.printimg{display:block!important;max-height:80mm;width:auto;margin:0 auto}.stage video{display:none!important}}
+
+/* 인쇄용 정지 화면은 화면에서는 숨깁니다(인쇄 때만 보임) */
+.printimg,.stage .printimg{display:none}

@@ -31,7 +31,7 @@
     var W = 700, x = function (u) { return 40 + (u / 20000) * (W - 60); }, h = eff ? x(eff) : 0;
     $('#pwSvg').innerHTML = '<line class="ax" x1="40" y1="90" x2="' + (W - 20) + '" y2="90"/><path class="pf" d="M40 90V30H' + (h || 40) + 'V90Z" style="' + (eff ? '' : 'display:none') + '"/><path class="pl" d="M40 90V30H' + (h || 40) + 'V90H' + (W - 20) + '"/><text x="40" y="110">0</text><text x="' + (x(10000) - 8) + '" y="110">10 ms</text><text x="' + (W - 60) + '" y="110">20 ms</text><text x="' + ((h || 40) + 8) + '" y="52">' + (eff ? eff + ' µs' : '출력 변화 없음') + '</text>';
     $('#pwOut').innerHTML = '<div><b>' + (eff == null ? '-' : eff) + '</b><span>적용 CCR (µs)</span></div><div><b>' + (eff ? (eff / 200).toFixed(1) + ' %' : '-') + '</b><span>듀티 (20 ms 기준)</span></div><div><b>50 Hz</b><span>주기 20 ms</span></div><div><b>' + st + '</b><span>펌웨어 동작</span></div>';
-    $('#pwNote').textContent = ps === 2 ? 'S2: 허용 500–2200 µs. 범위 밖 명령은 UART에서 ERR: RANGE로 거부됩니다.' : 'S' + ps + ': 허용 500–2500 µs.';
+    $('#pwNote').textContent = ps === 2 ? 'S2: Servo_SetPulse()는 2200 µs를 넘으면 2200으로 낮춥니다. UART 명령으로 2200 µs를 넘게 보내면 그 전에 ERR: RANGE로 거부됩니다.' : 'S' + ps + ': 허용 500–2500 µs.';
   }
   seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ps = +b.dataset.k; [].forEach.call(seg.children, function (x) { x.setAttribute('aria-pressed', x === b); }); pw(); });
   rng.addEventListener('input', pw); pw();

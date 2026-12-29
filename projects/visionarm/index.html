@@ -555,7 +555,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
    <svg id="pwSvg" viewBox="0 0 700 120" role="img" aria-label="20 ms 주기 안에서 펄스가 HIGH인 구간"></svg>
    <div class="out" id="pwOut"></div>
    <p class="cap" id="pwNote"></p>
-   <noscript><p class="cap">JavaScript가 꺼져 있어 계산기를 표시하지 않습니다. 예: S2에 2300 µs를 요청하면 2200 µs로 제한되고(듀티 11.0 %), 범위(500–2500 µs) 밖 값은 무시됩니다.</p></noscript>
+   <noscript><p class="cap">JavaScript가 꺼져 있어 계산기를 표시하지 않습니다. 예: Servo_SetPulse()에 S2를 2300 µs로 주면 2200 µs로 낮아지고(듀티 11.0 %), 500–2500 µs 밖 값은 무시됩니다. UART 명령으로 S2에 2300 µs를 보내면 그 전에 ERR: RANGE로 거부됩니다.</p></noscript>
   </div>
   <figure class="code"><figcaption>servo.c — 범위 검사와 어깨 제한을 펌웨어에도</figcaption>
 <pre><code>void Servo_SetPulse(uint8_t servo_id, uint16_t pulse_us)
@@ -657,7 +657,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
 </main>
 
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a><span>VisionArm · STM32F411 · ESP32-CAM · Python</span><a href="#top">맨 위로</a></div></footer>
-<script src="page.js"></script>
+<script src="page.js?v=r2"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>
 </html>

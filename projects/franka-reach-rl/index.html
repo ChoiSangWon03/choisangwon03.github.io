@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-g="sim" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,17 +11,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/css/ds.css">
 <script src="../../assets/hub/theme.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="style.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
- </div>
-</header>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#summary">요약</a>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
 <main id="top">
 <section class="hero">
  <div class="wrap">
@@ -30,7 +33,7 @@
     <div class="eyebrow"><span>로봇 강화학습 · 시뮬레이션</span><span class="ev sim" title="실제 로봇이 아닌 MuJoCo 시뮬레이션">MuJoCo 시뮬레이션</span><span class="ev sw" title="학습·평가를 실행한 기록">소프트웨어 실행</span></div>
     <h1>Franka 팔의 목표점 도달을 PPO로 학습하고, 같은 목표의 무작위 제어와 비교</h1>
     <p class="lead">MuJoCo 3.14 · Gymnasium · Stable-Baselines3 PPO. 환경, 보상, 학습, 평가를 직접 구성했습니다. 평가 규칙은 학습 전에 문서로 적고 파일 해시로 바뀌지 않게 했습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · 코드는 대부분 AI 코딩 도구가 작성, 기획과 방향 결정은 본인</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI 적극 활용, 기획과 방향 결정은 본인</p>
    </div>
    <div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><b>PPO 학습 정책</b> <span class="simtag">MuJoCo 렌더</span> 목표 seed 1000</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><b>무작위 제어</b> <span class="simtag">MuJoCo 렌더</span> 같은 목표 seed 1000</figcaption></figure></div>
   </div>

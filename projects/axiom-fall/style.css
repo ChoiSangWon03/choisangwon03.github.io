@@ -1,6 +1,6 @@
 /* AXIOM FALL showcase. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:dark;
---bg:#071114;--bg2:#0b181c;--panel:#10222a;--ink:#e7f3f4;--ink2:#9fb7bb;--rule:#223d45;--g:#6affef;--g3:#1fb5a6;--g2:#0e3a3d;--on:#041214;--am:#ffb35f;--rd:#ff7a6a;--ok:#72e4a8;--glow:rgba(106,255,239,.13);--gp:#0b6e66;--hot:#ff6a1a;--hot2:#ffb35f;
+--bg:#0f0f0f;--bg2:#161616;--panel:#1c2026;--ink:#edf1f7;--ink2:#afb3b9;--rule:#35393f;--g:#e4e8ee;--g3:#9ea2a8;--g2:#30343a;--on:#101010;--am:#bfc3c9;--rd:#ff7a6a;--ok:#72e4a8;--glow:rgba(228,232,238,.13);--gp:#5e6268;--hot:#95999f;--hot2:#bfc3c9;
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1160px;--r:12px}
@@ -117,7 +117,7 @@ table.stack td:first-child{font-weight:600;white-space:nowrap}
 :root{color-scheme:light}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
-:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4a525c;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
+:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
 .top,.btn,.chips,.skip,.cta,.btns,.tabs,.foot,.tl button,.ctlbox input,.ctlbox select{display:none!important}
 .ctlbox label{display:none}
 main{padding:0!important}
@@ -138,7 +138,7 @@ a{text-decoration:none}
 .poster-print{display:none}
 
 /* AXIOM FALL 전용 */
-.top{--bg:#071114}
+.top{--bg:#0f0f0f}
 .ev.hot::before{background:var(--hot)}
 .hero .stage video{aspect-ratio:16/9;object-fit:cover;background:#000}
 .hero h1 span{color:var(--g)}
@@ -156,12 +156,12 @@ a{text-decoration:none}
 .cmp2 figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
 /* 지지 관계 시연 */
 .sim svg{width:100%;height:auto;background:var(--bg);border:1px solid var(--rule);border-radius:10px}
-.sim .blk rect{fill:#2b3a40;stroke:#4a5f66;stroke-width:1}
-.sim .blk.joint rect{fill:#5a2a10;stroke:var(--hot);stroke-width:2}
-.sim .blk.beam rect{fill:#3a4a50}.sim .blk.core rect{fill:#6b3a12;stroke:var(--hot2)}
-.sim .blk.bridge rect{fill:#3a4a50}
-.sim .blk.loose rect{fill:#0c1a1e;stroke:var(--g);stroke-dasharray:3 3;opacity:.9}
-.sim .blk.loose.core rect{fill:#0e3a3d;stroke:var(--g);stroke-dasharray:none;stroke-width:2.5}
+.sim .blk rect{fill:#34383e;stroke:#585c62;stroke-width:1}
+.sim .blk.joint rect{fill:#33373d;stroke:var(--hot);stroke-width:2}
+.sim .blk.beam rect{fill:#43474d}.sim .blk.core rect{fill:#42464c;stroke:var(--hot2)}
+.sim .blk.bridge rect{fill:#43474d}
+.sim .blk.loose rect{fill:#181818;stroke:var(--g);stroke-dasharray:3 3;opacity:.9}
+.sim .blk.loose.core rect{fill:#30343a;stroke:var(--g);stroke-dasharray:none;stroke-width:2.5}
 .sim g[role=button]{cursor:pointer}.sim g[role=button]:hover rect,.sim g[role=button]:focus-visible rect{stroke:var(--g);stroke-width:3}
 .sim g[role=button]:focus-visible{outline:none}
 .sim .fl{stroke:var(--rule);stroke-width:2}.sim .lbl{font:600 11px var(--mono);fill:var(--ink2)}
@@ -170,12 +170,12 @@ a{text-decoration:none}
 .simbar select{font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
 .simmsg{min-height:3.2em;margin:12px 0 0;font-size:15px}.simmsg b{color:var(--g)}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:8px}
-.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--hot);background:#5a2a10}
-.lg i.n{border:1px solid #4a5f66;background:#2b3a40}.lg i.l{border:2px dashed var(--g);background:#0c1a1e}.lg i.c{border:2px solid var(--g);background:#0e3a3d}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--hot);background:#33373d}
+.lg i.n{border:1px solid #585c62;background:#34383e}.lg i.l{border:2px dashed var(--g);background:#181818}.lg i.c{border:2px solid var(--g);background:#30343a}
 /* 성능 막대 */
 .perf svg{width:100%;height:auto}
 .perf .bar{fill:var(--g)}.perf .bar.w{fill:var(--hot)}.perf text{font:600 12px var(--mono);fill:var(--ink)}.perf text.s{fill:var(--ink2);font-weight:500}
 .perf .ref{stroke:var(--am);stroke-dasharray:4 4;stroke-width:1.5}.perf .ax{stroke:var(--rule)}
 table.ev-t td.num{white-space:nowrap}
-@media print{.sim svg{max-height:70mm}.seq{grid-template-columns:repeat(4,1fr)!important}.seq img{max-height:30mm}.cmp2 img{max-height:55mm}:root,.hero{--hot:#b3400a;--hot2:#8a5a10}.sim .blk.joint rect{fill:#f3d4bf}.sim .blk rect{fill:#e6e8ea}.sim .blk.loose rect{fill:#fff}.perf .bar{fill:#0b6e66}}
+@media print{.sim svg{max-height:70mm}.seq{grid-template-columns:repeat(4,1fr)!important}.seq img{max-height:30mm}.cmp2 img{max-height:55mm}:root,.hero{--hot:#62666c;--hot2:#60646a}.sim .blk.joint rect{fill:#d6dae0}.sim .blk rect{fill:#e6e8ea}.sim .blk.loose rect{fill:#fff}.perf .bar{fill:#5e6268}}
 @media print{.printimg{display:block!important;max-height:80mm;width:auto;margin:0 auto}.stage video{display:none!important}}

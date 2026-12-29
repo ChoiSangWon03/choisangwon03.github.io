@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-hw data-g="emb" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,27 +7,26 @@
 <meta name="description" content="ATmega128A 하나로 TFT 로봇 얼굴, 터치 키오스크, Wi-Fi 통신, 서보 PWM을 직접 제어해 벽 조명 스위치를 누르는 임베디드 시스템. 터치와 PC GUI 두 경로가 같은 서보에 합류합니다.">
 <title>Interactive Robot Controller — 화면으로 누르는 조명 스위치</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>
 /* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
 var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');
 window.__FX=fx;window.__REDUCED=r;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -48,12 +47,10 @@ window.__FX=fx;window.__REDUCED=r;})();
      <a href="#d5"><b>·</b>문제 해결 과정</a>
      <a href="#d6"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 · 빠른 이해 ================= -->

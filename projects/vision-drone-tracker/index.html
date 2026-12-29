@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-hw data-g="emb" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,25 +7,24 @@
 <meta name="description" content="103장 규모의 YOLO 탐지기에서 시작해, 실제 카메라 배치에서 나온 오탐을 데이터로 되먹임하며 개선한 듀얼 카메라 드론 탐지·카메라 팬 추적 프로토타입. 탐지 결과를 시리얼 명령으로 바꿔 Arduino 스테퍼를 구동합니다.">
 <title>Vision Drone Tracker — 틀린 장면을 다시 학습시키며 만든 카메라 추적</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
 var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');else document.documentElement.classList.add('fx-off');})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -43,12 +42,10 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <a href="#d4"><b>·</b>문제 해결</a>
      <a href="#d5"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <section class="hero" id="s0" aria-labelledby="h0">
@@ -63,11 +60,11 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   </div>
   <div class="radar" aria-hidden="true">
    <svg viewBox="0 0 400 400" role="img" aria-label="탐지 레이더 도식">
-    <defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0" stop-color="#38d4f0" stop-opacity=".0"/><stop offset="1" stop-color="#38d4f0" stop-opacity=".35"/></radialGradient></defs>
-    <g fill="none" stroke="#22323a" stroke-width="1.2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="70"/><path d="M200 10V390M10 200H390"/></g>
+    <defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0" stop-color="#bec2c8" stop-opacity=".0"/><stop offset="1" stop-color="#bec2c8" stop-opacity=".35"/></radialGradient></defs>
+    <g fill="none" stroke="#2c3036" stroke-width="1.2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="70"/><path d="M200 10V390M10 200H390"/></g>
     <g class="sweep"><path d="M200 200 L200 10 A190 190 0 0 1 335 65 Z" fill="url(#g)"/></g>
-    <g class="blip"><rect x="262" y="104" width="44" height="34" fill="none" stroke="#ffb020" stroke-width="2"/><text x="262" y="98" fill="#ffb020" font-family="monospace" font-size="12">drone 0.9x</text></g>
-    <path d="M200 200 L284 121" stroke="#38d4f0" stroke-dasharray="4 4"/><circle cx="200" cy="200" r="5" fill="#38d4f0"/>
+    <g class="blip"><rect x="262" y="104" width="44" height="34" fill="none" stroke="#bcc0c6" stroke-width="2"/><text x="262" y="98" fill="#bcc0c6" font-family="monospace" font-size="12">drone 0.9x</text></g>
+    <path d="M200 200 L284 121" stroke="#bec2c8" stroke-dasharray="4 4"/><circle cx="200" cy="200" r="5" fill="#bec2c8"/>
    </svg>
   </div>
  </div>

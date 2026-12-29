@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-g="ai" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -139,15 +139,19 @@ article h2+p{color:var(--ink2);max-width:66ch}
 .pv{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv li{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--panel)}.pv b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}.pv span{font-size:13px;color:var(--ink2);line-height:1.5}.pwho{font-size:12.5px;color:var(--ink2);margin:6px 0 16px}@media(max-width:700px){.pv{grid-template-columns:1fr}}@media print{.pv{grid-template-columns:repeat(3,1fr)}}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
- </div>
-</header>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#summary">요약</a>
+  <a class="hide-s" href="#arch">기술 상세</a>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
 
 <main id="top">
 <section class="hero">
@@ -161,7 +165,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
    <li><b>없으면 “확인되지 않음”</b><span>근거가 없으면 지어내지 않고 "확인되지 않음"으로 응답합니다.</span></li>
   </ul>
   <p class="pwho">대상: 데이터시트에서 값·핀·타이밍을 자주 확인하는 전자·임베디드 개발자 · 구성: Python · FastAPI · SQLite FTS5 · PyMuPDF · Ollama(선택)</p>
-  <p class="pwho">1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성)</p>
+  <p class="pwho">1인 프로젝트 · AI 적극 활용</p>
   <figure>
    <div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="Datasheet Copilot 실행 화면: 질문 '최대 공급 전압'에 대해 2페이지 근거와 후보값 6.0V를 표시" data-cap="Extractive 모드로 실행한 앱 화면. 문서는 가상 부품(ACME AX100) 5페이지 합성 PDF입니다."></div>
    <figcaption><b>실제 앱 화면(소프트웨어 실행).</b> 질문 → 답 → 근거 페이지 → 원문 페이지 보기가 한 화면에 있습니다. 문서는 <b>합성 데모 PDF</b>이며 실제 벤더 데이터시트가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>

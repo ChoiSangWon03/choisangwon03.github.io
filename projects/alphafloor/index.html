@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-g="ai" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/css/ds.css">
 <script src="../../assets/hub/theme.js"></script>
-<link rel="stylesheet" href="af.css">
+<link rel="stylesheet" href="af.css?v=silver1">
 <style>
 /* AlphaFloor case study only. 공통 토큰·컴포넌트는 assets/css/ds.css */
 .series{border-bottom:1px solid var(--rule);background:var(--paper)}
@@ -104,15 +104,19 @@ article h2+p{color:var(--ink2);max-width:66ch}
  .gal{grid-template-columns:1fr 1fr}.lay{grid-template-columns:repeat(4,1fr)}.spec{grid-template-columns:repeat(5,1fr)}
  .scope{background:#fff}.agents tr[hidden]{display:table-row!important}}
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
- </div>
-</header>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#summary">요약</a>
+  <a class="hide-s" href="#arch">기술 상세</a>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
 
 <main id="top">
 <section class="hero">
@@ -159,7 +163,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="problem" data-t="배경">
  <span class="lv">LEVEL 01 · 배경</span>
  <h2>왜 이런 구조가 필요했나</h2>
- <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"을 만들고 싶었다고 시작합니다. 이를 위해 세운 질문은 다음과 같습니다.</p>
+ <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"이었습니다. 이를 위해 세운 질문은 다음과 같습니다.</p>
  <ul>
   <li>서로 다른 Provider의 데이터를 어떻게 검증 가능한 근거 구조로 정규화할까?</li>
   <li>LLM이 존재하지 않는 숫자·출처·URL을 만들어 내면 어떻게 막을까?</li>

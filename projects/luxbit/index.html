@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-hw data-g="fpga" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -45,12 +45,18 @@ section.s>h2{margin-bottom:14px}section.s>h2+p{color:var(--ink2);max-width:68ch}
 @media print{.tool .seg,.tool input{display:none}.hero figure img{aspect-ratio:auto}section.s{padding:6mm 0}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="brand" href="../../index.html"><i></i>최상원</a>
- <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#top">요약</a>
+  <a class="hide-s" href="#mine">기술 상세</a>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">

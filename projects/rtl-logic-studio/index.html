@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="fpga" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,23 +7,21 @@
 <meta name="description" content="Verilog 회로 구조를 Vivado 정교화 결과로 시각화하고, 실제 XSim 지속 세션으로 입력·Clock·UART 동작을 관찰하는 Windows EDA 학습 도구. C# WPF, WebView2, Python, Tcl.">
 <title>RTL Logic Studio — 회로 구조와 실제 XSim 관찰값을 한 화면에</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <a href="present.html">발표 보기</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -38,11 +36,10 @@
      <a href="#d3"><b>·</b>구간 경계와 파형 보존</a>
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
@@ -52,6 +49,7 @@
    <div class="eyebrow">C# · WPF · WebView2 · Python · Tcl · Vivado XSim 2024.2</div>
    <h1 id="h0">코드에서 회로로,<br><span>회로에서 실제 XSim 값까지.</span></h1>
    <p class="hero-sub">Verilog를 열면 Vivado가 정교화한 <b>실제 연결 구조</b>를 계층형 회로로 보여 주고, 입력과 Clock을 직접 조작하면 <b>XSim이 기록한 값</b>을 같은 화면에 파형으로 보여 주는 Windows 데스크톱 학습 도구입니다.</p>
+   <p class="who-line">1인 · AI 적극 활용, 요구사항·평가는 본인</p>
    <p class="hero-not">자체 시뮬레이터가 아니라 설치된 Vivado/XSim을 엔진으로 씁니다. 기록되지 않은 구간은 추정하지 않고 “확인 불가”로 표시합니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>

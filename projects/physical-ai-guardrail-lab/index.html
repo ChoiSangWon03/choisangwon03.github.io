@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-g="sim" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,17 +11,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/css/ds.css">
 <script src="../../assets/hub/theme.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="style.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#idea">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav class="nav" aria-label="포트폴리오"><a href="present.html">발표 보기</a><a href="../../index.html">포트폴리오</a><a href="../../index.html#index">전체 프로젝트</a></nav>
- </div>
-</header>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#top">요약</a>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
 <main id="top">
 <section class="hero">
  <div class="wrap">
@@ -79,7 +82,7 @@
  <div class="rp-wrap">
   <div>
    <div id="rpMap"></div>
-   <div class="legend"><span><i class="st ok">파랑 점선</i> 허용된 제안 경로</span><span><i class="st frz">주황 점선</i> 차단된 제안 경로</span><span>회색 면: 장애물 · 검은 사각형: 가상 로봇(E-STOP이면 주황)</span></div>
+   <div class="legend"><span><i class="st ok">파랑 점선</i> 허용된 제안 경로</span><span><i class="st frz">빨간 점선</i> 차단된 제안 경로</span><span>회색 면: 장애물 · 검은 사각형: 가상 로봇(E-STOP이면 빨강)</span></div>
   </div>
   <div class="rp-panel">
    <label class="fld">시나리오<select id="rpSel" aria-label="시나리오 선택"></select></label>

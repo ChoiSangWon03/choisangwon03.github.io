@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="sim" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,22 +7,21 @@
 <meta name="description" content="분류, 조립, 품질 판정, 배출을 잇는 가상 생산 라인(Unity 6). 부품 예약과 소비를 장부로 추적하고, 불확실한 상태는 진행하지 않고 멈추도록 만든 결정적 시뮬레이션입니다. 실제 카메라와 AI 비전은 없습니다.">
 <title>Vision-Guided Smart Factory — 불확실하면 멈추는 가상 생산 라인 (시뮬레이션)</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -40,12 +39,10 @@
      <a href="#d5"><b>·</b>문제 해결</a>
      <a href="#d6"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <section class="hero" id="s0" aria-labelledby="h0">

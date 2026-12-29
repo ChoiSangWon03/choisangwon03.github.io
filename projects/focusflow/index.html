@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="ai" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,22 +7,21 @@
 <meta name="description" content="일정 계획, 절대 종료 시각 기반 Focus Timer, 집중 통계를 한 화면에 모은 풀스택 생산성 앱. React + FastAPI + SQLite, 서버 측 세션 인증과 사용자별 리소스 격리.">
 <title>FocusFlow — 흔들리지 않는 타이머와 세션 기반 인증</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -38,12 +37,10 @@
      <a href="#d3"><b>·</b>보안 계층</a>
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->

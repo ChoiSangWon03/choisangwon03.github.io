@@ -1,6 +1,6 @@
 /* SPECTRA showcase. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:dark;
---bg:#07090d;--bg2:#0c1017;--panel:#11151d;--ink:#eeeae2;--ink2:#a9adb8;--rule:#242a36;--g:#e9c98f;--g3:#b98a3e;--g2:#2a2214;--on:#14100a;--am:#e9a64f;--rd:#ff8a80;--ok:#7fe0a8;--glow:rgba(233,201,143,.10);--gp:#7a5410;--hi:#7fd0ff;--lo:#e9c98f;
+--bg:#07090d;--bg2:#0c1017;--panel:#11151d;--ink:#eeeae2;--ink2:#a9adb3;--rule:#262a30;--g:#c9cdd3;--g3:#8e9298;--g2:#1f2329;--on:#14100a;--am:#afb3b9;--rd:#ff8a80;--ok:#7fe0a8;--glow:rgba(201,205,211,.10);--gp:#575b61;--hi:#c3c7cd;--lo:#c9cdd3;
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1160px;--r:12px}
@@ -117,7 +117,7 @@ table.stack td:first-child{font-weight:600;white-space:nowrap}
 :root{color-scheme:light}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
-:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4a525c;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
+:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
 .top,.btn,.chips,.skip,.cta,.btns,.tabs,.foot,.tl button,.ctlbox input,.ctlbox select{display:none!important}
 .ctlbox label{display:none}
 main{padding:0!important}
@@ -149,6 +149,6 @@ a{text-decoration:none}
 .meter{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--rule);overflow:hidden;margin-top:4px}
 .meter i{display:block;height:100%;width:0;background:var(--g)}
 .calc-bars{display:grid;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2)}
-table.stack tr.b td:first-child{color:var(--g)}table.stack tr.m td:first-child{color:#f0b070}table.stack tr.h td:first-child{color:var(--hi)}
+table.stack tr.b td:first-child{color:var(--g)}table.stack tr.m td:first-child{color:#b9bdc3}table.stack tr.h td:first-child{color:var(--hi)}
 td.num{font-family:var(--mono)}
-@media print{:root,.hero{--hi:#0a6a9a;--lo:#7a5410}}
+@media print{:root,.hero{--hi:#60646a;--lo:#575b61}}

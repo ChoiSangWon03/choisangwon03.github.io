@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="ai" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,26 +7,25 @@
 <meta name="description" content="Claude Code·Codex·PowerShell을 Windows ConPTY 위에서 공식 화면 그대로 병렬 실행하고, 세션 상태와 사용량을 공식 인터페이스로만 읽어 보여 주는 Windows 데스크톱 작업대. Rust 엔진 + WPF + WebView2.">
 <title>CONFLUX — 여러 에이전트, 한 작업대</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>
 /* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
 var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');window.__FX=fx;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--mt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -46,12 +45,10 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <a href="#d4"><b>·</b>해결한 문제 (4건)</a>
      <a href="#d5"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
@@ -61,7 +58,8 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <div class="hero-txt">
    <div class="eyebrow">Rust · ConPTY · WPF · WebView2</div>
    <h1 id="h0">여러 에이전트,<br><span>한 작업대.</span></h1>
-   <p class="hero-sub">Claude Code·Codex·PowerShell을 <b>공식 화면 그대로</b> 한 창에서 병렬 실행하고, 세션 상태와 사용량은 공식 인터페이스로만 읽어 보여 주는 Windows 데스크톱 앱입니다.</p><p class="hero-not">에이전트끼리 자동 협업하는 도구는 아닙니다.</p>
+   <p class="hero-sub">Claude Code·Codex·PowerShell을 <b>공식 화면 그대로</b> 한 창에서 병렬 실행하고, 세션 상태와 사용량은 공식 인터페이스로만 읽어 보여 주는 Windows 데스크톱 앱입니다.</p>
+   <p class="who-line">1인 · AI 적극 활용, 제품 방향·시험은 본인</p><p class="hero-not">에이전트끼리 자동 협업하는 도구는 아닙니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 쇼케이스</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="stage" id="stage" aria-labelledby="stageCap">
@@ -97,7 +95,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <p class="lead">Rust로 만든 ConPTY 엔진이 Claude Code·Codex·PowerShell 세션 여러 개를 독립 프로세스로 실행하고, WPF 앱이 이를 그룹·분할 Pane으로 보여 줍니다. 에이전트의 화면은 흉내 내지 않고 <b>공식 TUI를 그대로</b> 띄웁니다. 설치된 Skill·Plugin·MCP의 목록과 상태를 보여 주는 Tools 탭과 한국어/영어 화면 전환도 넣었습니다.</p>
     <h3 style="margin-top:20px">어떤 문제를 풀었나</h3>
     <ul class="q">
-     <li>지금 어떤 에이전트가 어느 폴더에서 돌고, 입력을 기다리는가 일하는가?</li>
+     <li>지금 어떤 에이전트가 어느 폴더에서 돌고, 입력을 기다리는가, 일하는가?</li>
      <li>5시간·주간 구독 한도는 얼마나 남았는가?</li>
      <li>Claude가 하위 에이전트를 몇 개 띄웠고 끝났는가?</li>
      <li>설치된 Skill·Plugin·MCP는 무엇이고 이 프로젝트에서 켜져 있는가?</li>
@@ -193,7 +191,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <!-- S3 명령의 길 -->
 <section class="scene has-track dark" id="s3" aria-labelledby="h3">
  <div class="track" id="tr3" style="--len:320vh"><div class="stick"><div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 03 · Data path</div><h2 id="h3">키 입력 하나가 셸에 닿고, 출력이 돌아오는 길</h2><p class="lead">입력은 주황, 출력은 보라로 이동합니다. 줄 형식과 처리 규칙은 소스 그대로이고, 세션 번호·내용은 예시입니다.<i class="ev cr">코드 재현</i></p></div>
+  <div class="head"><div class="eyebrow">Scene 03 · Data path</div><h2 id="h3">키 입력 하나가 셸에 닿고, 출력이 돌아오는 길</h2><p class="lead">입력은 주황, 출력은 파랑으로 이동합니다. 줄 형식과 처리 규칙은 소스 그대로이고, 세션 번호·내용은 예시입니다.<i class="ev cr">코드 재현</i></p></div>
   <ol class="steps" id="steps3" aria-label="진행 단계"><li>입력</li><li>출력</li></ol>
   <div class="route" id="route"></div>
   <div class="wire" aria-hidden="true"><i></i><span class="pkt" id="pkt"></span></div>

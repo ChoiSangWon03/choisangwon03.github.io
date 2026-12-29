@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="play" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,21 +7,20 @@
 <meta name="description" content="가상의 외계 행성을 3D 궤도 지도로 내려다보고 4개 생태 지역을 탐사하는 인터랙티브 SF 웹 작품. Three.js, Canvas 2D, Web Audio로 외부 CDN 없이 구현했습니다.">
 <title>AURELIA — 인터랙티브 SF 탐사 작품</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -37,12 +36,10 @@
      <a href="#d2"><b>·</b>검증 범위와 한계</a>
      <a href="#d3"><b>·</b>역할·출처·라이선스</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
@@ -153,9 +150,9 @@
    <button type="button" data-b="3" aria-pressed="false">진홍의 황무지</button>
   </div>
   <div class="biomes">
-   <article class="panel biome" data-b="0" style="--ac:#4ce8d6;--tint:#071b22">
+   <article class="panel biome" data-b="0" style="--ac:#ced2d8;--tint:#191919">
     <header><span class="code">SECTOR 01 · 14.2° N, 48.6° E</span><h3>LUMINA FOREST · 발광 우림</h3></header>
-    <div class="sw" aria-hidden="true"><i style="background:#4ce8d6"></i><i style="background:#e8b968"></i><i style="background:#071b22"></i></div>
+    <div class="sw" aria-hidden="true"><i style="background:#ced2d8"></i><i style="background:#bcc0c6"></i><i style="background:#191919"></i></div>
     <table><tbody>
      <tr><th scope="row">환경</th><td>습도 94% · 기압 1.18 atm · 19.4°C</td></tr>
      <tr><th scope="row">탐사 방식</th><td>광학 드론 심도 탐사(2.5D 패럴랙스, 빛줄기·부유 포자)</td></tr>
@@ -163,9 +160,9 @@
      <tr><th scope="row">생명체</th><td>비렐리아 수관보행체 · 미코 랜턴 스트라이더 · 실프 만타(상호작용 후 출현)</td></tr>
     </tbody></table>
    </article>
-   <article class="panel biome" data-b="1" style="--ac:#7cd4ff;--tint:#0c1c2e">
+   <article class="panel biome" data-b="1" style="--ac:#c5c9cf;--tint:#1b1b1b">
     <header><span class="code">SECTOR 02 · 38.7° N, 142.3° E</span><h3>SKY REEF · 부유 암초</h3></header>
-    <div class="sw" aria-hidden="true"><i style="background:#7cd4ff"></i><i style="background:#f2c777"></i><i style="background:#0c1c2e"></i></div>
+    <div class="sw" aria-hidden="true"><i style="background:#c5c9cf"></i><i style="background:#c9cdd3"></i><i style="background:#1b1b1b"></i></div>
     <table><tbody>
      <tr><th scope="row">환경</th><td>고도 4,800m · 풍속 22 m/s · 7.1°C</td></tr>
      <tr><th scope="row">탐사 방식</th><td>고고도 글라이더 기류 탐사(풍향 스트림, 하층 운해)</td></tr>
@@ -173,9 +170,9 @@
      <tr><th scope="row">생명체</th><td>크리스탈리드 첨탑매 · 에테르 가오리 군주(상호작용 후 출현)</td></tr>
     </tbody></table>
    </article>
-   <article class="panel biome" data-b="2" style="--ac:#58b4ff;--tint:#030a16">
+   <article class="panel biome" data-b="2" style="--ac:#a9adb3;--tint:#0a0a0a">
     <header><span class="code">SECTOR 03 · 24.5° S, 118.1° W</span><h3>ABYSSAL SEA · 심연의 바다</h3></header>
-    <div class="sw" aria-hidden="true"><i style="background:#58b4ff"></i><i style="background:#a78bfa"></i><i style="background:#030a16"></i></div>
+    <div class="sw" aria-hidden="true"><i style="background:#a9adb3"></i><i style="background:#999da3"></i><i style="background:#0a0a0a"></i></div>
     <table><tbody>
      <tr><th scope="row">환경</th><td>수심 3,420m · 수압 352 atm · 2.8°C</td></tr>
      <tr><th scope="row">탐사 방식</th><td>잠수정 탐조등(마우스 커서 추적) &amp; 소나 스윕</td></tr>
@@ -183,9 +180,9 @@
      <tr><th scope="row">생명체</th><td>레비아탄 아우렐리우스 · 심해 유리해파리 · 해구 등불추적자(소나 후 출현)</td></tr>
     </tbody></table>
    </article>
-   <article class="panel biome" data-b="3" style="--ac:#ff6e4a;--tint:#1c0a09">
+   <article class="panel biome" data-b="3" style="--ac:#979ba1;--tint:#0f0f0f">
     <header><span class="code">SECTOR 04 · 19.8° S, 26.4° E</span><h3>CRIMSON WASTES · 진홍의 황무지</h3></header>
-    <div class="sw" aria-hidden="true"><i style="background:#ff6e4a"></i><i style="background:#f5b856"></i><i style="background:#1c0a09"></i></div>
+    <div class="sw" aria-hidden="true"><i style="background:#979ba1"></i><i style="background:#bfc3c9"></i><i style="background:#0f0f0f"></i></div>
     <table><tbody>
      <tr><th scope="row">환경</th><td>유황 가스 4.1% · 복사열 74°C · 지진 활성</td></tr>
      <tr><th scope="row">탐사 방식</th><td>열화상 로버 &amp; 지진파 관측(상승 불티·화산재 입자)</td></tr>
@@ -347,7 +344,7 @@
    <div class="grid2">
     <div class="panel">
      <h4>역할과 도구</h4>
-     <p class="small mute" style="margin:0">작품의 기획, 세계관 방향, 품질 기준은 제가 정했습니다. 구조 설계와 코드 구현, 이미지 생성 지시문, 자동 점검과 수정은 AI(Google Antigravity 환경의 Gemini 모델)가 했습니다. 구현은 AI가 주도한 협업이었습니다.</p>
+     <p class="small mute" style="margin:0">작품의 기획, 세계관 방향, 품질 기준은 제가 정했습니다. 구조 설계와 코드 구현, 이미지 생성 지시문, 자동 점검과 수정은 AI(Google Antigravity 환경의 Gemini 모델)가 했습니다. AI를 적극 활용한 협업이었습니다.</p>
     </div>
     <div class="panel">
      <h4>에셋 출처</h4>

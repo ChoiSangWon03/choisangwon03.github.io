@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="sim" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,24 +7,23 @@
 <meta name="description" content="파라미터 JSON 하나로 조립 지그의 STEP·STL을 만들고, 생성된 파일을 네 가지 경로로 다시 읽어 핀–구멍 정렬·간격·간섭을 확인하는 Python CLI. 실제 STL을 브라우저에서 다시 읽어 검증값을 재계산해 볼 수 있습니다.">
 <title>Parametric Jig Studio — 만든 CAD를 다시 읽어 검증하는 지그 생성기</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
 document.documentElement.classList.add('js');window.__REDUCED=r;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--mg:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -42,12 +41,10 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
      <a href="#d4"><b>·</b>문제 해결 과정</a>
      <a href="#d5"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= 히어로 ================= -->
@@ -124,9 +121,9 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
    <div class="viewer" id="v1" data-design="standard">
     <img class="fb" src="media/exploded_standard.png" alt="Standard 설계의 분해 배치 렌더">
     <canvas tabindex="0" aria-label="지그와 부품 3D 모형. 끌어서 회전, 방향키로 회전, + - 로 확대 축소"></canvas>
-    <span class="dlab" data-lab="A" style="--c:#2fd0ff">Datum A · 부품 안착면</span>
-    <span class="dlab" data-lab="B" style="--c:#ff58b2">Datum B · X 펜스</span>
-    <span class="dlab" data-lab="C" style="--c:#7dff9a">Datum C · Y 펜스</span>
+    <span class="dlab" data-lab="A" style="--c:#bcc0c6">Datum A · 부품 안착면</span>
+    <span class="dlab" data-lab="B" style="--c:#94989e">Datum B · X 펜스</span>
+    <span class="dlab" data-lab="C" style="--c:#e1e5eb">Datum C · Y 펜스</span>
     <div class="vmsg" hidden></div>
     <span class="vtag ev rec">실제 STL</span>
    </div>

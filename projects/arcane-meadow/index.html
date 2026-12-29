@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="play" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,21 +7,20 @@
 <meta name="description" content="마법진을 소환하고 충전해 조준 방향으로 쏘는 3D 판타지 액션 프로토타입. Unity 6 · URP · C#. 저장 횟수 모델, 모듈 계약 구조, 보스 3페이즈, 자동 조종 검증.">
 <title>ARCANE MEADOW — 마법진을 소환·충전·발사하는 3D 마법 액션</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -38,12 +37,10 @@
      <a href="#d3"><b>·</b>문제와 해결</a>
      <a href="#d4"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
@@ -52,7 +49,7 @@
   <div class="hero-txt">
    <div class="eyebrow">Unity 6 · URP · C# · 3D 판타지 액션 프로토타입</div>
    <h1 id="h0">마법진을 열고,<br><span>충전해서, 조준한 곳에 쏩니다.</span></h1>
-   <p class="hero-sub">초원에서 출발해 협곡과 성문을 지나 화염 드래곤을 쓰러뜨리고 마왕성 대회랑까지 가는 1인용 프로토타입입니다. <b>모든 공격 마법이 “소환 → 충전 → 발사”라는 같은 순서</b>을 따릅니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p>
+   <p class="hero-sub">초원에서 출발해 협곡과 성문을 지나 화염 드래곤을 쓰러뜨리고 마왕성 대회랑까지 가는 1인용 프로토타입입니다. <b>모든 공격 마법이 “소환 → 충전 → 발사”라는 같은 순서</b>를 따릅니다. 씬은 비워 두고 월드와 전투, 연출은 코드가 만듭니다.</p>
 <p class="hero-not">1인 프로젝트 · AI 코딩 도구로 제작, 기획과 방향 결정은 본인</p>
    <p class="hero-not">지금 빌드는 봉인된 안쪽 문 앞에서 끝나고 마왕 전투는 없습니다. 난이도와 조작감은 아직 사람이 평가하지 않았습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>

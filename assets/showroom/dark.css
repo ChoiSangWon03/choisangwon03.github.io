@@ -14,7 +14,7 @@
 
 /* 공통 어두운 색 기준 (쇼룸과 같음). 강조색은 프로젝트별로 그대로 둔다. */
 :root:not([data-theme=light]){
---bg:#000;--stage:#000;--bg2:#0d0d0f;--panel:#161618;--card:#161618;--raise:#1d1d1f;
+--bg:#000;--stage:#000;--bg2:#0d0d0f;--panel:#141416;--card:#141416;--raise:#1d1d1f;
 --rule:#323236;--line:#323236;--ink:#f5f5f7;--ink2:#a1a1a8}
 :root:not([data-theme=light]) .hero,:root:not([data-theme=light]) .gate,:root:not([data-theme=light]) .sshow .dark{--bg:#000;--bg2:#0d0d0f;--panel:#161618;--rule:#323236}
 /* --paper는 ds.css에서는 바탕색, VisionArm(.sshow)에서는 밝은 글자색이라 VisionArm은 제외한다 */
@@ -25,3 +25,40 @@ header.top{background:color-mix(in srgb,var(--bg,var(--paper)) 80%,transparent);
 main .btn{border-radius:99px}
 main .panel,main figure.panel,main .card{border-radius:18px}
 main h1,main h2{letter-spacing:-.035em}
+
+/* ---------- 상세 페이지 통일 (은색 · 한 가지 윗줄) ---------- */
+:root:not([data-theme=light]){--cobalt:#c9ced6;--cobalt-bg:#1c1d21;--panel:#141416;--card:#141416}
+header.top{border-bottom:1px solid var(--rule,#323236);padding:0;height:auto}
+header.top>div{width:min(1160px,100% - 40px)!important;max-width:none!important;margin:0 auto!important;padding:0!important;min-height:58px;height:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header.top .brand{font:800 15px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;color:var(--ink);letter-spacing:0;text-decoration:none;margin:0}
+header.top nav{display:flex;align-items:center;gap:20px;margin:0 0 0 auto;padding:0;flex-wrap:nowrap}
+header.top nav>a,header.top nav>button,header.top nav summary{font:600 14px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif!important;color:var(--ink2)!important;background:none!important;border:0!important;border-radius:0!important;padding:6px 0!important;margin:0!important;min-height:0!important;text-decoration:none;cursor:pointer;white-space:nowrap}
+header.top nav>a:hover,header.top nav>button:hover,header.top nav summary:hover{color:var(--ink)!important}
+@media(max-width:700px){header.top .hide-s{display:none!important}header.top nav{gap:14px}header.top nav>a,header.top nav>button,header.top nav summary{font-size:13px!important}}
+main .hero h1:not(:has(+ .hero-sub code)){font-size:clamp(30px,3.6vw,50px)!important;line-height:1.2!important;text-wrap:balance}
+.who-line{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.stage-gui{width:30%!important;top:-14px!important}
+@media(max-width:560px){.stage-gui{width:36%!important;top:0!important}}
+.stats dd{font-size:clamp(20px,2.1vw,27px);white-space:nowrap}
+.hero .stats dd b{white-space:nowrap}
+
+/* ---------- 강조색: 스틸 블루, 제조·실물 하드웨어 라벨만 구리색 ---------- */
+html[data-g]{--tone:#6ea0dc;--label:#6ea0dc}
+html[data-hw]{--label:#d49a52}
+html[data-g][data-theme=light]{--tone:#2b5f9e;--label:#2b5f9e}
+html[data-hw][data-theme=light]{--label:#8a5312}
+:root:not([data-theme=light])[data-g] main .hero h1 :is(span,em){color:var(--tone)!important;-webkit-text-fill-color:currentColor}
+:root:not([data-theme=light])[data-g] main :is(.lvl b,.eyebrow){color:var(--label)}
+:root:not([data-theme=light])[data-g] main .lvl b{border-color:var(--label);background:color-mix(in srgb,var(--label) 14%,transparent)}
+:root:not([data-theme=light])[data-g] main h2{text-decoration:none;border-left:0}
+:root:not([data-theme=light])[data-g] main h2::after{content:"";display:block;width:36px;height:2px;margin-top:10px;background:var(--tone)}
+
+/* ---------- 도식·파형·주의 상자 색 (화면 어두운 모드) ----------
+   1번 계열 스틸 블루, 2번 계열 구리, 3번 계열 옅은 파랑, 합격 초록, 실패 빨강 */
+:root:not([data-theme=light])[data-g],
+:root:not([data-theme=light])[data-g] :is(.hero,.dark,.gate,.sshow,.scene){
+--cy:#6ea0dc;--ac:#6ea0dc;--c:#6ea0dc;--am:#d49a52;--amb:#d49a52;--mg:#a2b6ee;
+--vi:#6ea0dc;--hot:#d49a52;--hot2:#e6b877;--grn:#4cc780;--verm:#ff7a6b;--verm-bg:rgba(255,122,107,.1);--unk:#d49a52}
+/* 범위·주의 안내 상자는 실패가 아니므로 구리색 */
+:root:not([data-theme=light])[data-g] main .scope{border-color:rgba(212,154,82,.55);background:rgba(212,154,82,.09)}
+:root:not([data-theme=light])[data-g] main .scope b{color:#d49a52}

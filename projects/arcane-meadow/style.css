@@ -1,6 +1,6 @@
 /* ARCANE MEADOW showcase. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:dark;
---bg:#0b0912;--bg2:#100d1b;--panel:#161226;--ink:#ece9f6;--ink2:#a9a4c0;--rule:#2a2442;--g:#b9a0ff;--g3:#6a4fd1;--g2:#251c45;--on:#0b0912;--am:#ffb35f;--rd:#ff7f8a;--ok:#72e4a8;--glow:rgba(122,86,255,.18);--gp:#5b3fc4;--fire:#ff8a50;--frost:#79d6ff;--bolt:#c99aff;--ward:#72e4c0;
+--bg:#0b0912;--bg2:#0f0f0f;--panel:#151515;--ink:#e7ebf1;--ink2:#a3a7ad;--rule:#24282e;--g:#abafb5;--g3:#62666c;--g2:#1f2329;--on:#0b0912;--am:#bfc3c9;--rd:#ff7f8a;--ok:#72e4a8;--glow:rgba(114,118,124,.18);--gp:#54585e;--fire:#ff8a50;--frost:#79d6ff;--bolt:#c99aff;--ward:#72e4c0;
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1160px;--r:12px}
@@ -117,7 +117,7 @@ table.stack td:first-child{font-weight:600;white-space:nowrap}
 :root{color-scheme:light}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
-:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4a525c;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
+:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
 .top,.btn,.chips,.skip,.cta,.btns,.tabs,.foot,.tl button,.ctlbox input,.ctlbox select{display:none!important}
 .ctlbox label{display:none}
 main{padding:0!important}

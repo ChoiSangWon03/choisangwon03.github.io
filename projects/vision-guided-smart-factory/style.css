@@ -1,16 +1,16 @@
 /* Vision-Guided Smart Factory case study. 외부 글꼴·CDN 없음.
    색의 의미: 청록 = 코드·상태 / 호박 = 시뮬레이션·경고 / 연두 = 기록 자료 / 적색 = 거부·정지 */
 :root{color-scheme:light dark;
---bg:light-dark(#eef2f4,#080c0f);--bg2:light-dark(#e1e8ec,#0e1519);--panel:light-dark(#fff,#121b20);--stage:light-dark(#d5dee3,#05080a);
---ink:light-dark(#10181c,#e8f0f3);--ink2:light-dark(#46565e,#92a5ad);--rule:light-dark(#c3d0d6,#22323a);
---cy:light-dark(#00657a,#38d4f0);--cy2:light-dark(#cdeaf1,#0a2a33);
---amb:light-dark(#8a5300,#ffb020);--amb2:light-dark(#f6e6c2,#33260a);
---grn:light-dark(#3d6b00,#a8e63c);--grn2:light-dark(#e2efc6,#1a280a);
+--bg:light-dark(#eef2f4,#080c0f);--bg2:light-dark(#e1e8ec,#0e1519);--panel:light-dark(#fff,#1a1a1a);--stage:light-dark(#d8dce2,#05080a);
+--ink:light-dark(#10181c,#e8f0f3);--ink2:light-dark(#50545a,#9ea2a8);--rule:light-dark(#caced4,#2c3036);
+--cy:light-dark(#585c62,#bec2c8);--cy2:light-dark(#e1e5eb,#22262c);
+--amb:light-dark(#5c6066,#bcc0c6);--amb2:light-dark(#e3e7ed,#24282e);
+--grn:light-dark(#3d6b00,#a8e63c);--grn2:light-dark(#e6eaf0,#20242a);
 --red:light-dark(#b02c0b,#ff6a45);--red2:light-dark(#f7d9cf,#3a150c);
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1180px;--r:8px}
-.hero,.dark{--bg:#080c0f;--bg2:#0e1519;--panel:#121b20;--stage:#05080a;--ink:#e8f0f3;--ink2:#92a5ad;--rule:#22323a;--cy:#38d4f0;--cy2:#0a2a33;--amb:#ffb020;--amb2:#33260a;--grn:#a8e63c;--grn2:#1a280a;--red:#ff6a45;--red2:#3a150c;color:var(--ink)}
+.hero,.dark{--bg:#080c0f;--bg2:#0e1519;--panel:#1a1a1a;--stage:#05080a;--ink:#e8f0f3;--ink2:#9ea2a8;--rule:#2c3036;--cy:#bec2c8;--cy2:#22262c;--amb:#bcc0c6;--amb2:#24282e;--grn:#a8e63c;--grn2:#20242a;--red:#ff6a45;--red2:#3a150c;color:var(--ink)}
 a:hover{color:var(--cy)}
 :focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:3px}
 h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.02em}
@@ -38,7 +38,7 @@ code,.mono{font-family:var(--mono);font-size:.92em}
 .menu .list{position:absolute;right:0;top:46px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:8px;min-width:250px;box-shadow:0 12px 40px #0006;max-height:calc(100vh - 80px);overflow:auto}
 .menu .list a b{font:600 11px var(--mono);color:var(--cy);width:20px}
 /* hero */
-.hero{background:radial-gradient(900px 420px at 85% 0%,#3a2208 0,transparent 70%),#080c0f;padding:clamp(36px,6vw,80px) 0 40px}
+.hero{background:radial-gradient(900px 420px at 85% 0%,#23272d 0,transparent 70%),#080c0f;padding:clamp(36px,6vw,80px) 0 40px}
 .hero h1{font-size:clamp(30px,4.8vw,54px);font-weight:820;margin-bottom:18px;max-width:22ch}
 .hero h1 span{color:var(--cy)}
 .hero-sub{font-size:clamp(16px,1.6vw,20px);color:var(--ink2);max-width:60ch}
@@ -142,11 +142,11 @@ td code,th code{white-space:nowrap}
 .lb.on{display:flex}
 .lb>div{max-width:min(1280px,100%);max-height:100%;overflow:auto}
 .lb img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
-.lb p{color:#dde3f5;font-size:14px;margin:10px 0 0;text-align:center}
+.lb p{color:#dfe3e9;font-size:14px;margin:10px 0 0;text-align:center}
 .lb button{position:fixed;top:12px;right:12px;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #fff6;background:#111a;color:#fff;font:600 14px var(--sans);cursor:pointer}
 @media print{
  @page{size:A4;margin:12mm}
- :root,.hero,.dark{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#fff;--ink:#111;--ink2:#333;--rule:#bbb;--cy:#00576b;--cy2:#e6f3f6;--amb:#7a4a00;--amb2:#fbf1da;--grn:#355d00;--grn2:#eef5de;--red:#a02508;--red2:#fbe6df}
+ :root,.hero,.dark{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#fff;--ink:#111;--ink2:#333;--rule:#bbb;--cy:#4b4f55;--cy2:#edf1f7;--amb:#51555b;--amb2:#eef2f8;--grn:#355d00;--grn2:#eef2f8;--red:#a02508;--red2:#fbe6df}
  .hero{background:#fff}.top,.cta,.needjs,.btnrow,.skip,.steps,.lb{display:none!important}
  .nojs{display:block!important}.printimg{display:block}
  main{padding-top:0}.scene{padding:6mm 0!important;border:0}

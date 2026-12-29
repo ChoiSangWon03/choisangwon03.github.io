@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-hw data-g="emb" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,8 @@
 <meta name="description" content="PC GUI에서 보낸 한 줄의 명령이 Wi-Fi TCP, ESP32-CAM, UART, STM32 PWM을 거쳐 서보 6개를 움직이는 직접 제작 로봇팔. STM32F411 · ESP32-CAM · Python.">
 <title>VisionArm — 한 줄의 명령으로 움직이는 6서보 로봇팔</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="page.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="page.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script type="importmap">{ "imports": { "three": "../../assets/vendor/three/three.module.min.js" } }</script>
 <script>
 /* 몰입형 연출(LEVEL 02)은 넓은 화면 + 움직임 줄이기 아님 + WebGL 가능일 때만. 아니면 같은 내용이 정적 페이지로 보입니다. ?static 으로 강제 가능. */
@@ -19,20 +19,18 @@ d.classList.add('js');
 if(innerWidth>=900&&!r&&gl){d.classList.add('fx');document.addEventListener('DOMContentLoaded',function(){import('./main.js').catch(function(e){console.error(e);d.classList.remove('fx');});});}
 window.__NOMOTION=r;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html">최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#lv2">구현 쇼케이스</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <a href="present.html">발표 보기</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview">한눈에 보기</a>
@@ -47,11 +45,10 @@ window.__NOMOTION=r;})();
      <a href="#d5">검증 범위와 한계</a>
      <a href="#d6">웹 쇼케이스 구현과 검증</a>
     </div></details>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= 첫 화면 ================= -->
@@ -61,6 +58,7 @@ window.__NOMOTION=r;})();
    <div class="eyebrow">STM32F411 · ESP32-CAM · Python</div>
    <h1 id="h0">VisionArm</h1>
    <p class="hero-sub">PC에서 보낸 <code>S2:1200</code> 한 줄이<br>서보 여섯 개를 움직이는 로봇팔.</p>
+   <p class="hero-p">1인 프로젝트 · AI 적극 활용 · 본인: 골판지 프레임 제작, 실물 시연 확인</p>
    <p class="hero-p">골판지 프레임에 서보 6개를 달아 직접 만들었습니다. 같은 GUI에서 ESP32-CAM 영상을 보며 조작합니다.</p>
    <ol class="flow" aria-label="명령이 지나는 경로">
     <li><b>Python GUI</b><small>한 줄 명령</small></li>
@@ -71,7 +69,6 @@ window.__NOMOTION=r;})();
     <li><b>서보 ×6</b><small>PWM 50 Hz</small></li>
    </ol>
    <div class="cta"><a class="btn pri" href="#lv2">구현 쇼케이스</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
-   <p class="hero-p">1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성) · 본인: 골판지 프레임 제작, 실물 시연 확인</p>
   </div>
   <figure class="hero-fig">
    <div class="hero-media">
@@ -391,11 +388,11 @@ window.__NOMOTION=r;})();
     <li><h4>PC · Python Tkinter GUI</h4><p>버튼 하나가 한 줄의 글자가 됩니다. <code>S2:1200</code> 끝에 개행을 붙여 Wi-Fi로 TCP 3333 포트에 보냅니다.
      <span class="bytes sm"><span><b>S</b>53</span><span><b>2</b>32</span><span><b>:</b>3A</span><span><b>1</b>31</span><span><b>2</b>32</span><span><b>0</b>30</span><span><b>0</b>30</span><span class="nl"><b>↵</b>0A</span></span><i class="ev">코드 재현</i></p></li>
     <li><h4>ESP32-CAM · 브리지</h4><p>한 줄을 모아 길이와 문자만 확인한 뒤 UART로 STM32에 전달합니다. 명령의 뜻은 해석하지 않습니다.
-     <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="문자 S(0x53)의 UART 파형: 시작 비트, 하위 비트부터 8비트, 정지 비트"><path d="M 10 26 L 61.7 26 L 61.7 96 L 113.3 96 L 113.3 26 L 165.0 26 L 216.7 26 L 216.7 96 L 268.3 96 L 320.0 96 L 320.0 26 L 371.7 26 L 371.7 96 L 423.3 96 L 423.3 26 L 475.0 26 L 475.0 96 L 526.7 96 L 526.7 26 L 578.3 26 L 630.0 26" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round"/><line x1="61.7" y1="14" x2="61.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="87.5" y="138" text-anchor="middle">시작</text><line x1="113.3" y1="14" x2="113.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="139.2" y="138" text-anchor="middle">1</text><line x1="165.0" y1="14" x2="165.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="190.8" y="138" text-anchor="middle">1</text><line x1="216.7" y1="14" x2="216.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="242.5" y="138" text-anchor="middle">0</text><line x1="268.3" y1="14" x2="268.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="294.2" y="138" text-anchor="middle">0</text><line x1="320.0" y1="14" x2="320.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="345.8" y="138" text-anchor="middle">1</text><line x1="371.7" y1="14" x2="371.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="397.5" y="138" text-anchor="middle">0</text><line x1="423.3" y1="14" x2="423.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="449.2" y="138" text-anchor="middle">1</text><line x1="475.0" y1="14" x2="475.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="500.8" y="138" text-anchor="middle">0</text><line x1="526.7" y1="14" x2="526.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="552.5" y="138" text-anchor="middle">정지</text></svg>
+     <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="문자 S(0x53)의 UART 파형: 시작 비트, 하위 비트부터 8비트, 정지 비트"><path d="M 10 26 L 61.7 26 L 61.7 96 L 113.3 96 L 113.3 26 L 165.0 26 L 216.7 26 L 216.7 96 L 268.3 96 L 320.0 96 L 320.0 26 L 371.7 26 L 371.7 96 L 423.3 96 L 423.3 26 L 475.0 26 L 475.0 96 L 526.7 96 L 526.7 26 L 578.3 26 L 630.0 26" fill="none" stroke="#95999f" stroke-width="3" stroke-linejoin="round"/><line x1="61.7" y1="14" x2="61.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="87.5" y="138" text-anchor="middle">시작</text><line x1="113.3" y1="14" x2="113.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="139.2" y="138" text-anchor="middle">1</text><line x1="165.0" y1="14" x2="165.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="190.8" y="138" text-anchor="middle">1</text><line x1="216.7" y1="14" x2="216.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="242.5" y="138" text-anchor="middle">0</text><line x1="268.3" y1="14" x2="268.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="294.2" y="138" text-anchor="middle">0</text><line x1="320.0" y1="14" x2="320.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="345.8" y="138" text-anchor="middle">1</text><line x1="371.7" y1="14" x2="371.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="397.5" y="138" text-anchor="middle">0</text><line x1="423.3" y1="14" x2="423.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="449.2" y="138" text-anchor="middle">1</text><line x1="475.0" y1="14" x2="475.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="500.8" y="138" text-anchor="middle">0</text><line x1="526.7" y1="14" x2="526.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="552.5" y="138" text-anchor="middle">정지</text></svg>
      <small>UART 115200 bps · 8N1 · 첫 글자 'S' (0x53) · 1비트 ≈ 8.7 µs · GPIO13 → PA10 <i class="ev">코드 재현</i></small></p></li>
     <li><h4>STM32F411RE · NUCLEO</h4><p>여기서 처음 뜻을 읽습니다. 인터럽트는 한 바이트씩 32바이트 버퍼에 담기만 하고, 메인 루프가 줄을 해석해 서보 번호(1–6), 폭(500–2500 µs, S2는 2200 µs까지)을 검사한 뒤 TIM3 CCR1에 1200을 씁니다. <i class="ev">코드 재현</i></p></li>
     <li><h4>PWM · PA6 · TIM3 CH1</h4><p>1초에 50번, 1.2 ms씩. 20 ms마다 1200 µs 동안 HIGH. 서보 2번(어깨, MG996R)이 이 폭을 위치 목표로 받습니다.
-     <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="50 Hz PWM 파형: 주기 20 ms, HIGH 1.2 ms"><path d="M 10 96 L 50.4 96 L 50.4 26 L 66.6 26 L 66.6 96 L 320.0 96 L 320.0 26 L 336.2 26 L 336.2 96 L 589.6 96 L 589.6 26 L 605.7 26 L 605.7 96 L 630 96" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round"/><line x1="50.4" y1="122" x2="320.0" y2="122" stroke="#a3a7ad"/><text x="185.2" y="144" text-anchor="middle">주기 20 ms</text><text class="bit" x="76.6" y="22">1.2 ms HIGH</text></svg>
+     <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="50 Hz PWM 파형: 주기 20 ms, HIGH 1.2 ms"><path d="M 10 96 L 50.4 96 L 50.4 26 L 66.6 26 L 66.6 96 L 320.0 96 L 320.0 26 L 336.2 26 L 336.2 96 L 589.6 96 L 589.6 26 L 605.7 26 L 605.7 96 L 630 96" fill="none" stroke="#95999f" stroke-width="3" stroke-linejoin="round"/><line x1="50.4" y1="122" x2="320.0" y2="122" stroke="#a3a7ad"/><text x="185.2" y="144" text-anchor="middle">주기 20 ms</text><text class="bit" x="76.6" y="22">1.2 ms HIGH</text></svg>
      <small>폭은 실제 비율 그대로 · 회전 각도 표현은 개념 <i class="ev">코드 재현</i></small></p></li>
     <li><h4>응답 · 영상</h4><p>STM32의 답은 UART와 TCP를 거쳐 PC로 돌아오고, 카메라 영상은 HTTP :81/stream으로 따로 갑니다.</p></li>
    </ol>

@@ -1,6 +1,6 @@
 /* AURELIA showcase. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:dark;
---bg:#060b0f;--bg2:#0a1118;--panel:#0f171f;--ink:#eeeae2;--ink2:#a9adb8;--g:#4ce8d6;--g3:#1fa596;--g2:#0e2a2a;--on:#04201d;--am:#e9a64f;--rd:#ff8a80;--ok:#7fe0a8;--glow:rgba(76,232,214,.10);--gp:#0a6b62;--hi:#e8b968;--lo:#4ce8d6;--rule:#21303a;
+--bg:#060b0f;--bg2:#101010;--panel:#161616;--ink:#eeeae2;--ink2:#a9adb3;--g:#ced2d8;--g3:#90949a;--g2:#22262c;--on:#1c1c1c;--am:#afb3b9;--rd:#ff8a80;--ok:#7fe0a8;--glow:rgba(206,210,216,.10);--gp:#5b5f65;--hi:#bcc0c6;--lo:#ced2d8;--rule:#2a2e34;
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1160px;--r:12px}
@@ -117,7 +117,7 @@ table.stack td:first-child{font-weight:600;white-space:nowrap}
 :root{color-scheme:light}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
-:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4a525c;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
+:root,.hero{--bg:#fff;--bg2:#f3f3f0;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:var(--gp);--g2:#eee;--on:#fff;--glow:transparent}
 .top,.btn,.chips,.skip,.cta,.btns,.tabs,.foot,.tl button,.ctlbox input,.ctlbox select{display:none!important}
 .ctlbox label{display:none}
 main{padding:0!important}
@@ -157,4 +157,4 @@ kbd{font:600 .82em var(--mono);border:1px solid var(--rule);border-bottom-width:
 .ring button:hover,.ring.done button{background:var(--g2)}
 .mini{margin:0}.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--rule);cursor:zoom-in}
 .mini figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
-@media print{:root,.hero{--hi:#7a5410;--lo:#0a6b62}.biome{display:block!important}.ring{display:none}.stage img{max-height:90mm;width:auto;aspect-ratio:auto}}
+@media print{:root,.hero{--hi:#575b61;--lo:#5b5f65}.biome{display:block!important}.ring{display:none}.stage img{max-height:90mm;width:auto;aspect-ratio:auto}}

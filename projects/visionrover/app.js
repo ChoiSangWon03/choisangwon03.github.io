@@ -51,7 +51,7 @@ document.querySelectorAll('.chain').forEach(ch => {
   const ctrlCls = { pC1: 'l', pC2: 'l', pMa: 'l', pSa: 'l' };
   let step = FX ? 0 : 2, cut = 'ok';
   const dots = [];
-  const mk = (id, n, cls, rev) => { const path = P(id), len = path.getTotalLength(); for (let i = 0; i < n; i++) { const c = svgEl('circle', { r: 5.5, class: 'pk', fill: cls === 'v' ? '#4cc3ff' : '#b9f23c' }, pkts); dots.push({ c, path, len, off: i / n, rev: rev, cls }); } };
+  const mk = (id, n, cls, rev) => { const path = P(id), len = path.getTotalLength(); for (let i = 0; i < n; i++) { const c = svgEl('circle', { r: 5.5, class: 'pk', fill: cls === 'v' ? '#6ea0dc' : '#d49a52' }, pkts); dots.push({ c, path, len, off: i / n, rev: rev, cls }); } };
   ctrlPaths.forEach(id => mk(id, 3, 'l', false)); mk('pPong', 2, 'l', true); vidPaths.forEach(id => mk(id, 4, 'v', false));
   const state = () => ({ ctrl: cut !== 'ctrl' && (step === 0 || step === 2), vid: cut !== 'video' && (step === 1 || step === 2) });
   function apply() {

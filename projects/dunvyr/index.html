@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="play" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,27 +7,26 @@
 <meta name="description" content="DUNVYR(던비르) — 개발 초기. Godot 4.8과 Rust(godot-rust) 연동 기반, 규칙·표현 분리 구조와 합성 입력 테스트 기록. 게임 콘텐츠는 아직 임시 단계입니다.">
 <title>DUNVYR — 개발 초기, Godot와 Rust 연동 기반</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-.state{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;border:1px solid #ffcf8a66;background:#ffffff10;border-radius:10px;padding:10px 14px;margin:0 0 20px;font-size:14px}
-.state b{color:#ffcf8a;font:700 13px var(--mono);letter-spacing:.04em}
-@media print{.state{border-color:#999;background:none}.state b{color:#8a4a00}}
+.state{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;border:1px solid #d3d7dd66;background:#ffffff10;border-radius:10px;padding:10px 14px;margin:0 0 20px;font-size:14px}
+.state b{color:#d3d7dd;font:700 13px var(--mono);letter-spacing:.04em}
+@media print{.state{border-color:#999;background:none}.state b{color:#565a60}}
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>현재 상태</a>
@@ -39,12 +38,10 @@
      <a href="#d2"><b>·</b>문제 해결</a>
      <a href="#d3"><b>·</b>미검증과 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="fpga" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,26 +7,27 @@
 <meta name="description" content="USB-C 전원으로 CAN 2채널과 RS-485를 다루는 4층 KiCad 기판 설계 사례. 82개 부품과 92개 net을 설계 파일에서 읽어 전원 경로·신호 경로·회로도를 직접 탐색하고, 다섯 번의 실패 기록과 검증하지 않은 범위를 함께 정리했습니다. 기판은 제작하지 않았습니다.">
 <title>RoboLink-4 — USB-C 전원 4층 제어 기판 설계 사례</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);var h=document.documentElement;h.classList.add('js');if(!r&&innerWidth>=900)h.classList.add('fx');})();</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
- <a class="brand" href="../../index.html"><i></i>최상원</a>
+ <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
-  <a class="hide-s" href="#overview">요약</a><a class="hide-s" href="#showcase">구현 탐색</a><a class="hide-s" href="#deep">기술 상세</a>
-<a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a>
    <p>LEVEL 02 · 구현 탐색</p><a href="#s1"><b>·</b>보드 탐색기</a><a href="#s2"><b>·</b>전원 경로</a><a href="#s3"><b>·</b>신호 경로</a><a href="#s4"><b>·</b>회로도</a><a href="#s5"><b>·</b>실패 기록 5건</a><a href="#s6"><b>·</b>설계 판단 8가지</a><a href="#s7"><b>·</b>전원 잠금 상태기</a>
    <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>MCU 64핀 표</a><a href="#d2"><b>·</b>검증 범위와 한계</a><a href="#d3"><b>·</b>3D 렌더</a><a href="#d4"><b>·</b>관련 작업</a>
    <p>이동</p><a href="../../index.html">포트폴리오</a>
   </div></details>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn">A4 인쇄</button>
  </nav>
 </div></header>
@@ -80,7 +81,7 @@
  <div id="s1" style="margin-top:44px"><h3>보드 탐색기 <i class="ev cn">개념</i></h3><p class="mute" style="max-width:68ch">구역을 선택하면 그 부분이 확대되고 주요 net이 노란색으로 표시됩니다. '구조도'는 배선을 층별 색으로 다시 그린 것입니다.</p>
  <div class="vwr" id="v-main">
   <div class="vbar needjs"><button type="button" data-mode="top" aria-pressed="true">윗면 렌더</button><button type="button" data-mode="bot" aria-pressed="false">아랫면 렌더</button><button type="button" data-mode="iso" aria-pressed="false">사선 렌더</button><button type="button" data-mode="layers" aria-pressed="false">구조도(층별)</button><span class="sp"></span>
-   <span class="vlay needjs" hidden style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#e0524d">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#59c76b">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#d9c24a">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#4d8fe0">B.Cu</button></span>
+   <span class="vlay needjs" hidden style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span>
    <button type="button" data-act="reset">전체 보기</button></div>
   <div class="vstage"><div class="vzoom"><img class="vbg" src="media/pcb-top.jpg" alt="KiCad 3D 렌더: 기판 윗면" width="1800" height="1123"><svg class="vsvg" viewBox="0 0 1800 1123" role="img" aria-label="구역과 net 강조 겹침"></svg></div></div>
   <p class="vnote needjs"></p>
@@ -92,7 +93,7 @@
 
  <div id="s2" style="margin-top:64px"><h3>전원 경로: VBUS에서 +3V3까지 <i class="ev cj">코드 재현</i></h3><p class="mute" style="max-width:68ch">netlist에서 이어진 순서대로 단계를 따라갑니다. 강조된 선은 각 단계에서 새로 생기는 net이며, 내층 배선은 점선입니다.</p>
  <div class="vwr" id="v-pow">
-  <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#e0524d">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#59c76b">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#d9c24a">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#4d8fe0">B.Cu</button></span><button type="button" data-act="prev">이전</button><small id="powcnt"></small><button type="button" data-act="next">다음</button></div>
+  <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span><button type="button" data-act="prev">이전</button><small id="powcnt"></small><button type="button" data-act="next">다음</button></div>
   <div class="vstage"><div class="vzoom"><img class="vbg" src="media/pcb-top.jpg" alt="KiCad 3D 렌더: 기판 윗면" width="1800" height="1123"><svg class="vsvg" viewBox="0 0 1800 1123" role="img" aria-label="전원 경로 강조"></svg></div></div>
   <p class="vnote needjs"></p><div class="steps needjs"></div><div class="vinfo" id="powinfo"></div>
  </div>
@@ -103,7 +104,7 @@
 
  <div id="s3" style="margin-top:64px"><h3>신호 경로 <i class="ev cj">코드 재현</i></h3><p class="mute" style="max-width:68ch">통신 계통을 고르면 MCU 핀에서 커넥터까지의 배선과 연결된 핀 목록이 나옵니다.</p>
  <div class="vwr" id="v-sig">
-  <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#e0524d">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#59c76b">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#d9c24a">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#4d8fe0">B.Cu</button></span></div>
+  <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span></div>
   <div class="vstage"><div class="vzoom"><img class="vbg" src="media/pcb-top.jpg" alt="KiCad 3D 렌더: 기판 윗면" width="1800" height="1123"><svg class="vsvg" viewBox="0 0 1800 1123" role="img" aria-label="신호 경로 강조"></svg></div></div>
   <p class="vnote needjs"></p><div class="steps needjs"></div><div class="vinfo" id="siginfo"></div>
  </div></div>

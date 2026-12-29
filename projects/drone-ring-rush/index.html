@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="play" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,22 +7,21 @@
 <meta name="description" content="Unity 3D 타임어택 Drone Ring Rush V3.1. 링 10개 순서 판정, Best Run Ghost, Blender 자체 제작 드론·링·환경, 저장 격리와 EditMode 124/124 검증, 직접 플레이 확인.">
 <title>Drone Ring Rush V3.1 — 링 타임어택과 Best Run Ghost</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 장면</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -38,12 +37,10 @@
      <a href="#d3"><b>·</b>직접 플레이 확인</a>
      <a href="#d4"><b>·</b>한계와 자료 출처</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
@@ -53,7 +50,7 @@
    <div class="eyebrow">Unity 6 · C# · Blender(Python) · HLSL</div>
    <h1 id="h0">링 10개를 순서대로,<br><span>그리고 최고 기록의 유령과 함께.</span></h1>
    <p class="hero-sub">Drone Ring Rush는 드론을 직접 조종해 방향이 지정된 링 10개를 순서대로 통과하는 3D 타임어택입니다. V3.1에서는 <b>Blender로 제작한 드론·링·환경</b>, 이전 최고 주행을 반투명 드론으로 재생하는 <b>Best Run Ghost</b>, 개발 중 사고를 계기로 만든 <b>저장 데이터 격리</b>를 다뤘습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · 구현은 AI 코딩 도구가 했고, 방향 결정과 플레이 시험은 직접 했습니다</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · AI를 적극 활용했고, 방향 결정과 플레이 시험은 직접 했습니다</p>
    <p class="hero-not">네트워크 경쟁·멀티플레이는 없습니다. 판정·물리·입력 규칙은 이전 V3와 코드가 같고, V3.1은 시각 표현·Ghost·저장 안전성을 바꾼 버전입니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#d3">직접 플레이 확인</a></div>
   </div>
@@ -294,7 +291,7 @@
       <li>원본 프로젝트(V3)에는 V3.1을 통합하지 않았고, V3 아카이브 EXE는 실제 저장 데이터를 덮어쓸 수 있어 실행하지 않음</li>
      </ul></div>
     <div class="panel"><h4>자료 출처</h4>
-     <p>프로젝트 README, <code>docs/V31-CLOSURE-REPORT.md</code>, <code>docs/history/HISTORY.md</code>, <code>evidence/v31/OFFICIAL-VERIFY.md</code>와 <code>docs/portfolio</code> 이미지. 게임 화면은 격리 빌드 확인 주행(자동 조종) 캡처이고.</p></div>
+     <p>프로젝트 README, <code>docs/V31-CLOSURE-REPORT.md</code>, <code>docs/history/HISTORY.md</code>, <code>evidence/v31/OFFICIAL-VERIFY.md</code>와 <code>docs/portfolio</code> 이미지. 게임 화면은 격리 빌드 확인 주행(자동 조종) 캡처입니다.</p></div>
    </div>
   </div>
  </div>

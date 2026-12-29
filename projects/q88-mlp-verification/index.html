@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="ko">
+<html data-g="fpga" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q8.8 Cross-Target Verification · 최상원</title>
 <meta name="description" content="하나의 Q8.8 정수 연산 규칙으로 Python, C, RTL의 결과가 같은지 비교하고, 검증기 자체의 허점까지 찾아 고친 검증 프로젝트.">
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6f9,#05080d);--bg2:light-dark(#e9eef4,#09101a);--panel:light-dark(#fff,#0d1520);--stage:light-dark(#e3e9f0,#060b12);
---ink:light-dark(#0c1620,#e9f0f8);--ink2:light-dark(#46566b,#8fa1b6);--rule:light-dark(#cbd5df,#1a2838);
---cy:light-dark(#0775a1,#35d4ff);--cy2:light-dark(#d6eef7,#0b2a38);
---mg:light-dark(#b81d73,#ff4fa3);--mg2:light-dark(#f8dcea,#37132b);
---am:light-dark(#8f5800,#ffc247);--am2:light-dark(#f7e9c8,#33270a);
+--bg:light-dark(#f4f6f9,#05080d);--bg2:light-dark(#e9eef4,#101010);--panel:light-dark(#fff,#151515);--stage:light-dark(#e4e8ee,#060b12);
+--ink:light-dark(#151515,#ebeff5);--ink2:light-dark(#51555b,#9b9fa5);--rule:light-dark(#d0d4da,#23272d);
+--cy:light-dark(#696d73,#c0c4ca);--cy2:light-dark(#e6eaf0,#23272d);
+--mg:light-dark(#5e6268,#90949a);--mg2:light-dark(#dfe3e9,#1c2026);
+--am:light-dark(#60646a,#c8ccd2);--am2:light-dark(#e6eaf0,#25292f);
 --ok:light-dark(#18794e,#4ade80);--bad:light-dark(#b3261e,#ff7a70);
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1180px;--r:8px}
-.hero{--bg:#05080d;--bg2:#0a1019;--panel:#0d1520;--ink:#eef3f9;--ink2:#9fb0c4;--rule:#1c2a3b;--cy:#35d4ff;--cy2:#0b2a38;--mg:#ff4fa3;--am:#ffc247;--ok:#4ade80;color:var(--ink)}
+.hero{--bg:#05080d;--bg2:#101010;--panel:#151515;--ink:#eef3f9;--ink2:#aaaeb4;--rule:#25292f;--cy:#c0c4ca;--cy2:#23272d;--mg:#90949a;--am:#c8ccd2;--ok:#4ade80;color:var(--ink)}
 a:hover{color:var(--cy)}
 :focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:3px}
 h1,h2,h3,h4{margin:0;line-height:1.14;text-wrap:balance;letter-spacing:-.02em}
@@ -37,8 +37,8 @@ pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre;overflow:auto}
 @media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:700px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
 .btn,.chips button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:99px;font:600 13px var(--mono);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
 .btn:hover,.chips button:hover{border-color:var(--cy);color:var(--ink)}
-.btn.pri{background:var(--cy);color:#04141c;border-color:var(--cy)}.btn.pri:hover{color:#04141c;filter:brightness(1.08)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button[aria-pressed=true]{background:var(--cy);color:#04141c;border-color:var(--cy)}
+.btn.pri{background:var(--cy);color:#121212;border-color:var(--cy)}.btn.pri:hover{color:#121212;filter:brightness(1.08)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button[aria-pressed=true]{background:var(--cy);color:#121212;border-color:var(--cy)}
 input[type=range]{width:100%;accent-color:var(--cy);min-height:36px}
 input[type=text],input[type=number]{font:600 16px var(--mono);padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);color:var(--ink);width:100%;min-height:44px}
 .brand i{width:10px;height:10px;background:var(--cy);border-radius:2px;display:block}
@@ -46,8 +46,8 @@ input[type=text],input[type=number]{font:600 16px var(--mono);padding:8px 12px;b
 .menu .list a b{font:600 12px var(--mono);color:var(--cy);min-width:1.6em}
 .band{padding:30px 0 26px;background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.band p{margin:0;color:var(--ink2);max-width:66ch}
 .head{margin-bottom:22px}
-.hero{background:radial-gradient(1000px 640px at 74% 36%,#0c2437 0,#05080d 64%);padding:clamp(28px,5vh,64px) 0 clamp(24px,4vh,44px);border-top:0;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#1c2a3b33 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#1c2a3b33 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(70% 80% at 70% 40%,#000 0,transparent 75%);pointer-events:none}
+.hero{background:radial-gradient(1000px 640px at 74% 36%,#1e2228 0,#05080d 64%);padding:clamp(28px,5vh,64px) 0 clamp(24px,4vh,44px);border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#25292f33 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#25292f33 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(70% 80% at 70% 40%,#000 0,transparent 75%);pointer-events:none}
 .hero>.wrap{position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3.6vw,56px);align-items:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
@@ -57,13 +57,13 @@ input[type=text],input[type=number]{font:600 16px var(--mono);padding:8px 12px;b
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:clamp(22px,4vh,40px)}
 @media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}}@media(max-width:480px){.stats{grid-template-columns:1fr}}
-.stat{border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;background:#0d1520cc}
+.stat{border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;background:#151515cc}
 .stat b{display:block;font:700 clamp(24px,2.6vw,34px)/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em}
 .stat span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.45}
 .stat.no b{color:var(--am)}
-.vis{border:1px solid var(--rule);border-radius:var(--r);background:#0a1019;padding:10px}
+.vis{border:1px solid var(--rule);border-radius:var(--r);background:#101010;padding:10px}
 .vis svg{width:100%;height:auto}
-.vis text{font-family:var(--mono);fill:#cfdbe9}
+.vis text{font-family:var(--mono);fill:#d6dae0}
 .scene{position:relative;padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--rule)}
 .scene.dim{background:var(--bg2)}
 .scene .head .lead{max-width:70ch}
@@ -155,7 +155,7 @@ noscript .panel{margin:12px 0}
 @media print{
 @page{size:A4;margin:12mm}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-:root{--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#f4f6f9;--ink:#000;--ink2:#333;--rule:#bbb;--cy:#075b80;--cy2:#e3f2f8;--mg2:#fbe3ee;--ok:#12603f;--bad:#a02218;--am:#7a4b00}
+:root{--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#f4f6f9;--ink:#000;--ink2:#333;--rule:#bbb;--cy:#51555b;--cy2:#ebeff5;--mg2:#e5e9ef;--ok:#12603f;--bad:#a02218;--am:#51555b}
 .hero{background:#fff;color:#000}.hero::before{display:none}
 .vis{background:#fff}.vis text{fill:#222}
 .top,.skip,.cta,.chips,.ctrl,.btn,.nav-hide{display:none!important}
@@ -177,23 +177,24 @@ details.dd>*{display:block}
 @media print{.jsonly{display:none!important}.nojs{display:block!important}}
 
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
- <a class="brand" href="../../index.html"><i></i>최상원</a>
+ <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
-  <a class="hide-s" href="#overview">요약</a><a class="hide-s" href="#showcase">검증 구조</a><a class="hide-s" href="#deep">기술 상세</a>
-  <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-  <button type="button" id="printBtn">PDF</button>
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu" id="menu"><summary>바로가기 ▾</summary><div class="list">
    <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#eng"><b>·</b>해결한 엔지니어링 문제</a>
    <p>LEVEL 02 · 검증 구조</p><a href="#s1"><b>·</b>연산 규칙</a><a href="#s2"><b>·</b>벡터 하나의 길</a><a href="#s3"><b>·</b>음수 floor</a><a href="#s4"><b>·</b>경계 지도</a><a href="#s5"><b>·</b>검증기의 검증</a><a href="#s6"><b>·</b>100 MHz 리소스·타이밍</a>
    <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>명세와 고정 파일</a><a href="#d2"><b>·</b>수정 이력</a><a href="#d3"><b>·</b>막힌 지점</a><a href="#d4"><b>·</b>호스트 성능</a><a href="#d5"><b>·</b>한계와 재현</a>
   </div></details>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printBtn">PDF</button>
  </nav>
 </div></header>
 <main id="main">
@@ -208,16 +209,16 @@ details.dd>*{display:block}
    <div class="legend small"><span>자료의 종류</span><i class="ev rec">기록</i><i class="ev rep">코드 재현</i><i class="ev sim">시뮬레이션</i><i class="ev con">개념</i><i class="ev drv">계산 유도</i></div>
   </div>
   <div class="vis"><svg viewBox="0 0 520 330" role="img" aria-label="Python, C, RTL 세 구현이 같은 연산 규칙을 따라 같은 결과 레코드를 내는 구조">
-   <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#35d4ff"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#9fb0c4">Q8.8 정수 연산 규칙</text>
-   <g font-size="12"><rect x="20" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="85" y="133" text-anchor="middle">Python 정수</text><text x="85" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">reference</text>
-   <rect x="195" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#1c2a3b"/><text x="260" y="133" text-anchor="middle">이식형 C</text><text x="260" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">-O0 / -O2</text>
-   <rect x="370" y="110" width="130" height="54" rx="6" fill="#0d1520" stroke="#ffc247"/><text x="435" y="133" text-anchor="middle">RTL / XSim</text><text x="435" y="150" text-anchor="middle" font-size="10" fill="#9fb0c4">Basys3 코어 사본</text></g>
-   <path d="M260 62V88M85 88H435M85 88V110M260 88V110M435 88V110" stroke="#35d4ff" fill="none"/>
-   <path d="M85 164V206M260 164V206M435 164V206M85 206H435M260 206V224" stroke="#4ade80" fill="none"/>
-   <rect x="40" y="224" width="440" height="60" rx="6" fill="#0a1019" stroke="#4ade80"/>
-   <text x="260" y="246" text-anchor="middle" font-size="11" fill="#9fb0c4">벡터 0 결과 레코드 (hidden 16 + 점수 10 + class)</text>
-   <text x="260" y="266" text-anchor="middle" font-size="12" fill="#4ade80">S 1 -1 0 1 0 -2 1 -1 -1 -2 → class 0</text>
-   <text x="260" y="308" text-anchor="middle" font-size="11" fill="#cfdbe9">세 줄이 같을 때만 통과 · 불일치 0건</text></svg></div>
+   <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#c0c4ca"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#aaaeb4">Q8.8 정수 연산 규칙</text>
+   <g font-size="12"><rect x="20" y="110" width="130" height="54" rx="6" fill="#151515" stroke="#25292f"/><text x="85" y="133" text-anchor="middle">Python 정수</text><text x="85" y="150" text-anchor="middle" font-size="10" fill="#aaaeb4">reference</text>
+   <rect x="195" y="110" width="130" height="54" rx="6" fill="#151515" stroke="#25292f"/><text x="260" y="133" text-anchor="middle">이식형 C</text><text x="260" y="150" text-anchor="middle" font-size="10" fill="#aaaeb4">-O0 / -O2</text>
+   <rect x="370" y="110" width="130" height="54" rx="6" fill="#151515" stroke="#c8ccd2"/><text x="435" y="133" text-anchor="middle">RTL / XSim</text><text x="435" y="150" text-anchor="middle" font-size="10" fill="#aaaeb4">Basys3 코어 사본</text></g>
+   <path d="M260 62V88M85 88H435M85 88V110M260 88V110M435 88V110" stroke="#c0c4ca" fill="none"/>
+   <path d="M85 164V206M260 164V206M435 164V206M85 206H435M260 206V224" stroke="#c0c4ca" fill="none"/>
+   <rect x="40" y="224" width="440" height="60" rx="6" fill="#101010" stroke="#c0c4ca"/>
+   <text x="260" y="246" text-anchor="middle" font-size="11" fill="#aaaeb4">벡터 0 결과 레코드 (hidden 16 + 점수 10 + class)</text>
+   <text x="260" y="266" text-anchor="middle" font-size="12" fill="#c0c4ca">S 1 -1 0 1 0 -2 1 -1 -1 -2 → class 0</text>
+   <text x="260" y="308" text-anchor="middle" font-size="11" fill="#d6dae0">세 줄이 같을 때만 통과 · 불일치 0건</text></svg></div>
  </div>
  <div class="stats">
   <div class="stat"><b>12,271</b><span>RTL 비교 레코드 / 세션 (독립 2세션)</span></div>

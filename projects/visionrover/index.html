@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-hw data-g="emb" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,26 +7,25 @@
 <meta name="description" content="STM32F411RE·FreeRTOS, ESP32-CAM, PySide6 GUI로 만든 Wi-Fi 원격 주행 로버. 제어 명령과 영상 경로를 분리하고, CRC16 프레임과 계층별 감시, 2-Link 역기구학 로봇팔을 구현했습니다.">
 <title>VisionRover — 영상을 보며 달리고, 좌표로 집어 올리는 로버</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/css/pf-base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver1">
 <script>
 /* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
 var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');window.__FX=fx;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--lime:var(--tone);}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="../../index.html"><i></i>최상원</a>
-  <nav aria-label="페이지 이동">
-   <a class="hide-s" href="#overview">요약</a>
-   <a class="hide-s" href="#showcase">구현 쇼케이스</a>
-   <a class="hide-s" href="#deep">기술 상세</a>
-   <details class="menu"><summary>바로가기 ▾</summary>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list">
      <p>LEVEL 01 · 요약</p>
      <a href="#overview"><b>01</b>한눈에 보기</a>
@@ -45,13 +44,11 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <a href="#d4"><b>·</b>문제 해결 과정</a>
      <a href="#d5"><b>·</b>검증 범위와 한계</a>
     </div></details>
-   <a href="present.html">발표 보기</a>
-   <a class="hide-s" href="../../index.html">포트폴리오</a>
-   <button type="button" id="printSum" aria-label="요약 2쪽 PDF로 저장 또는 인쇄">요약 PDF</button>
-   <button type="button" id="printBtn" aria-label="전체 문서를 PDF로 저장 또는 인쇄">전체 PDF</button>
-  </nav>
- </div>
-</header>
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" id="printSum" aria-label="요약 2쪽 PDF로 저장 또는 인쇄">요약 PDF</button>
+  <button type="button" id="printBtn" aria-label="전체 문서를 PDF로 저장 또는 인쇄">전체 PDF</button>
+ </nav>
+</div></header>
 
 <main>
 <!-- ================= 히어로 ================= -->
@@ -61,7 +58,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <div class="eyebrow">STM32F411RE · ESP32-CAM · FreeRTOS · PySide6</div>
    <h1 id="h0">영상을 보며 달리고,<br><span>좌표로 집어 올립니다.</span></h1>
    <p class="hero-sub">Wi-Fi로 주행하고, 로봇팔 끝점 좌표를 찍으면 서보 펄스로 바꿔 팔을 움직이는 로버를 직접 만들었습니다. 제어 명령과 카메라 영상은 서로 다른 연결로 보냅니다.</p>
-   <p><small>1인 프로젝트 · AI 코딩 도구 활용(코드 대부분 AI 작성) · 본인: 로버 하드웨어 제작</small></p>
+   <p><small>1인 프로젝트 · AI 적극 활용 · 본인: 로버 하드웨어 제작</small></p>
    <div class="cta"><a class="btn pri" href="#real">실물 시연</a><a class="btn" href="#showcase">구현 쇼케이스</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
   <figure class="shot" aria-labelledby="shotCap">
@@ -201,8 +198,8 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
       <text class="lbl v" x="300" y="228" text-anchor="middle">HTTP :81 /stream · MJPEG</text>
       <text class="lbl a" x="770" y="190">DIR + PWM</text><text class="lbl a" x="968" y="190">펄스 µs</text>
       <!-- 끊김 표시 -->
-      <g id="xV" style="opacity:0"><path class="pth r" d="M110 280l30 -30M110 250l30 30" transform="translate(190 -20)"/><text class="lbl" x="340" y="268" style="fill:#ff6a45!important">영상 끊김</text></g>
-      <g id="xC" style="opacity:0"><path class="pth r" d="M312 92l20 20M332 92l-20 20" transform="translate(-10 -58)"/><text class="lbl" x="322" y="170" text-anchor="middle" style="fill:#ff6a45!important">제어 끊김</text></g>
+      <g id="xV" style="opacity:0"><path class="pth r" d="M110 280l30 -30M110 250l30 30" transform="translate(190 -20)"/><text class="lbl" x="340" y="268" style="fill:#95999f!important">영상 끊김</text></g>
+      <g id="xC" style="opacity:0"><path class="pth r" d="M312 92l20 20M332 92l-20 20" transform="translate(-10 -58)"/><text class="lbl" x="322" y="170" text-anchor="middle" style="fill:#95999f!important">제어 끊김</text></g>
       <g id="pkts"></g>
      </svg>
     </div>
@@ -556,7 +553,7 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
  <p>참고: VisionRover 소스(STM32 · ESP32-CAM · Python GUI), 테스트, 시연 사진·영상. 수치는 소스에서 읽거나 코드와 같은 규칙으로 계산한 값입니다. <a href="../../index.html">포트폴리오로 돌아가기</a></p>
 </div></footer>
 <script src="logic.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>
 </html>

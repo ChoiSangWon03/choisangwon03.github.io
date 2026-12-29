@@ -1,14 +1,14 @@
 /* AVR Line Tracer case study. 자체 토큰, 외부 글꼴·CDN 없음. pf-base.css 뒤에 로드. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f3ee,#080e0c);--bg2:light-dark(#e9e8e1,#0c1512);--panel:light-dark(#fff,#101b17);--stage:light-dark(#dedcd3,#050a08);
---ink:light-dark(#14181a,#e8efec);--ink2:light-dark(#4f5a57,#98a9a3);--rule:light-dark(#cfcdc2,#1b2b25);
---og:light-dark(#955300,#ffb454);--og2:light-dark(#f7e5c6,#33230a);   /* 2024 원본 */
---bl:light-dark(#0a6786,#5cd0f0);--bl2:light-dark(#d2ebf4,#0a2b36);   /* 2026 개선 */
---onbl:light-dark(#fff,#031319);--ok:light-dark(#17753f,#5ee08f);--rd:light-dark(#b3322e,#ff7068);
+--ink:light-dark(#14181a,#e8efec);--ink2:light-dark(#4f5a57,#a1a5ab);--rule:light-dark(#c9cdd3,#24282e);
+--og:light-dark(#5f6369,#bfc3c9);--og2:light-dark(#e3e7ed,#22262c);   /* 2024 원본 */
+--bl:light-dark(#5b5f65,#bec2c8);--bl2:light-dark(#e3e7ed,#23272d);   /* 2026 개선 */
+--onbl:light-dark(#fff,#111111);--ok:light-dark(#17753f,#5ee08f);--rd:light-dark(#b3322e,#ff7068);
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --mono:ui-monospace,"IBM Plex Mono",Consolas,"Cascadia Mono",monospace;
 --top:56px;--max:1160px;--r:8px}
-.hero,.dark{--bg:#080e0c;--bg2:#0c1512;--panel:#101b17;--stage:#050a08;--ink:#e8efec;--ink2:#9fb0aa;--rule:#1d2e27;--og:#ffb454;--og2:#33230a;--bl:#5cd0f0;--bl2:#0a2b36;--onbl:#031319;--ok:#5ee08f;--rd:#ff7068;color:var(--ink)}
+.hero,.dark{--bg:#080e0c;--bg2:#0c1512;--panel:#101b17;--stage:#050a08;--ink:#e8efec;--ink2:#a8acb2;--rule:#262a30;--og:#bfc3c9;--og2:#22262c;--bl:#bec2c8;--bl2:#23272d;--onbl:#111111;--ok:#5ee08f;--rd:#ff7068;color:var(--ink)}
 a:hover{color:var(--bl)}
 :focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:3px}
 h1,h2,h3,h4{margin:0;line-height:1.16;text-wrap:balance;letter-spacing:-.02em}
@@ -31,7 +31,7 @@ pre{margin:0;font:12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;tab-siz
 .chips button[aria-pressed=true]{background:var(--bl);color:var(--onbl);border-color:var(--bl)}
 .tag24{color:var(--og)}.tag26{color:var(--bl)}
 /* 히어로 */
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px);background:radial-gradient(900px 400px at 85% 0%,#0f2a22 0,transparent 70%),var(--bg)}
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px);background:radial-gradient(900px 400px at 85% 0%,#21252b 0,transparent 70%),var(--bg)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(34px,5.4vw,66px);font-weight:800}
@@ -40,8 +40,8 @@ pre{margin:0;font:12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;tab-siz
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .matrix-card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px;max-width:340px;justify-self:center;width:100%}
 .mx{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;aspect-ratio:1;background:#030706;padding:8px;border-radius:6px}
-.mx i{border-radius:50%;background:#10211b;aspect-ratio:1}
-.mx i.on{background:#ff5a4d;box-shadow:0 0 8px #ff5a4d99}
+.mx i{border-radius:50%;background:#1e1e1e;aspect-ratio:1}
+.mx i.on{background:#8f9399;box-shadow:0 0 8px #8f939999}
 .matrix-card figcaption{font-size:12.5px;color:var(--ink2);margin-top:10px;line-height:1.5}
 .matrix-card b{color:var(--ink)}
 /* 두 버전 상태 */
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--rule);padding:30px 0 50px;font-size:13px;color
 /* 인쇄 */
 @media print{
  @page{size:A4;margin:14mm}
- :root,.hero,.dark{--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#f4f4f4;--ink:#111;--ink2:#444;--rule:#bbb;--og:#7a4300;--og2:#fbeed8;--bl:#075a75;--bl2:#e1f1f6}
+ :root,.hero,.dark{--bg:#fff;--bg2:#fff;--panel:#fff;--stage:#f4f4f4;--ink:#111;--ink2:#444;--rule:#bbb;--og:#4d5157;--og2:#ebeff5;--bl:#4f5359;--bl2:#eaeef4}
  .hero{background:#fff!important;color:#111;padding:0 0 10px}
  .top,.cta,.skip,.chips,.sens,.matrix-card,.demo-ctl,#printBtn{display:none!important}
  main{padding-top:0}

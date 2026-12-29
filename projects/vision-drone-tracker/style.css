@@ -143,4 +143,4 @@ td code,th code{white-space:nowrap}
 
 /* 지표 칸이 좁을 때 숫자가 옆 칸으로 넘치지 않게 줄을 바꿉니다 */
 .hero .stats dd.num b{white-space:normal}
-main .stats dd,main .stats dd b,main .stats dd.num b{white-space:nowrap;overflow-wrap:normal} main .stats dd b{font-size:clamp(22px,2.4vw,34px)}
+main .stats dd,main .stats dd b,main .stats dd.num b,.hero .stats dd.num b{white-space:nowrap;overflow-wrap:normal} main .stats dd b{font-size:clamp(22px,2.4vw,34px)}

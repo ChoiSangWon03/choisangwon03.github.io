@@ -39,7 +39,7 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .tick li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--g)}
 .tick.no li::before{background:var(--rd)}
 /* 히어로 */
-.hero{background:linear-gradient(160deg,#121212,#20242a 60%,#33373d);color:#eaeef4;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#eaeef4;--ink2:#b5b9bf;--rule:#3f4349;--panel:#22262c}
+.hero{background:#000;color:#eaeef4;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#eaeef4;--ink2:#b5b9bf;--rule:#3f4349;--panel:#22262c}
 .hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .hero .eyebrow{color:#bcc0c6}

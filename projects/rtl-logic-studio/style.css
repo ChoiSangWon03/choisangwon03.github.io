@@ -39,7 +39,7 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .tick{padding:0;margin:8px 0}.tick li{list-style:none;padding-left:20px;position:relative;margin:6px 0}
 .tick li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--g)}
-.hero{background:linear-gradient(160deg,#141414,#292929 60%,#3b3b3b);color:#ebeff5;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#ebeff5;--ink2:#b7bbc1;--rule:#464646;--panel:#282828}
+.hero{background:#000;color:#ebeff5;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px);--ink:#ebeff5;--ink2:#b7bbc1;--rule:#464646;--panel:#282828}
 .hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .hero .eyebrow{color:#b5b9bf}

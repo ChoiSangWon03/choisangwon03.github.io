@@ -7,33 +7,61 @@
 <meta name="description" content="우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.">
 <title>Codex Arena | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=1">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
-<script src="../../assets/showroom/brief-motion.js?v=2" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>조작</a><a href="#s2"><b>·</b>게임과 화면 표시를 분리</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>확인한 것</a><a href="#d2"><b>·</b>확인하지 않은 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-<div class="wrap">
-
 <main>
-<h1>Codex Arena</h1>
-<p class="lead">우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p>
-<p class="who">1인 · AI 적극 활용, 기획·방향은 본인</p>
-<figure><img src="media/card.jpg" alt="게임 화면"><figcaption>게임 화면</figcaption></figure>
-<section><h2>조작</h2><table><tbody><tr><th scope="row">우클릭</th><td>이동 · 대상 공격</td></tr><tr><th scope="row">Q · W</th><td>펄스 탄 · 보호막</td></tr><tr><th scope="row">E · R</th><td>돌진 · 광역 장판</td></tr><tr><th scope="row">Esc</th><td>취소 · 일시정지</td></tr></tbody></table></section>
-<section><h2>게임과 화면 표시를 분리</h2><ul><li>위치·투사체·AI는 게임 엔진 안에서 매 프레임 갱신합니다.</li><li>React에는 1초에 10번 요약한 값(체력·자원)만 넘깁니다.</li><li>그림은 Canvas와 코드 효과만 사용합니다.</li></ul></section>
-<section><h2>확인한 것</h2><ul><li>typecheck·lint 0, 테스트 8/8 (2026-08-25 기록)</li><li>테스트 대상으로 고른 전투·시스템 로직의 커버리지 100%(전체 코드 아님)</li><li>1366×768·1920×1080 화면 점검, 승리·패배·재시작 확인(화면 관찰 기록)</li></ul></section>
-<section><h2>확인하지 않은 것</h2><ul><li>완성도 평가 전</li><li>백엔드·멀티플레이·상점 없음</li></ul></section>
-<ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Canvas</li><li>Vitest</li></ul>
+<section class="hero" id="top"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">React · TypeScript · Vite · Canvas · Vitest</div>
+   <h1>Q, W, E, R 스킬로 <span>타워를 공략하는</span> 브라우저 게임</h1>
+   <p class="hero-sub">Codex Arena. 우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p>
+   <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig"><img src="media/card.jpg" alt="게임 화면"><figcaption>게임 화면</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="scene" id="overview"><div class="wrap">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을, 왜 만들었나</h2>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>typecheck·lint 0, 테스트 8/8 (2026-08-25 기록)</p></div><div class="card"><div class="kv">확인하지 않은 것</div><p>완성도 평가 전</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Canvas</li><li>Vitest</li></ul></div></div>
+</div></section>
+
+<section class="scene dim" id="showcase"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현</div>
+ <h2>어떻게 동작하나</h2>
+<div class="blk" id="s1"><h3>조작</h3><table><tbody><tr><th scope="row">우클릭</th><td>이동 · 대상 공격</td></tr><tr><th scope="row">Q · W</th><td>펄스 탄 · 보호막</td></tr><tr><th scope="row">E · R</th><td>돌진 · 광역 장판</td></tr><tr><th scope="row">Esc</th><td>취소 · 일시정지</td></tr></tbody></table></div>
+<div class="blk" id="s2"><h3>게임과 화면 표시를 분리</h3><ul><li>위치·투사체·AI는 게임 엔진 안에서 매 프레임 갱신합니다.</li><li>React에는 1초에 10번 요약한 값(체력·자원)만 넘깁니다.</li><li>그림은 Canvas와 코드 효과만 사용합니다.</li></ul></div>
+</div></section>
+
+<section class="scene" id="deep"><div class="wrap">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>확인한 범위</h2>
+<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>typecheck·lint 0, 테스트 8/8 (2026-08-25 기록)</li><li>테스트 대상으로 고른 전투·시스템 로직의 커버리지 100%(전체 코드 아님)</li><li>1366×768·1920×1080 화면 점검, 승리·패배·재시작 확인(화면 관찰 기록)</li></ul></div>
+<div class="blk" id="d2"><h3>확인하지 않은 것</h3><ul><li>완성도 평가 전</li><li>백엔드·멀티플레이·상점 없음</li></ul></div>
+</div></section>
 </main>
-</div>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>
 </html>

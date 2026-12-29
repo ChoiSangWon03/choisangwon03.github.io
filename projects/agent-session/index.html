@@ -7,33 +7,61 @@
 <meta name="description" content="Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.">
 <title>Agent Session Studio | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=9">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=1">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
-<script src="../../assets/showroom/brief-motion.js?v=2" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>선택한 폴더만 읽습니다</a><a href="#s2"><b>·</b>파일을 고치지도 실행하지도 않습니다</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>확인한 것</a><a href="#d2"><b>·</b>확인하지 않은 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-<div class="wrap">
-
 <main>
-<h1>Agent Session Studio</h1>
-<p class="lead">Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p>
-<p class="who">1인 · AI 적극 활용, 기획·방향은 본인</p>
-<figure><img src="media/session-studio.png" alt="실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)"><figcaption>실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)</figcaption></figure>
-<section><h2>선택한 폴더만 읽습니다</h2><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="사용자가 고른 폴더에서 메타데이터로 목록을 만들고, 순서를 지킨 타임라인을 거쳐 이벤트 하나를 상세로 보는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">폴더 선택</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">사용자가 직접 고름</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">세션 목록</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">메타데이터만 훑어 만듦</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">타임라인</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">파일 순서 유지, 원하는 이벤트만 거름</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">이벤트 상세</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">하나를 골라 확인</text></svg><figcaption>흐름도 (설명용)</figcaption></figure></section>
-<section><h2>파일을 고치지도 실행하지도 않습니다</h2><ul><li>sandbox와 contextIsolation을 켜고 nodeIntegration을 끕니다.</li><li>화면에는 파일·셸·네트워크 API가 없습니다.</li><li>파일은 64 MiB, 이벤트는 100,000개까지만 읽습니다.</li><li>한 메시지의 여러 블록을 따로 나누고, 사용자 기록 안의 도구 결과를 실제 사용자 입력과 구분합니다. 명령 글은 기록일 뿐 실행 사실로 보지 않습니다.</li></ul></section>
-<section><h2>확인한 것</h2><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</li><li>typecheck·lint·build 통과 (저장된 기록)</li></ul></section>
-<section><h2>확인하지 않은 것</h2><ul><li>실제 개인 세션과의 호환은 확인하지 않음</li><li>비밀값 가리기는 알려진 형식만 가리는 보조 기능이며, 일반 비밀 탐지기가 아님</li><li>대용량 기록의 화면 반응은 미검증</li></ul></section>
-<ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul>
+<section class="hero" id="top"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">Electron · React · TypeScript · Vite · Node.js</div>
+   <h1>Claude Code 세션 기록을 <span>읽기 쉬운 화면</span>으로 보여 주는 앱</h1>
+   <p class="hero-sub">Agent Session Studio. Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p>
+   <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig"><img src="media/session-studio.png" alt="실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)"><figcaption>실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="scene" id="overview"><div class="wrap">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을, 왜 만들었나</h2>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</p></div><div class="card"><div class="kv">확인하지 않은 것</div><p>실제 개인 세션과의 호환은 확인하지 않음</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul></div></div>
+</div></section>
+
+<section class="scene dim" id="showcase"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현</div>
+ <h2>어떻게 동작하나</h2>
+<div class="blk" id="s1"><h3>선택한 폴더만 읽습니다</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="사용자가 고른 폴더에서 메타데이터로 목록을 만들고, 순서를 지킨 타임라인을 거쳐 이벤트 하나를 상세로 보는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">폴더 선택</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">사용자가 직접 고름</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">세션 목록</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">메타데이터만 훑어 만듦</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">타임라인</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">파일 순서 유지, 원하는 이벤트만 거름</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">이벤트 상세</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">하나를 골라 확인</text></svg><figcaption>흐름도 (설명용)</figcaption></figure></div>
+<div class="blk" id="s2"><h3>파일을 고치지도 실행하지도 않습니다</h3><ul><li>sandbox와 contextIsolation을 켜고 nodeIntegration을 끕니다.</li><li>화면에는 파일·셸·네트워크 API가 없습니다.</li><li>파일은 64 MiB, 이벤트는 100,000개까지만 읽습니다.</li><li>한 메시지의 여러 블록을 따로 나누고, 사용자 기록 안의 도구 결과를 실제 사용자 입력과 구분합니다. 명령 글은 기록일 뿐 실행 사실로 보지 않습니다.</li></ul></div>
+</div></section>
+
+<section class="scene" id="deep"><div class="wrap">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>확인한 범위</h2>
+<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</li><li>typecheck·lint·build 통과 (저장된 기록)</li></ul></div>
+<div class="blk" id="d2"><h3>확인하지 않은 것</h3><ul><li>실제 개인 세션과의 호환은 확인하지 않음</li><li>비밀값 가리기는 알려진 형식만 가리는 보조 기능이며, 일반 비밀 탐지기가 아님</li><li>대용량 기록의 화면 반응은 미검증</li></ul></div>
+</div></section>
 </main>
-</div>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>
 </html>

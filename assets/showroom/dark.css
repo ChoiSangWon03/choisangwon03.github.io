@@ -37,8 +37,6 @@ header.top nav>a:hover,header.top nav>button:hover,header.top nav summary:hover{
 @media(max-width:700px){header.top .hide-s{display:none!important}header.top nav{gap:14px}header.top nav>a,header.top nav>button,header.top nav summary{font-size:13px!important}}
 main .hero h1:not(:has(+ .hero-sub code)){font-size:clamp(30px,3.6vw,50px)!important;line-height:1.2!important;text-wrap:balance}
 .who-line{margin:12px 0 0;font-size:14px;color:var(--ink2)}
-.stage-gui{width:30%!important;top:-14px!important}
-@media(max-width:560px){.stage-gui{width:36%!important;top:0!important}}
 .stats dd{font-size:clamp(20px,2.1vw,27px);white-space:nowrap}
 .hero .stats dd b{white-space:nowrap}
 

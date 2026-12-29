@@ -401,7 +401,7 @@ window.__FX=fx;})();
     <h4 style="margin-top:22px">UART 프로토콜 (115200 baud, 8N1, 하위 비트 먼저)</h4>
     <div class="grid2" style="margin-top:8px">
      <div><div class="scroll"><table class="cmds"><thead><tr><th>코드</th><th>이름</th><th>보내는 것</th><th>돌아오는 것</th></tr></thead><tbody>
-      <tr><td>0x01</td><td>Load</td><td>가중치·바이어스 2,420바이트</td><td>ACK 0xA5</td></tr>
+      <tr><td>0x01</td><td>Load</td><td>가중치·바이어스 2,420바이트 (명령 1바이트 포함 2,421)</td><td>ACK 0xA5</td></tr>
       <tr><td>0x02</td><td>Train</td><td>라벨 1 + 입력 64</td><td>응답 110바이트</td></tr>
       <tr><td>0x03</td><td>Inference</td><td>라벨 1 + 입력 64</td><td>응답 110바이트, 파라미터 변화 없음</td></tr>
       <tr><td>0x04</td><td>Set LR</td><td>1바이트(4/5/6 = 1/16·1/32·1/64)</td><td>ACK 0xA6</td></tr>

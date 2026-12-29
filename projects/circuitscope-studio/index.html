@@ -88,7 +88,7 @@
  <p><span class="explain">설명용 계산</span> 이 페이지 안에서 문서의 공식으로 계산한 값입니다. 앱의 원본 코드를 가져온 것이 아니며, 기본값 결과는 제작 시 원본 엔진과 Node로 대조해 일치함을 확인했습니다(PWM 2 kHz·40.00 %, UART BRR 139·−0.080 %·4비트 34.75 µs).</p></div>
  <div class="cols">
   <div class="box"><h3>TIM2 PWM (TIMCLK 16 MHz)</h3>
-   <div class="pre"><button type="button" data-preset="7,999,400">PSC 7, ARR 999, CCR 400</button><button type="button" data-preset="15,999,250">기본값 15, 999, 250</button><button type="button" data-preset="70000,999,400">범위 밖 PSC 70000</button></div>
+   <div class="pre"><button type="button" data-preset="7,999,400">PSC 7, ARR 999, CCR 400</button><button type="button" data-preset="15,999,250">PSC 15, ARR 999, CCR 250</button><button type="button" data-preset="70000,999,400">범위 밖 PSC 70000</button></div>
    <div class="calc"><label>PSC<input id="psc" inputmode="numeric" value="7"></label><label>ARR<input id="arr" inputmode="numeric" value="999"></label><label>CCR1<input id="ccr" inputmode="numeric" value="400"></label></div>
    <div id="pwmOut" aria-live="polite"></div>
    <div class="plate" style="padding:6px 8px;margin-top:10px"><svg id="pwmSvg" class="dg" viewBox="0 0 640 120" role="img" aria-label="계산된 PWM 파형(설명용)"></svg></div></div>

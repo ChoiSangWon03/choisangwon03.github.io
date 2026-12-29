@@ -15,7 +15,7 @@ function flow(c){
   st.forEach(function(x,i){var X=8+i*138;var on=(i===stop);var cl='hop'+(on?(c.verdict==='INPUT_ERROR'?' on':' on'):'');
     s+='<g class="'+cl+'"><rect x="'+X+'" y="10" width="124" height="60" rx="8"/><text x="'+(X+8)+'" y="32" style="font-weight:700">'+x[0]+'</text><text x="'+(X+8)+'" y="52" class="mu" style="font-size:10.5px">'+esc(x[1])+'</text></g>';
     if(i<4)s+='<path class="ln" d="M'+(X+124)+' 40 H'+(X+138)+'"/>'});
-  return '<div class="plate" style="padding:6px 8px">'+s+'</svg></div><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span class="explain">설명용 도식</span> 붉은 칸은 이 케이스에서 결과가 갈린 단계입니다'+(stop<0?'(입력 검사와 allowlist를 통과해 값 비교 단계에서 결정).':'.')+'</p>';
+  return '<div class="plate" style="padding:6px 8px">'+s+'</svg></div><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span class="explain">설명용 도식</span> '+(stop<0?'이 케이스는 입력 검사와 allowlist를 모두 통과해 값 비교에서 결과가 정해지므로 붉은 칸이 없습니다.':'붉은 칸은 이 케이스에서 결과가 갈린 단계입니다.')+'</p>';
 }
 function card(c){
   var items=c.items||[];

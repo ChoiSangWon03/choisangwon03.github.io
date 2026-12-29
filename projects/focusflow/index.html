@@ -69,7 +69,7 @@
   <dl class="stats">
    <div><dd class="num"><b>10</b></dd><dt>Backend 테스트<small>96% 커버리지 </small></dt></div>
    <div><dd class="num"><b>9</b></dd><dt>Frontend 테스트<small>100% 라인 커버리지 </small></dt></div>
-   <div><dd class="num"><b>15</b></dd><dt>REST 메서드 라우트<small><code>/api/v1</code> 아래 5개 라우터</small></dt></div>
+   <div><dd class="num"><b>15</b></dd><dt>REST 메서드 라우트<small><code>/api/v1</code> 아래 5개 라우터의 14개 + <code>/health</code></small></dt></div>
    <div><dd class="num"><b>5</b></dd><dt>SQLite 테이블<small>모든 데이터 테이블이 <code>user_id</code>로 연결</small></dt></div>
   </dl>
   <div class="grid2 facts">
@@ -244,7 +244,7 @@ const tick = () =&gt; setRuntime((c) =&gt; c.status === 'running' &amp;&amp; c.t
     <fieldset><legend>요청하는 사용자</legend>
      <label><input type="radio" name="isoU" value="A" checked> 사용자 A</label>
      <label><input type="radio" name="isoU" value="B"> 사용자 B</label></fieldset>
-    <div class="row"><label for="isoM">메서드</label><select id="isoM"><option>GET</option><option>PATCH</option><option>DELETE</option></select></div>
+    <div class="row"><label for="isoM">메서드</label><select id="isoM"><option>PATCH</option><option>DELETE</option></select></div>
     <div class="row"><label for="isoId">Task ID</label>
      <select id="isoId"><option value="1">1 — A의 Task</option><option value="2">2 — A의 Task</option><option value="3" selected>3 — B의 Task</option><option value="9">9 — 존재하지 않음</option></select></div>
     <label class="chk"><input type="checkbox" id="isoS" checked> 로그인 세션 쿠키 포함</label>

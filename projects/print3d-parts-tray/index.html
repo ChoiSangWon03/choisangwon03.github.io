@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="../../assets/showroom/case.css?v=3">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
@@ -23,20 +23,18 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>전: 지퍼팩</a><a href="#s2"><b>·</b>후: 전용 트레이</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설계와 출력</a><a href="#d2"><b>·</b>담당 범위</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero uh" id="top"><div class="wrap">
  <div class="hero-grid">
   <div>
-   <div class="eyebrow">3D 프린팅 · Tinkercad · 자재 정리</div>
-   <h1>Parts Tray</h1>
-   <p class="kname">자재 전용 트레이</p>
+   <div class="eyebrow">Parts Tray · 3D 프린팅 · Tinkercad · 자재 정리</div>
+   <h1>자재 전용 트레이</h1>
+   
    <p class="hero-sub">자재가 지퍼팩에 담겨 와서 구분하기 어렵고 잃어버릴 위험이 있었습니다. 라벨을 붙인 전용 트레이를 만들어 구분하기 쉽고 깔끔하게 정리했습니다.</p>
    <p class="who-line">1인 · Tinkercad로 직접 설계·출력</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
@@ -51,19 +49,25 @@
  <div class="grid4"><div class="card"><div class="kv">어떤 문제를</div><p>지퍼팩에 담긴 자재는 구분하기 어려웠습니다.</p></div><div class="card"><div class="kv">또 하나</div><p>자재를 잃어버릴 위험이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>라벨을 붙인 전용 트레이를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>자재 정리</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 바뀌었나</h2>
-<div class="blk" id="s1"><h3>전: 지퍼팩</h3><div class="duo even shot"><figure><img src="media/before.jpg" alt="작업대에 지퍼팩 여러 개가 놓인 모습" loading="lazy"><figcaption>자재가 지퍼팩에 담겨 있었습니다</figcaption></figure></div></div>
-<div class="blk" id="s2"><h3>후: 전용 트레이</h3><div class="duo even shot just" style="--sum:4.6926"><figure style="--r:2.6450"><img src="media/after-1.jpg" alt="칸마다 라벨을 붙인 회색 트레이" loading="lazy"><figcaption>칸마다 라벨을 붙였습니다</figcaption></figure><figure style="--r:2.0476"><img src="media/after-2.jpg" alt="칸을 나눈 트레이 두 개에 자재를 담은 모습" loading="lazy"><figcaption>자재를 나눠 담은 트레이</figcaption></figure></div></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+ 
+ <h3 class="uh-h">어떻게 바뀌었나</h3>
+<div class="blk" id="s1"><h3>전: 지퍼팩</h3><div class="duo even shot"><figure><img src="media/before.jpg" alt="작업대에 지퍼팩 여러 개가 놓인 모습" loading="lazy"><figcaption><b>전.</b> 자재가 지퍼팩에 담겨 있었습니다.</figcaption></figure></div></div>
+<div class="blk" id="s2"><h3>후: 전용 트레이</h3><div class="duo even shot just" style="--sum:4.6926"><figure style="--r:2.6450"><img src="media/after-1.jpg" alt="칸마다 라벨을 붙인 회색 트레이" loading="lazy"><figcaption><b>후.</b> 칸마다 라벨을 붙였습니다.</figcaption></figure><figure style="--r:2.0476"><img src="media/after-2.jpg" alt="칸을 나눈 트레이 두 개에 자재를 담은 모습" loading="lazy"><figcaption><b>트레이.</b> 자재를 나눠 담았습니다.</figcaption></figure></div></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>설계와 담당 범위</h2>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div class="blk" id="d1"><h3>설계와 출력</h3><p>자재를 나눠 담을 칸이 있는 트레이를 Tinkercad로 설계해 3D 프린터로 뽑고, 라벨을 붙였습니다.</p></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <div class="blk" id="d2"><h3>담당 범위</h3><ul><li>구분·분실 문제 확인</li><li>Tinkercad로 트레이 설계</li><li>3D 프린터 출력과 라벨링</li></ul></div>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>

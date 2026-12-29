@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="style.css?v=silver2">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
 <body>
@@ -21,21 +21,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list">
-     <p>LEVEL 01 · 요약</p>
-     <a href="#overview"><b>01</b>한눈에 보기</a>
-     <a href="#decisions"><b>·</b>설계 판단 4가지</a>
-     <p>LEVEL 02 · 구현 장면</p>
-     <a href="#s1"><b>·</b>소리를 형태로 바꾸는 규칙</a>
-     <a href="#s2"><b>·</b>대역 → 렌더 계산기</a>
-     <a href="#s3"><b>·</b>프레임률과 무관한 부드러움</a>
-     <a href="#s4"><b>·</b>실제로 반응하는지 확인</a>
-     <a href="#s5"><b>·</b>문제와 해결</a>
-     <p>LEVEL 03 · 기술 상세</p>
-     <a href="#d1"><b>·</b>데이터 흐름과 모듈</a>
-     <a href="#d2"><b>·</b>신호 처리 코드</a>
-     <a href="#d3"><b>·</b>검증 범위와 개선할 점</a>
-    </div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c2">핵심 코드</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -43,28 +29,30 @@
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
-<section class="hero" aria-labelledby="h0">
- <div class="wrap">
-  <div class="hero-txt">
-   <div class="eyebrow">JavaScript (ES modules) · Three.js 0.185 · GLSL · Web Audio</div>
-   <h1 id="h0">소리가 머무는 형태,<br><span>5만 개의 빛 입자.</span></h1>
-   <p class="hero-sub">SPECTRA는 어두운 공간에 떠 있는 빛의 매듭 하나를 <b>53,740개의 GPU 입자</b>와 이어진 빛의 섬유로 그리고, 음악의 저음·중음·고음에 반응하게 만든 브라우저 작품입니다. 서버나 계정 없이 브라우저 안에서 동작하며, 번들러 없이 ES module만 썼습니다. 음악을 화면으로 그리는 데 필요한 신호 처리, GPU 렌더링, 오디오 자원 관리를 빌드 도구 없이 끝까지 구현해 보려고 만들었습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
-   <p class="hero-not">영상에는 소리가 없습니다. 청각 경험, 실제 스피커 출력, 모바일·Safari·Firefox 동작은 다음에 확인할 것입니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+<section class="hero uh" aria-labelledby="h0">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">SPECTRA Audio Sculpture · JavaScript (ES modules) · Three.js 0.185 · GLSL · Web Audio</div>
+   <h1 id="h0">음악에 반응하는 3D 입자 비주얼라이저</h1>
+   <p class="uh-sub">SPECTRA는 어두운 공간에 떠 있는 빛의 매듭 하나를 <b>53,740개의 GPU 입자</b>와 이어진 빛의 섬유로 그리고, 음악의 저음·중음·고음에 반응하게 만든 브라우저 작품입니다. 서버나 계정 없이 브라우저 안에서 동작하며, 번들러 없이 ES module만 썼습니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">영상에는 소리가 없습니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="stage">
    <div class="frame"><video src="media/spectra-demo.mp4" poster="media/spectra-demo-poster.jpg" width="960" height="600" controls muted loop playsinline preload="metadata" aria-label="SPECTRA 데모 화면 녹화(소리 없음)"></video></div>
    <img class="poster-print" src="media/spectra-demo-poster.jpg" width="960" height="600" alt="">
-   <figcaption><b>실제 실행 화면 녹화(약 24초, 소리 없음).</b> Chromium에서 작품을 실행해 캡처한 화면을 이어 붙였습니다. 데모 음악을 재생한 뒤 드래그로 돌리고 확대하고, 빛의 강도를 바꾸고, 시험용 WAV 3개를 차례로 들려줍니다.<i class="ev rec">실제 실행 기록</i></figcaption>
+   <figcaption><b>실제 실행 화면 녹화(약 24초, 소리 없음).</b> Chromium에서 작품을 실행해 캡처한 화면을 이어 붙였습니다. 데모 음악을 재생한 뒤 드래그로 돌리고 확대하고, 빛의 강도를 바꾸고, 시험용 WAV 3개를 차례로 들려줍니다.<i class="ev rec">실행 기록</i></figcaption>
   </figure>
  </div>
+</div>
 </section>
 
 <section class="scene" id="overview" aria-labelledby="h1o">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
-  <h2 id="h1o">한눈에 보기</h2>
+  <h2 id="h1o">무엇을, 왜 만들었나</h2><p class="uh-intro">음악을 화면으로 그리는 데 필요한 신호 처리, GPU 렌더링, 오디오 자원 관리를 빌드 도구 없이 끝까지 구현해 보려고 만들었습니다.</p>
   <p class="lead">먼저 소리의 어떤 성질을 형태의 어떤 성질에 연결할지 규칙으로 정했고, 그다음 그 규칙이 <b>프레임률이나 장치에 따라 달라지지 않게</b> 했습니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>53,740</b></dd><dt>GPU 입자<small>매듭 51,840(720×72) + 먼지 1,900</small></dt></div>
@@ -72,7 +60,7 @@
    <div><dd class="num"><b>7<small>/7</small></b></dd><dt>신호 처리 단위 테스트<small>Node 테스트 러너</small></dt></div>
    <div><dd class="num"><b>1</b></dd><dt>런타임 의존성<small>Three.js 0.185.1 (MIT, 저장소에 포함)</small></dt></div>
   </dl>
-  <p class="small mute">수치는 2026-11-15에 잰 값이며, 일부는 2026-12-04에 다시 확인했습니다.<i class="ev rec">기록</i></p>
+  <p class="small mute">수치는 2026-11-15에 잰 값이며, 일부는 2026-12-04에 다시 확인했습니다.<i class="ev rec">실행 기록</i></p>
 
   <div class="grid2 facts" style="margin-top:22px">
    <div class="panel">
@@ -106,19 +94,18 @@
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev rec">기록</i> 실제 실행 결과·측정 결과</span>
-   <span><i class="ev cr">코드 재현</i> 실제 소스의 식·값을 그대로 옮긴 계산</span>
+   <span><i class="ev rec">실행 기록</i> 실제 실행 결과·측정 결과</span>
+   <span><i class="ev cr">시뮬레이션</i> 실제 소스의 식·값을 그대로 옮긴 계산</span>
    <span><i class="ev sim">시뮬레이션</i> 모델을 가정해 계산한 시연</span>
-   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+   <span><i class="ev con">설명용 그림</i> 구조를 설명하는 그림</span>
   </div>
  </div>
 </section>
 
-<!-- ================= LEVEL 02 ================= -->
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
-  <h2 id="h2s">장면으로 보는 구현</h2>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+  
+  
   <p class="lead">연결 규칙, 직접 만져 보는 계산기, 부드러움의 원리, 반응 확인, 문제 해결 순서로 봅니다.</p>
  </div>
 </section>
@@ -126,7 +113,7 @@
 <section class="scene" id="s1" aria-labelledby="h-s1">
  <div class="wrap">
   <div class="eyebrow">장면 1</div>
-  <h2 id="h-s1">소리를 형태로 바꾸는 규칙</h2>
+  <h3 class="uh-h" id="h-s1">소리를 형태로 바꾸는 규칙</h3>
   <p class="lead">저음은 맥동을, 중음은 리본의 폭과 꼬임을, 고음은 입자의 반짝임과 번짐을 바꿉니다. 입자 위치는 정점 셰이더에서 계산하므로 CPU는 값 몇 개만 넘깁니다.</p>
   <div class="scroll"><table class="stack">
    <thead><tr><th>대역</th><th>신호 처리</th><th>렌더 반응</th></tr></thead>
@@ -136,18 +123,18 @@
     <tr class="h"><td data-l="대역">고음 2,400–12,000 Hz</td><td data-l="신호 처리">같은 방식 × 8.0</td><td data-l="렌더 반응">입자 섬광, 차가운 색 혼합, 블룸</td></tr>
     <tr><td data-l="대역">전체 RMS</td><td data-l="신호 처리">시간 영역 파형 RMS × 3.6</td><td data-l="렌더 반응">전체 알파·발광</td></tr>
    </tbody></table></div>
-  <p class="small mute src">대역 경계와 배수는 <code>signal.js</code>·<code>audio.js</code>의 값입니다. FFT 크기 2048, AnalyserNode 내장 평활 0.66, 최소 데시벨 −100 dB. beat는 저음이 직전보다 오른 만큼(×3, 최대 1)에서 시작해 초당 e<sup>−7</sup> 비율로 줄어듭니다.<i class="ev cr">코드 재현</i></p>
+  <p class="small mute src">대역 경계와 배수는 <code>signal.js</code>·<code>audio.js</code>의 값입니다. FFT 크기 2048, AnalyserNode 내장 평활 0.66, 최소 데시벨 −100 dB. beat는 저음이 직전보다 오른 만큼(×3, 최대 1)에서 시작해 초당 e<sup>−7</sup> 비율로 줄어듭니다.<i class="ev cr">시뮬레이션</i></p>
  </div>
 </section>
 
 <section class="scene dim" id="s2" aria-labelledby="h-s2">
  <div class="wrap">
   <div class="eyebrow">장면 2</div>
-  <h2 id="h-s2">대역 → 렌더 파라미터 계산기</h2>
+  <h3 class="uh-h" id="h-s2">대역 → 렌더 파라미터 계산기</h3>
   <p class="lead">대역 에너지(0–1)와 빛의 강도를 움직이면 소스에 적힌 식으로 매듭 배율·리본 폭·블룸 강도가 계산됩니다. 화면의 3차원 렌더가 아니라 식의 값입니다.</p>
   <div class="grid2">
    <div class="panel ctlbox live">
-    <h3>소스의 식을 그대로 계산 <i class="ev cr">코드 재현</i></h3>
+    <h3>소스의 식을 그대로 계산 <i class="ev cr">시뮬레이션</i></h3>
     <label for="mb">저음 에너지 <output id="mbV" for="mb"></output></label><input id="mb" type="range" min="0" max="1" step="0.01" value="0.4">
     <label for="mm">중음 에너지 <output id="mmV" for="mm"></output></label><input id="mm" type="range" min="0" max="1" step="0.01" value="0.5">
     <label for="mh">고음 에너지 <output id="mhV" for="mh"></output></label><input id="mh" type="range" min="0" max="1" step="0.01" value="0.6">
@@ -174,11 +161,11 @@
 <section class="scene" id="s3" aria-labelledby="h-s3">
  <div class="wrap">
   <div class="eyebrow">장면 3</div>
-  <h2 id="h-s3">프레임률과 무관한 부드러움</h2>
+  <h3 class="uh-h" id="h-s3">프레임률과 무관한 부드러움</h3>
   <p class="lead">에너지 값을 그대로 쓰면 화면이 떨리므로 <code>smooth()</code>로 따라가게 합니다. 오를 때는 빠르게(attack τ=0.055 s), 내릴 때는 천천히(release τ=0.28 s) 움직이고, 프레임 간격 dt를 지수에 넣어 프레임률이 달라도 같은 시간에는 같은 값이 됩니다.</p>
   <div class="grid2" style="align-items:start">
    <div class="panel">
-    <h3>같은 입력, 두 프레임률 <i class="ev cr">코드 재현</i></h3>
+    <h3>같은 입력, 두 프레임률 <i class="ev cr">시뮬레이션</i></h3>
     <p class="small mute" style="margin-top:0">입력(점선)이 1/6초에 켜지고 5/6초에 꺼질 때(각 프레임은 직전 간격 동안의 목표값을 따라감) 30 fps와 144 fps의 출력을 <code>smooth()</code> 그대로 계산했습니다. 두 시각이 겹치는 지점의 값 차이를 아래에 표시합니다.</p>
     <p class="out live" id="so" aria-live="polite"></p>
     <div class="nojs"><p class="small mute">식: 값 = 현재 + (목표 − 현재) × (1 − e<sup>−dt/τ</sup>). 테스트에서 1초 동안 30프레임으로 감쇠한 값과 144프레임으로 감쇠한 값의 차이가 1e−10 미만임을 확인합니다.</p></div>
@@ -192,7 +179,7 @@
      <g id="s30"></g>
      <g class="lg" transform="translate(300,238)"></g>
     </svg>
-    <figcaption><span class="k k-in"></span>입력 <span class="k k-hi"></span>144 fps(선) <span class="k k-lo"></span>30 fps(점)</figcaption>
+    <figcaption><b>프레임률 비교.</b> 입력은 144 fps(선)와 30 fps(점)입니다.</figcaption>
    </figure>
   </div>
  </div>
@@ -201,12 +188,12 @@
 <section class="scene dim" id="s4" aria-labelledby="h-s4">
  <div class="wrap">
   <div class="eyebrow">장면 4</div>
-  <h2 id="h-s4">정말 소리에 반응하는지 확인한 방법</h2>
+  <h3 class="uh-h" id="h-s4">정말 소리에 반응하는지 확인한 방법</h3>
   <p class="lead">한 주파수만 담은 WAV 파일(82 / 750 / 6,500 Hz)을 열어 해당 대역만 반응하는지 확인했습니다. 데모 음악 AFTERIMAGE는 외부 음원 없이 드럼과 베이스, 패드, 멜로디를 코드로 만든 것입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><b>저음</b>82 Hz 입력: LOW 막대.</figcaption></figure>
-   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><b>중음</b>750 Hz 입력: MID 막대.</figcaption></figure>
-   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><b>고음</b>6,500 Hz 입력: AIR 막대.</figcaption></figure>
+   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><b>저음.</b> 82 Hz 입력에서 LOW 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><b>중음.</b> 750 Hz 입력에서 MID 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><b>고음.</b> 6,500 Hz 입력에서 AIR 막대가 반응합니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>입력</th><th>저음</th><th>중음</th><th>고음</th><th>렌더 파라미터</th></tr></thead>
@@ -215,20 +202,20 @@
     <tr><td data-l="입력">750 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음" class="num">0.5602</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터" class="num">리본 폭 0.4232</td></tr>
     <tr><td data-l="입력">6,500 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음">≤ 0.009</td><td data-l="고음" class="num">0.7723</td><td data-l="렌더 파라미터" class="num">블룸 1.0654</td></tr>
    </tbody></table></div>
-  <p class="small mute src"><i class="ev rec">기록</i> 위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
+  <p class="small mute src"><i class="ev rec">실행 기록</i> 위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
  </div>
 </section>
 
 <section class="scene" id="s5" aria-labelledby="h-s5">
  <div class="wrap">
   <div class="eyebrow">장면 5</div>
-  <h2 id="h-s5">문제와 해결</h2>
+  <h3 class="uh-h" id="h-s5">문제와 해결</h3>
   <p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더</b>점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간</b>입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><b>③ 보정 후</b>연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><b>④ 최종</b>어두운 배경, 재생 패널, 대역 막대(데모 재생 중).</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더.</b>점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간.</b>입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><b>③ 보정 후.</b>연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>문제</th><th>해결</th></tr></thead>
@@ -241,13 +228,9 @@
  </div>
 </section>
 
-<!-- ================= LEVEL 03 ================= -->
-<section class="scene deep" id="deep" aria-labelledby="h3d">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
-  <h2 id="h3d">구조, 신호 처리 코드, 검증</h2>
-
-  <article class="dsec" id="d1">
+<section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<article class="dsec" id="d1">
    <h3>데이터 흐름과 모듈</h3>
    <figure class="arch">
     <svg viewBox="0 0 780 250" role="img" aria-labelledby="dfT"><title id="dfT">오디오 입력에서 신호 처리, 셰이더, 후처리를 거쳐 화면에 이르는 데이터 흐름</title>
@@ -263,7 +246,7 @@
      <path class="ln" d="M404 172h-50M204 172h-50"/>
      <text class="cap" x="390" y="238">단순화한 데이터 흐름 · 실제 소스 모듈 기준</text>
     </svg>
-    <figcaption>모듈 구성과 흐름을 단순화한 그림입니다.<i class="ev con">개념</i></figcaption>
+    <figcaption><b>모듈 구성.</b> 모듈 구성과 흐름을 단순화한 그림입니다.<i class="ev con">설명용 그림</i></figcaption>
    </figure>
    <div class="scroll"><table class="stack" style="margin-top:20px">
     <thead><tr><th>파일</th><th>줄 수</th><th>역할</th></tr></thead>
@@ -275,8 +258,9 @@
      <tr><td data-l="파일"><code>tools/</code>, <code>tests/</code></td><td data-l="줄 수" class="num">—</td><td data-l="역할">로컬 서버, 브라우저 자동 점검(34항목), 화면 캡처, 신호 처리 테스트(7개)</td></tr>
     </tbody></table></div>
   </article>
-
-  <article class="dsec" id="d2">
+</div>
+<div class="uh-cat" id="uh-c2"><h2>핵심 코드</h2>
+<article class="dsec" id="d2">
    <h3>신호 처리 코드</h3>
    <p>아래는 <code>src/signal.js</code>의 주요 부분 그대로입니다(공백만 정리).</p>
 <pre><code>export const BANDS = Object.freeze({bass:[35,180], mid:[180,2400], high:[2400,12000]});
@@ -288,10 +272,12 @@ export function smooth(current, target, dt, attack = .055, release = .28) {
 
 // 대역별: 해당 FFT 구간의 진폭 제곱합의 제곱근 × 배수(저 4.5 / 중 5.8 / 고 8.0), 0-1로 제한
 result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' ? 5.8 : 8.0));</code></pre>
-   <p class="small mute">단위 테스트 7개는 무음 입력, 82 / 750 / 6,500 Hz가 각자의 대역에만 들어가는지, attack이 release보다 빠르고 넘치지 않는지, 30·144프레임 감쇠 일치, 시간 표기와 값 제한을 확인합니다.<i class="ev rec">기록</i></p>
+   <p class="small mute">단위 테스트 7개는 무음 입력, 82 / 750 / 6,500 Hz가 각자의 대역에만 들어가는지, attack이 release보다 빠르고 넘치지 않는지, 30·144프레임 감쇠 일치, 시간 표기와 값 제한을 확인합니다.<i class="ev rec">실행 기록</i></p>
   </article>
-
-  <article class="dsec" id="d3">
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">영상에는 소리가 없습니다. 청각 경험, 실제 스피커 출력, 모바일·Safari·Firefox 동작은 아직 확인하지 않았습니다.</p>
+<article class="dsec" id="d3">
    <h3>검증 범위와 개선할 점</h3>
    <div class="grid2">
     <div class="panel">
@@ -302,22 +288,45 @@ result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' 
       <li>프레임 간격: 데모 재생, 1600×1000, Intel UHD 장치에서 10초 동안 1,072프레임, 평균 9.338 ms, 95퍼센타일 15.6 ms, 최대 17.0 ms (rAF 간격이며 GPU 처리 시간이 아님)</li>
      </ul>
     </div>
-    <div class="panel">
+    
+   </div>
+   
+  </article>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div class="panel">
      <h4>다음에 확인할 것</h4>
      <ul class="tick no">
       <li>데모의 청감과 실제 스피커 출력</li>
       <li>MP3·AAC·FLAC 등 여러 코덱, 대용량·장시간 파일</li>
       <li>모바일 기기·Safari·Firefox·터치(390px 점검은 데스크톱 Chrome의 창 크기 변경)</li>
       <li>바닥 반사는 연출이며 물리 기반 반사가 아님</li>
-      <li>더 여러 장치에서 오래 재기(지금은 한 장치 10초 측정)</li>
-      <li>작품성 평가 받기</li>
+      <li>성능은 한 장치에서 10초만 측정했습니다.</li>
+      <li>작품성 평가는 아직 받지 않았습니다.</li>
      </ul>
     </div>
-   </div>
-   <div class="panel" style="margin-top:18px"><h4>출처·라이선스</h4><p class="small mute" style="margin:0">외부 코드는 소스에 함께 넣은 Three.js 0.185.1(MIT)뿐입니다. 폰트와 음원, 이미지, 3D 모델은 가져오지 않았고 데모 음악은 코드로 만들었습니다. 이 작품의 공개 라이선스는 아직 정하지 않았습니다.</p></div>
-  </article>
- </div>
-</section>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+<div class="panel" style="margin-top:18px"><h4>출처·라이선스</h4><p class="small mute" style="margin:0">외부 코드는 소스에 함께 넣은 Three.js 0.185.1(MIT)뿐입니다. 폰트와 음원, 이미지, 3D 모델은 가져오지 않았고 데모 음악은 코드로 만들었습니다. 이 작품의 공개 라이선스는 아직 정하지 않았습니다.</p></div>
+</div>
+</div></section>
+
+<!-- ================= LEVEL 02 ================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= LEVEL 03 ================= -->
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>

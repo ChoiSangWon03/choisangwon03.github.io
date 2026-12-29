@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="style.css?v=silver1">
 <script>(function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);var h=document.documentElement;h.classList.add('js');if(!r&&innerWidth>=900)h.classList.add('fx');})();</script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
@@ -21,41 +21,34 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a>
-   <p>LEVEL 02 · 구현 탐색</p><a href="#s1"><b>·</b>보드 탐색기</a><a href="#s2"><b>·</b>전원 경로</a><a href="#s3"><b>·</b>신호 경로</a><a href="#s4"><b>·</b>회로도</a><a href="#s5"><b>·</b>실패 기록 5건</a><a href="#s6"><b>·</b>설계 판단 8가지</a><a href="#s7"><b>·</b>전원 잠금 상태기</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>MCU 64핀 표</a><a href="#d2"><b>·</b>검증 범위와 개선할 점</a><a href="#d3"><b>·</b>3D 렌더</a><a href="#d4"><b>·</b>관련 작업</a>
-   <p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
- <div class="hero-grid">
-  <div>
+<section class="hero uh" id="top">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
    <div class="eyebrow">KiCad 4층 PCB 설계 사례 · RoboLink-4</div>
-   <h1>USB-C 하나로 전원을 받아 <span>CAN 2채널과 RS-485</span>를 다루는 제어 기판</h1>
-   <p class="hero-sub">STM32L496 MCU에 USB-C 전원, CAN 트랜시버 2개, RS-485 트랜시버를 얹은 96 × 76 mm 4층 기판을 KiCad로 설계했습니다. 전원 보호 순서, 신호 경로, 실패와 수정 5건, 다음에 확인할 것을 정리했습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
-   <p class="notice"><b>설계 연구입니다. 기판은 제작하지 않았고 실측한 값은 없습니다.</b> 이 페이지의 이미지는 KiCad 3D 렌더와 회로도 출력이며 실물 사진이 아닙니다. 검증 범위는 아래 'LEVEL 03 · 검증 범위와 개선할 점'에 표로 적었습니다.</p>
-   <div class="cta"><a class="btn pri" href="#s1">보드 탐색하기</a><a class="btn" href="#s5">실패 기록 보기</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+   <h1>CAN 2채널과 RS-485를 다루는 제어 기판 설계</h1>
+   <p class="uh-sub">STM32L496 MCU에 USB-C 전원, CAN 트랜시버 2개, RS-485 트랜시버를 얹은 96 × 76 mm 4층 기판을 KiCad로 설계했습니다. 전원 보호 순서, 신호 경로, 실패와 수정 5건, 다음에 확인할 것을 정리했습니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">설계 단계이며, 이미지는 KiCad 3D 렌더와 회로도입니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
-  <figure class="hfig"><img src="media/pcb-top.jpg" alt="RoboLink-4 기판 윗면 KiCad 3D 렌더" width="1800" height="1123"><figcaption>KiCad 3D 렌더 (실물 사진 아님)</figcaption></figure>
+  <figure class="hfig"><img src="media/pcb-top.jpg" alt="RoboLink-4 기판 윗면 KiCad 3D 렌더" width="1800" height="1123"><figcaption><b>KiCad 렌더.</b> 실물 사진이 아닙니다.</figcaption></figure>
  </div>
- <dl class="stats">
-  <div><dt>부품</dt><dd>82<small>86 footprint</small></dd></div><div><dt>net · 핀 연결</dt><dd>92 · 293<small>netlist 기준</small></dd></div>
-  <div><dt>층 구성</dt><dd>4층 1.6 mm<small>F · In1 · In2 · B</small></dd></div><div><dt>크기</dt><dd>96 × 76 mm<small>외곽선 기준</small></dd></div>
-  <div><dt>ERC · DRC</dt><dd>위반 0<small>KiCad 10.0.7 실행 기록</small></dd></div>
- </dl>
-</div></section>
+ <dl class="uh-stats"><div><dt>부품</dt><dd>82<small>86 footprint</small></dd><small>86 footprint</small></div><div><dt>net · 핀 연결</dt><dd>92 · 293<small>netlist 기준</small></dd><small>netlist 기준</small></div><div><dt>층 구성</dt><dd>4층 1.6 mm<small>F · In1 · In2 · B</small></dd><small>F · In1 · In2 · B</small></div><div><dt>크기</dt><dd>96 × 76 mm<small>외곽선 기준</small></dd><small>외곽선 기준</small></div></dl>
+</div>
+</section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을 만들었고, 어디까지 확인했나</h2>
+ <h2>무엇을, 왜 만들었나</h2>
  <p class="lead">제어 기판의 회로도부터 4층 배치·배선까지 설계했습니다. 규칙 위반과 자료가 부족한 부분도 그대로 적었습니다.</p>
- <div class="legend"><span><i class="ev">기록</i> 설계 결과에서 읽은 값</span><span><i class="ev cj">코드 재현</i> 설계 파일에서 읽어 이 페이지가 다시 그린 것</span><span><i class="ev cn">개념</i> 이해를 돕기 위한 단순화·해석</span></div>
+ <div class="legend"><span><i class="ev">실행 기록</i> 설계 결과에서 읽은 값</span><span><i class="ev cj">시뮬레이션</i> 설계 파일에서 읽어 이 페이지가 다시 그린 것</span><span><i class="ev cn">설명용 그림</i> 이해를 돕기 위한 단순화·해석</span></div>
  <div class="grid4">
   <div class="card"><div class="kv">무엇을</div><h3>USB-C 전원 제어 기판</h3><p>MCU 1개, CAN 트랜시버 2개, RS-485 트랜시버 1개, 디버그 커넥터와 LED. 5 V 입력을 3.3 V로 내려 모두 공급합니다.</p></div>
   <div class="card"><div class="kv">어떤 문제를</div><h3>작은 면적의 전원·보호·통신</h3><p>입력 보호와 전원 변환 경로를 짧게 유지하면서 통신 라인 3계통의 보호·종단을 점퍼로 선택하게 해야 했습니다.</p></div>
@@ -73,12 +66,12 @@
  </tbody></table></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 탐색</div>
- <h2>보드 위에서 직접 따라가 보기</h2>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 그림은 설계 파일에서 뽑은 것이며 실물이 아닙니다.</p>
+ 
+ <h3 class="uh-h">보드 위에서 직접 따라가 보기</h3>
  <p class="lead">아래 뷰어의 연결선과 구역은 설계 파일(.kicad_pcb, netlist, .kicad_sch)에서 읽은 좌표로 그렸습니다. 자바스크립트가 꺼져도 기본 렌더 이미지와 표는 그대로 보입니다.</p>
 
- <div id="s1" style="margin-top:44px"><h3>보드 탐색기 <i class="ev cn">개념</i></h3><p class="mute" style="max-width:68ch">구역을 선택하면 그 부분이 확대되고 주요 net이 노란색으로 표시됩니다. '구조도'는 배선을 층별 색으로 다시 그린 것입니다.</p>
+ <div id="s1" style="margin-top:44px"><h3>보드 탐색기 <i class="ev cn">설명용 그림</i></h3><p class="mute" style="max-width:68ch">구역을 선택하면 그 부분이 확대되고 주요 net이 노란색으로 표시됩니다. '구조도'는 배선을 층별 색으로 다시 그린 것입니다.</p>
  <div class="vwr" id="v-main">
   <div class="vbar needjs"><button type="button" data-mode="top" aria-pressed="true">윗면 렌더</button><button type="button" data-mode="bot" aria-pressed="false">아랫면 렌더</button><button type="button" data-mode="iso" aria-pressed="false">사선 렌더</button><button type="button" data-mode="layers" aria-pressed="false">구조도(층별)</button><span class="sp"></span>
    <span class="vlay needjs" hidden style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span>
@@ -91,7 +84,7 @@
  <img class="printimg" src="media/pcb-top.jpg" alt="기판 윗면 KiCad 3D 렌더">
  </div>
 
- <div id="s2" style="margin-top:64px"><h3>전원 경로: VBUS에서 +3V3까지 <i class="ev cj">코드 재현</i></h3><p class="mute" style="max-width:68ch">netlist에서 이어진 순서대로 단계를 따라갑니다. 강조된 선은 각 단계에서 새로 생기는 net이며, 내층 배선은 점선입니다.</p>
+ <div id="s2" style="margin-top:64px"><h3>전원 경로: VBUS에서 +3V3까지 <i class="ev cj">시뮬레이션</i></h3><p class="mute" style="max-width:68ch">netlist에서 이어진 순서대로 단계를 따라갑니다. 강조된 선은 각 단계에서 새로 생기는 net이며, 내층 배선은 점선입니다.</p>
  <div class="vwr" id="v-pow">
   <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span><button type="button" data-act="prev">이전</button><small id="powcnt"></small><button type="button" data-act="next">다음</button></div>
   <div class="vstage"><div class="vzoom"><img class="vbg" src="media/pcb-top.jpg" alt="KiCad 3D 렌더: 기판 윗면" width="1800" height="1123"><svg class="vsvg" viewBox="0 0 1800 1123" role="img" aria-label="전원 경로 강조"></svg></div></div>
@@ -102,14 +95,14 @@
   <tr><td>1</td><td>VBUS_RAW</td><td>J1 VBUS ×4 → F1, U6, C3, R64</td></tr><tr><td>2</td><td>VBUS_FUSED</td><td>F1 → U8 입력, C50</td></tr><tr><td>3</td><td>VBUS_BLOCKED</td><td>U8 출력 → U7 입력·EN, C51</td></tr><tr><td>4</td><td>+5V</td><td>U7 출력 → U2 VIN·EN, C1, TP1</td></tr><tr><td>5</td><td>BUCK_SW → +3V3</td><td>U2 SW → L1 → C2 → 3.3 V 부하 전체</td></tr></tbody></table></div>
  </div>
 
- <div id="s3" style="margin-top:64px"><h3>신호 경로 <i class="ev cj">코드 재현</i></h3><p class="mute" style="max-width:68ch">통신 계통을 고르면 MCU 핀에서 커넥터까지의 배선과 연결된 핀 목록이 나옵니다.</p>
+ <div id="s3" style="margin-top:64px"><h3>신호 경로 <i class="ev cj">시뮬레이션</i></h3><p class="mute" style="max-width:68ch">통신 계통을 고르면 MCU 핀에서 커넥터까지의 배선과 연결된 핀 목록이 나옵니다.</p>
  <div class="vwr" id="v-sig">
   <div class="vbar needjs"><button type="button" data-mode="layers" aria-pressed="true">구조도(층별)</button><button type="button" data-mode="top" aria-pressed="false">윗면 렌더</button><span class="sp"></span><span class="vlay needjs" style="display:contents"><button type="button" data-layer="0" aria-pressed="true" style="border-color:#7e8288">F.Cu</button><button type="button" data-layer="1" aria-pressed="true" style="border-color:#adb1b7">In1</button><button type="button" data-layer="2" aria-pressed="true" style="border-color:#bec2c8">In2</button><button type="button" data-layer="3" aria-pressed="true" style="border-color:#898d93">B.Cu</button></span></div>
   <div class="vstage"><div class="vzoom"><img class="vbg" src="media/pcb-top.jpg" alt="KiCad 3D 렌더: 기판 윗면" width="1800" height="1123"><svg class="vsvg" viewBox="0 0 1800 1123" role="img" aria-label="신호 경로 강조"></svg></div></div>
   <p class="vnote needjs"></p><div class="steps needjs"></div><div class="vinfo" id="siginfo"></div>
  </div></div>
 
- <div id="s4" class="sch-wrap" style="margin-top:64px"><h3>회로도 탐색 <i class="ev">기록</i></h3><p class="mute" style="max-width:68ch">KiCad가 출력한 회로도(5개 시트)입니다. 부품을 고르면 위치에 표시가 생깁니다. 회로도는 기능별 격자 배치이며 부품 사이는 글로벌 라벨로 이어집니다.</p>
+ <div id="s4" class="sch-wrap" style="margin-top:64px"><h3>회로도 탐색 <i class="ev">실행 기록</i></h3><p class="mute" style="max-width:68ch">KiCad가 출력한 회로도(5개 시트)입니다. 부품을 고르면 위치에 표시가 생깁니다. 회로도는 기능별 격자 배치이며 부품 사이는 글로벌 라벨로 이어집니다.</p>
  <div id="sch"><div class="steps needjs"></div>
   <div class="zoomrow needjs"><select aria-label="부품 위치 표시"></select><label>확대 <input type="range" min="100" max="300" step="10" value="100" aria-label="회로도 확대"> <span id="zv">100%</span></label>
    <button type="button" class="btn" data-jump="0:J1">J1 USB-C</button><button type="button" class="btn" data-jump="0:U7">U7 전류 제한</button><button type="button" class="btn" data-jump="1:U1">U1 MCU</button><button type="button" class="btn" data-jump="3:U5">U5 RS-485</button></div>
@@ -117,7 +110,7 @@
   <p class="small mute">JS가 꺼진 경우: <a href="media/schematics/RoboLink-4-01-Power-USB.svg">01</a> · <a href="media/schematics/RoboLink-4-02-STM32-Core.svg">02</a> · <a href="media/schematics/RoboLink-4-03-Dual-CAN.svg">03</a> · <a href="media/schematics/RoboLink-4-04-RS485.svg">04</a> · <a href="media/schematics/RoboLink-4-05-Debug-UART-LED.svg">05</a> 시트를 직접 열 수 있습니다.</p>
  </div></div>
 
- <div id="s5" style="margin-top:64px"><h3>다섯 번의 실패와 수정 <i class="ev">기록</i></h3><p class="mute" style="max-width:68ch">설계 중 실제로 막힌 다섯 지점입니다. 어떤 값이 어떤 기준에 어긋났는지, 무엇을 바꾸고 무엇을 바꾸지 않았는지, 끝에 무엇이 남았는지를 적었습니다.</p>
+ <div id="s5" style="margin-top:64px"><h3>다섯 번의 실패와 수정 <i class="ev">실행 기록</i></h3><p class="mute" style="max-width:68ch">설계 중 실제로 막힌 다섯 지점입니다. 어떤 값이 어떤 기준에 어긋났는지, 무엇을 바꾸고 무엇을 바꾸지 않았는지, 끝에 무엇이 남았는지를 적었습니다.</p>
  <div class="tl">
   <details data-n="1" open><summary><b>USB-C 커넥터가 구멍 간격 기준에 걸렸다</b><span>규칙은 두고 부품을 바꿨습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>기존 후보 커넥터(GCT USB4105-GF-A) 주변에서 DRC <code>hole_clearance</code> 위반 4건. 구멍 간격 기준은 0.25 mm인데 실제 값은 0.194 mm였습니다.</p></div>
@@ -129,29 +122,29 @@
     <tr><td>GCT USB4115</td><td><span class="tag no">탈락</span></td><td>수직 진입이라 기구 조건 불일치</td></tr>
     <tr><td><b>GCT USB4085-GF-A</b></td><td><span class="tag ok">선택</span></td><td>구리 0.200 mm, 구멍 → 구리 0.325 mm, 구멍 → 구멍 0.450 mm</td></tr></tbody></table></div>
    <div><h4>결과</h4><p>중간 DRC가 여덟 번 실패한 뒤 아홉 번째 검사에서 위반 0 · 미연결 0 · 불일치 0. J1은 16 contact + 4 shield 연결이 설계 요구 조건과 일치했습니다.</p></div>
-   <div><h4>다음에 개선할 점</h4><p>구리 간격이 기준(0.200 mm)과 같아 여유가 0 mm입니다. 다음에는 제조 공차 여유를 두고, D− 내층 경로의 신호 무결성을 확인하려 합니다.</p></div></div></details>
+   <div><h4>다음에 개선할 점</h4><p>구리 간격이 기준(0.200 mm)과 같아 여유가 0 mm입니다. D− 내층 경로의 신호 무결성은 확인하지 않았습니다.</p></div></div></details>
   <details data-n="2"><summary><b>Buck 변환기 주변의 긴 입력 루프</b><span>회로는 두고 배치와 구리만 고쳤습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>TPS62902의 입출력 커패시터와 인덕터를 잇는 경로가 길었고, C2 센스 경로는 뒷면을 거쳐 비아 2개를 지났습니다. 입력 루프의 GND 복귀는 평면을 거쳐 길이를 특정할 수 없었습니다.</p></div>
    <div><h4>조치</h4><p>저장된 PCB에서 실제 구리 경로의 길이·층·비아 수를 추출해 비교하고, 회로·부품값·U2 위치는 유지한 채 C1/C2/L1/R60의 위치와 연결만 국소 수정했습니다. 첫 후보는 L1과 PG 배선이 충돌해 간격 위반이 났고, 실패를 남긴 채 두 번 고쳐 최종 검사에서 위반 0이 되었습니다.</p></div>
-   <div class="wide"><h4>구리 경로 길이 (기록, 막대는 설명용) <i class="ev">기록</i></h4><div class="bars"><div class="bar"><span>C1 → U2 VIN</span><i><u style="width:70.12622720897616%"></u><s style="width:32.19431340048451%"></s></i><em>이전 5.500 mm → 수정 후 2.525 mm</em></div><div class="bar"><span>SW → L1</span><i><u style="width:59.79854647456331%"></u><s style="width:35.075863827616985%"></s></i><em>이전 4.690 mm → 수정 후 2.751 mm</em></div><div class="bar"><span>L1 → C2</span><i><u style="width:68.02244039270687%"></u><s style="width:50.84788983807217%"></s></i><em>이전 5.335 mm → 수정 후 3.988 mm</em></div><div class="bar"><span>C2 → VOS</span><i><u style="width:100%"></u><s style="width:77.45760550809639%"></s></i><em>이전 7.843 mm → 수정 후 6.075 mm</em></div></div><p class="small mute"><span style="color:var(--mg)">■</span> 이전 후보 · <span style="color:var(--cy)">■</span> 수정 후. C1 GND → U2 GND는 이전에 길이를 특정할 수 없었고 수정 후 3.275 mm의 명시 경로가 되었습니다. 같은 기준의 감소율은 만들지 않았습니다.</p></div>
-   <div class="wide"><h4>다음에 개선할 점</h4><p>입력 루프 면적 4.97 mm²는 도형 근사값입니다. 전류 분포, 리플, 안정성, EMI, 열은 다음에 확인할 것입니다.</p></div></div></details>
+   <div class="wide"><h4>구리 경로 길이 (기록, 막대는 설명용) <i class="ev">실행 기록</i></h4><div class="bars"><div class="bar"><span>C1 → U2 VIN</span><i><u style="width:70.12622720897616%"></u><s style="width:32.19431340048451%"></s></i><em>이전 5.500 mm → 수정 후 2.525 mm</em></div><div class="bar"><span>SW → L1</span><i><u style="width:59.79854647456331%"></u><s style="width:35.075863827616985%"></s></i><em>이전 4.690 mm → 수정 후 2.751 mm</em></div><div class="bar"><span>L1 → C2</span><i><u style="width:68.02244039270687%"></u><s style="width:50.84788983807217%"></s></i><em>이전 5.335 mm → 수정 후 3.988 mm</em></div><div class="bar"><span>C2 → VOS</span><i><u style="width:100%"></u><s style="width:77.45760550809639%"></s></i><em>이전 7.843 mm → 수정 후 6.075 mm</em></div></div><p class="small mute"><span style="color:var(--mg)">■</span> 이전 후보 · <span style="color:var(--cy)">■</span> 수정 후. C1 GND → U2 GND는 이전에 길이를 특정할 수 없었고 수정 후 3.275 mm의 명시 경로가 되었습니다. 같은 기준의 감소율은 만들지 않았습니다.</p></div>
+   <div class="wide"><h4>다음에 개선할 점</h4><p>입력 루프 면적 4.97 mm²는 도형 근사값입니다. 전류 분포, 리플, 안정성, EMI, 열은 아직 확인하지 않았습니다.</p></div></div></details>
   <details data-n="3"><summary><b>세라믹 커패시터의 유효 용량을 입증하지 못했다</b><span>부품은 유지하고 '미확인'으로 기록했습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>C1(TDK C3216X7R1E106K160AB, 10 µF 25 V X7R)과 C2(TDK C2012X7S1A226M125AC, 22 µF 10 V X7S)가 TPS62902의 최소 유효 용량(입력 3 µF 이상, 출력 10 µF 이상)을 실제 동작 조건에서 만족하는지 알 수 없었습니다.</p></div>
    <div><h4>판단</h4><p>설계 오류가 아니라 <b>자료 부족</b>이었습니다. 허용오차와 온도 계수만 적용한 계산은 C1 7.65 µF, C2 13.728 µF였고, 요구를 만족하려면 DC 바이어스 후 용량 유지율이 C1 39.2 %, C2 72.8 % 이상이어야 했습니다. 이를 입증할 정량 자료와 공식 SPICE 모델이 없었고, 용량 값만 키우면 근거 없이 배치 문제만 옮겨 가서, 부품은 그대로 두고 확인 안 된 가정으로 남겼습니다.</p></div>
    <div class="wide"><h4>결과와 개선할 점</h4><p>'미달이 확인된 것도, 충족이 입증된 것도 아님'. C1/C2 유효 용량은 UNKNOWN입니다. 자료로 미달이 확인되면 확정 범위와 무관하게 수정해야 합니다.</p></div></div></details>
   <details data-n="4"><summary><b>검증 도구가 먼저 틀렸다</b><span>설계 성공으로 세지 않고 도구를 고쳤습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>검증 스크립트가 KiCad Python API 세 곳(문자열 변환, 속성 읽기, 보드 두께)에서 오류를 냈습니다.</p></div>
-   <div><h4>조치와 결과</h4><p>설계가 아니라 API 차이였습니다. CAD 파일은 바꾸지 않고, 저장된 파일을 직접 읽도록 도구를 고쳐 최종 검사를 종료 코드 0으로 확인했습니다. 도구 오류는 설계 검증 성공으로 세지 않았습니다.</p></div></div></details>
+   <div><h4>조치와 결과</h4><p>원인은 API 차이였습니다. CAD 파일은 바꾸지 않고, 저장된 파일을 직접 읽도록 도구를 고쳐 최종 검사를 종료 코드 0으로 확인했습니다. 도구 오류는 설계 검증 성공으로 세지 않았습니다.</p></div></div></details>
   <details data-n="5"><summary><b>USB CDC 전송과 Stop 저전력 정책의 충돌</b><span>전송이 끝나지 않으면 Stop 진입을 보류합니다</span></summary><div class="body">
    <div><h4>증상</h4><p>USB CDC가 전송 중일 때 Stop 1 저전력 진입 정책과 Suspend 처리가 충돌할 수 있었습니다.</p></div>
    <div><h4>조치</h4><p>전송이 끝나지 않았으면 Stop 진입을 보류하고 데이터를 버리지 않는 정책을 구현하고, PC 모의에 CDC Busy/Suspend 시나리오 6개(222개 확인 항목)를 추가했습니다.</p></div>
-   <div class="wide"><h4>다음에 개선할 점</h4><p>다음에는 실제 칩과 USB 호스트에서 실행하고, CDC가 Busy일 때도 Stop 진입이 되게 고치려 합니다.</p></div></div></details>
+   <div class="wide"><h4>다음에 개선할 점</h4><p>실제 칩과 USB 호스트에서는 실행하지 않았고, CDC가 Busy일 때는 Stop 진입이 되지 않습니다.</p></div></div></details>
  </div></div>
 
  <div id="s6" style="margin-top:64px"><h3>설계 판단 8가지</h3>
- <div class="cards4" style="margin-top:16px"><div class="card dec"><h3>전원은 네 단계로 나눴다 <i class="ev">기록</i></h3><p>퓨즈 → 아이디얼 다이오드(LM66100, 역전류 차단) → 전류 제한 스위치(TPS2553) → 벅(TPS62902). 보호 기능을 한 부품에 몰지 않고 역전류 차단, 과전류 제한, 전압 변환을 각각 전용 부품에 맡겼습니다.</p><div class="lim"><b>다음에 개선할 점</b> USB가 허가한 전류에 맞춰 제한하기(지금 TPS2553은 고정 과전류 보호). 부품 다수는 제안 BOM입니다.</div></div><div class="card dec"><h3>허가 전엔 출력이 켜지지 않는다 <i class="ev">기록</i></h3><p>펌웨어 상태기(rl_power)는 열거가 끝나 CONFIGURED_HIGH가 되기 전까지 CAN·RS-485·LED 출력을 모두 안전 상태로 둡니다.</p><div class="lim"><b>다음에 개선할 점</b> 기본 설명자는 100 mA이고 HIGH 프로파일은 꺼져 있어, 기본 빌드는 출력 단계에 도달하지 않습니다. 실제 칩 실행이 다음 단계입니다.</div></div><div class="card dec"><h3>4층: GND 면 3개, 3.3 V 면 1개 <i class="ev cj">코드 재현</i></h3><p>외층 F/B와 내층 In1이 GND, In2가 +3V3 구리 면입니다. In2에는 USB D+/D− 일부 배선도 지나갑니다.</p><div class="lim"><b>다음에 개선할 점</b> 내층 USB 배선의 신호 무결성 확인하기.</div></div><div class="card dec"><h3>CAN 두 채널은 완전히 독립 <i class="ev">기록</i></h3><p>채널마다 트랜시버, STB 제어 핀, TVS, 종단 점퍼(기본 OPEN)를 따로 두었습니다. 종단은 버스의 끝 노드일 때만 사용자가 닫습니다.</p><div class="lim"><b>다음에 개선할 점</b> TVS 클램프 전압 협조와 버스 부하 조건 확인하기.</div></div><div class="card dec"><h3>RS-485는 송수신 방향을 핀 두 개로 <i class="ev">기록</i></h3><p>DE(PA1)와 ~RE(PC3)를 분리해 송신·수신을 각각 허가합니다. 종단 120 Ω, 바이어스 330 Ω 두 개는 점퍼 세 개로 선택하며 모두 기본 OPEN입니다.</p><div class="lim"><b>다음에 개선할 점</b> 실제 버스 배선에서 동작 확인하기.</div></div><div class="card dec"><h3>규칙을 바꾸지 않고 커넥터를 바꿨다 <i class="ev">기록</i></h3><p>DRC 위반이 났을 때 간격 규칙을 완화하지 않고, 후보 4종을 수치로 비교해 USB-C 커넥터를 GCT USB4085-GF-A로 교체했습니다. (기록 01)</p><div class="lim"><b>다음에 개선할 점</b> 구리 간격 여유(지금 0.000 mm) 확보하기.</div></div><div class="card dec"><h3>Buck 주변은 회로 대신 배치만 고쳤다 <i class="ev">기록</i></h3><p>회로와 부품값은 두고 C1·C2·L1·R60의 위치와 연결 구리만 고쳐 입력 루프와 SW 경로를 짧게 했습니다. (기록 02)</p><div class="lim"><b>다음에 개선할 점</b> 실물에서 전기적 성능 확인하기(입력 루프 면적은 도형 근사값).</div></div><div class="card dec"><h3>모르는 값은 모른다고 적었다 <i class="ev">기록</i></h3><p>C1/C2의 DC 바이어스 후 유효 용량은 자료가 없어 UNKNOWN으로 두고 부품을 임의로 키우지 않았습니다. SPICE 유효 실행은 0회입니다. 상태는 B – CONDITIONAL FREEZE, FAB HOLD입니다.</p><div class="lim"><b>다음에 개선할 점</b> 자료가 확보되면 확정 범위와 상관없이 다시 판단해야 합니다.</div></div></div></div>
+ <div class="cards4" style="margin-top:16px"><div class="card dec"><h3>전원은 네 단계로 나눴다 <i class="ev">실행 기록</i></h3><p>퓨즈 → 아이디얼 다이오드(LM66100, 역전류 차단) → 전류 제한 스위치(TPS2553) → 벅(TPS62902). 보호 기능을 한 부품에 몰지 않고 역전류 차단, 과전류 제한, 전압 변환을 각각 전용 부품에 맡겼습니다.</p><div class="lim"><b>다음에 개선할 점</b> USB가 허가한 전류에 맞춰 제한하기(지금 TPS2553은 고정 과전류 보호). 부품 다수는 제안 BOM입니다.</div></div><div class="card dec"><h3>허가 전엔 출력이 켜지지 않는다 <i class="ev">실행 기록</i></h3><p>펌웨어 상태기(rl_power)는 열거가 끝나 CONFIGURED_HIGH가 되기 전까지 CAN·RS-485·LED 출력을 모두 안전 상태로 둡니다.</p><div class="lim"><b>다음에 개선할 점</b> 기본 설명자는 100 mA이고 HIGH 프로파일은 꺼져 있어, 기본 빌드는 출력 단계에 도달하지 않습니다. 실제 칩에서는 실행하지 않았습니다.</div></div><div class="card dec"><h3>4층: GND 면 3개, 3.3 V 면 1개 <i class="ev cj">시뮬레이션</i></h3><p>외층 F/B와 내층 In1이 GND, In2가 +3V3 구리 면입니다. In2에는 USB D+/D− 일부 배선도 지나갑니다.</p><div class="lim"><b>다음에 개선할 점</b> 내층 USB 배선의 신호 무결성 확인하기.</div></div><div class="card dec"><h3>CAN 두 채널은 완전히 독립 <i class="ev">실행 기록</i></h3><p>채널마다 트랜시버, STB 제어 핀, TVS, 종단 점퍼(기본 OPEN)를 따로 두었습니다. 종단은 버스의 끝 노드일 때만 사용자가 닫습니다.</p><div class="lim"><b>다음에 개선할 점</b> TVS 클램프 전압 협조와 버스 부하 조건 확인하기.</div></div><div class="card dec"><h3>RS-485는 송수신 방향을 핀 두 개로 <i class="ev">실행 기록</i></h3><p>DE(PA1)와 ~RE(PC3)를 분리해 송신·수신을 각각 허가합니다. 종단 120 Ω, 바이어스 330 Ω 두 개는 점퍼 세 개로 선택하며 모두 기본 OPEN입니다.</p><div class="lim"><b>다음에 개선할 점</b> 실제 버스 배선에서 동작 확인하기.</div></div><div class="card dec"><h3>규칙을 바꾸지 않고 커넥터를 바꿨다 <i class="ev">실행 기록</i></h3><p>DRC 위반이 났을 때 간격 규칙을 완화하지 않고, 후보 4종을 수치로 비교해 USB-C 커넥터를 GCT USB4085-GF-A로 교체했습니다. (기록 01)</p><div class="lim"><b>다음에 개선할 점</b> 구리 간격 여유(지금 0.000 mm) 확보하기.</div></div><div class="card dec"><h3>Buck 주변은 회로 대신 배치만 고쳤다 <i class="ev">실행 기록</i></h3><p>회로와 부품값은 두고 C1·C2·L1·R60의 위치와 연결 구리만 고쳐 입력 루프와 SW 경로를 짧게 했습니다. (기록 02)</p><div class="lim"><b>다음에 개선할 점</b> 실물에서 전기적 성능 확인하기(입력 루프 면적은 도형 근사값).</div></div><div class="card dec"><h3>모르는 값은 모른다고 적었다 <i class="ev">실행 기록</i></h3><p>C1/C2의 DC 바이어스 후 유효 용량은 자료가 없어 UNKNOWN으로 두고 부품을 임의로 키우지 않았습니다. SPICE 유효 실행은 0회입니다. 상태는 B – CONDITIONAL FREEZE, FAB HOLD입니다.</p><div class="lim"><b>다음에 개선할 점</b> 자료가 확보되면 확정 범위와 상관없이 다시 판단해야 합니다.</div></div></div></div>
 
- <div id="s7" style="margin-top:64px"><h3>전원 잠금 상태기 (rl_power) <i class="ev cj">코드 재현</i></h3><p class="mute" style="max-width:70ch">펌웨어의 전원 정책(rl_power.c)을 이 페이지에서 JavaScript로 다시 구현한 것입니다. 원본 C 코드의 상태 전이와 안전 출력 규칙을 따랐으며 <b>실제 칩에서는 실행하지 않았습니다.</b></p>
+ <div id="s7" style="margin-top:64px"><h3>전원 잠금 상태기 (rl_power) <i class="ev cj">시뮬레이션</i></h3><p class="mute" style="max-width:70ch">펌웨어의 전원 정책(rl_power.c)을 이 페이지에서 JavaScript로 다시 구현한 것입니다. 원본 C 코드의 상태 전이와 안전 출력 규칙을 따랐으며 <b>실제 칩에서는 실행하지 않았습니다.</b></p>
  <div class="fsm" id="fsm">
   <svg viewBox="0 0 700 300" role="img" aria-label="rl_power 상태 전이도: DISCONNECTED, ATTACHED_UNCONFIGURED, CONFIGURED_LOW, CONFIGURED_HIGH, SUSPENDED, RESUMING, FAULT"></svg>
   <div class="fsm-ctl needjs"><div>
@@ -164,21 +157,32 @@
  </div></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>핀 표, 검증 범위, 렌더</h2>
- <details class="dd" id="d1"><summary>MCU(U1 STM32L496RGT6) 64핀 전체 표 <i class="ev cj">코드 재현</i></summary><div class="in">
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<h3 id="d3" style="margin:48px 0 12px">3D 렌더 <i class="ev">실행 기록</i></h3>
+ <div class="gal"><figure><img src="media/pcb-isometric.jpg" alt="사선 시점 KiCad 3D 렌더" loading="lazy"><figcaption><b>사선 렌더.</b> 비스듬히 본 모습입니다.</figcaption></figure><figure><img src="media/pcb-bottom.jpg" alt="아랫면 KiCad 3D 렌더" loading="lazy"><figcaption><b>아랫면 렌더.</b> 기판 아래쪽 모습입니다.</figcaption></figure>
+  <figure><img src="media/detail-buck.jpg" alt="Buck 변환기 부근 확대 렌더. U2와 L1은 패드만 보인다" loading="lazy"><figcaption>Buck 부근. U2·L1은 3D 모델이 없어 패드만 보입니다.</figcaption></figure><figure><img src="media/detail-usbc-mcu.jpg" alt="USB-C와 MCU 부근 확대 렌더" loading="lazy"><figcaption><b>확대 렌더.</b> USB-C와 MCU 부근입니다.</figcaption></figure></div>
+<h3 id="d4" style="margin:48px 0 12px">같은 계열의 다른 사례</h3>
+ <div class="relg"><a class="card" href="../visionrover/index.html"><h3>VisionRover</h3><p>STM32F411RE · ESP32-CAM으로 만든 Wi-Fi 로버. 이 보드와 달리 실물로 구동한 사례입니다.</p></a><a class="card" href="../basys3-ondevice-ai/index.html"><h3>Basys3 On-Device AI</h3><p>FPGA 위의 하드웨어 설계 사례. 실물 보드 검증 범위를 구분해 적었습니다.</p></a><a class="card" href="../kicad-netlist-inspector/index.html"><h3>KiCad PCB Netlist Inspector</h3><p>KiCad netlist를 설계 의도와 비교하는 정적 검증 도구입니다.</p></a></div>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">설계 연구입니다. 기판은 제작하지 않았고 실측한 값은 없습니다. 이 페이지의 이미지는 KiCad 3D 렌더와 회로도 출력이며 실물 사진이 아닙니다. 검증 범위는 아래 'LEVEL 03 · 검증 범위와 개선할 점'에 표로 적었습니다.</p>
+<p class="uh-more">ERC · DRC: 위반 0<small>KiCad 10.0.7 실행 기록</small> (KiCad 10.0.7 실행 기록)</p>
+<details class="dd" id="d1"><summary>MCU(U1 STM32L496RGT6) 64핀 전체 표 <i class="ev cj">시뮬레이션</i></summary><div class="in">
   <p class="small mute">64핀 = 신호 25 + 전원 11 + 미사용 28. 전원에는 VBAT·VDD·VSS·VSSA·VDDA·VDDUSB를 포함하고, CAN·UART·RS-485 TX/RX 핀은 신호로 셉니다.</p>
   <div class="scroll"><table class="pins"><thead><tr><th>핀</th><th>이름</th><th>구분</th><th>net</th></tr></thead><tbody><tr class=""><td>1</td><td>VBAT</td><td>전원</td><td>+3V3</td></tr><tr class="nc"><td>2</td><td>PC13</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>3</td><td>PC14</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>4</td><td>PC15</td><td>미사용</td><td>—</td></tr><tr class=""><td>5</td><td>PH0</td><td>신호</td><td>HSE_IN</td></tr><tr class=""><td>6</td><td>PH1</td><td>신호</td><td>HSE_OUT</td></tr><tr class=""><td>7</td><td>NRST</td><td>신호</td><td>NRST</td></tr><tr class=""><td>8</td><td>PC0</td><td>신호</td><td>CAN1_STB</td></tr><tr class=""><td>9</td><td>PC1</td><td>신호</td><td>CAN2_STB</td></tr><tr class=""><td>10</td><td>PC2</td><td>신호</td><td>LED_STATUS</td></tr><tr class=""><td>11</td><td>PC3</td><td>신호</td><td>RS485_RE_N</td></tr><tr class=""><td>12</td><td>VSSA</td><td>전원</td><td>GND</td></tr><tr class=""><td>13</td><td>VDDA</td><td>전원</td><td>VDDA</td></tr><tr class="nc"><td>14</td><td>PA0</td><td>미사용</td><td>—</td></tr><tr class=""><td>15</td><td>PA1</td><td>신호</td><td>RS485_DIR</td></tr><tr class=""><td>16</td><td>PA2</td><td>신호</td><td>RS485_TX</td></tr><tr class=""><td>17</td><td>PA3</td><td>신호</td><td>RS485_RX</td></tr><tr class=""><td>18</td><td>VSS</td><td>전원</td><td>GND</td></tr><tr class=""><td>19</td><td>VDD</td><td>전원</td><td>+3V3</td></tr><tr class="nc"><td>20</td><td>PA4</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>21</td><td>PA5</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>22</td><td>PA6</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>23</td><td>PA7</td><td>미사용</td><td>—</td></tr><tr class=""><td>24</td><td>PC4</td><td>신호</td><td>PWR_LED_EN</td></tr><tr class=""><td>25</td><td>PC5</td><td>신호</td><td>PWR_FAULT_N</td></tr><tr class="nc"><td>26</td><td>PB0</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>27</td><td>PB1</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>28</td><td>PB2</td><td>미사용</td><td>—</td></tr><tr class=""><td>29</td><td>PB10</td><td>신호</td><td>UART_TX</td></tr><tr class=""><td>30</td><td>PB11</td><td>신호</td><td>UART_RX</td></tr><tr class=""><td>31</td><td>VSS</td><td>전원</td><td>GND</td></tr><tr class=""><td>32</td><td>VDD</td><td>전원</td><td>+3V3</td></tr><tr class=""><td>33</td><td>PB12</td><td>신호</td><td>CAN2_RX</td></tr><tr class=""><td>34</td><td>PB13</td><td>신호</td><td>CAN2_TX</td></tr><tr class="nc"><td>35</td><td>PB14</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>36</td><td>PB15</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>37</td><td>PC6</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>38</td><td>PC7</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>39</td><td>PC8</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>40</td><td>PC9</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>41</td><td>PA8</td><td>미사용</td><td>—</td></tr><tr class=""><td>42</td><td>PA9</td><td>신호</td><td>VBUS_PRESENT_N</td></tr><tr class="nc"><td>43</td><td>PA10</td><td>미사용</td><td>—</td></tr><tr class=""><td>44</td><td>PA11</td><td>신호</td><td>USB_DM</td></tr><tr class=""><td>45</td><td>PA12</td><td>신호</td><td>USB_DP</td></tr><tr class=""><td>46</td><td>PA13</td><td>신호</td><td>SWDIO</td></tr><tr class=""><td>47</td><td>VSS</td><td>전원</td><td>GND</td></tr><tr class=""><td>48</td><td>VDDUSB</td><td>전원</td><td>+3V3</td></tr><tr class=""><td>49</td><td>PA14</td><td>신호</td><td>SWCLK</td></tr><tr class="nc"><td>50</td><td>PA15</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>51</td><td>PC10</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>52</td><td>PC11</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>53</td><td>PC12</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>54</td><td>PD2</td><td>미사용</td><td>—</td></tr><tr class=""><td>55</td><td>PB3</td><td>신호</td><td>SWO</td></tr><tr class="nc"><td>56</td><td>PB4</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>57</td><td>PB5</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>58</td><td>PB6</td><td>미사용</td><td>—</td></tr><tr class="nc"><td>59</td><td>PB7</td><td>미사용</td><td>—</td></tr><tr class=""><td>60</td><td>PH3</td><td>신호</td><td>BOOT0</td></tr><tr class=""><td>61</td><td>PB8</td><td>신호</td><td>CAN1_RX</td></tr><tr class=""><td>62</td><td>PB9</td><td>신호</td><td>CAN1_TX</td></tr><tr class=""><td>63</td><td>VSS</td><td>전원</td><td>GND</td></tr><tr class=""><td>64</td><td>VDD</td><td>전원</td><td>+3V3</td></tr></tbody></table></div></div></details>
- <h3 id="d2" style="margin:40px 0 12px">검증 범위와 개선할 점</h3>
+<h3 id="d2" style="margin:40px 0 12px">검증 범위와 개선할 점</h3>
  <div class="scroll"><table><thead><tr><th>항목</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td>KiCad ERC</td><td>6개 시트(최상위 1 + 하위 5), 위반 0 (무시한 검사 4종)</td><td><span class="tag ok">기록</span></td></tr><tr><td>KiCad DRC</td><td>위반 0 · 미연결 0 · 불일치 0 (무시한 검사 5종)</td><td><span class="tag ok">기록</span></td></tr><tr><td>설계 요구 조건 대조</td><td>net 257/257, MCU 64/64, J1 16 contact + 4 shield</td><td><span class="tag ok">기록</span></td></tr><tr><td>이 페이지의 데이터</td><td>부품 82개, net 92개, 핀 연결 293개와 4층 1.6 mm, 96 × 76 mm 크기를 PCB와 netlist에서 다시 읽어 확인했습니다</td><td><span class="tag ok">코드 재현</span></td></tr><tr><td>펌웨어 (PC 모의)</td><td>ARM 컴파일 24/24 + 링크, USB 모의 시험 확인 항목 97개, Stop 1 실패 시나리오 3종(확인 항목 199·207·204개), CDC Busy/Suspend 6개 시나리오(확인 항목 222개) 모두 통과</td><td><span class="tag ok">기록</span></td></tr><tr><td>펌웨어 실제 칩 실행</td><td>실행하지 않음</td><td><span class="tag no">미실행</span></td></tr><tr><td>기판 제작 · 실물 측정</td><td>하지 않음</td><td><span class="tag no">미실행</span></td></tr><tr><td>전원 리플 · 열 · EMI · 신호 무결성</td><td>검증하지 않음</td><td><span class="tag no">미검증</span></td></tr><tr><td>SPICE 시뮬레이션</td><td>유효 실행 0회</td><td><span class="tag no">미실행</span></td></tr><tr><td>C1/C2 유효 용량</td><td>UNKNOWN</td><td><span class="tag un">미확인</span></td></tr><tr><td>USB 허가 전류</td><td>설계 요구 조건 500 mA, 규격 적합성 미확인. 기본 설명자 100 mA, VID/PID는 자리표시자(0), 연결 허용 게이트는 막혀 있음</td><td><span class="tag un">다음에 개선할 점</span></td></tr><tr><td>BOM</td><td>PROPOSED / PROVISIONAL 항목 다수. 일부 부품(FB1 등)은 MPN 미정</td><td><span class="tag un">다음에 개선할 점</span></td></tr></tbody></table></div>
  <p class="small mute" style="margin-top:10px">KiCad 10.0.7 ERC·DRC 실행 기록 2026-10-25. PCB 파일 SHA-256 53b7…4404.</p>
- <h3 id="d3" style="margin:48px 0 12px">3D 렌더 <i class="ev">기록</i></h3>
- <div class="gal"><figure><img src="media/pcb-isometric.jpg" alt="사선 시점 KiCad 3D 렌더" loading="lazy"><figcaption>사선 시점 렌더</figcaption></figure><figure><img src="media/pcb-bottom.jpg" alt="아랫면 KiCad 3D 렌더" loading="lazy"><figcaption>아랫면 렌더</figcaption></figure>
-  <figure><img src="media/detail-buck.jpg" alt="Buck 변환기 부근 확대 렌더. U2와 L1은 패드만 보인다" loading="lazy"><figcaption>Buck 부근. U2·L1은 3D 모델이 없어 패드만 보입니다.</figcaption></figure><figure><img src="media/detail-usbc-mcu.jpg" alt="USB-C와 MCU 부근 확대 렌더" loading="lazy"><figcaption>USB-C · MCU 부근</figcaption></figure></div>
- <h3 id="d4" style="margin:48px 0 12px">같은 계열의 다른 사례</h3>
- <div class="relg"><a class="card" href="../visionrover/index.html"><h3>VisionRover</h3><p>STM32F411RE · ESP32-CAM으로 만든 Wi-Fi 로버. 이 보드와 달리 실물로 구동한 사례입니다.</p></a><a class="card" href="../basys3-ondevice-ai/index.html"><h3>Basys3 On-Device AI</h3><p>FPGA 위의 하드웨어 설계 사례. 실물 보드 검증 범위를 구분해 적었습니다.</p></a><a class="card" href="../kicad-netlist-inspector/index.html"><h3>KiCad PCB Netlist Inspector</h3><p>KiCad netlist를 설계 의도와 비교하는 정적 검증 도구입니다.</p></a></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap">근거: KiCad 설계 파일(PCB·회로도·netlist), 설계 요구 조건, ERC/DRC 결과, 3D 렌더·회로도. 기판은 제작하지 않았습니다. <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="board.js"></script>

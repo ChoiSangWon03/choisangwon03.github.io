@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="../../assets/showroom/case.css?v=3">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
@@ -23,20 +23,18 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>기존 지그</a><a href="#s2"><b>·</b>직접 만든 지그</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설계와 출력</a><a href="#d2"><b>·</b>담당 범위</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero uh" id="top"><div class="wrap">
  <div class="hero-grid">
   <div>
-   <div class="eyebrow">3D 프린팅 · Tinkercad · 지그 재제작</div>
-   <h1>Jig Remake</h1>
-   <p class="kname">파손 지그 재제작</p>
+   <div class="eyebrow">Jig Remake · 3D 프린팅 · Tinkercad · 지그 재제작</div>
+   <h1>파손 지그 재제작</h1>
+   
    <p class="hero-sub">기존에 쓰던 지그가 파손돼 더는 쓸 수 없게 됐습니다. 다시 외주를 맡겨 만들자면 비용이 들어서, 3D 프린터로 직접 만들어 적은 비용으로 대신했습니다.</p>
    <p class="who-line">1인 · Tinkercad로 직접 설계·출력</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
@@ -51,19 +49,25 @@
  <div class="grid4"><div class="card"><div class="kv">어떤 문제를</div><p>쓰던 지그가 파손돼 더는 쓸 수 없었습니다.</p></div><div class="card"><div class="kv">무엇이 부담이었나</div><p>외주로 다시 만들면 비용이 들었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>3D 프린터로 직접 만들어 적은 비용으로 대신했습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>지그 재제작</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 바뀌었나</h2>
-<div class="blk" id="s1"><h3>기존 지그</h3><div class="duo even shot just" style="--sum:1.7113"><figure style="--r:0.7484"><img src="media/before-1.jpg" alt="투명한 윗판과 검은 바닥판으로 된 기존 지그" loading="lazy"><figcaption>기존에 갖고 있던 지그</figcaption></figure><figure style="--r:0.9628"><img src="media/before-2.jpg" alt="손바닥 위에서 기존 지그를 끼워 빨간 빔을 확인하는 모습" loading="lazy"><figcaption>기존 지그를 쓰던 모습</figcaption></figure></div></div>
-<div class="blk" id="s2"><h3>직접 만든 지그</h3><div class="duo even shot"><figure><img src="media/after.jpg" alt="회색 3D 프린팅으로 만든 지그를 끼워 빨간 빔을 확인하는 모습" loading="lazy"><figcaption>3D 프린터로 만든 지그</figcaption></figure></div></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+ 
+ <h3 class="uh-h">어떻게 바뀌었나</h3>
+<div class="blk" id="s1"><h3>기존 지그</h3><div class="duo even shot just" style="--sum:1.7113"><figure style="--r:0.7484"><img src="media/before-1.jpg" alt="투명한 윗판과 검은 바닥판으로 된 기존 지그" loading="lazy"><figcaption><b>기존 지그.</b> 원래 갖고 있던 지그입니다.</figcaption></figure><figure style="--r:0.9628"><img src="media/before-2.jpg" alt="손바닥 위에서 기존 지그를 끼워 빨간 빔을 확인하는 모습" loading="lazy"><figcaption><b>사용 모습.</b> 기존 지그를 쓰던 모습입니다.</figcaption></figure></div></div>
+<div class="blk" id="s2"><h3>직접 만든 지그</h3><div class="duo even shot"><figure><img src="media/after.jpg" alt="회색 3D 프린팅으로 만든 지그를 끼워 빨간 빔을 확인하는 모습" loading="lazy"><figcaption><b>새 지그.</b> 3D 프린터로 만들었습니다.</figcaption></figure></div></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>설계와 담당 범위</h2>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div class="blk" id="d1"><h3>설계와 출력</h3><p>기존 지그를 대신할 지그를 Tinkercad로 설계하고 3D 프린터로 뽑았습니다. 이 지그를 참고해 <a href="../print3d-guide-beam-align-jig/index.html">Guide Beam Align Jig</a>에도 같은 방식을 적용했습니다.</p></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <div class="blk" id="d2"><h3>담당 범위</h3><ul><li>Tinkercad로 지그 설계</li><li>3D 프린터 출력과 현장 적용</li></ul></div>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>

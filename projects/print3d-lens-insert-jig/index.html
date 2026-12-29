@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="../../assets/showroom/case.css?v=3">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
@@ -23,20 +23,18 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>전과 후</a><a href="#s2"><b>·</b>작업 순서</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설계와 출력</a><a href="#d2"><b>·</b>담당 범위</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero uh" id="top"><div class="wrap">
  <div class="hero-grid">
   <div>
-   <div class="eyebrow">3D 프린팅 · Tinkercad · 작업 지그</div>
-   <h1>Lens Insert Jig</h1>
-   <p class="kname">렌즈 조립 지그</p>
+   <div class="eyebrow">Lens Insert Jig · 3D 프린팅 · Tinkercad · 작업 지그</div>
+   <h1>렌즈 조립 지그</h1>
+   
    <p class="hero-sub">레이저 스팟을 조절하는 원통형 기구물에 렌즈와 원기둥 자재를 넣는 작업이 있었습니다. 손으로 하나씩 넣던 이 작업을 지그 위에서 한 번에 밀어 넣도록 바꿨습니다.</p>
    <p class="who-line">1인 · Tinkercad로 직접 설계·출력</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
@@ -51,19 +49,25 @@
  <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>원통형 기구물 안에 렌즈, 정해진 길이의 원기둥 자재, 렌즈를 차례로 넣어 레이저 스팟을 맞추는 조립 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제를</div><p>높이만 대충 맞는 받침 위에 기구물을 올려 두고, 렌즈와 자재를 손으로 하나씩 넣었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>기구물 모양에 맞는 지그를 뽑아서, 원기둥 자재와 렌즈를 지그 위에 올려 두고 한 번에 밀어 넣게 했습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 바뀌었나</h2>
-<div class="blk" id="s1"><h3>전과 후</h3><div class="duo even just" style="--sum:4.2747"><figure style="--r:1.9023"><img src="media/before.jpg" alt="높이가 대충 맞는 받침 위에 기구물을 올리고 손으로 흰색 자재를 넣는 모습" loading="lazy"><figcaption>전: 높이만 대충 맞는 받침 위에서 손으로 하나씩 넣었습니다</figcaption></figure><figure style="--r:2.3724"><img src="media/after.jpg" alt="기구물과 흰색 원기둥 자재가 한 줄로 올라간 회색 3D 프린팅 지그" loading="lazy"><figcaption>후: 기구물에 맞춘 지그 위에 자재를 올려 두고 한 번에 밀어 넣습니다</figcaption></figure></div></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+ 
+ <h3 class="uh-h">어떻게 바뀌었나</h3>
+<div class="blk" id="s1"><h3>전과 후</h3><div class="duo even just" style="--sum:4.2747"><figure style="--r:1.9023"><img src="media/before.jpg" alt="높이가 대충 맞는 받침 위에 기구물을 올리고 손으로 흰색 자재를 넣는 모습" loading="lazy"><figcaption><b>전.</b> 높이만 대충 맞는 받침 위에서 손으로 하나씩 넣었습니다.</figcaption></figure><figure style="--r:2.3724"><img src="media/after.jpg" alt="기구물과 흰색 원기둥 자재가 한 줄로 올라간 회색 3D 프린팅 지그" loading="lazy"><figcaption><b>후.</b> 기구물에 맞춘 지그에 자재를 올려 두고 한 번에 밀어 넣습니다.</figcaption></figure></div></div>
 <div class="blk" id="s2"><h3>작업 순서</h3><ol class="flow"><li>기구물을 지그에 올림</li><li>흰색 원기둥 자재와 렌즈를 지그 위에 올림</li><li class="ok">기구물 쪽으로 한 번에 밀어 넣음</li></ol></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>설계와 담당 범위</h2>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div class="blk" id="d1"><h3>설계와 출력</h3><p>Tinkercad로 설계했습니다. 기구물이 맞게 올라가도록 모양을 잡고, 3D 프린터로 뽑아서 작업에 썼습니다.</p></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <div class="blk" id="d2"><h3>담당 범위</h3><ul><li>작업 방식 개선 아이디어</li><li>Tinkercad로 지그 설계</li><li>3D 프린터 출력과 현장 적용</li></ul></div>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>

@@ -19,7 +19,7 @@ d.classList.add('js');
 if(innerWidth>=900&&!r&&gl){d.classList.add('fx');document.addEventListener('DOMContentLoaded',function(){import('./main.js').catch(function(e){console.error(e);d.classList.remove('fx');});});}
 window.__NOMOTION=r;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
 </head>
@@ -31,20 +31,7 @@ window.__NOMOTION=r;})();
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list">
-     <p>LEVEL 01 · 요약</p>
-     <a href="#overview">한눈에 보기</a>
-     
-     <p>LEVEL 02 · 구현 쇼케이스</p>
-     <a href="#lv2">명령 한 줄의 길</a>
-     <p>LEVEL 03 · 기술 상세</p>
-     <a href="#d1">시스템 설계</a>
-     <a href="#d2">명령 프로토콜과 수신 처리</a>
-     <a href="#d3">PWM 설계</a>
-     <a href="#d4">설계 판단과 문제 해결</a>
-     <a href="#d5">검증 범위와 개선할 점</a>
-     <a href="#d6">웹 쇼케이스 구현과 검증</a>
-    </div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#lv2">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -52,48 +39,33 @@ window.__NOMOTION=r;})();
 
 <main>
 <!-- ================= 첫 화면 ================= -->
-<section class="hero" id="top" aria-labelledby="h0">
- <div class="wrap hero-grid">
-  <div class="hero-txt">
-   <div class="eyebrow">STM32F411 · ESP32-CAM · Python</div>
-   <h1 id="h0">VisionArm</h1>
-   <p class="hero-sub">PC에서 보낸 <code>S2:1200</code> 한 줄이<br>서보 여섯 개를 움직이는 로봇팔.</p>
-   <p class="hero-p">1인 · AI 적극 활용, 골판지 프레임 제작·실물 시연 확인은 본인</p>
-   <p class="hero-p">골판지 프레임에 서보 6개를 달아 직접 만들었습니다. 같은 GUI에서 ESP32-CAM 영상을 보며 조작합니다.</p>
-   <ol class="flow" aria-label="명령이 지나는 경로">
-    <li><b>Python GUI</b><small>한 줄 명령</small></li>
-    <li><b>Wi-Fi TCP</b><small>:3333</small></li>
-    <li><b>ESP32-CAM</b><small>줄 단위 중계</small></li>
-    <li><b>UART</b><small>115200 8N1</small></li>
-    <li><b>STM32</b><small>해석 · 범위 검사</small></li>
-    <li><b>서보 ×6</b><small>PWM 50 Hz</small></li>
-   </ol>
-   <div class="cta"><a class="btn pri" href="#lv2">구현 쇼케이스</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+<section class="hero uh" id="top" aria-labelledby="h0">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">VisionArm · STM32F411 · ESP32-CAM · Python</div>
+   <h1 id="h0">PC에서 카메라를 보며 움직이는 6서보 로봇팔</h1>
+   <p class="uh-sub">골판지 프레임에 서보 6개를 달아 직접 만들었습니다. 같은 GUI에서 ESP32-CAM 영상을 보며 조작합니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 골판지 프레임 제작·실물 시연 확인은 본인</p>
+   <div class="cta"><a class="btn pri" href="#lv2">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hero-fig">
    <div class="hero-media">
     <video id="heroVid" src="assets/hw_lift.mp4" poster="assets/hw_lift_poster.jpg" muted loop playsinline preload="metadata" aria-label="로봇팔이 전기 테이프를 집어 올리는 실제 시연 영상. 오른쪽 노트북에는 제어 GUI가 떠 있습니다."></video>
     <img class="printimg" src="assets/hw_lift_poster.jpg" alt="로봇팔과 제어 GUI가 떠 있는 노트북">
    </div>
-   <figcaption>실제 시연 영상 · 노트북 GUI로 조작해 전기 테이프를 집어 올림 <i class="ev">기록</i><small>과거 촬영 · 소리 없음 · 흔들림 보정</small></figcaption>
+   <figcaption><b>시연 영상.</b> 노트북 GUI로 조작해 전기 테이프를 집어 올립니다(과거 촬영, 소리 없음, 흔들림 보정). <i class="ev">실행 기록</i></figcaption>
   </figure>
  </div>
- <div class="wrap">
-  <dl class="stats">
-   <div><dt>서보</dt><dd class="num"><b>6</b></dd><small>MG996R ×4 · SG90 ×2</small></div>
-   <div><dt>PWM</dt><dd class="num"><b>50 Hz</b></dd><small>TIM3 · TIM4 · TIM11, 6채널</small></div>
-   <div><dt>제어 통신</dt><dd class="num"><b>TCP 3333</b></dd><small>Wi-Fi · ASCII 한 줄</small></div>
-   <div><dt>UART</dt><dd class="num"><b>115200</b></dd><small>8N1 · ESP32 ↔ STM32</small></div>
-   <div><dt>어깨 S2 제한</dt><dd class="num"><b>≤ 2200 µs</b></dd><small>펌웨어와 GUI 양쪽</small></div>
-  </dl>
- </div>
+ <dl class="uh-stats"><div><dt>서보</dt><dd>6</dd><small>MG996R ×4 · SG90 ×2</small></div><div><dt>PWM</dt><dd>50 Hz</dd><small>TIM3 · TIM4 · TIM11, 6채널</small></div><div><dt>제어 통신</dt><dd>TCP 3333</dd><small>Wi-Fi · ASCII 한 줄</small></div><div><dt>UART</dt><dd>115200</dd><small>8N1 · ESP32 ↔ STM32</small></div></dl>
+</div>
 </section>
 
 <!-- ================= LEVEL 01 ================= -->
 <section class="scene" id="overview" aria-labelledby="hov">
  <div class="wrap">
-  <div class="lvl"><b>LEVEL 01</b> 요약</div>
-  <h2 id="hov">PC에서 조작하고, 카메라로 보며 움직이는 로봇팔</h2>
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">PC에서 보낸 <code>S2:1200</code> 같은 한 줄 명령이 서보를 움직입니다.</p>
   <div class="ov">
    <div class="ov-w">
     <h3>무엇을 만들었나</h3>
@@ -102,8 +74,8 @@ window.__NOMOTION=r;})();
    <div class="ov-d">
     <h3>실제 결과물</h3>
     <div class="shots">
-     <figure><img src="assets/gui_handoff_still.jpg" width="1920" height="1080" loading="lazy" alt="직접 만든 골판지 로봇팔과, 제어 GUI가 떠 있는 노트북"><figcaption>시연 영상의 정지 프레임 <i class="ev">기록</i></figcaption></figure>
-     <figure><img src="assets/gui_demo_poster.jpg" width="1510" height="1080" loading="lazy" alt="VisionArm 제어 GUI. 서보 6개의 PWM 값, 집게 OPEN/CLOSE, ESP32-CAM 실시간 영상"><figcaption>제어 GUI 화면 녹화 <i class="ev">기록</i></figcaption></figure>
+     <figure><img src="assets/gui_handoff_still.jpg" width="1920" height="1080" loading="lazy" alt="직접 만든 골판지 로봇팔과, 제어 GUI가 떠 있는 노트북"><figcaption><b>정지 프레임.</b> 시연 영상의 한 장면입니다. <i class="ev">실행 기록</i></figcaption></figure>
+     <figure><img src="assets/gui_demo_poster.jpg" width="1510" height="1080" loading="lazy" alt="VisionArm 제어 GUI. 서보 6개의 PWM 값, 집게 OPEN/CLOSE, ESP32-CAM 실시간 영상"><figcaption><b>GUI 녹화.</b> 제어 화면을 녹화한 것입니다. <i class="ev">실행 기록</i></figcaption></figure>
     </div>
    </div>
   </div>
@@ -117,17 +89,23 @@ window.__NOMOTION=r;})();
     <tr><th>TCP · UART · PWM</th><td>PC→ESP32 (Wi-Fi TCP), ESP32↔STM32 (UART 115200 8N1, 3.3 V), STM32→서보 (50 Hz 펄스 폭 500–2500 µs)</td></tr>
    </tbody>
   </table>
- </div>
+ <div class="uh-moved"><ol class="flow" aria-label="명령이 지나는 경로">
+    <li><b>Python GUI</b><small>한 줄 명령</small></li>
+    <li><b>Wi-Fi TCP</b><small>:3333</small></li>
+    <li><b>ESP32-CAM</b><small>줄 단위 중계</small></li>
+    <li><b>UART</b><small>115200 8N1</small></li>
+    <li><b>STM32</b><small>해석 · 범위 검사</small></li>
+    <li><b>서보 ×6</b><small>PWM 50 Hz</small></li>
+   </ol></div></div>
 </section>
 
-<!-- ================= LEVEL 02 · 구현 쇼케이스 ================= -->
 <section class="gate" id="lv2" aria-labelledby="hlv2">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div>
-  <h2 id="hlv2">명령 한 줄이 서보까지 가는 길</h2>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+  
+  <h3 class="uh-h" id="hlv2">명령 한 줄이 서보까지 가는 길</h3>
   <p class="lead">실제 시연 영상에서 시작해, 명령이 지나는 경로를 따라갑니다.</p>
   <p class="evleg" aria-label="근거 표시 설명">
-   <span><i class="ev">기록</i>실측·시연 기록</span><span><i class="ev">코드 재현</i>원본 코드의 규칙을 다시 계산</span><span><i class="ev">시뮬레이션</i>조작에 따라 계산</span><span><i class="ev c3">개념</i>설명용 도식</span>
+   <span><i class="ev">실행 기록</i>실측·시연 기록</span><span><i class="ev">시뮬레이션</i>원본 코드의 규칙을 다시 계산</span><span><i class="ev">시뮬레이션</i>조작에 따라 계산</span><span><i class="ev c3">설명용 그림</i>설명용 도식</span>
   </p>
   <p class="scrollhint fxonly">스크롤 ↓</p>
  </div>
@@ -160,7 +138,7 @@ window.__NOMOTION=r;})();
     <p class="tagline">PC에서 보낸 한 줄로 움직이는,<br>직접 만든 6서보 로봇팔</p>
   </div>
   <div class="o beat" data-s="1" data-a="0.45" data-b="0.60">
-    <h2>골판지 프레임에<br>서보 여섯 개.</h2>
+    <h3 class="uh-h">골판지 프레임에<br>서보 여섯 개.</h3>
     <p>MG996R 4개 · SG90 2개 · 직접 만든 구조</p>
   </div>
   <div class="o beat" data-s="1" data-a="0.61" data-b="0.75">
@@ -172,7 +150,7 @@ window.__NOMOTION=r;})();
     <p>PC에서 조작해 전기 테이프를 집는 실제 시연</p>
   </div>
   <div class="o meta" data-s="1" data-a="0.45" data-b="0.93">
-    <span class="rec"></span>실제 시연 영상 · 원본 <b id="tc">16.0 s</b> 지점<i class="ev">기록</i>
+    <span class="rec"></span>실제 시연 영상 · 원본 <b id="tc">16.0 s</b> 지점<i class="ev">실행 기록</i>
     <small>과거 촬영 · 소리 없음 · 흔들림·색 보정</small>
   </div>
 
@@ -186,7 +164,7 @@ window.__NOMOTION=r;})();
     <div class="spec-row blue"><b>2</b><div><span>SG90</span><em>왼쪽 · 오른쪽 손가락</em></div></div>
   </div>
   <div class="o meta" data-s="2" data-a="0.30" data-b="0.97">
-    <span class="rec"></span>실제 시연 영상<i class="ev">기록</i>
+    <span class="rec"></span>실제 시연 영상<i class="ev">실행 기록</i>
     <small>과거 촬영 · 소리 없음 · 흔들림 보정</small>
   </div>
 
@@ -201,7 +179,7 @@ window.__NOMOTION=r;})();
     <p>GUI는 <code>S2:1200</code> 끝에 개행을 붙여 Wi-Fi로 TCP 3333 포트에 보냅니다.</p>
   </div>
   <div class="o panel" data-s="3" data-a="0.15" data-b="0.30">
-    <h4>보내는 8바이트<i class="ev">코드 재현</i></h4>
+    <h4>보내는 8바이트<i class="ev">시뮬레이션</i></h4>
     <div class="bytes">
       <span><b>S</b>53</span><span><b>2</b>32</span><span><b>:</b>3A</span><span><b>1</b>31</span><span><b>2</b>32</span><span><b>0</b>30</span><span><b>0</b>30</span><span class="nl"><b>↵</b>0A</span>
     </div>
@@ -213,7 +191,7 @@ window.__NOMOTION=r;})();
     <p>한 줄을 모아 길이와 문자만 확인한 뒤 UART 선으로 STM32에 전달합니다. 명령의 뜻은 해석하지 않습니다.</p>
   </div>
   <div class="o panel" data-s="3" data-a="0.34" data-b="0.47">
-    <h4>UART 115200 bps · 8N1 · 첫 글자 'S' (0x53)<i class="ev">코드 재현</i></h4>
+    <h4>UART 115200 bps · 8N1 · 첫 글자 'S' (0x53)<i class="ev">시뮬레이션</i></h4>
     <svg class="wave" id="uart" viewBox="0 0 640 150" aria-label="문자 S의 UART 파형"></svg>
     <p>시작 비트 → 하위 비트부터 8개 → 정지 비트 · 1비트 ≈ 8.7 µs · GPIO13 → PA10</p>
   </div>
@@ -223,7 +201,7 @@ window.__NOMOTION=r;})();
     <p>인터럽트는 한 바이트씩 버퍼에 담기만 하고, 메인 루프가 줄을 해석합니다.</p>
   </div>
   <div class="o panel" data-s="3" data-a="0.49" data-b="0.63">
-    <h4>수신 버퍼 32바이트<i class="ev">코드 재현</i></h4>
+    <h4>수신 버퍼 32바이트<i class="ev">시뮬레이션</i></h4>
     <div class="buf" id="buf"></div>
     <ul class="checks">
       <li id="ck1">서보 번호 2 · 1–6 범위</li>
@@ -237,7 +215,7 @@ window.__NOMOTION=r;})();
     <p>20 ms마다 1200 µs 동안 HIGH. 서보 2번(어깨, MG996R)이 이 폭을 위치 목표로 받습니다.</p>
   </div>
   <div class="o panel" data-s="3" data-a="0.66" data-b="0.81">
-    <h4>서보 S2 신호 · 50 Hz<i class="ev">코드 재현</i></h4>
+    <h4>서보 S2 신호 · 50 Hz<i class="ev">시뮬레이션</i></h4>
     <svg class="wave" id="pwm" viewBox="0 0 640 150" aria-label="50 Hz PWM 파형"></svg>
     <p>펄스 폭은 실제 비율대로 그렸고, 회전 각도는 개념을 보여 주는 표시입니다.</p>
   </div>
@@ -250,7 +228,7 @@ window.__NOMOTION=r;})();
     <span><i class="sw o dash"></i>Wi-Fi TCP</span>
     <span><i class="sw o"></i>UART · PWM 선</span>
     <span><i class="sw b dash"></i>카메라 영상 HTTP</span>
-    <em>3D는 부품 규격 기반 <i class="ev c3">개념</i> 모델 · 크기와 배치는 실제와 다름</em>
+    <em>3D는 부품 규격 기반 <i class="ev c3">설명용 그림</i> 모델 · 크기와 배치는 실제와 다름</em>
   </div>
 
   <div class="o asm-title" data-s="3" data-a="0.925" data-b="1.5">
@@ -273,14 +251,14 @@ window.__NOMOTION=r;})();
   </div>
   <div class="o reveal-cap" data-s="4" data-a="0.84" data-b="0.925">
     <h2>그리고, 실제 VisionArm</h2>
-    <p>실제 시연 영상<i class="ev">기록</i></p>
+    <p>실제 시연 영상<i class="ev">실행 기록</i></p>
   </div>
   <div class="o step bridge" data-s="4" data-a="0.925" data-b="0.975">
     <h3>Python Tkinter GUI</h3>
     <h2>이 팔을 움직이는<br>노트북 속 화면</h2>
   </div>
   <div class="o legend" data-s="4" data-a="0.12" data-b="0.82">
-    <em>개념 3D <i class="ev c3">개념</i></em>
+    <em>개념 3D <i class="ev c3">설명용 그림</i></em>
   </div>
 
   <!-- 05 -->
@@ -300,14 +278,14 @@ window.__NOMOTION=r;})();
     <p>STM32는 받은 줄을 되돌려 보내고, 서보 값을 적용한 뒤 결과를 답합니다.</p>
   </div>
   <div class="o panel log gui-log" data-s="5" data-a="0.70" data-b="0.97">
-    <h4>통신 로그<i class="ev">코드 재현</i></h4>
+    <h4>통신 로그<i class="ev">시뮬레이션</i></h4>
     <pre><span class="tx" id="lg1">TX  S2:1200</span>
 <span class="rx" id="lg2">RX  RX: S2:1200</span>
 <span class="rx" id="lg3">RX  OK: SERVO</span></pre>
     <p>응답 문자열은 STM32 소스(uart_control.c)의 규칙을 그대로 옮긴 것으로, 영상 속 로그가 아닙니다.</p>
   </div>
   <div class="o meta" data-s="5" data-a="0.04" data-b="0.97">
-    <span class="rec"></span>실제 GUI 화면 녹화<i class="ev">기록</i>
+    <span class="rec"></span>실제 GUI 화면 녹화<i class="ev">실행 기록</i>
     <small>과거 촬영 · ESP32 IP 입력란은 가림 처리</small>
   </div>
 
@@ -369,7 +347,7 @@ window.__NOMOTION=r;})();
  </article>
  <article class="sc dark" id="ss2">
   <div class="wrap two">
-   <figure><video src="assets/hw_lift.mp4" poster="assets/hw_lift_poster.jpg" controls muted loop playsinline preload="none" aria-label="로봇팔이 전기 테이프를 집어 올리는 실제 시연 영상"></video><img class="printimg" src="assets/hw_lift_poster.jpg" alt="로봇팔과 제어 GUI가 떠 있는 노트북"><figcaption>실제 시연 영상 <i class="ev">기록</i> · 과거 촬영 · 소리 없음 · 흔들림 보정</figcaption></figure>
+   <figure><video src="assets/hw_lift.mp4" poster="assets/hw_lift_poster.jpg" controls muted loop playsinline preload="none" aria-label="로봇팔이 전기 테이프를 집어 올리는 실제 시연 영상"></video><img class="printimg" src="assets/hw_lift_poster.jpg" alt="로봇팔과 제어 GUI가 떠 있는 노트북"><figcaption><b>시연 영상.</b> 과거에 촬영했고 소리는 없으며 흔들림을 보정했습니다. <i class="ev">실행 기록</i></figcaption></figure>
    <div>
     <p class="sc-k">02 · 실물</p>
     <h3>직접 만든 로봇팔</h3>
@@ -383,17 +361,17 @@ window.__NOMOTION=r;})();
    <p class="sc-k">03 · 공간 구조</p>
    <h3>명령이 지나는 길</h3>
    <p>PC · ESP32-CAM · STM32 · 서보 6개. 한 줄의 명령이 실제 경로를 따라 이동합니다.</p>
-   <figure class="still"><img src="assets/still_s3.jpg" width="1600" height="900" loading="lazy" alt="PC, ESP32-CAM, NUCLEO 보드, 서보 6개를 잇는 신호 경로의 3D 개념 모델"><figcaption>3D는 부품 규격 기반 <i class="ev c3">개념</i> 모델 · 크기와 배치는 실제와 다름</figcaption></figure>
+   <figure class="still"><img src="assets/still_s3.jpg" width="1600" height="900" loading="lazy" alt="PC, ESP32-CAM, NUCLEO 보드, 서보 6개를 잇는 신호 경로의 3D 개념 모델"><figcaption><b>3D 모델.</b> 부품 규격 기반이며 크기와 배치는 실제와 다릅니다. <i class="ev c3">설명용 그림</i></figcaption></figure>
    <ol class="path">
     <li><h4>PC · Python Tkinter GUI</h4><p>버튼을 누르면 명령 한 줄을 보냅니다. <code>S2:1200</code> 끝에 개행을 붙여 Wi-Fi로 TCP 3333 포트에 보냅니다.
-     <span class="bytes sm"><span><b>S</b>53</span><span><b>2</b>32</span><span><b>:</b>3A</span><span><b>1</b>31</span><span><b>2</b>32</span><span><b>0</b>30</span><span><b>0</b>30</span><span class="nl"><b>↵</b>0A</span></span><i class="ev">코드 재현</i></p></li>
+     <span class="bytes sm"><span><b>S</b>53</span><span><b>2</b>32</span><span><b>:</b>3A</span><span><b>1</b>31</span><span><b>2</b>32</span><span><b>0</b>30</span><span><b>0</b>30</span><span class="nl"><b>↵</b>0A</span></span><i class="ev">시뮬레이션</i></p></li>
     <li><h4>ESP32-CAM · 브리지</h4><p>한 줄을 모아 길이와 문자만 확인한 뒤 UART로 STM32에 전달합니다. 명령의 뜻은 해석하지 않습니다.
      <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="문자 S(0x53)의 UART 파형: 시작 비트, 하위 비트부터 8비트, 정지 비트"><path d="M 10 26 L 61.7 26 L 61.7 96 L 113.3 96 L 113.3 26 L 165.0 26 L 216.7 26 L 216.7 96 L 268.3 96 L 320.0 96 L 320.0 26 L 371.7 26 L 371.7 96 L 423.3 96 L 423.3 26 L 475.0 26 L 475.0 96 L 526.7 96 L 526.7 26 L 578.3 26 L 630.0 26" fill="none" stroke="#95999f" stroke-width="3" stroke-linejoin="round"/><line x1="61.7" y1="14" x2="61.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="87.5" y="138" text-anchor="middle">시작</text><line x1="113.3" y1="14" x2="113.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="139.2" y="138" text-anchor="middle">1</text><line x1="165.0" y1="14" x2="165.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="190.8" y="138" text-anchor="middle">1</text><line x1="216.7" y1="14" x2="216.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="242.5" y="138" text-anchor="middle">0</text><line x1="268.3" y1="14" x2="268.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="294.2" y="138" text-anchor="middle">0</text><line x1="320.0" y1="14" x2="320.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="345.8" y="138" text-anchor="middle">1</text><line x1="371.7" y1="14" x2="371.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="397.5" y="138" text-anchor="middle">0</text><line x1="423.3" y1="14" x2="423.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="449.2" y="138" text-anchor="middle">1</text><line x1="475.0" y1="14" x2="475.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="500.8" y="138" text-anchor="middle">0</text><line x1="526.7" y1="14" x2="526.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="552.5" y="138" text-anchor="middle">정지</text></svg>
-     <small>UART 115200 bps · 8N1 · 첫 글자 'S' (0x53) · 1비트 ≈ 8.7 µs · GPIO13 → PA10 <i class="ev">코드 재현</i></small></p></li>
-    <li><h4>STM32F411RE · NUCLEO</h4><p>여기서 처음 뜻을 읽습니다. 인터럽트는 한 바이트씩 32바이트 버퍼에 담기만 하고, 메인 루프가 줄을 해석해 서보 번호(1–6), 폭(500–2500 µs, S2는 2200 µs까지)을 검사한 뒤 TIM3 CCR1에 1200을 씁니다. <i class="ev">코드 재현</i></p></li>
+     <small>UART 115200 bps · 8N1 · 첫 글자 'S' (0x53) · 1비트 ≈ 8.7 µs · GPIO13 → PA10 <i class="ev">시뮬레이션</i></small></p></li>
+    <li><h4>STM32F411RE · NUCLEO</h4><p>여기서 처음 뜻을 읽습니다. 인터럽트는 한 바이트씩 32바이트 버퍼에 담기만 하고, 메인 루프가 줄을 해석해 서보 번호(1–6), 폭(500–2500 µs, S2는 2200 µs까지)을 검사한 뒤 TIM3 CCR1에 1200을 씁니다. <i class="ev">시뮬레이션</i></p></li>
     <li><h4>PWM · PA6 · TIM3 CH1</h4><p>1초에 50번, 1.2 ms씩. 20 ms마다 1200 µs 동안 HIGH. 서보 2번(어깨, MG996R)이 이 폭을 위치 목표로 받습니다.
      <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="50 Hz PWM 파형: 주기 20 ms, HIGH 1.2 ms"><path d="M 10 96 L 50.4 96 L 50.4 26 L 66.6 26 L 66.6 96 L 320.0 96 L 320.0 26 L 336.2 26 L 336.2 96 L 589.6 96 L 589.6 26 L 605.7 26 L 605.7 96 L 630 96" fill="none" stroke="#95999f" stroke-width="3" stroke-linejoin="round"/><line x1="50.4" y1="122" x2="320.0" y2="122" stroke="#a3a7ad"/><text x="185.2" y="144" text-anchor="middle">주기 20 ms</text><text class="bit" x="76.6" y="22">1.2 ms HIGH</text></svg>
-     <small>폭은 실제 비율 그대로 · 회전 각도 표현은 개념 <i class="ev">코드 재현</i></small></p></li>
+     <small>폭은 실제 비율 그대로 · 회전 각도 표현은 개념 <i class="ev">시뮬레이션</i></small></p></li>
     <li><h4>응답 · 영상</h4><p>STM32의 답은 UART와 TCP를 거쳐 PC로 돌아오고, 카메라 영상은 HTTP :81/stream으로 따로 갑니다.</p></li>
    </ol>
   </div>
@@ -403,12 +381,12 @@ window.__NOMOTION=r;})();
    <p class="sc-k">04 · 서보 조립</p>
    <h3>서보 여섯 개, 관절마다 하나씩</h3>
    <p>바닥 · 어깨 · 팔꿈치 · 손목에 MG996R, 두 손가락에 SG90. 여섯 개가 한 팔이 됩니다.</p>
-   <figure class="still"><img src="assets/still_s4.jpg" width="1600" height="900" loading="lazy" alt="서보 6개가 골판지 관절에 조립된 팔의 3D 개념 모델"><figcaption>3D 개념 모델 <i class="ev c3">개념</i> · 관절 구성과 서보 수량은 실제와 같고 팔 길이·모양·각도는 실제 치수가 아님</figcaption></figure>
+   <figure class="still"><img src="assets/still_s4.jpg" width="1600" height="900" loading="lazy" alt="서보 6개가 골판지 관절에 조립된 팔의 3D 개념 모델"><figcaption><b>3D 개념 모델.</b> 3D 개념 모델 <i class="ev c3">설명용 그림</i> · 관절 구성과 서보 수량은 실제와 같고 팔 길이·모양·각도는 실제 치수가 아님.</figcaption></figure>
   </div>
  </article>
  <article class="sc dark" id="ss5">
   <div class="wrap two">
-   <figure><video src="assets/gui_demo.mp4" poster="assets/gui_demo_poster.jpg" controls muted loop playsinline preload="none" aria-label="제어 GUI 화면 녹화. 값 입력과 연속 이동, 카메라 영상"></video><img class="printimg" src="assets/gui_demo_poster.jpg" alt="VisionArm 제어 GUI"><figcaption>실제 GUI 화면 녹화 <i class="ev">기록</i> · 과거 촬영 · ESP32 IP 입력란은 가림 처리</figcaption></figure>
+   <figure><video src="assets/gui_demo.mp4" poster="assets/gui_demo_poster.jpg" controls muted loop playsinline preload="none" aria-label="제어 GUI 화면 녹화. 값 입력과 연속 이동, 카메라 영상"></video><img class="printimg" src="assets/gui_demo_poster.jpg" alt="VisionArm 제어 GUI"><figcaption><b>GUI 녹화.</b> 과거에 촬영했고 ESP32 IP 입력란은 가렸습니다. <i class="ev">실행 기록</i></figcaption></figure>
    <div>
     <p class="sc-k">05 · GUI · 카메라 · 응답</p>
     <h3>값을 넣고, 누르고 있으면 움직인다</h3>
@@ -418,7 +396,7 @@ window.__NOMOTION=r;})();
     <pre class="logbox">TX  S2:1200
 RX  RX: S2:1200
 RX  OK: SERVO</pre>
-    <small>응답 문자열은 STM32 소스(uart_control.c)의 규칙을 그대로 옮긴 것 <i class="ev">코드 재현</i></small>
+    <small>응답 문자열은 STM32 소스(uart_control.c)의 규칙을 그대로 옮긴 것 <i class="ev">시뮬레이션</i></small>
    </div>
   </div>
  </article>
@@ -436,15 +414,9 @@ RX  OK: SERVO</pre>
 </div>
 </section>
 
-<!-- ================= LEVEL 03 · 기술 상세 ================= -->
-<section class="scene" id="deep" aria-labelledby="hdeep">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 03</b> 기술 상세</div>
-  <h2 id="hdeep">시스템 설계에서 검증 범위까지</h2>
-  <p class="lead">STM32 · ESP32-CAM · Python GUI 구현을 기준으로 정리했습니다. 근거 표시: <i class="ev">기록</i> 실측·시연 기록 · <i class="ev">코드 재현</i> 원본 코드 규칙 · <i class="ev">시뮬레이션</i> 조작 계산 · <i class="ev c3">개념</i> 설명용 도식.</p>
-
-  <!-- D1 -->
-  <h3 class="dh" id="d1">1. 시스템 설계</h3>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<p class="lead">STM32 · ESP32-CAM · Python GUI 구현을 기준으로 정리했습니다. 근거 표시: <i class="ev">실행 기록</i> 실측·시연 기록 · <i class="ev">시뮬레이션</i> 원본 코드 규칙 · <i class="ev">시뮬레이션</i> 조작 계산 · <i class="ev c3">설명용 그림</i> 설명용 도식.</p><h3 class="dh" id="d1">1. 시스템 설계</h3>
   <figure class="diagram">
    <svg viewBox="0 0 960 330" role="img" aria-labelledby="archT archD" class="arch">
     <title id="archT">VisionArm 시스템 구조</title><desc id="archD">PC의 Python GUI가 Wi-Fi TCP 3333으로 ESP32-CAM에 명령을 보내고, ESP32-CAM은 UART 115200으로 STM32에 중계한다. STM32는 6채널 50Hz PWM으로 서보를 구동한다. 카메라 영상은 HTTP 81 MJPEG로 PC에 따로 간다.</desc>
@@ -468,7 +440,7 @@ RX  OK: SERVO</pre>
     <li class="link">↓ PWM 50 Hz</li>
     <li><b>서보 ×6</b><span>S1 S2 S3 S6 MG996R · S4 S5 SG90</span></li>
    </ol>
-   <figcaption>제어(주황)와 영상(파랑)은 서로 다른 채널입니다. <i class="ev c3">개념</i></figcaption>
+   <figcaption><b>채널 구분.</b> 제어(주황)와 영상(파랑)은 서로 다른 채널입니다. <i class="ev c3">설명용 그림</i></figcaption>
   </figure>
   <table class="tbl comp">
    <thead><tr><th>구성</th><th>역할</th><th>구현 요점</th></tr></thead>
@@ -479,9 +451,7 @@ RX  OK: SERVO</pre>
     <tr><th>전원</th><td>서보 전류가 STM32 보드를 지나지 않게 분리</td><td>STM32는 USB, 서보·ESP32-CAM은 외부 5 V, 신호 기준 GND만 공통. UART는 3.3 V 논리. 업로드 때만 ESP32-CAM-MB 사용</td></tr>
    </tbody>
   </table>
-
-  <!-- D2 -->
-  <h3 class="dh" id="d2">2. 명령 프로토콜과 수신 처리</h3>
+<h3 class="dh" id="d2">2. 명령 프로토콜과 수신 처리</h3>
   <p>모든 명령은 ASCII 한 줄(<code>\n</code>)이고 최대 31자입니다. TCP 연결 직후 ESP32가 <code>BRIDGE READY</code>를 먼저 보내며, 이는 STM32의 응답이 아닙니다.</p>
   <table class="tbl cmdt">
    <thead><tr><th>명령</th><th>STM32 동작</th><th>응답(<code>RX: 명령</code> 뒤)</th></tr></thead>
@@ -495,9 +465,9 @@ RX  OK: SERVO</pre>
     <tr><th>31자 초과</th><td>줄 전체 폐기</td><td class="num">ERR: TOO LONG</td></tr>
    </tbody>
   </table>
-  <p class="cap">응답 문자열과 동작은 펌웨어·GUI 코드 기준 <i class="ev">코드 재현</i></p>
+  <p class="cap">응답 문자열과 동작은 펌웨어·GUI 코드 기준 <i class="ev">시뮬레이션</i></p>
   <div class="code-wrap">
-   <figure class="code"><figcaption>uart_control.c — 인터럽트에서는 버퍼링만</figcaption>
+   <figure class="code"><figcaption><b>uart_control.c.</b> 인터럽트에서는 버퍼링만 합니다.</figcaption>
 <pre><code>void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart != control_uart) return;
@@ -512,7 +482,7 @@ RX  OK: SERVO</pre>
     }
     HAL_UART_Receive_IT(huart, &amp;rx_byte, 1);
 }</code></pre></figure>
-   <figure class="code"><figcaption>uart_control.c — 메인 루프에서 해석과 범위 검사</figcaption>
+   <figure class="code"><figcaption><b>uart_control.c.</b> 메인 루프에서 해석과 범위 검사를 합니다.</figcaption>
 <pre><code>// 완성된 줄을 PRIMASK로 잠깐 보호한 채 복사
 uint32_t irq_was_disabled = __get_PRIMASK();
 __disable_irq();
@@ -528,14 +498,12 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     SendText("OK: SERVO\r\n");
 }</code></pre></figure>
   </div>
-
-  <!-- D3 -->
-  <h3 class="dh" id="d3">3. PWM 설계: 펄스 폭 하나가 서보의 목표 위치</h3>
+<h3 class="dh" id="d3">3. PWM 설계: 펄스 폭 하나가 서보의 목표 위치</h3>
   <p>세 타이머를 모두 1 MHz 틱, 주기 20 ms로 설정해 비교값(CCR)에 펄스 폭(µs)을 그대로 넣습니다.</p>
   <div class="clk" role="img" aria-label="클럭 계산: HSE 8 MHz, PLL 100 MHz, APB1 50 MHz, 타이머 100 MHz, 프리스케일러 100으로 1 MHz, ARR 20000으로 50 Hz">
    <span>HSE 8 MHz<small>NUCLEO 입력</small></span><i>→</i><span>PLL 100 MHz<small>M 4 · N 100 · P 2</small></span><i>→</i><span>타이머 입력 100 MHz<small>APB1 ÷2 → 타이머 ×2</small></span><i>→</i><span>Prescaler 99 → 1 MHz<small>1틱 = 1 µs</small></span><i>→</i><span>ARR 19999 → 50 Hz<small>주기 20 ms</small></span>
   </div>
-  <p class="cap">값은 main.c·tim.c·stm32f4xx_hal_conf.h 기준 <i class="ev">코드 재현</i></p>
+  <p class="cap">값은 main.c·tim.c·stm32f4xx_hal_conf.h 기준 <i class="ev">시뮬레이션</i></p>
   <table class="tbl joints">
    <thead><tr><th>ID</th><th>역할</th><th>서보</th><th>핀 · 타이머</th><th>허용 PWM</th><th>초기값</th></tr></thead>
    <tbody>
@@ -547,7 +515,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <tr><th class="num">S6</th><td>손목</td><td>MG996R</td><td class="num">PB6 · TIM4_CH1</td><td class="num">500–2500 µs</td><td class="num">2500</td></tr>
    </tbody>
   </table>
-  <p class="cap">핀 · 타이머 · 범위 · 초기값은 펌웨어 코드 기준, 서보 모델·수량은 실제 제작 구성 <i class="ev">코드 재현</i> · S2만 전용 제한이 있고 S3 등 다른 관절의 개별 제한은 코드에 없음</p>
+  <p class="cap">핀 · 타이머 · 범위 · 초기값은 펌웨어 코드 기준, 서보 모델·수량은 실제 제작 구성 <i class="ev">시뮬레이션</i> · S2만 전용 제한이 있고 S3 등 다른 관절의 개별 제한은 코드에 없음</p>
   <div class="calc" id="calc">
    <h4>펄스 폭 계산기 <i class="ev">시뮬레이션</i></h4>
    <p class="cap">서보를 고르고 요청 폭을 바꾸면 펌웨어(<code>Servo_SetPulse</code>)가 같은 규칙으로 처리하는 결과를 보여 줍니다. 서보 구동 기록이 아닙니다.</p>
@@ -557,7 +525,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
    <p class="cap" id="pwNote"></p>
    <noscript><p class="cap">JavaScript가 꺼져 있어 계산기를 표시하지 않습니다. 예: Servo_SetPulse()에 S2를 2300 µs로 주면 2200 µs로 낮아지고(듀티 11.0 %), 500–2500 µs 밖 값은 무시됩니다. UART 명령으로 S2에 2300 µs를 보내면 그 전에 ERR: RANGE로 거부됩니다.</p></noscript>
   </div>
-  <figure class="code"><figcaption>servo.c — 범위 검사와 어깨 제한을 펌웨어에도</figcaption>
+  <figure class="code"><figcaption><b>servo.c.</b> 범위 검사와 어깨 제한을 펌웨어에도 넣었습니다.</figcaption>
 <pre><code>void Servo_SetPulse(uint8_t servo_id, uint16_t pulse_us)
 {
     if (servo_id &lt; 1 || servo_id &gt; 6) return;
@@ -572,9 +540,9 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
         ...
     }
 }</code></pre></figure>
-
-  <!-- D4 -->
-  <h3 class="dh" id="d4">4. 설계 판단과 막혔던 지점</h3>
+</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<h3 class="dh" id="d4">4. 설계 판단과 막혔던 지점</h3>
   <div class="probs">
    <article><h4><span>01</span>제어와 영상을 다른 채널로 분리 <small>TCP 3333 제어 / HTTP 81 영상</small></h4>
     <dl><dt>상황</dt><dd>ESP32-CAM에서 영상과 명령이 한 연결에 섞이면 영상 지연이 명령 전송을 막을 수 있습니다.</dd>
@@ -604,9 +572,10 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <dl><dt>과정</dt><dd>처음에는 STM32의 USART2(USB 가상 COM)로 PC와 직접 통신해 UART부터 시험했고, 이후 USART1로 ESP32-CAM과 연결하고 PC와는 Wi-Fi TCP로 통신하는 지금 구조로 바꿨습니다.</dd>
     <dt>다음에 개선할 점</dt><dd>USART2 설정은 지금 코드에도 남아 있지만 명령 처리에는 쓰지 않습니다.</dd></dl></article>
   </div>
-
-  <!-- D5 -->
-  <h3 class="dh" id="d5">5. 검증 범위와 개선할 점</h3>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">어깨 S2 제한: ≤ 2200 µs (펌웨어와 GUI 양쪽)</p>
+<h3 class="dh" id="d5">5. 검증 범위와 개선할 점</h3>
   <table class="tbl evt">
    <thead><tr><th>항목</th><th>코드 확인</th><th>실물 시연</th><th>비고</th></tr></thead>
    <tbody>
@@ -622,19 +591,33 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
    </tbody>
   </table>
   <div class="grid2">
-   <div class="panel"><h4>다음에 개선할 점</h4><ul class="lim">
-    <li>서보 위치 읽기와 비상 정지 넣기</li>
-    <li>TCP 명령 포트에 인증 붙이기(지금은 PC 한 대 접속)</li>
-    <li>목표였던 50 g 들기 시험</li>
-    <li>어깨에 걸리는 무게 줄이기(고무줄 보상 시험 중)</li>
-    <li>영상 지연 재기</li><li>Wi-Fi 접속이나 카메라 초기화에 실패해도 나머지가 켜지게 하고, 켤 때 서보 소프트 스타트 넣기</li></ul></div>
+   
    <div class="panel"><h4>다음 단계 <i class="ev">미구현 · 계획</i></h4><ul class="lim">
     <li>위치 상태 조회와 소프트웨어 비상 정지</li>
     <li>관절별 기구 한계 교정, 부드러운 이동</li>
     <li>STM32 수신 링 버퍼·DMA</li>
     <li>물건을 알아보거나 위치를 계산해 움직이는 기능은 아직 없습니다.</li></ul></div>
   </div>
-  <div class="panel src">
+  
+<h3 class="dh" id="d6">6. 웹 쇼케이스 구현과 검증</h3>
+  <p>위 화면은 Three.js로 만들었고, 시연 영상 프레임과 3D 개념 모델을 스크롤에 맞춰 보여 줍니다. 로봇팔 자체의 검증(5번)과는 별개입니다.</p>
+  <ul>
+   <li>이미지를 그래픽 카드로 올리는 단계에서 스크롤이 끊겨, 미리 변환해 두도록 바꿨습니다.</li>
+   <li>3D 그리기가 중간에 멈추게 만든 뒤에도 화면이 다시 그려지는 것을 확인했습니다.</li>
+  </ul>
+  <p class="cap">다음에 확인할 것: 실제 마우스 휠·트랙패드 조작, 외장 그래픽, Chrome 외 브라우저, 모바일 실기기, 원격 배포 후 로딩. <i class="ev">실행 기록</i></p>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div class="panel"><h4>다음에 개선할 점</h4><ul class="lim">
+    <li>서보 위치 읽기와 비상 정지는 없습니다.</li>
+    <li>TCP 명령 포트에 인증이 없습니다(지금은 PC 한 대 접속).</li>
+    <li>목표였던 50 g 들기 시험은 아직 하지 못했습니다.</li>
+    <li>어깨에 걸리는 무게가 큽니다(고무줄 보상 시험 중).</li>
+    <li>영상 지연은 재지 않았습니다.</li><li>Wi-Fi 접속이나 카메라 초기화에 실패하면 나머지가 켜지지 않을 수 있고, 켤 때 서보 소프트 스타트가 없습니다.</li></ul></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 골판지 프레임 제작·실물 시연 확인은 본인</p>
+<div class="panel src">
    <h4>자료 출처와 표기</h4>
    <ul class="lim">
     <li>시연·GUI 영상은 과거 촬영본이며 소리가 없습니다. 노트북 화면 속 GUI와 ESP32 IP 입력란은 가림 처리했습니다.</li>
@@ -644,16 +627,16 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <li>서보 구성은 MG996R ×4(S1·S2·S3·S6), SG90 ×2(S4·S5)이며, 핀·타이머·통신 값은 펌웨어 코드 기준입니다.</li>
    </ul>
   </div>
+</div>
+</div></section>
 
-  <h3 class="dh" id="d6">6. 웹 쇼케이스 구현과 검증</h3>
-  <p>위 화면은 Three.js로 만들었고, 시연 영상 프레임과 3D 개념 모델을 스크롤에 맞춰 보여 줍니다. 로봇팔 자체의 검증(5번)과는 별개입니다.</p>
-  <ul>
-   <li>이미지를 그래픽 카드로 올리는 단계에서 스크롤이 끊겨, 미리 변환해 두도록 바꿨습니다.</li>
-   <li>3D 그리기가 중간에 멈추게 만든 뒤에도 화면이 다시 그려지는 것을 확인했습니다.</li>
-  </ul>
-  <p class="cap">다음에 확인할 것: 실제 마우스 휠·트랙패드 조작, 외장 그래픽, Chrome 외 브라우저, 모바일 실기기, 원격 배포 후 로딩. <i class="ev">기록</i></p>
- </div>
-</section>
+<!-- ================= LEVEL 02 · 구현 쇼케이스 ================= -->
+
+
+
+
+<!-- ================= LEVEL 03 · 기술 상세 ================= -->
+
 </main>
 
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a><span>VisionArm · STM32F411 · ESP32-CAM · Python</span><a href="#top">맨 위로</a></div></footer>

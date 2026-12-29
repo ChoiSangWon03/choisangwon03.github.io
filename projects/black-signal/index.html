@@ -46,7 +46,7 @@
 @media print{.tool .seg,.tool input{display:none}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
 .sbar{height:14px;background:var(--panel);border-radius:99px;overflow:hidden;border:1px solid var(--rule);margin-top:12px}.sbar i{display:block;height:100%;background:var(--cobalt);transition:width .1s}</style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 </head>
@@ -57,49 +57,60 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#play"><b>·</b>플레이 구성</a><a href="#audio"><b>·</b>무전기 신호와 오디오</a><a href="#art"><b>·</b>제작한 에셋</a><p>LEVEL 03 · 기술 상세</p><a href="#evidence"><b>·</b>검증 범위와 개선할 점</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">1인칭 심리 미스터리 · Unity 6 · URP 17 · C# · Blender(bpy)</div>
-   <h1>폭풍 치는 밤, 무전기 주파수를 맞추고 기록을 따라 등탑을 오르는 1인칭 미스터리</h1>
-   <p class="hero-sub">BLACK SIGNAL은 등대 무전실에서 수상한 주파수를 찾아 응답하거나 침묵하고, 교대 기록부를 따라 위층으로 올라가는 1인칭 심리 미스터리입니다. 현재 플레이 구간은 무전실 사건부터 복도, 교대 기록부, 등탑 계단과 등명기실 문 앞까지입니다. 무전기를 맞추고 소리를 듣는 것이 게임의 주된 조작입니다.</p>
-   <p class="who-line">1인 · AI 적극 활용</p>
-   <p class="evline"><span class="ev hw" title="실제 빌드를 실행해 기록한 결과">자동 입력 실행</span></p>
+<section class="hero uh" id="top">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">BLACK SIGNAL · 1인칭 심리 미스터리 · Unity 6 · URP 17 · C# · Blender(bpy)</div>
+   <h1>무전기 주파수를 맞추며 진행하는 1인칭 미스터리 게임</h1>
+   <p class="uh-sub">BLACK SIGNAL은 등대 무전실에서 수상한 주파수를 찾아 응답하거나 침묵하고, 교대 기록부를 따라 위층으로 올라가는 1인칭 심리 미스터리입니다. 현재 플레이 구간은 무전실 사건부터 복도, 교대 기록부, 등탑 계단과 등명기실 문 앞까지입니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용</p>
+   <p class="uh-note">무전실부터 등명기실 문 앞까지 플레이할 수 있습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/01-radio-room-spawn.jpg" alt="어두운 등대 무전실에서 책상 위 무전기가 초록빛으로 빛나는 게임 화면" data-cap="Windows 플레이어에서 캡처한 무전실 시작 화면."></div><figcaption><b>실제 Windows 실행 캡처.</b> 무전실 시작 지점. 책상 위 무전기가 첫 목표입니다.</figcaption></figure>
  </div>
- <dl class="stats"><div><dt>EditMode 테스트</dt><dd>40 / 40</dd></div><div><dt>PlayMode 테스트</dt><dd>20 / 20</dd></div><div><dt>자동 플레이 점검(응답·침묵 각각)</dt><dd>154 / 154</dd></div><div><dt>응답·침묵은 사건 분기까지</dt><dd>엔딩 미구현</dd></div></dl>
- <p class="stats-note">수치는 자동 점검 로그의 값입니다. 자동 플레이는 가상 입력과 시험용 코드로 돌렸습니다.</p>
-</div></section>
+ <dl class="uh-stats"><div><dt>EditMode 테스트</dt><dd>40 / 40</dd></div><div><dt>PlayMode 테스트</dt><dd>20 / 20</dd></div><div><dt>자동 플레이 점검(응답·침묵 각각)</dt><dd>154 / 154</dd></div><div><dt>응답·침묵은 사건 분기까지</dt><dd>엔딩 미구현</dd></div></dl>
+ <p class="uh-cap">수치는 자동 점검 로그의 값입니다. 자동 플레이는 가상 입력과 시험용 코드로 돌렸습니다.</p>
+</div>
+</section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을 만들었고, 어디까지 확인했나</h2>
+ <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">무전기를 맞추고 소리를 듣는 것이 게임의 주된 조작입니다.</p>
  <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>BLACK SIGNAL은 등대 무전실에서 수상한 주파수를 찾아 응답하거나 침묵하고, 교대 기록부를 따라 위층으로 올라가는 1인칭 심리 미스터리입니다. 현재 플레이 구간은 무전실 사건부터 복도, 교대 기록부, 등탑 계단과 등명기실 문 앞까지입니다. 무전기를 맞추고 소리를 듣는 것이 게임의 주된 조작입니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 적극 활용</p></div><div class="card"><div class="kv">검증 범위와 개선할 점</div><p>EditMode 40/40, PlayMode 20/20</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP 17</li><li>C#</li><li>Blender(bpy)</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 만들었나</h2>
-<div class="blk" id="play"><h3>플레이 구성</h3><p>바라보고 E를 눌러 상호작용하고, 무전기·기록부·문이 순서대로 이어집니다.</p><div class="gal"><figure><img class="zoomable" src="media/02-radio-on-target.jpg" alt="무전기 화면에 147.28 MHz와 신호 100%가 표시된 게임 화면" loading="lazy" data-cap="주파수를 목표에 맞추면 신호 100%와 함께 첫 송신이 들립니다(자막)."><figcaption><b>무전기 튜닝</b> 주파수를 목표에 맞추면 신호 100%와 함께 첫 송신이 들립니다(자막).</figcaption></figure><figure><img class="zoomable" src="media/06-choice-prompt.jpg" alt="응답한다와 침묵한다 선택지가 무전기 위에 표시된 화면" loading="lazy" data-cap="응답 또는 침묵 선택. 사건 분기이며 완결된 두 엔딩은 아닙니다."><figcaption><b>응답 선택</b> 응답 또는 침묵 선택. 사건 분기이며 완결된 두 엔딩은 아닙니다.</figcaption></figure><figure><img class="zoomable" src="media/08-stairwell-up.jpg" alt="어두운 등탑 계단과 아래층의 랜턴 불빛" loading="lazy" data-cap="등탑 계단. 조명과 소리로 긴장을 만드는 구간입니다."><figcaption><b>등탑 계단</b> 등탑 계단. 조명과 소리로 긴장을 만드는 구간입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody><tr><td data-l="구성">PlayerController</td><td data-l="역할">탐색/조작 상태 전이, 레이캐스트와 시점 제어</td></tr><tr><td data-l="구성">RadioTuner · RadioAudio</td><td data-l="역할">주파수·신호 계산, 절차적(합성) 오디오</td></tr><tr><td data-l="구성">SignalSequenceModel · ThirdWatchModel</td><td data-l="역할">무전실 첫 사건과, 이어지는 계단 구간 ‘세 번째 당직(The Third Watch)’의 진행 조건(우비에서 열쇠 찾기 → 계단 문 열기 → 등명기실 문 앞)</td></tr><tr><td data-l="구성">AutoPlaytest · ProjectSetup</td><td data-l="역할">빌드 점검과 에디터 준비</td></tr></tbody></table></div></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ 
+ 
+<div class="blk" id="play"><h3>플레이 구성</h3><p>바라보고 E를 눌러 상호작용하고, 무전기·기록부·문이 순서대로 이어집니다.</p><div class="gal"><figure><img class="zoomable" src="media/02-radio-on-target.jpg" alt="무전기 화면에 147.28 MHz와 신호 100%가 표시된 게임 화면" loading="lazy" data-cap="주파수를 목표에 맞추면 신호 100%와 함께 첫 송신이 들립니다(자막)."><figcaption><b>주파수 맞추기.</b> <b>무전기 튜닝</b> 주파수를 목표에 맞추면 신호 100%와 함께 첫 송신이 들립니다(자막).</figcaption></figure><figure><img class="zoomable" src="media/06-choice-prompt.jpg" alt="응답한다와 침묵한다 선택지가 무전기 위에 표시된 화면" loading="lazy" data-cap="응답 또는 침묵 선택. 사건 분기이며 완결된 두 엔딩은 아닙니다."><figcaption><b>응답 선택</b> 응답 또는 침묵 선택. 사건 분기이며 완결된 두 엔딩은 아닙니다.</figcaption></figure><figure><img class="zoomable" src="media/08-stairwell-up.jpg" alt="어두운 등탑 계단과 아래층의 랜턴 불빛" loading="lazy" data-cap="등탑 계단. 조명과 소리로 긴장을 만드는 구간입니다."><figcaption><b>등탑 계단</b> 등탑 계단. 조명과 소리로 긴장을 만드는 구간입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody><tr><td data-l="구성">PlayerController</td><td data-l="역할">탐색/조작 상태 전이, 레이캐스트와 시점 제어</td></tr><tr><td data-l="구성">RadioTuner · RadioAudio</td><td data-l="역할">주파수·신호 계산, 절차적(합성) 오디오</td></tr><tr><td data-l="구성">SignalSequenceModel · ThirdWatchModel</td><td data-l="역할">무전실 첫 사건과, 이어지는 계단 구간 ‘세 번째 당직(The Third Watch)’의 진행 조건(우비에서 열쇠 찾기 → 계단 문 열기 → 등명기실 문 앞)</td></tr><tr><td data-l="구성">AutoPlaytest · ProjectSetup</td><td data-l="역할">빌드 점검과 에디터 준비</td></tr></tbody></table></div></div>
 <div class="blk" id="audio"><h3>무전기 신호와 오디오</h3><p>튜닝 화면과 소리가 어긋나는 게 가장 까다로웠습니다. 신호 계산을 입력·출력과 분리하고, 오디오 스레드가 같은 설정을 읽게 했습니다.</p><div class="tool"><div class="hd"><b>튜닝 신호 체험</b><span class="explain">설명용 · 폭 값은 앱의 실제 값 아님</span></div><label>목표와의 주파수 차이 Δf <b id="sdV"></b><input id="sd" type="range" min="-1" max="1" step="0.01" value="0.3"></label><label style="display:block;margin-top:10px">신호 폭 <b id="swV"></b><input id="sw" type="range" min="0.05" max="0.6" step="0.01" value="0.25"></label><div class="sbar"><i id="sBar"></i></div><div class="out" id="sOut" aria-live="polite" style="margin-top:10px"></div></div><div class="scroll"><table class="stack"><thead><tr><th>기술 문제</th><th>구현과 설계 판단</th></tr></thead><tbody><tr><td data-l="기술 문제">튜닝 UI와 오디오 신호의 일관성</td><td data-l="구현과 설계 판단">목표 주파수 주변에서 exp(−d²) 형태로 강도를 계산하고(d는 주파수 차이 ÷ 신호 폭), 주파수 상태·신호 계산을 입력과 오디오 출력에서 분리했습니다.</td></tr><tr><td data-l="기술 문제">메인 스레드와 오디오 콜백 사이 설정 불일치</td><td data-l="구현과 설계 판단">불변 설정 객체를 Volatile.Read/Write로 교체하고 오디오 블록당 한 번 읽습니다. 출력 gain과 거리 감쇠 변화는 블록 안에서 선형 램프로 반영합니다.</td></tr><tr><td data-l="기술 문제">필터가 만든 신호에 일반 AudioSource 감쇠가 적용되지 않음</td><td data-l="구현과 설계 판단">별도 거리 gain을 구현했습니다. 2 m 이내는 원래 레벨, 이후 거리에 반비례하며 최대 거리에서 제한합니다. 7.13 m에서 −11 dB를 측정했습니다.</td></tr><tr><td data-l="기술 문제">이벤트 재진입과 중복 발동</td><td data-l="구현과 설계 판단">Unity API에 의존하지 않는 전진형 상태 모델(Idle → Transmitting → TransmissionComplete → LogbookRead → HorrorEvent → SequenceComplete)로 cue 진행을 관리합니다.</td></tr></tbody></table></div></div>
-<div class="blk" id="art"><h3>제작한 에셋</h3><div class="gal two"><figure><img class="zoomable" src="media/b1-radio-hero-blender.jpg" alt="Blender로 만든 선박용 VHF 무전기 모델 렌더" loading="lazy" data-cap="무전기 소품의 Blender 렌더. 실행 화면이 아니라 에셋 결과물입니다."><figcaption><b>Blender 렌더</b> 무전기 소품의 Blender 렌더. 실행 화면이 아니라 에셋 결과물입니다.</figcaption></figure><figure><img class="zoomable" src="media/09-landing-lantern.jpg" alt="계단 참의 랜턴과 벽에 새겨진 표시" loading="lazy" data-cap="계단 참 구간 실행 화면."><figcaption><b>실행 화면</b> 계단 참 구간 실행 화면.</figcaption></figure></div><p class="note">소품과 등탑 구조는 Blender 생성 스크립트(m01c_stairwell.py 등)로 만들었습니다.</p></div>
+<div class="blk" id="art"><h3>제작한 에셋</h3><div class="gal two"><figure><img class="zoomable" src="media/b1-radio-hero-blender.jpg" alt="Blender로 만든 선박용 VHF 무전기 모델 렌더" loading="lazy" data-cap="무전기 소품의 Blender 렌더. 실행 화면이 아니라 에셋 결과물입니다."><figcaption><b>Blender 렌더</b> 무전기 소품의 Blender 렌더. 실행 화면이 아니라 에셋 결과물입니다.</figcaption></figure><figure><img class="zoomable" src="media/09-landing-lantern.jpg" alt="계단 참의 랜턴과 벽에 새겨진 표시" loading="lazy" data-cap="계단 참 구간 실행 화면."><figcaption><b>계단 참.</b> 실행 화면입니다.</figcaption></figure></div><p class="note">소품과 등탑 구조는 Blender 생성 스크립트(m01c_stairwell.py 등)로 만들었습니다.</p></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>문제와 판단, 확인한 범위</h2>
-<div class="blk" id="evidence"><h3>검증 범위와 개선할 점</h3><div class="cols"><div class="box yes"><h3>확인된 기록</h3><ul><li>EditMode 40/40, PlayMode 20/20</li><li>Windows 자동 플레이 응답·침묵 경로 각각 154/154</li><li>실패했던 검사 결과도 남겨 둠</li></ul></div><div class="box no"><h3>다음에 확인·개선할 점</h3><ul><li>사람이 플레이하는 평가 받기</li><li>더빙 넣기(지금은 합성 신호와 자막)</li><li>응답·침묵 분기를 완결된 엔딩 두 개로 만들기</li><li>배경음 복귀를 자동으로 잴 때 천둥 같은 일회성 소리가 섞이지 않게 측정 방법 고치기</li></ul></div></div><div class="cols"><div class="box "><h3>에셋 출처</h3><p>Blender 스크립트로 만든 소품·구조가 있습니다. </p></div></div></div>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<div class="blk" id="evidence"><h3>검증 범위와 개선할 점</h3><div class="cols"><div class="box yes"><h3>확인된 기록</h3><ul><li>EditMode 40/40, PlayMode 20/20</li><li>Windows 자동 플레이 응답·침묵 경로 각각 154/154</li><li>실패했던 검사 결과도 남겨 둠</li></ul></div></div><div class="cols"></div></div>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div class="box no"><h3>다음에 확인·개선할 점</h3><ul><li>사람이 플레이한 평가는 아직 받지 않았습니다.</li><li>더빙은 없고 합성 신호와 자막을 씁니다.</li><li>응답·침묵 분기의 엔딩은 아직 없습니다.</li><li>배경음 복귀 자동 측정에는 천둥 같은 일회성 소리가 섞일 수 있습니다.</li></ul></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용</p>
+<div class="box "><h3>에셋 출처</h3><p>Blender 스크립트로 만든 소품·구조가 있습니다. </p></div>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap">근거: 실행 캡처와 자동 점검 로그. <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>

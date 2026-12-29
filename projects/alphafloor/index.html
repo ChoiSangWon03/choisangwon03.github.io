@@ -106,7 +106,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  .gal{grid-template-columns:1fr 1fr}.lay{grid-template-columns:repeat(4,1fr)}.spec{grid-template-columns:repeat(5,1fr)}
  .scope{background:#fff}.agents tr[hidden]{display:table-row!important}}
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
@@ -117,35 +117,33 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#summary">요약</a>
-  <a class="hide-s" href="#evidence">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><a href="#problem"><b>·</b>배경</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#agents"><b>·</b>에이전트 역할</a><a href="#queue"><b>·</b>동시 실행 큐</a><a href="#verify"><b>·</b>검증 계층</a><p>LEVEL 03 · 기술 상세</p><a href="#evidence"><b>·</b>데이터와 Evidence</a><a href="#screens"><b>·</b>화면</a><a href="#verification"><b>·</b>검증과 개선할 점</a><a href="#role"><b>·</b>만든 방식과 역할</a><a href="#lessons"><b>·</b>해결한 문제</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#arch">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">소프트웨어·AI · React · TypeScript · Node.js / Express · Ollama</div>
-   <h1>실제 시장 데이터와 로컬 LLM 에이전트를 결합한 주식 리서치 워룸</h1>
-   <p class="hero-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다. 근거 묶음에 없는 근거 ID를 단 의견은 서버가 걸러 냅니다.</p>
-   
-   <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
-   <p class="evline"><span class="ev sw" title="README·소스 코드·저장소 스크린샷 기준">소프트웨어(저장소 기록)</span> <span class="ev tbd" title="개인용 로컬 연구 프로젝트">개인 로컬 연구용</span></p>
-   <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#evidence">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+<section class="hero uh">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">AlphaFloor · 소프트웨어·AI · React · TypeScript · Node.js / Express · Ollama</div>
+   <h1>시장 데이터와 로컬 LLM 에이전트로 만든 주식 리서치 도구</h1>
+   <p class="uh-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">개인 연구용이며 투자 자문이나 자동매매 도구가 아닙니다.</p>
+   <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig">
    <div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 대시보드: 상단 입력 바, IEX 단일 거래소 안내, 10명의 픽셀 캐릭터가 있는 분석 전술실, 7단계 진행 표시" data-cap="AlphaFloor 대시보드(분석 시작 전). 저장소 docs/images의 화면 캡처입니다. 상단에 'Alpaca Basic · IEX 단일 거래소 · 미국 전체 거래소 통합 SIP 데이터가 아님' 안내가 항상 표시됩니다."></div>
    <figcaption><b>저장소에 기록된 분석 시작 전 화면 캡처입니다.</b> 화면 위쪽에는 데이터 범위(IEX 한 거래소이며 통합 SIP가 아님)가 늘 표시됩니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
  </div>
- <p class="notice"><b>투자 자문이 아니며 자동매매 시스템도 아닙니다.</b> AlphaFloor는 근거를 모아 보여 주는 <b>개인용 리서치 도구</b>입니다. 주문을 실행하지 않고, 수익·정확도를 주장하지 않으며, 결과는 투자 권유가 아닙니다. 데이터가 부족하면 결론을 만들지 않고 <code>INSUFFICIENT_DATA</code>를 반환하도록 설계했습니다. 이 페이지의 어떤 화면·문구도 매수·매도 판단으로 읽지 마세요.</p>
- <dl class="stats"><div><dt>전문 에이전트 9 + 종합 ATLAS</dt><dd>9 + 1</dd></div><div><dt>로컬 LLM 동시 실행 상한</dt><dd>2</dd></div><div><dt>ATLAS 판단에 필요한 검증 통과 전문 결과</dt><dd>≥ 5</dd></div><div><dt>외부 실데이터 출처 (Alpaca IEX · SEC EDGAR)</dt><dd>2</dd></div><div><dt>유료 LLM API · 유료 시세</dt><dd>0</dd></div></dl>
- <p class="stats-note">위 숫자는 성능이 아니라 <b>설계 값</b>입니다. README·docs와 소스 코드(<code>server/src/providers/ollama.ts</code>, <code>orchestrator/live.ts</code>)에서 읽은 설정이며, 측정한 성능 수치가 아닙니다.</p>
-</div></section>
+ <dl class="uh-stats"><div><dt>전문 에이전트 9 + 종합 ATLAS</dt><dd>9 + 1</dd></div><div><dt>로컬 LLM 동시 실행 상한</dt><dd>2</dd></div><div><dt>ATLAS 판단에 필요한 검증 통과 전문 결과</dt><dd>≥ 5</dd></div><div><dt>외부 실데이터 출처 (Alpaca IEX · SEC EDGAR)</dt><dd>2</dd></div></dl>
+ <p class="uh-cap">설정 값이며 성능 측정값이 아닙니다.</p>
+</div>
+</section>
 
 
 <div class="body">
@@ -154,7 +152,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
- <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
+ <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">근거 묶음에 없는 근거 ID를 단 의견은 서버가 걸러 냅니다.</p>
  <p>관점이 다른 AI 역할들이 같은 근거를 읽고 한 종목에 의견을 냅니다. 근거 ID가 없는 의견은 남지 않도록 코드에서 걸러 냅니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현된 것 (README·docs 기준)</h3><ul><li>Alpaca Basic IEX 스냅샷·일봉 OHLCV·거래량, SEC EDGAR 공시·XBRL 재무</li><li>URL·시각·해시를 가진 근거 묶음</li><li>Ollama <code>qwen3:8b</code> 기반 9개 전문 분석 + ATLAS 종합, 동시 실행 2개 큐</li><li>JSON Schema 출력, 시간 제한, 재시도, 파싱 오류 처리</li><li>VERIFY: 존재하지 않는 근거 ID를 쓴 finding 제외</li><li>Live 실패 후 Mock 자동 전환 금지, 근거 부족 시 <code>INSUFFICIENT_DATA</code></li><li>픽셀 오피스 UI, 에이전트별 보고서, 로컬 JSON 분석 기록</li></ul></div>
@@ -168,9 +166,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="problem" data-t="배경"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>배경</div>
+<section class="scene dim" id="problem" data-t="배경"><div class="wrap">
  
- <h2>왜 이런 구조가 필요했나</h2>
+ <h3 class="uh-h">왜 이런 구조가 필요했나</h3>
  <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"이었습니다. 설계할 때 먼저 정리한 질문입니다.</p>
  <ul>
   <li>서로 다른 Provider의 데이터를 어떻게 검증 가능한 근거 구조로 정규화할까?</li>
@@ -180,9 +178,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note"><b>가짜 데이터에서 실제 데이터로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 시험용(Mock) 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 그 뒤로는 실제 데이터를 못 가져와도 가짜 데이터로 채우지 않았습니다.</p>
 </div></section>
 
-<section class="scene" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>시스템 구조</div>
+<section class="scene" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
  
- <h2>요청 한 번이 지나가는 길</h2>
+ <h3 class="uh-h">요청 한 번이 지나가는 길</h3>
  <p>브라우저는 비밀키를 알지 못하고 상대 경로 <code>/api</code>만 호출합니다. 외부 데이터 호출과 LLM 호출은 모두 서버에서 일어납니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
   <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
@@ -199,9 +197,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="agents" data-t="에이전트 역할"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>에이전트 역할</div>
+<section class="scene dim" id="agents" data-t="에이전트 역할"><div class="wrap">
  
- <h2>열 개의 역할, 같은 근거</h2>
+ <h3 class="uh-h">열 개의 역할, 같은 근거</h3>
  <p>9개 전문 에이전트는 같은 근거 묶음을 받아 각자의 관점만 담당하고, ATLAS는 검증을 통과한 전문 결과를 종합합니다. 역할 표는 <code>docs/AGENTS.md</code>와 서버의 역할 규칙(<code>roleRules</code>)을 따랐습니다.</p>
  <div class="agtools"><div class="seg" id="agSeg" role="group" aria-label="주요 근거로 거르기"></div><span class="explain">표 거르기 · 문서의 "주요 근거" 기준</span></div>
  <div class="scroll"><table class="stack agents"><thead><tr><th>에이전트</th><th>역할</th><th>주요 근거</th><th>비고</th></tr></thead><tbody id="agBody"></tbody></table></div>
@@ -209,9 +207,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note warn"><b>진행 표시는 실제 진행이 아닙니다.</b> 화면의 7단계(자료 조사 → 근거 구성 → 상호 반박 → 전문 분석 → VERIFY 검증 → 최종 투표 → ATLAS 판단)와 진행률은 요청 후 경과 시간에 따라 바뀌도록 클라이언트가 그리는 표현입니다(<code>client/src/stores/useAnalysis.ts</code>의 <code>progressStage</code>). 서버가 보내는 진행 이벤트는 아직 없고(로드맵 항목), 다중 턴 "상호 반박"도 구현되어 있지 않습니다. 결과의 <code>debates</code> 필드는 검증된 전문 결과 요약 최대 4개입니다.</p>
 </div></section>
 
-<section class="scene" id="queue" data-t="동시 실행 큐"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>동시 실행 큐</div>
+<section class="scene" id="queue" data-t="동시 실행 큐"><div class="wrap">
  
- <h2>아홉 개의 요청이 두 슬롯을 지나가는 모양</h2>
+ <h3 class="uh-h">아홉 개의 요청이 두 슬롯을 지나가는 모양</h3>
  <p>GPU 메모리 때문에 서버가 로컬 모델의 동시 실행을 2개로 제한합니다. 시도마다 90초 시간 제한을 두고 최대 두 번 시도하며, 두 번 모두 실패하면 그 역할은 <code>INSUFFICIENT_DATA</code>가 됩니다. 아래는 이 규칙이 한 번의 분석에서 어떻게 겹치는지 보이는 <b>설명용 시뮬레이션</b>이며, 실제 소요 시간은 기록이 없어 &ldquo;단위 시간&rdquo;으로 표시합니다.</p>
  <div class="qs">
   <div class="hd"><b>한 번의 요청 · 9개 역할 + ATLAS</b><span class="explain">설명용 · 실제 시간 아님</span></div>
@@ -227,9 +225,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note">실패한 역할은 뒤쪽 순서로 가정했고, 실제 순서·시간은 모델과 하드웨어에 따라 다릅니다. 동시 2개, 90초, 2회 시도, 통과 5개 기준은 소스(<code>ollama.ts</code>, <code>live.ts</code>)에서 읽은 설정값입니다.</p>
 </div></section>
 
-<section class="scene dim" id="verify" data-t="검증 계층"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>검증 계층</div>
+<section class="scene dim" id="verify" data-t="검증 계층"><div class="wrap">
  
- <h2>"근거 없는 말은 남기지 않는다"의 규칙</h2>
+ <h3 class="uh-h">"근거 없는 말은 남기지 않는다"의 규칙</h3>
  <p>서버가 지키는 규칙은 단순합니다. 아래 체험은 그 규칙을 보이는 <b>설명용</b> 장치이며, 실제 분석 결과나 모델 출력이 아닙니다.</p>
  <div class="vd">
   <div class="hd"><b>① finding별 근거 ID 검사</b><span class="explain">설명용 · 합성 예시 · 실제 데이터 아님</span></div>
@@ -253,61 +251,72 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note">이 검사는 인용한 ID가 실제로 있는지만 확인합니다. 그 ID가 주장을 <b>실제로 뒷받침하는지</b>(내용 일치)는 검사하지 않으며, 코드와 문서 어디에도 그 검증은 없습니다. 그래서 VERIFY 통과가 결과의 정확성을 뜻하지는 않습니다.</p>
 </div></section>
 
-<section class="scene" id="evidence" data-t="데이터와 Evidence"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>데이터와 Evidence</div>
- 
- <h2>무엇을 어디서 가져오고, 어떻게 연결하나</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>출처</th><th>가져오는 것</th><th>범위·제약</th></tr></thead><tbody>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<div id="evidence"><h3>무엇을 어디서 가져오고, 어떻게 연결하나</h3><div class="scroll"><table class="stack"><thead><tr><th>출처</th><th>가져오는 것</th><th>범위·제약</th></tr></thead><tbody>
   <tr><td>Alpaca Basic IEX</td><td>스냅샷, 거래·호가 범위, 일봉 OHLCV, 거래량, 무료 뉴스 제목·요약·URL</td><td>실시간이지만 IEX 단일 거래소이며 미국 전체 통합 SIP가 아님. 스냅샷·OHLCV 실패 시 Live 분석 중단</td></tr>
   <tr><td>SEC EDGAR</td><td>ticker↔CIK 매핑, 10-K·10-Q·8-K·DEF 14A·Form 4, XBRL companyfacts 주요 재무 항목</td><td>API 키 없이 요청 식별용 User-Agent 사용. 기업별 taxonomy 차이로 일부 재무값이 없을 수 있음</td></tr>
   <tr><td>거시경제(FRED)</td><td>없음</td><td>환경 변수만 있고 시계열 Provider는 미구현. 모든 분석에서 "거시경제 데이터 미연결"이 데이터 공백으로 기록됨</td></tr>
   <tr><td>기업 IR·공개 RSS</td><td>없음</td><td>미구현</td></tr>
  </tbody></table></div>
  <p style="margin-top:16px"><b>근거 항목</b>은 ID, ticker, 출처 유형, Provider, 제목, URL, 발표·기준·수집 시각, 발췌문, 해시, 신뢰 등급, 메타데이터를 가집니다. LLM에는 Package 중 앞쪽 24개 항목이 전달되고(<code>packageEvidence</code>), 각 finding은 근거 ID로 원본에 연결됩니다. 가격·공시·뉴스·URL·재무수치를 추정하지 않는다는 것이 데이터 원칙입니다.</p>
- <p class="note">등락률은 스냅샷의 전일 종가를 우선 쓰고, 없으면 Alpaca가 준 마지막 두 실제 일봉 종가로 계산합니다(<code>docs/DATA_SOURCES.md</code>).</p>
-</div></section>
-
-<section class="scene dim" id="screens" data-t="화면"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>화면</div>
- 
- <h2>화면 구성</h2>
- <p>화면에는 위에서부터 입력 바와 데이터 범위 안내, 시세 영역, 캐릭터 10명이 있는 전술실, 7단계 진행 표시가 있습니다. 아래는 분석을 시작하기 전 화면이라 시세 영역이 비어 있습니다(“등락률 조회 전”).</p>
- <figure class="shot"><div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 분석 시작 전 대시보드: 입력 바, IEX 단일 거래소 안내, 대기 중인 10명의 캐릭터, 7단계 진행 표시" data-cap="분석 시작 전 화면. 시세 영역은 비어 있고 10명의 캐릭터가 대기 중입니다." loading="lazy"></div><figcaption><b>분석 시작 전.</b> 10명의 캐릭터가 대기 중이고 7단계가 모두 비활성입니다.</figcaption></figure>
+ <p class="note">등락률은 스냅샷의 전일 종가를 우선 쓰고, 없으면 Alpaca가 준 마지막 두 실제 일봉 종가로 계산합니다(<code>docs/DATA_SOURCES.md</code>).</p></div>
+<div id="screens"><h3>화면 구성</h3><p>화면에는 위에서부터 입력 바와 데이터 범위 안내, 시세 영역, 캐릭터 10명이 있는 전술실, 7단계 진행 표시가 있습니다. 아래는 분석을 시작하기 전 화면이라 시세 영역이 비어 있습니다(“등락률 조회 전”).</p><figure class="shot"><div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 분석 시작 전 대시보드: 입력 바, IEX 단일 거래소 안내, 대기 중인 10명의 캐릭터, 7단계 진행 표시" data-cap="분석 시작 전 화면. 시세 영역은 비어 있고 10명의 캐릭터가 대기 중입니다." loading="lazy"></div><figcaption><b>분석 시작 전.</b> 10명의 캐릭터가 대기 중이고 7단계가 모두 비활성입니다.</figcaption></figure>
  <div class="uimap">
   <div><b>상단 입력 바</b>종목, 기업명, 시장, 기간, 성향, Live/Mock 데이터 선택. 아래 띠에 &ldquo;IEX 단일 거래소 · 통합 SIP 아님&rdquo;이 항상 표시됩니다.</div>
   <div><b>분석 전술실</b>9개 전문 역할과 ATLAS를 캐릭터로 표현. 클릭하면 에이전트별 근거와 보고서 패널이 열립니다.</div>
   <div><b>진행 표시</b>자료 조사부터 ATLAS 판단까지 7단계. 경과 시간에 따라 클라이언트가 그리는 표현이며 서버 이벤트가 아닙니다.</div>
+ </div></div>
+</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<div id="lessons"><h3>해결한 문제</h3><p>개발하면서 다음 문제들을 해결했습니다.</p><div class="tags" style="margin-bottom:16px"><span class="tag">루트 .env 로딩</span><span class="tag">React/Zustand 갱신 루프</span><span class="tag">Phaser boot race</span><span class="tag">긴 Ollama 요청 UX</span><span class="tag">Provider별 오류 추적</span><span class="tag">결과 닫기 시 상태 초기화</span><span class="tag">Canvas 레이아웃</span><span class="tag">외부 HTTPS 권한·서버 프로세스</span></div>
+ <p>향후 계획(README·ROADMAP): 데이터 제공자 형식·작업 분배 테스트, IEX WebSocket, 공식 RSS/FRED, 다중 턴 반박·재평가, 분석 취소와 서버 진행 이벤트, SQLite 선택 저장소, 코드 분할·접근성·반응형 개선. 미완료 항목은 현재 기능으로 표시하지 않았습니다.</p></div>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">투자 자문이 아니며 자동매매 시스템도 아닙니다. AlphaFloor는 근거를 모아 보여 주는 개인용 리서치 도구입니다. 주문을 실행하지 않고, 수익·정확도를 주장하지 않으며, 결과는 투자 권유가 아닙니다. 데이터가 부족하면 결론을 만들지 않고 <code>INSUFFICIENT_DATA</code>를 반환하도록 설계했습니다. 이 페이지의 어떤 화면·문구도 매수·매도 판단으로 읽지 마세요.</p>
+<p class="uh-more">위 숫자는 <b>설계 값</b>입니다. README·docs와 소스 코드(<code>server/src/providers/ollama.ts</code>, <code>orchestrator/live.ts</code>)에서 읽은 설정이며, 측정한 성능 수치가 아닙니다.</p>
+<p class="uh-more">유료 LLM API · 유료 시세: 0</p>
+<div id="verification"><h3>무엇이 확인됐고, 무엇은 아닌가</h3><p>README에도 구현·시험 기록은 당시 확인한 범위까지라고 적혀 있습니다. 아래 분류도 저장소 기록과 코드를 보고 정리했습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>근거·비고</th></tr></thead><tbody id="scope"></tbody></table></div>
  </div>
-</div></section>
-
-<section class="scene" id="verification" data-t="검증과 개선할 점"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
- 
- <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
- <p>README에도 구현·시험 기록은 당시 확인한 범위까지라고 적혀 있습니다. 아래 분류도 저장소 기록과 코드를 보고 정리했습니다.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>근거·비고</th></tr></thead><tbody id="scope"></tbody></table></div>
- <h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
  <div class="cols">
-  <div class="box"><h3>데이터·기능</h3><ul><li>미국 전체 통합 시세 연결(지금은 IEX)</li><li>WebSocket 스트리밍 붙이기(지금 차트는 분석할 때 조회한 일봉)</li><li>IR/RSS·FRED 연결, 거시 에이전트(MACRO)에 근거 붙이기</li><li>에이전트끼리 의견을 읽고 반박·재평가하기(지금은 독립 분석)</li><li>분석 시간 줄이기(로컬 모델·하드웨어에 따라 수 분)</li></ul></div>
+  <div class="box"><h3>데이터·기능</h3><ul><li>지금 시세는 IEX만 씁니다(미국 전체 통합 시세 미연결).</li><li>지금 차트는 분석할 때 조회한 일봉입니다(실시간 스트리밍 없음).</li><li>IR/RSS·FRED는 연결하지 않았고, 거시 에이전트(MACRO)에는 근거가 없습니다.</li><li>지금 에이전트는 서로의 의견을 읽지 않고 따로 분석합니다.</li><li>분석에는 로컬 모델과 하드웨어에 따라 수 분이 걸립니다.</li></ul></div>
   <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>근거 ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
  </div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+<div id="role"><h3>AI와 함께 만든 첫 포트폴리오</h3><p>'만들고 싶은 것'과 '연구 도구로 쓸 수 있는지'를 보고 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p><p>지킨 원칙은 세 가지입니다. 동작하는 기능은 보호하고, 실패를 가짜 데이터로 숨기지 않고, 문서에는 구현한 것만 씁니다.</p></div>
+</div>
 </div></section>
 
-<section class="scene dim" id="role" data-t="만든 방식과 역할"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>만든 방식과 역할</div>
- <h2>AI와 함께 만든 첫 포트폴리오</h2>
- <p>'만들고 싶은 것'과 '연구 도구로 쓸 수 있는지'를 보고 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p>
- <p>지킨 원칙은 세 가지입니다. 동작하는 기능은 보호하고, 실패를 가짜 데이터로 숨기지 않고, 문서에는 구현한 것만 씁니다.</p>
-</div></section>
 
-<section class="scene" id="lessons" data-t="해결한 문제"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>해결한 문제</div>
- <h2>해결한 문제</h2>
- <p>개발하면서 다음 문제들을 해결했습니다.</p>
- <div class="tags" style="margin-bottom:16px"><span class="tag">루트 .env 로딩</span><span class="tag">React/Zustand 갱신 루프</span><span class="tag">Phaser boot race</span><span class="tag">긴 Ollama 요청 UX</span><span class="tag">Provider별 오류 추적</span><span class="tag">결과 닫기 시 상태 초기화</span><span class="tag">Canvas 레이아웃</span><span class="tag">외부 HTTPS 권한·서버 프로세스</span></div>
- <p>향후 계획(README·ROADMAP): 데이터 제공자 형식·작업 분배 테스트, IEX WebSocket, 공식 RSS/FRED, 다중 턴 반박·재평가, 분석 취소와 서버 진행 이벤트, SQLite 선택 저장소, 코드 분할·접근성·반응형 개선. 미완료 항목은 현재 기능으로 표시하지 않았습니다.</p>
-</div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="scene dim" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
  <h2>다른 사례 연구</h2>
  <div class="rel"><div><div style="margin-bottom:6px"><span class="ev sw" title="소프트웨어">소프트웨어·AI 도구</span></div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">AI 코딩 에이전트 여러 개를 한 화면에서 실행하고 지켜보는 Windows 작업대입니다.</p></div>
   <a class="btn" href="../conflux/index.html">사례 연구 보기</a></div>
- <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물 하드웨어</span></div><h3>Basys3 On-Device AI</h3><p class="mute" style="margin:6px 0 0">FPGA 안에서 학습까지 하는 손글씨 숫자 분류기입니다.</p></div>
+ <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물</span></div><h3>Basys3 On-Device AI</h3><p class="mute" style="margin:6px 0 0">FPGA 안에서 학습까지 하는 손글씨 숫자 분류기입니다.</p></div>
   <a class="btn" href="../basys3-ondevice-ai/index.html">사례 연구 보기</a></div>
  <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
   <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>

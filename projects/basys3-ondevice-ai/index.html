@@ -15,7 +15,7 @@
 var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)document.documentElement.classList.add('fx');
 window.__FX=fx;})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
@@ -27,25 +27,7 @@ window.__FX=fx;})();
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list">
-     <p>LEVEL 01 · 요약</p>
-     <a href="#overview"><b>01</b>한눈에 보기</a>
-     
-     <p>LEVEL 02 · 구현 쇼케이스</p>
-     <a href="#s1"><b>·</b>PC와 FPGA의 역할</a>
-     <a href="#s2"><b>·</b>명령 하나의 길 (UART)</a>
-     <a href="#s3"><b>·</b>FPGA 안의 학습 한 스텝</a>
-     <a href="#s4"><b>·</b>Q8.8 고정소수점</a>
-     <a href="#s5"><b>·</b>100 MHz 타이밍</a>
-     <a href="#s6"><b>·</b>온디바이스 추가 학습</a>
-     <a href="#s7"><b>·</b>학습 결과와 설계 판단</a>
-     <p>LEVEL 03 · 기술 상세</p>
-     <a href="#d1"><b>·</b>RTL 아키텍처</a>
-     <a href="#d2"><b>·</b>알고리즘과 연산 원리</a>
-     <a href="#d3"><b>·</b>설계 판단과 실험</a>
-     <a href="#d4"><b>·</b>개발 과정과 문제 해결</a>
-     <a href="#d5"><b>·</b>검증 범위와 개선할 점</a>
-    </div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#s1">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c2">핵심 코드</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -53,14 +35,16 @@ window.__FX=fx;})();
 
 <main>
 <!-- ================= LEVEL 01 · Executive Overview ================= -->
-<section class="hero" id="s0" aria-labelledby="h0">
- <div class="wrap hero-grid">
-  <div class="hero-txt">
+<section class="hero uh" id="s0" aria-labelledby="h0">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
    <div class="eyebrow">Basys 3 · Artix-7 · Verilog RTL</div>
-   <h1 id="h0">FPGA가<br><span>직접 배웁니다.</span></h1>
-   <p class="hero-sub">순전파부터 가중치 갱신까지 신경망 학습을 보드 안의 Verilog로 돌렸습니다. PC는 데이터 전송과 화면 표시만 합니다.</p>
-   <p class="who-line">3인 팀 · 구현은 본인, AI 적극 활용</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 쇼케이스</a><a class="btn" href="#deep">기술 상세</a></div>
+   <h1 id="h0">학습까지 FPGA 보드 안에서 하는 손글씨 숫자 신경망</h1>
+   <p class="uh-sub">순전파부터 가중치 갱신까지 신경망 학습을 보드 안의 Verilog로 돌렸습니다. PC는 데이터 전송과 화면 표시만 합니다.</p>
+   <p class="uh-who">3인 팀 · 구현은 본인, AI 적극 활용</p>
+   <p class="uh-note">실제 Basys 3 보드에서 학습했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#s1">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="stage" id="stage" aria-labelledby="stageCap">
    <div class="sbox">
@@ -78,28 +62,22 @@ window.__FX=fx;})();
     <text x="346" y="310" text-anchor="end">USB-UART · 115200 baud</text>
    </svg>
    </div>
-   <figcaption id="stageCap"><ol>
+   <figcaption id="stageCap"><b>보드 구성.</b> <ol>
     <li><b>1</b> Artix-7 XC7A35T — 신경망 학습 로직(Verilog RTL)</li>
     <li><b>2</b> USB-UART — PC와 명령·데이터 교환</li>
     <li><b>3</b> 100 MHz 클럭 — 한 클럭 10 ns</li>
-   </ol><span>실제 보드 사진 · GUI는 실제 시연 녹화(16배속)</span></figcaption>
+   </ol><span>실제 보드 사진 · GUI는 실제 시연 녹화(16배속)</span>.</figcaption>
   </figure>
  </div>
- <div class="wrap">
-  <dl class="stats">
-   <div><dt>시험 정확도<small>8×8 손글씨 숫자 100장</small></dt><dd class="num"><b id="acc1">93.0%</b></dd></div>
-   <div><dt>FPGA가 직접 고치는 파라미터<small>가중치·바이어스</small></dt><dd class="num"><b>1,210</b></dd></div>
-   <div><dt>타이밍 제약 충족<small>WNS +0.311 ns (Vivado)</small></dt><dd class="num"><b>100 MHz</b></dd></div>
-   <div><dt>신경망 구조<small>Q8.8 고정소수점</small></dt><dd class="num"><b>64→16→10</b></dd></div>
-  </dl>
-  <p class="hero-fn">학습 1,697장 · 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값) · 실제 Basys 3 보드에서 학습</p>
- </div>
+ <dl class="uh-stats"><div><dt>시험 정확도</dt><dd><b id="acc1">93.0%</dd><small>8×8 손글씨 숫자 100장</small></div><div><dt>FPGA가 직접 고치는 파라미터</dt><dd>1,210</dd><small>가중치·바이어스</small></div><div><dt>타이밍 제약 충족</dt><dd>100 MHz</dd><small>WNS +0.311 ns (Vivado)</small></div><div><dt>신경망 구조</dt><dd>64→16→10</dd><small>Q8.8 고정소수점</small></div></dl>
+ <p class="uh-cap">학습 1,697장, 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값).</p>
+</div>
 </section>
 
 <section class="scene" id="overview" aria-labelledby="hov">
  <div class="wrap">
-  <div class="lvl"><b>LEVEL 01</b> 10~20초 요약</div>
-  <h2 id="hov">FPGA 안에서 학습이 끝나는 시스템</h2>
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="hov">무엇을, 왜 만들었나</h2>
   <div class="ov">
    <div class="ov-w">
     <h3>무엇을 만들었나</h3>
@@ -117,9 +95,9 @@ window.__FX=fx;})();
    <div class="ov-r" id="achieve">
     <h3>달성한 것</h3>
     <ul class="ach">
-     <li><b class="num">93.0%</b><span>FPGA 학습 후 시험 정확도 <i class="ev">학습 실험 결과</i></span></li>
-     <li><b class="num">−5.090 → +0.311 ns</b><span>100 MHz 타이밍 위반을 해결 <i class="ev">구현 타이밍 결과</i></span></li>
-     <li><b class="num">62015 → 62024</b><span>3을 4로 읽은 보드가 9 step 추가 학습으로 교정 <i class="ev">실제 FPGA 시연</i></span></li>
+     <li><b class="num">93.0%</b><span>FPGA 학습 후 시험 정확도 <i class="ev">실행 기록</i></span></li>
+     <li><b class="num">−5.090 → +0.311 ns</b><span>100 MHz 타이밍 위반을 해결 <i class="ev">실행 기록</i></span></li>
+     <li><b class="num">62015 → 62024</b><span>3을 4로 읽은 보드가 9 step 추가 학습으로 교정 <i class="ev">실물</i></span></li>
      <li><b class="num">≈ 117 µs</b><span>학습 한 스텝의 계산 시간 (11,730클럭 @100 MHz) <i class="ev">RTL 기반 분석</i></span></li>
     </ul>
    </div>
@@ -127,14 +105,10 @@ window.__FX=fx;})();
  </div>
 </section>
 
-<!-- ================= LEVEL 02 · Cinematic Engineering Showcase ================= -->
-<div class="band" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div><p>스크롤하면 시스템이 움직입니다. 바로 근거를 보려면 <a href="#deep">기술 상세</a>로 이동하세요.</p></div></div>
-
-<!-- 1 · 시스템 -->
 <section class="scene" id="s1" aria-labelledby="h1">
- <div class="wrap">
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
   <div class="eyebrow">01 · 시스템 구조</div>
-  <h2 id="h1">PC는 보내고, FPGA가 배웁니다</h2>
+  <h3 class="uh-h" id="h1">PC는 보내고, FPGA가 배웁니다</h3>
   <p class="lead">Python은 입력과 정답 라벨을 보내고 응답을 화면에 그립니다. 순전파부터 가중치 갱신까지는 모두 FPGA 안의 RTL이 합니다.</p>
   <figure class="sysfig">
    <svg viewBox="0 0 1100 340" role="img" aria-labelledby="sysT sysD">
@@ -161,22 +135,22 @@ window.__FX=fx;})();
     <li><b>USB-UART 115200 · 8N1</b>PC → FPGA 66바이트(명령 1 + 라벨 1 + 입력 64), FPGA → PC 응답 110바이트.</li>
     <li><b>FPGA · Verilog</b><code>uart_rx</code> → <code>train_top</code> → <code>train_core</code> → <code>uart_tx</code>. 코어는 36상태 FSM과 공유 곱셈기 1개로 순전파·손실·역전파·SGD 갱신을 수행합니다.</li>
    </ul>
-   <figcaption><i class="ev">설계 구조도</i> 모듈 이름은 RTL 파일명(<code>uart_rx.v</code> · <code>uart_mlp64x16x10_train_top.v</code> · <code>mlp64x16x10_train_core.v</code> · <code>uart_tx.v</code>)과 같습니다.</figcaption>
+   <figcaption><b>모듈 구성.</b> <i class="ev">설명용 그림</i> 모듈 이름은 RTL 파일명(<code>uart_rx.v</code> · <code>uart_mlp64x16x10_train_top.v</code> · <code>mlp64x16x10_train_core.v</code> · <code>uart_tx.v</code>)과 같습니다.</figcaption>
   </figure>
   <h3 style="margin-top:40px">보드가 직접 고치는 1,210개: 1,024 + 16 + 160 + 10</h3>
   <div class="pbar" id="pbar" role="img" aria-label="파라미터 구성: 은닉 가중치 1,024, 은닉 바이어스 16, 출력 가중치 160, 출력 바이어스 10"><!--b--><div style="flex:1024 1 0;background:var(--cy)" title="은닉 가중치 1024">1,024</div><div style="flex:28 1 0;background:#81858b" title="은닉 바이어스 16"></div><div style="flex:160 1 0;background:#777b81" title="출력 가중치 160">160</div><div style="flex:28 1 0;background:#696d73" title="출력 바이어스 10"></div><!--/b--></div>
   <div class="plg" id="plg"><!--b--><span><i style="background:var(--cy)"></i>은닉 가중치 <span class="num">64×16 = 1,024</span></span><span><i style="background:#81858b"></i>은닉 바이어스 <span class="num">16 = 16</span></span><span><i style="background:#777b81"></i>출력 가중치 <span class="num">16×10 = 160</span></span><span><i style="background:#696d73"></i>출력 바이어스 <span class="num">10 = 10</span></span><span><b class="num">합계 1,210</b></span><!--/b--></div>
  </div>
 </section>
+
 <section class="scene" id="role" hidden aria-label="역할과 협업 범위"><div class="wrap"><!-- 확인된 역할·협업 정보가 정해지면 여기에 채웁니다 --></div></section>
 
-<!-- 2 · UART -->
 <section class="scene has-track dim" id="s2" aria-labelledby="h2">
  <div class="track" data-track="uart" data-len="230vh">
   <div class="stick"><div class="wrap">
    <div class="head">
     <div class="eyebrow">02 · 명령 하나의 길</div>
-    <h2 id="h2">한 바이트가 보드에 닿는 과정</h2>
+    <h3 class="uh-h" id="h2">한 바이트가 보드에 닿는 과정</h3>
     <p class="lead">100 MHz ÷ 115,200 baud ≈ 868클럭이 1비트입니다. 수신기는 IDLE → START → DATA → STOP으로 움직이며 비트의 한가운데에서 값을 읽고, 하위 비트부터 받습니다.</p>
    </div>
    <div class="waves" id="waves"><!--b--><div class="wv panel" id="w0"><header><b>0x02</b><span>PC → FPGA · 명령 Train</span><i class="ev">RTL 기반 분석</i><span class="small mute">0000 0010 · 보내는 순서(하위 비트부터) 시작 0 · 0 1 0 0 0 0 0 0 · 정지 1</span></header>
@@ -197,13 +171,12 @@ window.__FX=fx;})();
  </div>
 </section>
 
-<!-- 3 · 학습 한 스텝 -->
 <section class="scene has-track" id="s3" aria-labelledby="h3">
  <div class="track" data-track="learn" data-len="620vh">
   <div class="stick"><div class="wrap wide">
    <div class="head">
     <div class="eyebrow">03 · FPGA 안의 학습 한 스텝</div>
-    <h2 id="h3">샘플 하나가 들어와 1,210개 값이 바뀌기까지</h2>
+    <h3 class="uh-h" id="h3">샘플 하나가 들어와 1,210개 값이 바뀌기까지</h3>
    </div>
    <ol class="phases" id="phases">
     <li class="fw" data-ph="0"><b>HF · 은닉 순전파</b><span class="d">은닉 뉴런 16개를 하나씩 계산합니다. 입력 64개에 가중치를 곱해 더하고 ReLU를 거칩니다.</span><small>HF_INIT → SET_ADDR → WAIT → MULT → ACC ×64 → EMIT · 뉴런 16개</small></li>
@@ -244,21 +217,20 @@ window.__FX=fx;})();
      <div class="tick" id="tick">대기<small id="tickSub"></small></div>
     </div>
    </div>
-   <p class="vnote"><i class="ev">학습 과정 시각화</i> 단계 순서·반복 횟수·곱셈기 입력은 RTL 그대로이고, 선 밝기·점수는 개념 표현입니다(실제 가중치 값 아님). 117 µs는 스크롤로 늘려 보여 줍니다.</p>
+   <p class="vnote"><i class="ev">설명용 그림</i> 단계 순서·반복 횟수·곱셈기 입력은 RTL 그대로이고, 선 밝기·점수는 개념 표현입니다(실제 가중치 값 아님). 117 µs는 스크롤로 늘려 보여 줍니다.</p>
    <a class="skipnext" href="#s4">다음 장면으로</a>
   </div></div>
  </div>
 </section>
 
-<!-- 4 · Q8.8 -->
 <section class="scene dim" id="s4" aria-labelledby="h4">
  <div class="wrap">
   <div class="eyebrow">04 · 정수로 소수 담기</div>
-  <h2 id="h4">1.0은 256, 0.5는 128</h2>
+  <h3 class="uh-h" id="h4">1.0은 256, 0.5는 128</h3>
   <p class="lead">부동소수점 대신 16비트 정수에 소수 8자리를 담는 Q8.8을 씁니다. 표현 범위는 −128.0 ~ +127.996(정수 −32768 ~ 32767), 최소 단위는 1/256입니다.</p>
   <figure class="mulfig" aria-label="곱셈 후 비트 폭 변화">
    <div class="mf"><b>Q8.8</b><span>16비트</span></div><i>×</i><div class="mf"><b>Q8.8</b><span>16비트</span></div><i>=</i><div class="mf w"><b>Q16.16</b><span>32비트 곱</span></div><i>→</i><div class="mf"><b>누적</b><span>48비트 acc</span></div><i>≫ 8</i><div class="mf"><b>Q8.8</b><span>16비트</span></div><i>→</i><div class="mf s"><b>포화</b><span>−32768 ~ 32767</span></div>
-   <figcaption><i class="ev">RTL 기반 분석</i> 곱은 Q16.16이 되므로 누적한 뒤 8비트 시프트로 Q8.8로 되돌리고, 16비트 범위를 넘으면 경계 값으로 자릅니다.</figcaption>
+   <figcaption><b>고정소수점 곱셈.</b> <i class="ev">RTL 기반 분석</i> 곱은 Q16.16이 되므로 누적한 뒤 8비트 시프트로 Q8.8로 되돌리고, 16비트 범위를 넘으면 경계 값으로 자릅니다.</figcaption>
   </figure>
   <div class="grid2" style="margin-top:22px">
    <div class="panel"><h3>비트 격자 <i class="ev">RTL 기반 분석</i></h3>
@@ -278,27 +250,26 @@ window.__FX=fx;})();
     <p class="small mute" style="margin:10px 0 0">RTL의 <code>symmetric_lr_shift</code>: 절댓값에 절반(오프셋)을 더해 시프트한 뒤 부호를 되돌립니다. 기본 학습률은 1/16(≫4)이고, 이 계산기는 세 설정을 비교하기 위한 것입니다.</p>
    </div>
   </div>
-  <div class="panel" style="margin-top:18px"><h3>고친 뒤의 차이 <i class="ev">학습 실험 결과</i></h3>
+  <div class="panel" style="margin-top:18px"><h3>고친 뒤의 차이 <i class="ev">실행 기록</i></h3>
    <p class="mute" style="margin:4px 0 8px">학습률별 최고 정확도 (64→8→10, 학습 400장, 시험 100장). 대칭 반올림 이전에는 학습률이 작을수록 거의 배우지 못했습니다.</p>
    <div class="sweep" id="sweep"><!--b--><div><b>1/16</b>58% → 69%<div class="bar2" title="이전 58%"><i style="width:58%"></i></div><div class="bar2" title="대칭 반올림 후 69%"><i class="n" style="width:69%"></i></div></div><div><b>1/32</b>10% → 60%<div class="bar2" title="이전 10%"><i style="width:10%"></i></div><div class="bar2" title="대칭 반올림 후 60%"><i class="n" style="width:60%"></i></div></div><div><b>1/64</b>11% → 24%<div class="bar2" title="이전 11%"><i style="width:11%"></i></div><div class="bar2" title="대칭 반올림 후 24%"><i class="n" style="width:24%"></i></div></div><!--/b--></div>
   </div>
  </div>
 </section>
 
-<!-- 5 · 100 MHz -->
 <section class="scene has-track" id="s5" aria-labelledby="h5">
  <div class="track" data-track="timing" data-len="320vh">
   <div class="stick"><div class="wrap wide">
    <div class="head">
     <div class="eyebrow">05 · 100 MHz 타이밍</div>
-    <h2 id="h5">한 클럭 안의 일을 나눠 담았습니다</h2>
+    <h3 class="uh-h" id="h5">한 클럭 안의 일을 나눠 담았습니다</h3>
     <p class="lead">100 MHz는 한 클럭이 10 ns입니다. 레지스터와 레지스터 사이의 연산이 10 ns 안에 끝나야 합니다. 갱신 경로의 연산을 상태로 쪼개 레지스터 경계를 늘렸습니다.</p>
    </div>
    <div class="timing">
     <div class="tl sch" aria-live="polite">
      <div class="tl-h"><div class="paths" id="paths" role="group" aria-label="갱신 경로"><!--b--><button type="button" data-k="hw" aria-pressed="false">은닉 가중치<span class="mute"> 1,024</span></button><button type="button" data-k="hb" aria-pressed="false">은닉 바이어스<span class="mute"> 16</span></button><button type="button" data-k="ow" aria-pressed="true">출력 가중치<span class="mute"> 160</span></button><button type="button" data-k="ob" aria-pressed="false">출력 바이어스<span class="mute"> 10</span></button><!--/b--></div><span class="small mute"><i class="ev">RTL 기반 분석</i> 연산 순서는 RTL, 칸 높이는 이어진 연산 수 (지연 시간이 아님)</span></div>
      <div class="lane" id="lane"><!--b--><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_MULT</div><div class="chain"><div class="op mul">곱셈</div></div><div class="ft">곱셈기 1개</div></div><div class="rg" title="레지스터"></div><div class="st fresh"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_STEP</div><span class="nw">NEW</span><div class="chain"><div class="op step">학습률 반올림·시프트</div></div><div class="ft"></div></div><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_CALC</div><div class="chain"><div class="op sub">뺄셈 w−Δ</div><div class="op sat">16비트 포화</div></div><div class="ft">연산 2개</div></div><div class="rg" title="레지스터"></div><div class="st"><svg class="sq" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H5V2H15V12H20"></path></svg><div class="nm">OU_WRITE</div><div class="chain"><div class="op wr">메모리 쓰기</div></div><div class="ft"></div></div><div class="rg" title="레지스터"></div><!--/b--></div>
-     <p class="wns"><span><small>초기 설계</small><b class="num bad">−5.090 ns</b><small>실패 경로 693</small></span><em>→</em><span><small>최종</small><b class="num good">+0.311 ns</b><small>실패 경로 0 · TNS 0</small></span><i class="ev">구현 타이밍 결과</i></p>
+     <p class="wns"><span><small>초기 설계</small><b class="num bad">−5.090 ns</b><small>실패 경로 693</small></span><em>→</em><span><small>최종</small><b class="num good">+0.311 ns</b><small>실패 경로 0 · TNS 0</small></span><i class="ev">실행 기록</i></p>
     </div>
     <div class="ts">
      <h3>timingfix <span id="fixName">최종 (fix9)</span></h3>
@@ -316,13 +287,12 @@ window.__FX=fx;})();
  </div>
 </section>
 
-<!-- 6 · 틀린 답 -->
 <section class="scene has-track dim" id="s6" aria-labelledby="h6">
  <div class="track" data-track="teach" data-len="210vh">
   <div class="stick"><div class="wrap">
    <div class="head">
     <div class="eyebrow">06 · 온디바이스 추가 학습</div>
-    <h2 id="h6">3을 4로 읽은 보드가 바로 다시 배웁니다</h2>
+    <h3 class="uh-h" id="h6">3을 4로 읽은 보드가 바로 다시 배웁니다</h3>
    </div>
    <ol class="tflow" id="tflow">
     <li data-i="0"><b>① 잘못된 예측</b><span>사용자가 그린 3을 보드가 <em>4</em>로 읽음</span></li>
@@ -342,7 +312,7 @@ window.__FX=fx;})();
       <div class="sbar"><span>클래스 3</span><div class="t"><i id="b3"></i></div><span class="num">0.8398</span></div>
       <div class="sbar"><span>클래스 4</span><div class="t"><i class="o" id="b4"></i></div><span class="num">0.1211</span></div>
      </div>
-     <p class="small mute"><i class="ev">실제 FPGA 시연</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 시연 당시의 값입니다.</p>
+     <p class="small mute"><i class="ev">실물</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 시연 당시의 값입니다.</p>
      <p class="small mute">이 장면은 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)의 결과를 화면으로 다시 구성한 것이고, 그때 녹화는 하지 않았습니다.</p>
     </div>
    </div>
@@ -351,34 +321,28 @@ window.__FX=fx;})();
  </div>
 </section>
 
-<!-- 7 · 학습 결과와 설계 판단 -->
 <section class="scene" id="s7" aria-labelledby="h7">
  <div class="wrap">
   <div class="eyebrow">07 · 학습 결과와 설계 판단</div>
-  <h2 id="h7">8번 반복 학습(epoch) 중 5번째를 기본값으로 정했습니다</h2>
+  <h3 class="uh-h" id="h7">8번 반복 학습(epoch) 중 5번째를 기본값으로 정했습니다</h3>
   <div class="grid2 curve" style="margin-top:20px">
    <div class="panel chart">
-    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" id="mSeg" role="group" aria-label="지표"><button type="button" data-m="acc" aria-pressed="true">정확도</button><button type="button" data-m="loss" aria-pressed="false">Loss</button></div><span class="small mute"><i class="ev">학습 실험 결과</i> 시험 100장 · 1장 = 1%p</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" id="mSeg" role="group" aria-label="지표"><button type="button" data-m="acc" aria-pressed="true">정확도</button><button type="button" data-m="loss" aria-pressed="false">Loss</button></div><span class="small mute"><i class="ev">실행 기록</i> 시험 100장 · 1장 = 1%p</span></div>
     <svg id="chart" role="img" aria-label="epoch별 학습 곡선" viewBox="0 0 640 330"><!--b--><defs><clipPath id="cc"><rect x="0" y="0" width="640" height="330"></rect></clipPath></defs><line x1="48" x2="622" y1="294" y2="294" stroke="var(--rule)"></line><text x="40" y="299" text-anchor="end" font-size="13" fill="var(--ink2)">50%</text><line x1="48" x2="622" y1="242" y2="242" stroke="var(--rule)"></line><text x="40" y="247" text-anchor="end" font-size="13" fill="var(--ink2)">60%</text><line x1="48" x2="622" y1="190.00000000000003" y2="190.00000000000003" stroke="var(--rule)"></line><text x="40" y="195.00000000000003" text-anchor="end" font-size="13" fill="var(--ink2)">70%</text><line x1="48" x2="622" y1="137.99999999999997" y2="137.99999999999997" stroke="var(--rule)"></line><text x="40" y="142.99999999999997" text-anchor="end" font-size="13" fill="var(--ink2)">80%</text><line x1="48" x2="622" y1="85.99999999999999" y2="85.99999999999999" stroke="var(--rule)"></line><text x="40" y="90.99999999999999" text-anchor="end" font-size="13" fill="var(--ink2)">90%</text><line x1="48" x2="622" y1="34" y2="34" stroke="var(--rule)"></line><text x="40" y="39" text-anchor="end" font-size="13" fill="var(--ink2)">100%</text><text x="48" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">1</text><text x="130" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">2</text><text x="212" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">3</text><text x="294" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">4</text><text x="376" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">5</text><text x="458" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">6</text><text x="540" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">7</text><text x="622" y="318" text-anchor="middle" font-size="13" fill="var(--ink2)">8</text><text x="622" y="329" text-anchor="end" font-size="11" fill="var(--ink2)">epoch</text><rect x="360" y="26" width="32" height="268" fill="var(--cy2)"></rect><text x="376" y="22" text-anchor="middle" font-size="13" fill="var(--cy)" font-weight="700">채택</text><g clip-path="url(#cc)"><polyline fill="none" stroke="var(--ink2)" stroke-width="2.6" stroke-dasharray="6 5" points="48,242.367707719505 130,104.17088980553922 212,89.76900412492631 294,85.47908073070126 376,82.41484973482618 458,79.65704183853859 540,78.12492634060106 622,74.44784914555099"></polyline><circle cx="48" cy="242.367707719505" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 1 학습 중 정확도 59.9%</title></circle><circle cx="130" cy="104.17088980553922" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 2 학습 중 정확도 86.5%</title></circle><circle cx="212" cy="89.76900412492631" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 3 학습 중 정확도 89.3%</title></circle><circle cx="294" cy="85.47908073070126" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 4 학습 중 정확도 90.1%</title></circle><circle cx="376" cy="82.41484973482618" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 5 학습 중 정확도 90.7%</title></circle><circle cx="458" cy="79.65704183853859" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 6 학습 중 정확도 91.2%</title></circle><circle cx="540" cy="78.12492634060106" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 7 학습 중 정확도 91.5%</title></circle><circle cx="622" cy="74.44784914555099" r="3" fill="var(--ink2)" stroke="var(--ink2)" stroke-width="2"><title>epoch 8 학습 중 정확도 92.2%</title></circle><polyline fill="none" stroke="var(--cy)" stroke-width="2.6" points="48,137.99999999999997 130,96.4 212,101.60000000000001 294,80.79999999999998 376,70.39999999999998 458,75.59999999999998 540,70.39999999999998 622,91.19999999999999"></polyline><circle cx="48" cy="137.99999999999997" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 1 시험 정확도 80.0%</title></circle><circle cx="130" cy="96.4" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 2 시험 정확도 88.0%</title></circle><circle cx="212" cy="101.60000000000001" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 3 시험 정확도 87.0%</title></circle><circle cx="294" cy="80.79999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 4 시험 정확도 91.0%</title></circle><circle cx="376" cy="70.39999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 5 시험 정확도 93.0%</title></circle><circle cx="458" cy="75.59999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 6 시험 정확도 92.0%</title></circle><circle cx="540" cy="70.39999999999998" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 7 시험 정확도 93.0%</title></circle><circle cx="622" cy="91.19999999999999" r="4.5" fill="var(--panel)" stroke="var(--cy)" stroke-width="2"><title>epoch 8 시험 정확도 89.0%</title></circle></g><text x="396" y="62.39999999999998" font-size="16" font-weight="700" fill="var(--ink)" opacity="1">93%</text><text x="618" y="113.19999999999999" text-anchor="end" font-size="14" fill="var(--ink2)" opacity="1">89%</text><g font-size="13"><line x1="48" x2="68" y1="12" y2="12" stroke="var(--cy)" stroke-width="2.6"></line><text x="74" y="16" fill="var(--ink)">시험 정확도</text><line x1="178" x2="198" y1="12" y2="12" stroke="var(--ink2)" stroke-width="2.6" stroke-dasharray="6 5"></line><text x="204" y="16" fill="var(--ink)">학습 중 정확도</text></g><!--/b--></svg>
    </div>
    <div class="decs">
     <div class="dec"><b class="num">epoch 5 채택</b><span>시험 정확도는 epoch 5와 7이 93%로 같았고, 시험 loss가 가장 낮은(0.0883) 5를 택했습니다. 마지막 epoch 8은 89%였습니다.</span></div>
     <div class="dec"><b class="num">400 → 1,697장</b><span>학습 데이터를 늘리자 87%가 93%가 됐습니다.</span></div>
     <div class="dec"><b class="num">이동 증강은 제외</b><span>1칸 이동 입력의 정확도는 38.8%에서 45.7%로 올랐지만 깨끗한 입력의 정확도가 93%에서 81%로 떨어져 쓰지 않았습니다.</span></div>
-    <p class="small mute caveat">epoch를 고른 시험 100장으로 정확도도 냈기 때문에 93%는 실제보다 높게 나왔을 수 있습니다. 다음에는 검증 세트를 따로 두려고 합니다.</p>
+    <p class="small mute caveat">epoch를 고른 시험 100장으로 정확도도 냈기 때문에 93%는 실제보다 높게 나왔을 수 있습니다. 검증 세트는 따로 두지 않았습니다.</p>
    </div>
   </div>
  </div>
 </section>
 
-<!-- ================= LEVEL 03 · Engineering Deep Dive ================= -->
-<section class="scene deep" id="deep" aria-labelledby="hdeep">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 03</b> 기술 상세</div>
-  <h2 id="hdeep">설계와 검증의 세부</h2>
-  <p class="lead">RTL 구조, 연산 원리, 설계 판단, 문제 해결, 검증 범위를 항목별로 펼쳐 볼 수 있습니다.</p>
-
-  <details class="dd" id="d1" open><summary><b>RTL 아키텍처</b><span>곱셈기 공유, 상태 머신, UART 프로토콜, timingfix 9단계</span></summary>
+<section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<p class="lead">RTL 구조, 연산 원리, 설계 판단, 문제 해결, 검증 범위를 항목별로 펼쳐 볼 수 있습니다.</p><details class="dd" id="d1" open><summary><b>RTL 아키텍처</b><span>곱셈기 공유, 상태 머신, UART 프로토콜, timingfix 9단계</span></summary>
    <div class="ddb">
     <p>학습 코어(<code>mlp64x16x10_train_core.v</code>)는 곱셈기 하나를 모든 단계가 돌아가며 씁니다. 곱셈기에 들어가는 두 값은 상태마다 아래처럼 바뀝니다. <i class="ev">RTL 기반 분석</i></p>
     <div class="scroll"><table class="mux"><thead><tr><th>단계</th><th>입력 A</th><th>입력 B</th><th>곱의 쓰임</th></tr></thead><tbody>
@@ -416,8 +380,9 @@ window.__FX=fx;})();
     <p class="small mute" style="margin:8px 0 0">모델 전체를 보내는 Load 패킷은 1 + 2×1,210 = 2,421바이트입니다. 단계별 WNS는 기록하지 않아 처음(−5.090 ns)과 최종(+0.311 ns)만 보여 줍니다. Vivado 타이밍 리포트 캡처 이미지는 없습니다. 상태 28 → 36은 timingfix 1단계 기준 값입니다.</p>
    </div>
   </details>
-
-  <details class="dd" id="d2"><summary><b>알고리즘과 연산 원리</b><span>순전파, 손실, 역전파, 갱신, 고정소수점</span></summary>
+</div>
+<div class="uh-cat" id="uh-c2"><h2>핵심 코드</h2>
+<details class="dd" id="d2"><summary><b>알고리즘과 연산 원리</b><span>순전파, 손실, 역전파, 갱신, 고정소수점</span></summary>
    <div class="ddb">
     <ul class="fm">
      <li><b>순전파</b><span class="num">h = ReLU(W₁·x + b₁), s = W₂·h + b₂</span></li>
@@ -430,8 +395,9 @@ window.__FX=fx;})();
     <p class="mute">데이터는 sklearn <code>load_digits()</code>의 8×8 숫자(학습 1,697장 / 시험 100장)이고, 입력은 픽셀 ≥ 4를 1로 바꾼 BINARY_T4입니다. 구현과 타이밍 분석은 Vivado 2024.2로 했습니다. 학습률은 시프트로 적용(1/16 채택)하고, 시프트의 부호 비대칭은 대칭 반올림으로 해결했습니다. 대칭 반올림은 위 장면의 계산기에서 직접 확인할 수 있습니다.</p>
    </div>
   </details>
-
-  <details class="dd" id="d3"><summary><b>설계 판단과 실험</b><span>대안 비교, epoch, 입력 표현, 은닉 뉴런, 학습 데이터, 이동 증강</span></summary>
+</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<details class="dd" id="d3"><summary><b>설계 판단과 실험</b><span>대안 비교, epoch, 입력 표현, 은닉 뉴런, 학습 데이터, 이동 증강</span></summary>
    <div class="ddb">
     <div class="grid2">
      <div class="scroll"><table><thead><tr><th class="r">epoch</th><th class="r">시험 정확도</th><th class="r">시험 loss</th></tr></thead><tbody id="ctab"><!--b--><tr><td class="r num">1</td><td class="r num">80%</td><td class="r num">0.1739</td></tr><tr><td class="r num">2</td><td class="r num">88%</td><td class="r num">0.1285</td></tr><tr><td class="r num">3</td><td class="r num">87%</td><td class="r num">0.1172</td></tr><tr><td class="r num">4</td><td class="r num">91%</td><td class="r num">0.1071</td></tr><tr style="font-weight:700"><td class="r num">5 ◀ 채택</td><td class="r num">93%</td><td class="r num">0.0883</td></tr><tr><td class="r num">6</td><td class="r num">92%</td><td class="r num">0.1037</td></tr><tr><td class="r num">7</td><td class="r num">93%</td><td class="r num">0.0987</td></tr><tr><td class="r num">8</td><td class="r num">89%</td><td class="r num">0.1161</td></tr><!--/b--></tbody></table></div>
@@ -450,11 +416,10 @@ window.__FX=fx;})();
       </tbody></table></div>
      </div>
     </div>
-    <p class="small mute" style="margin:10px 0 0"><i class="ev">학습 실험 결과</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다.</p>
+    <p class="small mute" style="margin:10px 0 0"><i class="ev">실행 기록</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다.</p>
    </div>
   </details>
-
-  <details class="dd" id="d4"><summary><b>개발 과정과 문제 해결</b><span>UART 두 숫자 전송에서 온디바이스 학습까지</span></summary>
+<details class="dd" id="d4"><summary><b>개발 과정과 문제 해결</b><span>UART 두 숫자 전송에서 온디바이스 학습까지</span></summary>
    <div class="ddb">
     <p class="mute">처음부터 전체 MLP를 만들지 않고, 단계마다 Python 기준값과 FPGA 결과를 비교하며 키웠습니다.</p>
     <ol class="path" id="pathList"><!--b--><li class=""><span>UART 통신</span></li><li class=""><span>두 수 전송</span></li><li class=""><span>곱셈</span></li><li class=""><span>MAC</span></li><li class=""><span>단일 뉴런</span></li><li class=""><span>단일 뉴런 학습</span></li><li class=""><span>2입력 학습</span></li><li class=""><span>ReLU 순·역방향</span></li><li class=""><span>2→2→1 XOR</span></li><li class="m"><span>XOR FPGA 역전파</span></li><li class=""><span>Streaming MAC</span></li><li class=""><span>64→8 FC</span></li><li class=""><span>64→8→10 MLP</span></li><li class=""><span>64→8→10 FPGA 학습</span></li><li class="m"><span>64→16→10 FPGA 학습</span></li><li class=""><span>실제 8×8 숫자 학습</span></li><li class="m"><span>100 MHz 타이밍</span></li><li class=""><span>Python GUI</span></li><li class="m"><span>온디바이스 추가 학습</span></li><!--/b--></ol>
@@ -462,13 +427,15 @@ window.__FX=fx;})();
     <div id="probs"><!--b--><details class="prob" open=""><summary><span class="n">01</span><b>고정소수점 반올림이 부호마다 달랐다</b><span>학습이 한쪽으로 치우칠 위험</span></summary><div class="in"><div><h4>증상</h4>학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1</div><div><h4>원인</h4>산술 시프트는 음수를 아래로 내림</div><div><h4>해결</h4>절댓값 → 오프셋 → 시프트 → 부호 복원의 대칭 반올림을 직접 구현</div></div></details><details class="prob"><summary><span class="n">02</span><b>100 MHz 타이밍 위반</b><span>WNS −5.090 ns, 실패 경로 693</span></summary><div class="in"><div><h4>증상</h4>한 클럭에 기울기·학습률·반올림·갱신·포화·메모리 쓰기가 모두 있음</div><div><h4>원인</h4>10 ns 안에 끝나지 않는 긴 조합 경로</div><div><h4>해결</h4>Loss와 각 가중치·바이어스 갱신 경로를 파이프라인으로 분리 → WNS +0.311 ns</div></div></details><details class="prob"><summary><span class="n">03</span><b>파이프라인을 넣어도 타이밍이 그대로</b><span>추가한 레지스터가 효과 없음</span></summary><div class="in"><div><h4>증상</h4>합성 결과에 중간 레지스터가 없음</div><div><h4>원인</h4>Vivado가 결과가 같다고 보고 레지스터를 제거</div><div><h4>해결</h4>중요 레지스터에 (* keep = "true" *), 피연산자·주소·중간값을 먼저 레지스터에 저장</div></div></details><details class="prob"><summary><span class="n">04</span><b>코드를 고쳐도 리포트가 바뀌지 않음</b><span>수정이 반영되지 않은 것처럼 보임</span></summary><div class="in"><div><h4>증상</h4>이전 합성·구현 결과가 계속 표시</div><div><h4>원인</h4>Vivado의 오래된 실행 결과</div><div><h4>해결</h4>RTL을 고칠 때마다 reset_run synth_1과 impl_1을 실행한 뒤 다시 합성하고 구현했고, 마지막에는 보드 시험까지 했습니다.</div></div></details><details class="prob"><summary><span class="n">05</span><b>전체 흐름 시험에서 train_step = 3201, 기대 1</b><span>FPGA 학습 오류처럼 보임</span></summary><div class="in"><div><h4>증상</h4>Model Load 후에도 step 카운터가 이전 값에서 이어짐</div><div><h4>원인</h4>Load는 가중치와 바이어스만 초기화하므로 원인은 시험 스크립트에 있었습니다.</div><div><h4>해결</h4>현재 step을 읽고 1회 학습 뒤 +1인지 확인하도록 스크립트 수정 → 전 항목 통과</div></div></details><!--/b--></div>
    </div>
   </details>
-
-  <details class="dd" id="d5"><summary><b>검증 범위와 개선할 점</b><span>확인된 항목, 개선할 점, 후속 작업, 관련 소스</span></summary>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">학습 1,697장 · 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값) · 실제 Basys 3 보드에서 학습</p>
+<details class="dd" id="d5"><summary><b>검증 범위와 개선할 점</b><span>확인된 항목, 개선할 점, 후속 작업, 관련 소스</span></summary>
    <div class="ddb">
     <p class="mute">64→16→10 구조에서 입력을 고정한 전체 흐름 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
     <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
     <div class="grid2" style="margin-top:20px">
-     <div class="panel"><h3>검증 범위와 개선할 점</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. 다음에는 epoch를 고르는 시험 세트와 정확도를 보고하는 세트를 나누려 합니다(지금은 같은 시험 100장).</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산값입니다. 온도·전원을 바꾼 시험이 다음 과제입니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이고, 보드에서 재는 것이 다음 과제입니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치는 중간 단계 값도 기록하기.</li><li>타이밍 리포트 화면까지 남기기(수치는 개발 당시 값).</li></ul></div>
+     <div class="panel"><h3>검증 범위와 개선할 점</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고른 세트와 정확도를 보고한 세트가 같은 시험 100장입니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산값입니다. 온도·전원을 바꾼 시험은 하지 않았습니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이고, 보드에서 재지는 않았습니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치는 중간 단계 값도 기록하기.</li><li>타이밍 리포트 화면까지 남기기(수치는 개발 당시 값).</li></ul></div>
      <div class="panel rel"><div><span class="ev">후속 작업</span><h3 style="margin-top:8px">Q8.8 MLP Cross-Target Verification</h3><p class="mute small" style="margin:6px 0 0">최종 64→16→10 RTL 코어를 재사용해 Python 정수 기준 ↔ C ↔ RTL/XSim의 추론 산술 일치를 검증했습니다. 12,271레코드 × 2세션, 불일치 0. 물리 FPGA 실행은 없으며 목적과 가중치가 달라 이 페이지의 93%와 섞지 않습니다.</p></div>
       <a class="btn pri" href="../q88-mlp-verification/index.html">검증 사례 보기</a></div>
     </div>
@@ -476,8 +443,39 @@ window.__FX=fx;})();
     <p class="small mute" style="margin:0"><code>uart_rx.v</code> · <code>uart_tx.v</code> · <code>uart_mlp64x16x10_train_top.v</code> · <code>mlp64x16x10_train_core.v</code> · Python 학습 GUI · 학습 결과 CSV</p>
    </div>
   </details>
- </div>
-</section>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>3인 팀 · 구현은 본인, AI 적극 활용</p>
+</div>
+</div></section>
+
+<!-- ================= LEVEL 02 · Cinematic Engineering Showcase ================= -->
+<div class="band" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div><p>스크롤하면 시스템이 움직입니다. 바로 근거를 보려면 <a href="#deep">기술 상세</a>로 이동하세요.</p></div></div>
+
+<!-- 1 · 시스템 -->
+
+
+
+<!-- 2 · UART -->
+
+
+<!-- 3 · 학습 한 스텝 -->
+
+
+<!-- 4 · Q8.8 -->
+
+
+<!-- 5 · 100 MHz -->
+
+
+<!-- 6 · 틀린 답 -->
+
+
+<!-- 7 · 학습 결과와 설계 판단 -->
+
+
+<!-- ================= LEVEL 03 · Engineering Deep Dive ================= -->
+
 </main>
 
 <footer class="foot"><div class="wrap">3D 장면은 three.js(MIT 라이선스)로 그렸습니다. <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>

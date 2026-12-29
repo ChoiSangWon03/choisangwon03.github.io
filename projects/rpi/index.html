@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="../../assets/showroom/case.css?v=3">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
@@ -21,27 +21,26 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>버튼에서 LED까지</a><a href="#s2"><b>·</b>하드웨어</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>주의</a><a href="#d2"><b>·</b>확인한 것</a><a href="#d3"><b>·</b>다음에 확인할 것</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">Python · Flask · Raspberry Pi · GPIO · HTML/CSS</div>
-   <h1>웹 요청으로 <span>Raspberry Pi의 LED</span>를 켜고 끄는 학습용 서버</h1>
-   <p class="hero-sub">Raspberry Pi LED Web Controller. 같은 로컬 네트워크의 PC나 휴대전화가 보낸 요청을 Flask가 받아 BCM GPIO 17의 LED를 켜고 끕니다. 학습용입니다.</p>
-   <p class="who-line">1인 · AI 적극 활용</p>
+<section class="hero uh" id="top">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">Raspberry Pi LED Web Controller · Python · Flask · Raspberry Pi · GPIO · HTML/CSS</div>
+   <h1>웹 요청으로 Raspberry Pi의 LED를 켜고 끄는 서버</h1>
+   <p class="uh-sub">Raspberry Pi LED Web Controller. 같은 로컬 네트워크의 PC나 휴대전화가 보낸 요청을 Flask가 받아 BCM GPIO 17의 LED를 켜고 끕니다. 학습용입니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
-  
- <figure class="hfig"><img src="../../assets/hub/thumbs/rpi.jpg" alt="Raspberry Pi LED Web Controller 구성 도식"></figure>
+  <figure class="hfig"><img src="../../assets/hub/thumbs/rpi.jpg" alt="Raspberry Pi LED Web Controller 구성 도식"></figure>
  </div>
-</div></section>
+</div>
+</section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
@@ -49,20 +48,29 @@
  <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>같은 로컬 네트워크의 PC나 휴대전화가 보낸 요청을 Flask가 받아 BCM GPIO 17의 LED를 켜고 끕니다. 학습용입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Flask 라우트와 GPIO 처리 코드(app.py)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 보드에서 실행해 기록 남기기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>Flask</li><li>Raspberry Pi</li><li>GPIO</li><li>HTML/CSS</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 동작하나</h2>
-<div class="blk" id="s1"><h3>버튼에서 LED까지</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="브라우저 버튼이 Flask POST 요청, gpiozero의 GPIO 17 출력, 저항과 직렬인 LED로 이어지는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">브라우저 ON / OFF 버튼</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">같은 로컬 네트워크의 PC·휴대전화</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Flask</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">/led/on · /led/off POST만 받음</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">gpiozero</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">BCM GPIO 17 출력 변경</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">LED</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">220~330 Ω 저항과 직렬</text></svg><figcaption>흐름도 (설명용)</figcaption></figure><p>POST만 받는 이유는 새로고침이나 링크 미리보기로 LED가 바뀌지 않게 하려는 것입니다.</p></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ 
+ 
+<div class="blk" id="s1"><h3>버튼에서 LED까지</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="브라우저 버튼이 Flask POST 요청, gpiozero의 GPIO 17 출력, 저항과 직렬인 LED로 이어지는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">브라우저 ON / OFF 버튼</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">같은 로컬 네트워크의 PC·휴대전화</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Flask</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">/led/on · /led/off POST만 받음</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">gpiozero</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">BCM GPIO 17 출력 변경</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">LED</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">220~330 Ω 저항과 직렬</text></svg><figcaption><b>흐름도.</b> 동작 순서를 그린 것입니다.</figcaption></figure><p>POST만 받는 이유는 새로고침이나 링크 미리보기로 LED가 바뀌지 않게 하려는 것입니다.</p></div>
 <div class="blk" id="s2"><h3>하드웨어</h3><p>BCM GPIO 17은 헤더의 물리 11번 핀이고, GND는 6번 핀을 씁니다(물리 17번 핀은 3.3 V라 쓰지 않음).</p></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>확인한 범위</h2>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <div class="blk" id="d1"><h3>주의</h3><ul><li>Flask 개발 서버를 쓰므로 인터넷에는 직접 공개하지 않습니다.</li><li>화면의 ON/OFF는 GPIO 출력 상태이며 빛을 측정한 값이 아닙니다.</li><li>GPIO를 사용할 수 없으면 503, 켜고 끄다 오류가 나면 500으로 알립니다.</li></ul></div>
 <div class="blk" id="d2"><h3>확인한 것</h3><ul><li>Flask 라우트와 GPIO 처리 코드(app.py)</li></ul></div>
-<div class="blk" id="d3"><h3>다음에 확인할 것</h3><ul><li>실제 보드에서 실행해 기록 남기기</li><li>실물 사진과 시험 수치 남기기</li></ul></div>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div class="blk" id="d3"><h3>다음에 확인할 것</h3><ul><li>실제 보드에서 실행한 기록은 없습니다.</li><li>실물 사진과 시험 수치는 없습니다.</li></ul></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용</p>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>

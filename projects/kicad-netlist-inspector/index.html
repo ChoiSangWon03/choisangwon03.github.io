@@ -10,7 +10,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="verdict.css?v=silver1">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--ac:var(--tone);--cobalt:var(--tone);}</style>
 </head>
@@ -21,23 +21,22 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 규칙 → 판정 → 근거</a>
-   <p>LEVEL 02 · 구현 쇼케이스</p><a href="#erc"><b>·</b>ERC 0건, Inspector 8건</a><a href="#matrix"><b>·</b>합성 10개 판정 매트릭스</a><a href="#contract"><b>·</b>규칙 형식과 판정 원칙</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>검증 기록</a><a href="#d2"><b>·</b>입력 안전장치</a><a href="#d3"><b>·</b>다음에 개선할 점</a><a href="#d4"><b>·</b>원본 도식·회로도</a><a href="#related"><b>·</b>관련 프로젝트</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#erc">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
- <div class="hg">
-  <div>
-   <div class="tags"><span class="ev">EDA · 정적 연결 검증 도구</span><span class="ev" title="테스트와 KiCad 10.0.7 export 대조 기록">소프트웨어 실행 기록</span><span class="ev design" title="사전 정의한 가상 회로 기준">합성 회로 기준</span></div>
-   <h1>같은 회로에서 ERC는 <em>0건</em>, Inspector는 <em>8건</em></h1>
-   <p class="lead">UART 채널이 통째로 바뀐 배선은 ERC를 통과할 수 있습니다. 이 도구는 배선 규칙 파일로 이런 의도 위반을 찾고 PASS / FAIL / UNKNOWN(판단 보류)으로 판정합니다. 근거가 없으면 추측하지 않습니다. 보고서에는 입력 해시를 함께 남깁니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
+<section class="hero uh">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow"></div>
+   <h1>회로 배선이 설계 의도와 맞는지 검사하는 도구</h1>
+   <p class="uh-sub">UART 채널이 통째로 바뀐 배선은 ERC를 통과할 수 있습니다. 이 도구는 배선 규칙 파일로 이런 의도 위반을 찾고 PASS / FAIL / UNKNOWN(판단 보류)으로 판정합니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">미리 정의한 가상 회로로 검사했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#erc">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <div class="cmp miss" aria-label="UART 포트 교환 회로에 대한 두 도구의 결과" style="margin:0">
    <div><h4>KiCad 10.0.7 ERC</h4><div class="big2">0 violations</div><span class="vb" data-v="PASS">위반 없음</span></div>
@@ -45,14 +44,14 @@
    <p style="grid-column:1/-1;margin:0;font-size:12.5px;color:var(--ink2)">3단계(M03) 시험용 2-UART 계층 회로의 “UART 포트 교환” 케이스. 가상 인터페이스 설계이며 실물·전기 안전 검증이 아닙니다.</p>
   </div>
  </div>
- <div class="scope"><b>범위 명시.</b> 이 도구는 <b>정적 연결 일치성 검사</b>입니다. ERC 대체, PCB 제조 검증, 전기적 안전 인증이 아니며, 검증한 회로는 사전 정의한 <b>가상(합성) 설계</b>입니다.</div>
- <div class="spec"><div class="hl"><b>0 vs 8</b><span>UART 포트 교환: ERC vs Inspector</span></div><div><b>4</b><span>배선 규칙 종류</span></div><div><b>51/51</b><span>M03 원본 개발 환경</span></div><div><b>49/51</b><span>GitHub용 사본 별도 실행, 2건 실패</span></div><div><b>3</b><span>판정 상태</span></div></div>
- <p class="specnote">원본 개발 환경에서는 51건이 모두 통과했고, 공개용 사본에서는 2건이 실패합니다.</p>
-</div></section>
+ <dl class="uh-stats"><div><dt>UART 포트 교환: ERC vs Inspector</dt><dd>0 vs 8</dd></div><div><dt>배선 규칙 종류</dt><dd>4</dd></div><div><dt>M03 원본 개발 환경</dt><dd>51/51</dd></div><div><dt>GitHub용 사본 별도 실행, 2건 실패</dt><dd>49/51</dd></div></dl>
+ <p class="uh-cap">원본 개발 환경에서는 51건이 모두 통과했고, 공개용 사본에서는 2건이 실패합니다.</p>
+</div>
+</section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <div class="head"><h2>ERC가 놓치는 “설계 의도 위반”</h2>
+ <div class="head"><h2>무엇을, 왜 만들었나</h2><p class="uh-intro">근거가 없으면 추측하지 않습니다. 보고서에는 입력 해시를 함께 남깁니다.</p>
  <p><b>ERC</b>는 핀의 전기적 타입과 연결 규칙을 검사하지만, 두 UART 채널을 통째로 바꿔 꽂은 것처럼 전기 타입에는 위배되지 않는 논리적 배선 오류는 잡지 못할 수 있습니다. 이 도구는 작성자가 정해 둔 핀↔넷 관계를 별도의 <b>wiring contract</b>로 두고 KiCad 넷리스트와 비교합니다. ERC의 대체가 아니라 설계 의도 검증을 더하는 도구입니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
   <div class="st"><small>입력</small><b>KiCad netlist XML</b><p>KiCad intermediate XML(D/E 지원 범위)을 읽어 핀과 net의 연결 그래프를 만듭니다.</p></div>
@@ -75,9 +74,9 @@
  <p class="small" style="font-size:13px;color:var(--ink2)">이 저장소는 PCB 설계 프로젝트가 아니라 KiCad netlist 기반 연결 검증 도구입니다. 실제 보드 설계인 RoboLink-4와는 별도 프로젝트이며 코드를 공유하지 않습니다.</p>
 </div></section>
 
-<section class="scene dim" id="erc"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · ERC와 Inspector</div>
- <div class="head"><h2>같은 회로, 두 도구의 관점</h2>
+<section class="scene dim" id="erc"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ 
+ <div class="head"><h3 class="uh-h">같은 회로, 두 도구의 관점</h3>
  <p>M03에서 새로 만든 2-sheet·2-UART 계층 회로 3개(정상 / 포트 교환 / 방향 오류)를 KiCad 10.0.7로 export하고 ERC와 Inspector를 모두 돌린 결과입니다. 케이스를 눌러 두 도구의 결과와 근거를 비교하세요.</p></div>
  <div class="xp" id="x03"></div>
  <div class="static fold" aria-label="표로 보기"><div class="scroll"><table class="stack"><thead><tr><th>M03 합성 회로</th><th>KiCad 10.0.7 ERC</th><th>Netlist Inspector</th><th>해석</th></tr></thead><tbody>
@@ -88,8 +87,8 @@
 </div></section>
 
 <section class="scene" id="matrix"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 매트릭스</div>
- <div class="head"><h2>시험용 입력 10개가 각각 어떤 판정을 받는가</h2>
+ 
+ <div class="head"><h3 class="uh-h">시험용 입력 10개가 각각 어떤 판정을 받는가</h3>
  <p>M01의 시험용 입력 10개를 돌렸습니다. 오류를 넣은 7개는 FAIL, 근거가 부족한 2개는 UNKNOWN, 정상 1개는 PASS로 나왔습니다. 판정과 코드는 미리 적어 둔 정답과 일치했습니다.</p></div>
  <div class="xp" id="x01"></div>
  <div class="static fold"><div class="scroll"><table class="stack"><thead><tr><th>시험 입력</th><th>변이</th><th>판정</th><th>코드</th></tr></thead><tbody><tr><td><code>good</code></td><td>정상 배선(오탐 비교 시험)</td><td>PASS</td><td>—</td></tr><tr><td><code>uart_swapped</code></td><td>ESP의 UART RX/TX를 서로 바꿔 연결</td><td>FAIL</td><td>PINS_NOT_CONNECTED, PIN_NET_MISMATCH</td></tr><tr><td><code>power_missing</code></td><td>U2의 전원 핀이 연결되지 않음</td><td>FAIL</td><td>PIN_NET_MISMATCH</td></tr><tr><td><code>ground_wrong</code></td><td>ESP의 GND가 VCC에 연결됨</td><td>FAIL</td><td>ISOLATION_VIOLATION, PIN_NET_MISMATCH</td></tr><tr><td><code>component_missing</code></td><td>필수 부품(ESP)이 넷리스트에 없음</td><td>FAIL</td><td>MISSING_COMPONENT</td></tr><tr><td><code>duplicate_pin</code></td><td>같은 핀이 서로 다른 net에 중복 배정됨</td><td>FAIL</td><td>AMBIGUOUS_PIN, PIN_MULTIPLE_NETS</td></tr><tr><td><code>unsupported_version</code></td><td>지원하지 않는 넷리스트 형식 버전</td><td>UNKNOWN</td><td>UNSUPPORTED_FORMAT</td></tr><tr><td><code>insufficient_inventory</code></td><td>핀 목록 정보가 부족해 일부 핀을 관측하지 못함</td><td>UNKNOWN</td><td>PIN_NOT_OBSERVED</td></tr><tr><td><code>malformed_xml</code></td><td>XML이 깨져 있음</td><td>FAIL</td><td>MALFORMED_XML</td></tr><tr><td><code>malformed_contract</code></td><td>규칙 JSON이 잘못됨</td><td>FAIL</td><td>INVALID_CONTRACT</td></tr></tbody></table></div></div>
@@ -97,8 +96,8 @@
 </div></section>
 
 <section class="scene dim" id="contract"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 규칙</div>
- <div class="head"><h2>Contract v1과 판정 원칙</h2></div>
+ 
+ <div class="head"><h3 class="uh-h">Contract v1과 판정 원칙</h3></div>
  <pre aria-label="규칙 파일 예시">{
   "version": 1,
   "required_components": ["U1", "U2"],
@@ -113,24 +112,42 @@
  </div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <details class="dd" id="d1"><summary><b>검증 기록</b><span>M03 원본 51/51과 GitHub용 사본 49/51(실패 2건)을 구분합니다</span></summary><div>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<details class="dd" id="d4"><summary><b>원본 도식과 회로도 화면</b><span>저장소의 도식과 KiCad export 화면</span></summary><div class="shots">
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/architecture.svg" width="1000" height="330" alt="동작 구조: KiCad netlist와 wiring contract가 inspector engine을 거쳐 PASS / FAIL / UNKNOWN이 됨" data-cap="동작 구조(저장소의 설명용 도식)" loading="lazy"></div><figcaption><b>동작 구조.</b> 저장소의 도식입니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/erc-vs-inspector.svg" width="800" height="400" alt="ERC와 Inspector가 보고한 개수 비교" data-cap="ERC와 Inspector 보고 개수 비교(M03). 설명용 도식." loading="lazy"></div><figcaption><b>보고 개수 비교.</b> 두 도구가 보고한 개수를 그린 것입니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/m03-circuit-cases.svg" width="800" height="400" alt="good, port_swap, direction_fault 세 회로의 배선" data-cap="세 회로의 배선(설명용 도식, VCC/GND 생략)" loading="lazy"></div><figcaption><b>세 회로의 배선.</b> VCC/GND는 생략했습니다.</figcaption></figure>
+  <figure class="fig wide"><div class="plate white"><img class="zoomable" src="media/schematic-crops.jpg" width="1280" height="600" alt="KiCad 10.0.7로 export한 실제 회로도 일부" data-cap="실제 KiCad 회로도 export 일부(Peripherals 시트). 라벨이 P0_*에서 P1_*로 바뀌는 모습." loading="lazy"></div><figcaption><b>실제 KiCad 회로도 export 일부(Peripherals 시트).</b> 라벨이 <code>P0_*</code>에서 <code>P1_*</code>로 바뀌는 모습. 채널 교환은 TX가 RX로 정상 연결되는 합법적 배선이라 ERC에는 보이지 않습니다.</figcaption></figure>
+ </div></details>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">이 도구는 정적 연결 일치성 검사입니다. ERC 대체, PCB 제조 검증, 전기적 안전 인증이 아니며, 검증한 회로는 사전 정의한 가상(합성) 설계입니다.</p>
+<p class="uh-more">판정 상태: 3</p>
+<details class="dd" id="d1"><summary><b>검증 기록</b><span>M03 원본 51/51과 GitHub용 사본 49/51(실패 2건)을 구분합니다</span></summary><div>
   <div class="scroll"><table class="stack"><thead><tr><th>기록</th><th>결과</th><th>의미</th></tr></thead><tbody>
    <tr><td>M01 합성 회로</td><td>39/39 PASS</td><td>정적 규칙 검사·예외 처리</td></tr>
    <tr><td>M02 실제 KiCad export</td><td>43개 테스트 PASS</td><td>KiCad XML E 입력 호환</td></tr>
    <tr><td>M03 원본 개발 환경</td><td>51/51 PASS</td><td>정상/교환/방향 오류의 사전 정의 결과</td></tr>
    <tr><td>GitHub용 사본 별도 실행</td><td><b>49/51 PASS, 2 FAIL</b></td><td>공개용 경로·텍스트 정리로 과거 해시/문자열 검사가 불일치</td></tr></tbody></table></div>
   <div class="note warn">현재 사본에서는 2건이 실패합니다(<code>test_historical_files_and_engine_unchanged</code>, <code>test_rendering_repeatability_and_live_cli_evidence</code>). 그래서 현재 사본의 전체 회귀가 51/51 PASS라고는 말할 수 없습니다. </div></div></details>
- <details class="dd" id="d2"><summary><b>입력 안전장치</b><span>XML 크기·깊이 제한, DTD 거부</span></summary><div><ul><li>XML 2 MiB·깊이 32·element 50,000 제한, DTD/사용자 entity·XInclude 거부</li><li>엔진은 네트워크나 subprocess를 호출하지 않고, 기존 보고서를 덮어쓰지 않습니다</li><li>보고서에 입력 SHA-256, 정렬된 그래프, rule별 expected/observed 기록</li></ul></div></details>
- <details class="dd" id="d3"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul><li>다른 KiCad 버전·회로로 검증 넓히기(지금은 KiCad 10.0.7이 export한 XML E 두 회로 등)</li><li>실물과 전기 안전 확인(지금은 가상 인터페이스 설계)</li><li>LLM 설명 단계와 자동 수정 구현</li><li>라이선스 정하기</li></ul></div></details>
- <details class="dd" id="d4"><summary><b>원본 도식과 회로도 화면</b><span>저장소의 도식과 KiCad export 화면</span></summary><div class="shots">
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/architecture.svg" width="1000" height="330" alt="동작 구조: KiCad netlist와 wiring contract가 inspector engine을 거쳐 PASS / FAIL / UNKNOWN이 됨" data-cap="동작 구조(저장소의 설명용 도식)" loading="lazy"></div><figcaption><b>동작 구조</b><span class="explain">설명용 도식</span> 저장소의 도식.</figcaption></figure>
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/erc-vs-inspector.svg" width="800" height="400" alt="ERC와 Inspector가 보고한 개수 비교" data-cap="ERC와 Inspector 보고 개수 비교(M03). 설명용 도식." loading="lazy"></div><figcaption><b>보고 개수 비교</b><span class="explain">설명용 도식</span></figcaption></figure>
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/m03-circuit-cases.svg" width="800" height="400" alt="good, port_swap, direction_fault 세 회로의 배선" data-cap="세 회로의 배선(설명용 도식, VCC/GND 생략)" loading="lazy"></div><figcaption><b>세 회로의 배선</b><span class="explain">설명용 도식</span> VCC/GND 생략.</figcaption></figure>
-  <figure class="fig wide"><div class="plate white"><img class="zoomable" src="media/schematic-crops.jpg" width="1280" height="600" alt="KiCad 10.0.7로 export한 실제 회로도 일부" data-cap="실제 KiCad 회로도 export 일부(Peripherals 시트). 라벨이 P0_*에서 P1_*로 바뀌는 모습." loading="lazy"></div><figcaption><b>실제 KiCad 회로도 export 일부(Peripherals 시트).</b> 라벨이 <code>P0_*</code>에서 <code>P1_*</code>로 바뀌는 모습. 채널 교환은 TX가 RX로 정상 연결되는 합법적 배선이라 ERC에는 보이지 않습니다.</figcaption></figure>
- </div></details>
+<details class="dd" id="d2"><summary><b>입력 안전장치</b><span>XML 크기·깊이 제한, DTD 거부</span></summary><div><ul><li>XML 2 MiB·깊이 32·element 50,000 제한, DTD/사용자 entity·XInclude 거부</li><li>엔진은 네트워크나 subprocess를 호출하지 않고, 기존 보고서를 덮어쓰지 않습니다</li><li>보고서에 입력 SHA-256, 정렬된 그래프, rule별 expected/observed 기록</li></ul></div></details>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<details class="dd" id="d3"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul><li>KiCad 10.0.7이 export한 XML E 두 회로 등에서만 검증했습니다.</li><li>가상 인터페이스 설계이며 실물과 전기 안전은 확인하지 않았습니다.</li><li>LLM 설명 단계와 자동 수정은 없습니다.</li><li>라이선스는 정하지 않았습니다.</li></ul></div></details>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+</div>
 </div></section>
+
+
+
+
+
+
+
+
 
 <section class="scene dim" id="related"><div class="wrap">
  <h2 style="font-size:24px">함께 보면 좋은 페이지</h2>

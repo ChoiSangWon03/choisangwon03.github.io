@@ -10,7 +10,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="verdict.css?v=silver1">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--ac:var(--tone);--cobalt:var(--tone);}</style>
 </head>
@@ -21,36 +21,35 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>입력 → 규칙 → 판정 → 근거</a>
-   <p>LEVEL 02 · 구현 쇼케이스</p><a href="#matrix"><b>·</b>합성 24개 판정 매트릭스</a><a href="#negsec"><b>·</b>틀린 결과 거부 시험 3건</a><a href="#rules"><b>·</b>판정 규칙과 종료 코드</a>
-   <p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>입력 안전장치</a><a href="#d2"><b>·</b>재현성</a><a href="#d3"><b>·</b>검증 기록</a><a href="#d4"><b>·</b>다음에 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#matrix">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
- <div class="hg">
-  <div>
-   <div class="tags"><span class="ev">계측 · 응답 판정 CLI</span><span class="ev" title="저장소에 기록된 테스트·CLI 실행">소프트웨어 실행 기록</span><span class="ev design" title="실제 장비 없이 합성 응답을 재생">합성 transcript 재생</span></div>
-   <h1>측정값 하나가 아니라 <em>“무엇으로 판정했는가”</em>를 남기는 CLI</h1>
-   <p class="lead">기록해 둔 계측기 응답을 Limit과 비교해 PASS / FAIL / UNKNOWN(판단 보류)으로 판정합니다. 입력 형식이 틀리면 판정하지 않고 INPUT_ERROR로 거부합니다. 같은 입력을 넣으면 JSON과 Markdown 보고서가 똑같이 나오고, 입력 SHA-256이 함께 남습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
+<section class="hero uh">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow"></div>
+   <h1>계측기 응답을 판정하고 근거를 남기는 명령줄 도구</h1>
+   <p class="uh-sub">기록해 둔 계측기 응답을 Limit과 비교해 PASS / FAIL / UNKNOWN(판단 보류)으로 판정합니다. 입력 형식이 틀리면 판정하지 않고 INPUT_ERROR로 거부합니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">합성한 응답 기록으로 확인했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#matrix">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <div class="cmp" style="margin:0;grid-template-columns:1fr">
    <div><h4>합성 transcript 24개의 결과</h4><div class="cnt" style="margin-top:6px"><span class="p">PASS 5</span><span class="f">FAIL 6</span><span class="u">UNKNOWN 9</span><span class="vb" data-v="INPUT_ERROR">INPUT_ERROR 4</span></div></div>
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">이름을 붙인 24개 시험 입력의 실행 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
   </div>
  </div>
- <div class="scope"><b>범위.</b> 실제 계측기에 연결하지 않고 <b>합성 응답을 재생</b>한 결과입니다. 실장비 호환, 교정·불확도, 현장 사용 확인은 다음 단계입니다.</div>
- <div class="spec"><div class="hl"><b>24</b><span>시험용 입력의 판정</span></div><div><b>3</b><span>틀린 결과 거부 시험(모두 거부)</span></div><div><b>49/49</b><span>단위 테스트</span></div><div><b>73</b><span>CLI 별도 실행, 결정적 출력</span></div></div>
-</div></section>
+ <dl class="uh-stats"><div><dt>시험용 입력의 판정</dt><dd>24</dd></div><div><dt>틀린 결과 거부 시험(모두 거부)</dt><dd>3</dd></div><div><dt>단위 테스트</dt><dd>49/49</dd></div><div><dt>CLI 별도 실행, 결정적 출력</dt><dd>73</dd></div></dl>
+</div>
+</section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <div class="head"><h2>값을 읽기 전에 입력을 믿지 않습니다</h2>
+ <div class="head"><h2>무엇을, 왜 만들었나</h2><p class="uh-intro">같은 입력을 넣으면 JSON과 Markdown 보고서가 똑같이 나오고, 입력 SHA-256이 함께 남습니다.</p>
  <p>먼저 transcript JSON의 형식을 검사하고 허용 목록에 있는 질의만 받습니다. 값은 Decimal로 읽어 Limit과 비교합니다. 보고서에는 판정 이유(reason code)와 입력 해시가 남습니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
   <div class="st"><small>입력</small><b>Transcript JSON</b><p>질의와 응답, 단위를 담은 기록 파일입니다. 크기와 깊이, 중복 key를 먼저 검사합니다.</p></div>
@@ -70,9 +69,9 @@
  </div>
 </div></section>
 
-<section class="scene dim" id="matrix"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 매트릭스</div>
- <div class="head"><h2>합성 transcript 24개가 각각 어떤 판정을 받는가</h2>
+<section class="scene dim" id="matrix"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ 
+ <div class="head"><h3 class="uh-h">합성 transcript 24개가 각각 어떤 판정을 받는가</h3>
  <p>정상 5개, 확인된 위반 6개, 근거가 부족한 9개, 입력 자체가 잘못된 4개입니다. 칸을 누르면 질의와 원문 응답, 해석값, 사유 코드를 볼 수 있고 Evidence JSON의 각 필드 뜻도 나옵니다. <b>FAIL, UNKNOWN, INPUT_ERROR는 서로 다른 상태</b>입니다.</p></div>
  <div class="xp" id="xs"></div>
  <div class="static fold" aria-label="표로 보기"><div class="scroll"><table class="stack"><thead><tr><th>시험 입력</th><th>설명</th><th>판정</th><th>사유 코드</th></tr></thead><tbody><tr><td><code>lower_boundary</code></td><td>하한 경계값(3.0 V, 포함)</td><td>PASS</td><td>—</td></tr><tr><td><code>millivolts</code></td><td>mV 단위 응답(3300 mV)</td><td>PASS</td><td>—</td></tr><tr><td><code>multiple</code></td><td>측정 항목 여러 개</td><td>PASS</td><td>—</td></tr><tr><td><code>upper_boundary</code></td><td>상한 경계값(3.6 V, 포함)</td><td>PASS</td><td>—</td></tr><tr><td><code>valid</code></td><td>정상 3.3 V</td><td>PASS</td><td>—</td></tr><tr><td><code>above</code></td><td>상한을 넘는 값</td><td>FAIL</td><td>LIMIT_HIGH</td></tr><tr><td><code>below</code></td><td>하한 미만 값</td><td>FAIL</td><td>LIMIT_LOW</td></tr><tr><td><code>chained_command</code></td><td>허용 명령 뒤에 다른 명령을 연결</td><td>FAIL</td><td>COMMAND_REJECTED</td></tr><tr><td><code>exclusive_boundary</code></td><td>경계 제외 Limit에 경계값</td><td>FAIL</td><td>LIMIT_LOW</td></tr><tr><td><code>unknown_command</code></td><td>허용 목록에 없는 query</td><td>FAIL</td><td>COMMAND_REJECTED</td></tr><tr><td><code>write_command</code></td><td>쓰기성 명령을 query로 사용</td><td>FAIL</td><td>COMMAND_REJECTED</td></tr><tr><td><code>instrument_error</code></td><td>장비 오류 응답</td><td>UNKNOWN</td><td>RESPONSE_ERROR</td></tr><tr><td><code>invalid_number</code></td><td>숫자로 읽을 수 없는 응답</td><td>UNKNOWN</td><td>NUMBER_INVALID</td></tr><tr><td><code>missing_measurement</code></td><td>필수 측정 항목이 transcript에 없음</td><td>UNKNOWN</td><td>REQUIRED_MISSING</td></tr><tr><td><code>missing_response</code></td><td>응답 문자열 누락</td><td>UNKNOWN</td><td>RESPONSE_MISSING</td></tr><tr><td><code>nonfinite</code></td><td>NaN/무한대 숫자</td><td>UNKNOWN</td><td>NUMBER_NONFINITE</td></tr><tr><td><code>overflow</code></td><td>범위를 넘는 큰 숫자</td><td>UNKNOWN</td><td>NUMBER_RANGE</td></tr><tr><td><code>timeout</code></td><td>응답 timeout</td><td>UNKNOWN</td><td>RESPONSE_TIMEOUT</td></tr><tr><td><code>unit_conflict</code></td><td>선언 단위와 응답 단위가 충돌</td><td>UNKNOWN</td><td>UNIT_CONFLICT</td></tr><tr><td><code>unit_unsupported</code></td><td>지원하지 않는 단위</td><td>UNKNOWN</td><td>UNIT_UNSUPPORTED</td></tr><tr><td><code>bad_schema</code></td><td>형식에 맞지 않는 입력</td><td>INPUT_ERROR</td><td>INVALID_SCHEMA</td></tr><tr><td><code>duplicate_id</code></td><td>중복 step ID</td><td>INPUT_ERROR</td><td>DUPLICATE_ID</td></tr><tr><td><code>duplicate_key</code></td><td>중복 JSON key</td><td>INPUT_ERROR</td><td>DUPLICATE_JSON_KEY</td></tr><tr><td><code>malformed_json</code></td><td>깨진 JSON</td><td>INPUT_ERROR</td><td>MALFORMED_JSON</td></tr></tbody></table></div></div>
@@ -80,8 +79,8 @@
 </div></section>
 
 <section class="scene" id="negsec"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 틀린 결과 거부 시험</div>
- <div class="head"><h2>판정기를 일부러 고장 내도 정답표가 잡아내는가</h2>
+ 
+ <div class="head"><h3 class="uh-h">판정기를 일부러 고장 내도 정답표가 잡아내는가</h3>
  <p>검증기를 일부러 틀리게 고친 변이 3건을 만들고, 따로 작성한 정답이 모두 잡아내는지 확인했습니다. 시험이 실제로 오류를 걸러 내는지 보려는 것입니다.</p></div>
  <div id="neg" aria-label="틀린 결과 거부 시험 결과"></div>
  <div class="static fold"><div class="scroll"><table class="stack"><thead><tr><th>변이</th><th>변이의 판정</th><th>oracle</th></tr></thead><tbody>
@@ -89,8 +88,8 @@
 </div></section>
 
 <section class="scene dim" id="rules"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 규칙</div>
- <div class="head"><h2>종료 코드와 집계 규칙</h2></div>
+ 
+ <div class="head"><h3 class="uh-h">종료 코드와 집계 규칙</h3></div>
  <div class="scroll"><table class="stack"><thead><tr><th>종료 코드</th><th>상태</th><th>의미</th></tr></thead><tbody>
   <tr><td>0</td><td>PASS</td><td>모든 항목이 통과(<code>*IDN?</code>는 IDENTIFICATION_RECORDED로 기록)</td></tr>
   <tr><td>1</td><td>FAIL</td><td>확인된 위반이 하나라도 있음</td></tr>
@@ -101,24 +100,39 @@
  <p class="small" style="font-size:13px;color:var(--ink2);margin-top:10px">집계는 FAIL &gt; UNKNOWN &gt; PASS 순서입니다.</p>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <details class="dd" id="d1"><summary><b>입력 안전장치</b><span>크기·깊이 제한, 경로 거부</span></summary><div><ul>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">실제 계측기에 연결하지 않고 합성 응답을 재생한 결과입니다. 실장비 호환, 교정·불확도, 현장 사용 확인은 아직 하지 않았습니다.</p>
+<details class="dd" id="d1"><summary><b>입력 안전장치</b><span>크기·깊이 제한, 경로 거부</span></summary><div><ul>
   <li>입력 256 KiB, JSON 깊이 16, steps·limits 각 1–256개, 응답 512자 제한</li>
   <li>eval이나 shell, network를 호출하지 않고, UNC 경로와 symlink 경로는 거부합니다</li>
   <li>출력 파일이 이미 있으면 덮어쓰지 않고 종료 코드 4</li></ul></div></details>
- <details class="dd" id="d2"><summary><b>재현성</b><span>같은 입력은 같은 바이트</span></summary><div><ul>
+<details class="dd" id="d2"><summary><b>재현성</b><span>같은 입력은 같은 바이트</span></summary><div><ul>
   <li>시험 입력마다 세 번 실행해 출력이 바이트까지 같은지 확인했습니다</li>
   <li>보고서에 입력 SHA-256과 검증기 소스 SHA를 함께 기록</li></ul></div></details>
- <details class="dd" id="d3"><summary><b>검증 기록</b><span>개발할 때 확인한 결과</span></summary><div><ul>
+<details class="dd" id="d3"><summary><b>검증 기록</b><span>개발할 때 확인한 결과</span></summary><div><ul>
   <li>단위 테스트 49/49 (2026-11-02, Python 3.12)</li>
   <li>시험용 입력 24개가 미리 적은 정답과 일치, CLI 별도 실행 73회의 결정적 출력</li>
   <li>변이 두 종류를 세 비교 시험에서 모두 거부</li></ul></div></details>
- <details class="dd" id="d4"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul>
-  <li><b>다음에 확인할 것:</b> 실제 계측기, 제조사 호환성, 교정·불확도, 실제 정확도, 현장 사용, 다른 운영체제</li>
-  <li>제안해 둔 후속 단계 M02 진행</li>
-  <li>라이선스 정하기</li></ul></div></details>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<details class="dd" id="d4"><summary><b>다음에 개선할 점</b><span>지금 범위 밖의 것</span></summary><div><ul>
+  <li>실제 계측기, 제조사 호환성, 교정·불확도, 실제 정확도, 현장 사용, 다른 운영체제는 확인하지 않았습니다.</li>
+  <li>제안해 둔 후속 단계 M02는 진행하지 않았습니다.</li>
+  <li>라이선스는 정하지 않았습니다.</li></ul></div></details>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+</div>
 </div></section>
+
+
+
+
+
+
+
+
 
 <section class="scene dim" id="related"><div class="wrap">
  <h2 style="font-size:24px">함께 보면 좋은 페이지</h2>

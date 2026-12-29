@@ -103,7 +103,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  .box,.arch,.calc,.rel,pre,.note,.scope,tr,.cols{break-inside:avoid}
  .scope{background:#fff}.shots .plate,.hero .plate{break-inside:avoid}.shots .wide{max-width:60%}}
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
@@ -115,35 +115,32 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#summary">요약</a>
-  <a class="hide-s" href="#data">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#summary"><b>·</b>요약</a><p>LEVEL 02 · 구현</p><a href="#arch"><b>·</b>시스템 구조</a><a href="#timeline"><b>·</b>상태 전이</a><a href="#status"><b>·</b>상태 판정</a><p>LEVEL 03 · 기술 상세</p><a href="#data"><b>·</b>데이터 모델</a><a href="#api"><b>·</b>API · 시뮬레이터</a><a href="#screens"><b>·</b>대시보드 화면</a><a href="#verify"><b>·</b>검증과 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#arch">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">IoT · 임베디드 모니터링</div>
-   <h1>장치 텔레메트리를 검증하고 상태 변화를 기록하는 모니터링 시스템</h1>
-   <p class="hero-sub">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 전환 이벤트는 SQLite에 저장해 웹 대시보드로 보여 줍니다. Python 3.12, FastAPI, Pydantic, SQLite, Canvas로 만들었습니다.</p>
-   
-   <p class="who-line">1인 · AI 적극 활용, 기획·방향은 본인</p>
-   <p class="evline"><span class="ev sim" title="실제 장치가 아닌 Python 가상 장치">가상 장치 시뮬레이터</span> <span class="ev sw" title="소프트웨어를 실행해 확인한 기록">소프트웨어 실행</span></p>
-   <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#data">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+<section class="hero uh">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">DevicePulse · IoT · 임베디드 모니터링</div>
+   <h1>장치 상태를 검증하고 기록하는 모니터링 시스템</h1>
+   <p class="uh-sub">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 전환 이벤트는 SQLite에 저장해 웹 대시보드로 보여 줍니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">Python 가상 장치 5대로 동작하며, 화면의 값은 시뮬레이션 데이터입니다.</p>
+   <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig">
     <div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="DevicePulse 전체 장치 화면: 장치 5대의 상태 집계와 장치 카드" data-cap="전체 장치 화면. 시뮬레이션 데이터입니다. 실제 장치에서 수집한 값이 아닙니다."></div>
-    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션 데이터</span></b> 가상 장치 5대의 현재 상태. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션</span> 데이터</b> 가상 장치 5대의 현재 상태. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
    </figure>
  </div>
- <p class="notice"><b>범위 명시.</b> 이 프로젝트에 <b>실제 하드웨어는 없습니다.</b> 장치 측은 Python이 만든 가상 장치 5대이며, ESP32·STM32 펌웨어, 실제 센서 측정, 네트워크 배포는 구현하지 않았습니다. 이 페이지의 모든 온도·전압·RSSI 값, 상태, 이벤트는 <b>시뮬레이션 데이터</b>입니다.</p>
- <dl class="stats"><div><dt>가상 장치 (시뮬레이션)</dt><dd>5</dd></div><div><dt>서버 판정 상태</dt><dd>4</dd></div><div><dt>REST 엔드포인트</dt><dd>6</dd></div><div><dt>pytest 통과 </dt><dd>12/12</dd></div><div><dt>분기 커버리지</dt><dd>81%</dd></div></dl>
- <p class="stats-note">처리량, 지연, 장시간 실행은 재지 않았습니다.</p>
-</div></section>
+ <dl class="uh-stats"><div><dt>가상 장치 (시뮬레이션)</dt><dd>5</dd></div><div><dt>서버 판정 상태</dt><dd>4</dd></div><div><dt>REST 엔드포인트</dt><dd>6</dd></div><div><dt>pytest 통과</dt><dd>12/12</dd></div></dl>
+</div>
+</section>
 
 
 <div class="body">
@@ -152,10 +149,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
- <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
- <p>장치가 보낸 상태를 그대로 띄우지 않고, 서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
+ <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">Python 3.12, FastAPI, Pydantic, SQLite, Canvas로 만들었습니다.</p>
+ <p>서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
  <div class="cols">
-  <div class="box yes"><h3>구현한 것 <span class="simtag">가상 장치 기준</span></h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
+  <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 가상 장치 기준</h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
   <div class="box no"><h3>하지 않은 것</h3><ul><li>실제 ESP32 / STM32 펌웨어와 하드웨어 연동 (로드맵 항목)</li><li>장치 인증, TLS, 대시보드 로그인·RBAC</li><li>MQTT, WebSocket 실시간 갱신, OTA</li><li>이력 보존·집계 정책, 장치별 임곗값</li><li>이상 탐지 · 온디바이스 AI</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
@@ -165,9 +162,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>시스템 구조</div>
+<section class="scene dim" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
  
- <h2>샘플 한 건이 지나가는 길</h2>
+ <h3 class="uh-h">샘플 한 건이 지나가는 길</h3>
  <p>시뮬레이터용 모드를 백엔드에 따로 두지 않고, 시뮬레이터도 일반 장치와 같은 API로 데이터를 보냅니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
   <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
@@ -186,9 +183,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene" id="timeline" data-t="상태 전이"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>상태 전이</div>
+<section class="scene" id="timeline" data-t="상태 전이"><div class="wrap">
  
- <h2>OFFLINE에서 WARNING으로: 한 장치의 80초</h2>
+ <h3 class="uh-h">OFFLINE에서 WARNING으로: 한 장치의 80초</h3>
  <p>가상 장치 한 대가 정상으로 동작하다가 통신이 끊기고 다시 돌아오는 과정입니다. 슬라이더를 움직이면 그 시각의 판정과 그때까지 쌓인 이벤트가 나옵니다. 20초 동안 수신이 없으면 오프라인으로 보고, 2초마다 점검하며, 상태가 바뀔 때만 이벤트를 남깁니다. 이 값들은 소스에서 읽었습니다.</p>
  <div class="tl">
   <div class="hd"><b>가상 장치 1대 · 5초 간격 전송</b><span class="explain">설명용 시뮬레이션 · 시뮬레이션 값</span></div>
@@ -205,9 +202,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note"><b>OFFLINE에서 복귀하면 새 상태가 WARNING이어도 <code>telemetry_warning</code>이 아니라 <code>communication_restored</code> 이벤트 1건이 남습니다</b>(메시지에 새 상태가 들어갑니다). 점검 주기의 시작 위상은 짝수 초로 가정했으며 실제로는 최대 2초 차이가 납니다. 이 시뮬레이션은 <code>service.py</code>의 규칙을 옮긴 것이며 실행 기록이 아닙니다.</p>
 </div></section>
 
-<section class="scene dim" id="status" data-t="상태 판정"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>상태 판정</div>
+<section class="scene dim" id="status" data-t="상태 판정"><div class="wrap">
  
- <h2>서버가 상태를 직접 계산하는 이유</h2>
+ <h3 class="uh-h">서버가 상태를 직접 계산하는 이유</h3>
  <p>장치가 보고한 <code>status</code>는 진단용으로 저장합니다. 최종 상태는 서버가 텔레메트리 값과 마지막 샘플 시각으로 계산하며, 오류 규칙이 경고 규칙보다 우선합니다.</p>
  <table class="stack"><thead><tr><th>계산 상태</th><th>기본 규칙</th></tr></thead><tbody>
   <tr><td><code>ERROR</code></td><td><code>error_code</code>가 있거나, 온도 ≥ 80°C, 또는 전압 ≤ 2.90V</td></tr>
@@ -232,11 +229,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다(소스 읽기 기준).</div>
 </div></section>
 
-<section class="scene" id="data" data-t="데이터 모델"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>데이터 모델</div>
- 
- <h2>현재 값, 전체 이력, 상태 변화를 따로 저장</h2>
- <p>V1은 SQLite를 써서 DB 서버를 따로 띄우지 않아도 실행됩니다. 실행 데이터는 <code>data/devicepulse.db</code>에 저장되며 프로세스를 다시 시작해도 남습니다.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>테이블</th><th>핵심 열</th><th>역할</th></tr></thead><tbody>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<div id="data"><h3>현재 값, 전체 이력, 상태 변화를 따로 저장</h3><p>V1은 SQLite를 써서 DB 서버를 따로 띄우지 않아도 실행됩니다. 실행 데이터는 <code>data/devicepulse.db</code>에 저장되며 프로세스를 다시 시작해도 남습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>테이블</th><th>핵심 열</th><th>역할</th></tr></thead><tbody>
   <tr><td><code>devices</code></td><td><code>id</code> PK · <code>name</code> · <code>status</code> · <code>reported_status</code> · temperature · voltage · uptime · rssi · <code>error_code</code> · <code>last_seen</code></td><td>장치 식별 정보와 최신 스냅샷. 계산 상태와 보고 상태를 모두 보관</td></tr>
   <tr><td><code>telemetry</code></td><td><code>device_id</code> FK · 센서 값 · <code>reported_status</code> · <code>computed_status</code> · <code>timestamp</code></td><td>추가 전용 샘플 이력</td></tr>
   <tr><td><code>events</code></td><td><code>device_id</code> FK · <code>severity</code> · <code>event_type</code> · <code>message</code> · <code>timestamp</code></td><td>상태 전환과 통신 단절·복구 기록</td></tr>
@@ -244,14 +239,22 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <div class="cols">
   <div class="box"><h3>설계 포인트</h3><ul><li><code>devices.status</code>는 4개 값만 허용(CHECK 제약), 이벤트 severity는 INFO/WARNING/ERROR만 허용</li><li>이력·이벤트에 <code>(device_id, timestamp DESC, id DESC)</code> 인덱스</li><li>WAL 모드로 대시보드 읽기와 텔레메트리 쓰기 경합 완화</li><li>모든 SQL 값은 매개변수 바인딩, 샘플+스냅샷+이벤트는 한 트랜잭션</li><li><code>ON DELETE CASCADE</code>로 장치 삭제 시 이력도 정리</li></ul></div>
   <div class="box"><h3>이벤트 생성 규칙 (<code>service.py</code>)</h3><ul><li>상태가 <b>바뀔 때만</b> 이벤트 1건 생성</li><li>OFFLINE에서 복귀 → <code>communication_restored</code></li><li>ERROR 진입 → <code>device_error</code>, WARNING 진입 → <code>telemetry_warning</code></li><li>WARNING/ERROR에서 NORMAL → <code>telemetry_normalized</code></li><li>첫 수신 → <code>device_registered</code>, 타임아웃 → <code>device_offline</code></li></ul></div>
- </div>
-</div></section>
-
-<section class="scene dim" id="api" data-t="API · 시뮬레이터"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>API · 시뮬레이터</div>
- 
- <h2>작고 검증이 엄격한 데이터 형식</h2>
- <p>텔레메트리는 C/C++에서 만들기 쉽도록 기본 JSON 값만 씁니다. 장치 식별자는 본문이 아니라 URL에 있습니다. 아래 페이로드는 예시이고 값은 시뮬레이션입니다.</p>
- <div class="cols">
+ </div></div>
+<div id="screens"><h3>실행 중인 대시보드 화면 시뮬레이션 데이터</h3><p>시뮬레이터를 연결해 실행한 화면입니다. 표시된 모든 값은 가상 장치의 값입니다.</p><div class="shots just" style="--sum:2.6447">
+  <figure style="--r:1.3735" class="wide"><div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="전체 장치 화면: NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1" data-cap="전체 장치 화면. 상태 집계와 장치 카드. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>전체 장치.</b> 위에는 상태별 개수(NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1), 아래에는 장치 카드가 있습니다. 5초마다 API를 다시 조회합니다.</figcaption></figure>
+  <figure style="--r:0.8261"><div class="plate"><img class="zoomable" src="media/device-detail.jpg" width="1140" height="1380" alt="장치 상세 화면: 현재 값, 온도·전압 차트, 최근 이벤트" data-cap="장치 상세 화면(Device-03, ERROR). 온도·전압 Canvas 차트와 상태 전환 이벤트. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>장치 상세 (Device-03).</b> 현재 값, error_code, 온도·전압 이력 차트, 최근 상태 전환 이벤트. 이벤트 목록에는 오프라인과 복구가 반복해서 기록되어 있습니다.</figcaption></figure>
+  <figure style="--r:0.4451" class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>모바일 1열.</b> 375px에서 가로 넘침이 없음을 확인했습니다.</figcaption></figure></div>
+ <ul style="margin-top:20px">
+  <li>데스크톱 2열, 모바일 1열 반응형 레이아웃 · 로딩/빈 데이터/오류 상태를 명시적으로 표시</li>
+  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 </li>
+  <li>차트는 외부 라이브러리 없이 Canvas로 직접 그림 (장치 상세는 최근 샘플 120건 요청)</li>
+ </ul></div>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">이 프로젝트에 실제 하드웨어는 없습니다. 장치 측은 Python이 만든 가상 장치 5대이며, ESP32·STM32 펌웨어, 실제 센서 측정, 네트워크 배포는 구현하지 않았습니다. 이 페이지의 모든 온도·전압·RSSI 값, 상태, 이벤트는 시뮬레이션 데이터입니다.</p>
+<p class="uh-more">처리량, 지연, 장시간 실행은 재지 않았습니다.</p>
+<p class="uh-more">분기 커버리지: 81%</p>
+<div id="api"><h3>작고 검증이 엄격한 데이터 형식</h3><p>텔레메트리는 C/C++에서 만들기 쉽도록 기본 JSON 값만 씁니다. 장치 식별자는 본문이 아니라 URL에 있습니다. 아래 페이로드는 예시이고 값은 시뮬레이션입니다.</p><div class="cols">
   <pre aria-label="텔레메트리 페이로드 예시">POST /api/v1/devices/device-01/telemetry
 {
   "device_name": "Device-01",
@@ -282,29 +285,8 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>저전압</td><td>2.5%</td><td>3~7 주기</td><td>전압이 목표 3.00V 쪽으로 이동</td></tr>
   <tr><td>센서 오류</td><td>1.5%</td><td>2~5 주기</td><td><code>error_code = SENSOR_FAULT</code></td></tr>
  </tbody></table></div>
- <p class="small mute" style="margin-top:10px">확률과 지속 주기는 <code>simulator/device_simulator.py</code>의 값을 옮긴 것입니다. 전송 간격 기본 5초, <code>--seed</code>·<code>--interval</code>·<code>--duration</code> 옵션으로 재현 가능한 실행과 제한 시간 실행을 지원합니다.</p>
-</div></section>
-
-<section class="scene" id="screens" data-t="대시보드 화면"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>대시보드 화면</div>
- 
- <h2>실행 중인 대시보드 화면 <span class="simtag">시뮬레이션 데이터</span></h2>
- <p>시뮬레이터를 연결해 실행한 화면입니다. 표시된 모든 값은 가상 장치의 값입니다.</p>
- <div class="shots just" style="--sum:2.6447">
-  <figure style="--r:1.3735" class="wide"><div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="전체 장치 화면: NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1" data-cap="전체 장치 화면. 상태 집계와 장치 카드. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>전체 장치.</b> 위에는 상태별 개수(NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1), 아래에는 장치 카드가 있습니다. 5초마다 API를 다시 조회합니다.</figcaption></figure>
-  <figure style="--r:0.8261"><div class="plate"><img class="zoomable" src="media/device-detail.jpg" width="1140" height="1380" alt="장치 상세 화면: 현재 값, 온도·전압 차트, 최근 이벤트" data-cap="장치 상세 화면(Device-03, ERROR). 온도·전압 Canvas 차트와 상태 전환 이벤트. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>장치 상세 (Device-03).</b> 현재 값, error_code, 온도·전압 이력 차트, 최근 상태 전환 이벤트. 이벤트 목록에는 오프라인과 복구가 반복해서 기록되어 있습니다.</figcaption></figure>
-  <figure style="--r:0.4451" class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><b>모바일 1열.</b> 375px에서 가로 넘침이 없음을 확인했습니다.</figcaption></figure></div>
- <ul style="margin-top:20px">
-  <li>데스크톱 2열, 모바일 1열 반응형 레이아웃 · 로딩/빈 데이터/오류 상태를 명시적으로 표시</li>
-  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 </li>
-  <li>차트는 외부 라이브러리 없이 Canvas로 직접 그림 (장치 상세는 최근 샘플 120건 요청)</li>
- </ul>
-</div></section>
-
-<section class="scene dim" id="verify" data-t="검증과 개선할 점"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증과 개선할 점</div>
- 
- <h2>검증한 것과 다음에 확인할 것</h2>
- <p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
+ <p class="small mute" style="margin-top:10px">확률과 지속 주기는 <code>simulator/device_simulator.py</code>의 값을 옮긴 것입니다. 전송 간격 기본 5초, <code>--seed</code>·<code>--interval</code>·<code>--duration</code> 옵션으로 재현 가능한 실행과 제한 시간 실행을 지원합니다.</p></div>
+<div id="verify"><h3>검증한 것과 다음에 확인할 것</h3><p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
   <tr><td>Python 컴파일 · Ruff</td><td>통과 · 문제 0건</td></tr>
   <tr><td>엄격한 Mypy</td><td>소스 파일 9개, 문제 0건</td></tr>
   <tr><td>pytest</td><td>12/12 통과 (API 10건 + 시뮬레이터 2건)</td></tr>
@@ -315,16 +297,37 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>대시보드</td><td>데스크톱, 장치 상세, 375px 모바일 화면을 스크린샷으로 확인하는 동안 콘솔 경고와 오류는 0건이었습니다</td></tr>
  </tbody></table></div>
  <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한 (<code>tests/</code>의 시험 이름 기준).</p>
- <h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
- <div class="cols">
-  <div class="box no"><h3>구현 범위에서 넓힐 점</h3><ul><li><b>ESP32/STM32 실제 장치 연동.</b> 로드맵 항목이고 지금은 시뮬레이터 기준</li><li>실제 네트워크에 배포하려면 TLS, 장치별 자격 증명, 대시보드 인증 추가</li><li>분산 운영에 맞는 요청 제한기로 바꾸기(지금은 프로세스 로컬)</li><li>5초 폴링을 실시간 푸시로 바꾸기</li><li>데이터 보존·집계 정책 정하기(지금은 SQLite 단일 파일)</li></ul></div>
-  <div class="box"><h3>다음에 확인할 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행 재기</li><li>동시 장치가 5대를 넘는 경우 시험</li><li>보안 기능 침투 시험</li></ul></div>
  </div>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
+ <div class="cols">
+  <div class="box no"><h3>구현 범위에서 넓힐 점</h3><ul><li>ESP32/STM32 실제 장치는 연동하지 않았고 시뮬레이터 기준입니다.</li><li>TLS, 장치별 자격 증명, 대시보드 인증은 없습니다.</li><li>요청 제한기는 프로세스 로컬 방식입니다.</li><li>화면은 5초 폴링으로 갱신합니다.</li><li>저장은 SQLite 단일 파일이며 보존·집계 정책은 없습니다.</li></ul></div>
+  <div class="box"><h3>다음에 확인할 것</h3><ul><li>부하·처리량·응답 지연, 장시간 연속 실행은 재지 않았습니다.</li><li>장치가 5대를 넘는 경우는 시험하지 않았습니다.</li><li>보안 기능의 침투 시험은 하지 않았습니다.</li></ul></div>
+ </div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+</div>
 </div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="scene" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
  <h2>함께 보면 좋은 페이지</h2>
- <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물 하드웨어</span></div><h3>Interactive Robot Controller</h3><p class="mute" style="margin:6px 0 0">Wi-Fi와 터치 입력으로 서보를 움직이는 실물 장치입니다. DevicePulse에는 없는 실제 하드웨어 작업을 볼 수 있습니다.</p></div>
+ <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물</span></div><h3>Interactive Robot Controller</h3><p class="mute" style="margin:6px 0 0">Wi-Fi와 터치 입력으로 서보를 움직이는 실물 장치입니다. DevicePulse에는 없는 실제 하드웨어 작업을 볼 수 있습니다.</p></div>
   <a class="btn" href="../interactive-robot-controller/index.html">사례 보기</a></div>
  <div class="rel"><div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">여러 프로세스의 상태를 한 화면에서 지켜보는 Windows 작업대입니다.</p></div>
   <a class="btn" href="../conflux/index.html">사례 보기</a></div>

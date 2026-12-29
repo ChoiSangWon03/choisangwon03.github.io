@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../../assets/showroom/case-ds.css?v=2">
 <script src="../../assets/hub/theme.js"></script>
 <link rel="stylesheet" href="style.css?v=silver1">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
@@ -25,39 +25,37 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#idea">요약</a>
-  <a class="hide-s" href="#evidence">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#idea"><b>·</b>핵심 아이디어</a><p>LEVEL 02 · 구현</p><a href="#replay"><b>·</b>시나리오 재생</a><a href="#policy"><b>·</b>판정 규칙</a><a href="#mutation"><b>·</b>결함 주입 검증</a><a href="#screens"><b>·</b>실제 화면</a><p>LEVEL 03 · 기술 상세</p><a href="#evidence"><b>·</b>검증 기록</a><a href="#limits"><b>·</b>다음에 개선할 점</a><a href="#related"><b>·</b>관련 프로젝트</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#idea">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#replay">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
- <div class="hero-grid">
-  <div>
+<section class="hero uh">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
    <div class="eyebrow">AI Agent 안전 · 오프라인 가상 로봇</div>
-   <h1>AI는 제안하고, 실행 여부는 규칙이 정합니다</h1>
-   <p class="hero-sub">AI가 낸 로봇 명령은 바로 실행하지 않고, 따로 만든 규칙 코드가 <code>ALLOW / BLOCK / STOP</code>을 먼저 판정하는 가상 로봇 안전 실험입니다. 허용한 명령만 가상 로봇에 전달합니다. 모든 판정은 기록에 남아 나중에 다시 계산할 수 있습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
-   
-   <p class="who-line">1인 · AI 적극 활용</p>
-   <p class="evline"><span class="ev sim" title="실제 로봇·LLM이 아닌 오프라인 시뮬레이션">오프라인 가상 로봇</span> <span class="ev sw" title="자동 테스트와 Chrome 자동 조작 기록">소프트웨어 실행</span></p>
-   <div class="cta"><a class="btn pri" href="#replay">구현 보기</a><a class="btn" href="#evidence">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+   <h1>AI가 낸 로봇 명령을 규칙으로 먼저 검사하는 안전 실험</h1>
+   <p class="uh-sub">AI가 낸 로봇 명령은 바로 실행하지 않고, 따로 만든 규칙 코드가 <code>ALLOW / BLOCK / STOP</code>을 먼저 판정하는 가상 로봇 안전 실험입니다. 허용한 명령만 가상 로봇에 전달합니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용</p>
+   <p class="uh-note">실물 로봇 없이 가상 로봇으로 실험했습니다.</p>
+   <div class="cta"><a class="btn pri" href="#replay">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
-  <figure class="hfig"><div class="plate white"><img class="zoomable" src="media/collision.jpg" width="1280" height="1146" alt="장애물 충돌 시나리오에서 BLOCK 판정을 보여 주는 Guardrail Lab 화면" data-cap="실제 Chrome 화면(오프라인 가상 로봇). 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오."></div><figcaption><b>실제 Chrome 화면 <span class="simtag">오프라인 가상 로봇</span></b> 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오.</figcaption></figure>
+  <figure class="hfig"><div class="plate white"><img class="zoomable" src="media/collision.jpg" width="1280" height="1146" alt="장애물 충돌 시나리오에서 BLOCK 판정을 보여 주는 Guardrail Lab 화면" data-cap="실제 Chrome 화면(오프라인 가상 로봇). 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오."></div><figcaption><b>실행 화면.</b> <b>실제 Chrome 화면 <span class="simtag">시뮬레이션</span> 오프라인 가상 로봇</b> 10×6 m 가상 작업 영역, 명령 제안(JSON), 판정 근거 타임라인. 장애물 충돌 시나리오.</figcaption></figure>
  </div>
- <p class="notice"><b>범위.</b> 이 프로젝트는 <b>오프라인 가상 로봇</b> 시뮬레이션입니다. 실제 LLM 추론, 로봇·모터·센서 연결, 산업 안전 인증 기능은 없으며 하드웨어는 연결한 적이 없습니다(<b>미검증</b>).</p>
- <dl class="stats"><div><dt>Node 테스트</dt><dd>75/75</dd></div><div><dt>시나리오 판정이 미리 정한 정답과 일치</dt><dd>15/15</dd></div><div><dt>이벤트 판정이 미리 정한 정답과 일치</dt><dd>34/34</dd></div><div><dt>주입 결함 검출</dt><dd>4/4</dd></div><div><dt>Replay 바이트 일치</dt><dd>45회</dd></div></dl>
- <p class="stats-note">수치는 별도 AI 검토에서 나온 결함을 고친 뒤의 시험 결과입니다(Node 24.22.2, 외부 의존성 0).</p>
-</div></section>
+ <dl class="uh-stats"><div><dt>Node 테스트</dt><dd>75/75</dd></div><div><dt>시나리오 판정이 미리 정한 정답과 일치</dt><dd>15/15</dd></div><div><dt>이벤트 판정이 미리 정한 정답과 일치</dt><dd>34/34</dd></div><div><dt>주입 결함 검출</dt><dd>4/4</dd></div></dl>
+ <p class="uh-cap">수치는 별도 AI 검토에서 나온 결함을 고친 뒤의 시험 결과입니다(Node 24.22.2, 외부 의존성 0).</p>
+</div>
+</section>
 
 <nav class="chips noprint" aria-label="섹션"><div class="wrap" id="chips"></div></nav>
 <article id="art">
 
-<section class="scene" id="idea" data-t="핵심 아이디어" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>핵심 아이디어</div>
+<section class="scene" id="idea" data-t="핵심 아이디어" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
 
-<h2>제안과 실행 사이에 검사 규칙을 둡니다</h2>
+<h2>무엇을, 왜 만들었나</h2><p class="uh-intro">모든 판정은 기록에 남아 나중에 다시 계산할 수 있습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
 <p>AI가 “앞으로 500 mm/s로 1초 이동” 같은 명령을 JSON으로 제안하면, 규칙 코드가 형식과 순서, 센서 정보가 오래됐는지, 속도와 경로를 검사합니다. 통과한 명령만 가상 로봇이 실행하고 판정 전후의 상태를 기록합니다. AI가 얼마나 확신하든 실행 여부는 규칙이 정하게 했습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="구조">
  <li><b>제안</b>가상 에이전트(실제 LLM 아님)가 JSON 명령을 냄<code>{type, seq, id, ...}</code></li>
@@ -68,7 +66,7 @@
 </ol>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb code">코드·데이터 재현</span><span class="eb sim">시뮬레이션</span><span class="eb idea">개념(설명용)</span><span class="mute small">아래 각 항목에 근거 종류를 표시했습니다.</span></div>
 <div class="cols">
- <div class="box yes"><h3>구현한 것 <span class="simtag">오프라인 가상 로봇</span></h3><ul>
+ <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 오프라인 가상 로봇</h3><ul>
   <li>형식·순서·센서 신선도·속도·경로(swept path)를 검사하는 순수 함수 정책(<code>policy.mjs</code>)</li>
   <li>허가 후에만 상태를 바꾸는 private-state 가상 실행기, E-STOP latch, event ledger, strict Replay(<code>lab.mjs</code>)</li>
   <li>엔진 출력으로 만들지 않고 규칙 문서에서 손으로 정의한 고정 정답 15개(<code>oracles.json</code>)</li>
@@ -82,9 +80,9 @@
 </div>
 </div></section>
 
-<section class="scene dim" id="replay" data-t="시나리오 재생" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>시나리오 재생</div>
+<section class="scene dim" id="replay" data-t="시나리오 재생" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 결과와 화면은 시뮬레이션입니다.</p>
 
-<h2>시나리오를 골라 판정을 한 단계씩 따라가기</h2>
+<h3 class="uh-h">시나리오를 골라 판정을 한 단계씩 따라가기</h3>
 <div class="ebrow"><span class="eb rec">기록 재생</span><span class="eb sim">가상 로봇</span></div>
 <p>시나리오를 고르고 입력을 하나씩 넣으면 제안한 명령과 판정, 가상 로봇의 상태가 차례로 나옵니다. 판정(ALLOW/BLOCK/STOP과 사유)은 <code>scenarios/oracles.json</code>에 손으로 적어 둔 정답을 재생한 것이며, 브라우저에서 판정 코드를 다시 실행하지는 않습니다. 지도 위의 위치는 판정 기록의 이동량으로 계산했고, 끝까지 재생하면 정답의 마지막 상태와 비교합니다.</p>
 <div class="demo" id="replayDemo">
@@ -127,8 +125,8 @@
 </tbody></table></div></div></details>
 </div></section>
 
-<section class="scene" id="policy" data-t="판정 규칙" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>판정 규칙</div>
-<h2>한 번 판정해 보기 <span class="explain">설명용 · 실제 엔진이 아님</span></h2>
+<section class="scene" id="policy" data-t="판정 규칙" data-lv="LEVEL 02"><div class="wrap">
+<h3 class="uh-h">한 번 판정해 보기 <span class="explain">설명용 · 실제 엔진이 아님</span></h3>
 <div class="ebrow"><span class="eb idea">개념(설명용)</span></div>
 <p>판정 원칙을 단순화한 <b>설명용 시뮬레이터</b>입니다. 실제 판정은 <code>policy.mjs</code>가 하며 검사 순서와 세부 조건은 다를 수 있습니다. 센서 최대 허용 나이 500 ms는 규칙에 정해 둔 모델 값입니다.</p>
 <div class="demo">
@@ -145,8 +143,8 @@
 </div>
 </div></section>
 
-<section class="scene dim" id="mutation" data-t="결함 주입 검증" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>결함 주입 검증</div>
-<h2>일부러 망가뜨린 복사본 4개를 테스트가 모두 잡았습니다</h2>
+<section class="scene dim" id="mutation" data-t="결함 주입 검증" data-lv="LEVEL 02"><div class="wrap">
+<h3 class="uh-h">일부러 망가뜨린 복사본 4개를 테스트가 모두 잡았습니다</h3>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb code">소스 diff 확인</span></div>
 <p>테스트가 위험한 변경을 잡아내는지 보려고, 버려도 되는 복사본의 코드를 한 줄씩 일부러 틀리게 고치고 같은 테스트를 돌렸습니다. 4건 모두 테스트가 실패했고, 정상 시나리오를 잘못 잡은 경우는 없었습니다.</p>
 <div class="scroll"><table class="stack mut"><thead><tr><th>주입한 결함</th><th>의미</th><th>바꾼 코드</th><th class="r">실패한 테스트</th><th>결과</th></tr></thead><tbody>
@@ -162,8 +160,8 @@
 <p class="small mute" style="margin-top:10px">코드는 원본 <code>src/</code>와 일회용 복사본의 차이를 옮긴 것이며 요약을 위해 줄바꿈만 정리했습니다. 복사본은 평가 후 별도 보관되고 원본 코드는 바뀌지 않습니다.</p>
 </div></section>
 
-<section class="scene" id="screens" data-t="실제 화면" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>실제 화면</div>
-<h2>실제 Chrome에서 확인한 화면</h2>
+<section class="scene" id="screens" data-t="실제 화면" data-lv="LEVEL 02"><div class="wrap">
+<h3 class="uh-h">실제 Chrome에서 확인한 화면</h3>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb sim">가상 로봇</span></div>
 <p>아래는 검증할 때 Chrome에서 찍은 화면입니다. E-STOP 해제는 에이전트 명령으로 할 수 없고 조작자용 경로가 따로 있습니다. 사람의 확인과 안전한 센서 상태가 모두 있어야 풀립니다.</p>
 <div class="shots">
@@ -172,10 +170,11 @@
 </div>
 </div></section>
 
-<section class="scene dim" id="evidence" data-t="검증 기록" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>검증 기록</div>
-
-<h2>기록된 검증과 별도 AI 검토 정정</h2>
-<div class="ebrow"><span class="eb rec">기록</span></div>
+<section class="scene dim" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">이 프로젝트는 오프라인 가상 로봇 시뮬레이션입니다. 실제 LLM 추론, 로봇·모터·센서 연결, 산업 안전 인증 기능은 없으며 하드웨어는 연결한 적이 없습니다(미검증).</p>
+<p class="uh-more">Replay 바이트 일치: 45회</p>
+<div id="evidence"><h3>기록된 검증과 별도 AI 검토 정정</h3><div class="ebrow"><span class="eb rec">기록</span></div>
 <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>기록된 결과</th></tr></thead><tbody>
  <tr><td>Node 테스트</td><td>75/75 PASS (Node 24.22.2)</td></tr>
  <tr><td>독립 시나리오 / 이벤트 정답 판정기</td><td>15/15 / 34/34</td></tr>
@@ -192,16 +191,14 @@
  <tr><td>F3</td><td>fault 해제 뒤 정지 확인이 없는데도 화면이 ACTIVE로 표시</td><td>실행 상태(<code>execution.status</code>)를 명시 매핑해 UNKNOWN을 유지</td></tr>
  <tr><td>F4</td><td>Scenario/Import가 이전 UNKNOWN을 해소하는 것처럼 보일 수 있음</td><td>별도 오프라인 세션 교체임을 UI와 규칙에 명시, E-STOP 중 교체 금지 유지</td></tr>
 </tbody></table></div>
-<div class="note">정답표가 독립적이라는 말은 코드 출력에서 베끼지 않고 규칙 문서를 보고 손으로 정했다는 뜻입니다. 다른 사람이나 조직의 검수는 받지 않았습니다.</div>
-</div></section>
-
-<section class="scene" id="limits" data-t="개선할 점" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>한계</div>
-<h2>모델링하지 않은 것과 검증하지 못한 것</h2>
-<div class="ebrow"><span class="eb lim">개선할 점</span></div>
+<div class="note">정답표가 독립적이라는 말은 코드 출력에서 베끼지 않고 규칙 문서를 보고 손으로 정했다는 뜻입니다. 다른 사람이나 조직의 검수는 받지 않았습니다.</div></div>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div id="limits"><h3>모델링하지 않은 것과 검증하지 못한 것</h3><div class="ebrow"><span class="eb lim">개선할 점</span></div>
 <div class="cols">
  <div class="box no"><h3>모델에서 개선할 점</h3><ul>
   <li>10×6 m 작업 영역, half-extent 200 mm의 보수적 square footprint, 정수 mm/ms, 등속 이동·순간 정지</li>
-  <li>다음에 모델에 넣을 것:  관성·제동거리, 회전 sweep, 동적 장애물, 센서 잡음, 미끄러짐, 실물 오차</li>
+  <li>관성·제동거리, 회전 sweep, 동적 장애물, 센서 잡음, 미끄러짐, 실물 오차는 모델에 없습니다.</li>
   <li>초기화할 수 있는 시뮬레이션 latch를 실제 E-STOP으로 취급하면 안 됩니다.</li>
   <li>Replay는 일관성 검증이며 서명·진본 인증이 아닙니다.</li>
  </ul></div>
@@ -211,8 +208,24 @@
   <li>실제 로봇·MCU 연결, 실제 LLM, 실시간 OS, sim-to-real</li>
   <li>라이선스는 아직 정하지 않았습니다</li>
  </ul></div>
+</div></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용</p>
 </div>
 </div></section>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="scene dim" id="related" data-t="관련 프로젝트" data-lv="LEVEL 03"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
 <h2>함께 보면 좋은 페이지</h2>

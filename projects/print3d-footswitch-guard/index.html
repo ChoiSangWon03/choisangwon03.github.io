@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="../../assets/showroom/case.css?v=3">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
@@ -23,20 +23,18 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
-   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>전과 후</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>설계와 출력</a><a href="#d2"><b>·</b>담당 범위</a><p>이동</p><a href="../../index.html">포트폴리오</a>
-  </div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 <main>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero uh" id="top"><div class="wrap">
  <div class="hero-grid">
   <div>
-   <div class="eyebrow">3D 프린팅 · Tinkercad · 안전 커버</div>
-   <h1>Footswitch Guard</h1>
-   <p class="kname">레이저 풋스위치 커버</p>
+   <div class="eyebrow">Footswitch Guard · 3D 프린팅 · Tinkercad · 안전 커버</div>
+   <h1>레이저 풋스위치 커버</h1>
+   
    <p class="hero-sub">레이저를 내보내는 풋스위치를 커버 없이 바닥에 두고 쓰는 경우가 있어서, 지나가던 작업자가 밟을 위험이 있었습니다. 설계도와 실측으로 치수를 잡아 커버를 만들고 볼트로 고정했습니다.</p>
    <p class="who-line">1인 · Tinkercad로 직접 설계·출력</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
@@ -51,18 +49,24 @@
  <div class="grid4"><div class="card"><div class="kv">어떤 문제를</div><p>풋스위치를 밟으면 레이저가 나갑니다. 그런데 커버 없이 바닥에 그냥 두고 쓰는 경우가 있었습니다.</p></div><div class="card"><div class="kv">어떤 위험이</div><p>다른 작업자가 지나가다 밟을 위험이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>커버를 Tinkercad로 설계하고, 3D 프린터로 뽑아 볼트로 고정했습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>안전 커버</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap">
- <div class="lvl"><b>LEVEL 02</b>구현</div>
- <h2>어떻게 바뀌었나</h2>
-<div class="blk" id="s1"><h3>전과 후</h3><div class="duo even just" style="--sum:3.2067"><figure style="--r:1.7720"><img src="media/before.jpg" alt="커버 없이 바닥에 놓인 풋스위치" loading="lazy"><figcaption>전: 커버 없이 바닥에 놓인 풋스위치</figcaption></figure><figure style="--r:1.4346"><img src="media/after.jpg" alt="한쪽이 열린 회색 상자 모양 커버 안에 들어간 풋스위치와 레이저 경고 스티커" loading="lazy"><figcaption>후: 커버를 씌운 풋스위치. 한쪽만 열려 있어 그쪽으로 발을 넣어야 밟을 수 있습니다</figcaption></figure></div></div>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+ 
+ <h3 class="uh-h">어떻게 바뀌었나</h3>
+<div class="blk" id="s1"><h3>전과 후</h3><div class="duo even just" style="--sum:3.2067"><figure style="--r:1.7720"><img src="media/before.jpg" alt="커버 없이 바닥에 놓인 풋스위치" loading="lazy"><figcaption><b>전.</b> 커버 없이 풋스위치가 바닥에 놓여 있었습니다.</figcaption></figure><figure style="--r:1.4346"><img src="media/after.jpg" alt="한쪽이 열린 회색 상자 모양 커버 안에 들어간 풋스위치와 레이저 경고 스티커" loading="lazy"><figcaption><b>후.</b> 후: 커버를 씌운 풋스위치. 한쪽만 열려 있어 그쪽으로 발을 넣어야 밟을 수 있습니다.</figcaption></figure></div></div>
 </div></section>
 
-<section class="scene" id="deep"><div class="wrap">
- <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
- <h2>설계와 담당 범위</h2>
+<section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div class="blk" id="d1"><h3>설계와 출력</h3><p>치수는 기구물 설계도를 먼저 확인하고, 버니어 캘리퍼스로 실측해서 잡았습니다. 그 치수로 Tinkercad에서 커버를 설계하고 3D 프린터로 뽑았습니다.</p><p>커버는 볼트로 고정했습니다.</p></div>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <div class="blk" id="d2"><h3>담당 범위</h3><ul><li>위험 상황 발견</li><li>설계도 확인과 버니어 캘리퍼스 실측</li><li>Tinkercad로 커버 설계</li><li>3D 프린터 출력과 볼트 고정</li></ul></div>
+</div>
 </div></section>
+
+
+
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>

@@ -12,7 +12,7 @@
 <script>
 (function(){document.documentElement.classList.add('js');})();
 </script>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--bl:var(--tone);--cobalt:var(--tone);}</style>
 </head>
@@ -24,68 +24,37 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list">
-     <p>LEVEL 01 · 요약</p>
-     <a href="#overview"><b>01</b>한눈에 보기</a>
-     <p>LEVEL 02 · 구현 장면</p>
-     <a href="#s1"><b>·</b>2024 / 2026 코드 비교</a>
-     <a href="#s2"><b>·</b>4단계 FSM 시연</a>
-     <a href="#s3"><b>·</b>Timer0 계산 시연</a>
-     <a href="#s4"><b>·</b>회전 방식 비교</a>
-     <a href="#s5"><b>·</b>찾아낸 문제와 확인 항목</a>
-     <p>LEVEL 03 · 기술 상세</p>
-     <a href="#d1"><b>·</b>하드웨어 구성</a>
-     <a href="#d2"><b>·</b>항목별 비교표</a>
-     <a href="#d3"><b>·</b>검증 범위</a>
-     <a href="#d4"><b>·</b>개선할 점과 재검증</a>
-    </div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
 
 <main>
-<section class="hero" aria-labelledby="h0">
- <div class="wrap hero-grid">
-  <div>
+<section class="hero uh" aria-labelledby="h0">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
    <div class="eyebrow">AVR C · Timer0 · FSM · Software PWM</div>
-   <h1 id="h0">2024년 주행 코드를<br><span>다시 읽고 고친 기록</span></h1>
-   <p class="hero-sub">2024년에 직접 짠 AVR 라인트레이서는 출발선에서 결승선까지 실제로 달렸습니다. 하지만 회전이 거칠고 결승선에서 멈추지 않는 일이 있었습니다. 2026년에 그 코드를 다시 읽고 원인을 찾아 구조를 고쳤습니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
+   <h1 id="h0">2024년에 만든 AVR 라인트레이서 코드를 분석해 고친 기록</h1>
+   <p class="uh-sub">2024년에 직접 짠 AVR 라인트레이서는 출발선에서 결승선까지 실제로 달렸습니다. 하지만 회전이 거칠고 결승선에서 멈추지 않는 일이 있었습니다.</p>
+   <p class="uh-who">1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</p>
+   <p class="uh-note">시연은 소스의 규칙을 브라우저에서 다시 계산한 것이며 실물 주행 영상이 아닙니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="matrix-card" aria-labelledby="mxcap">
    <div class="mx" id="heroMx" role="img" aria-label="8×8 Dot Matrix 방향 표시 이미지"></div>
-   <figcaption id="mxcap"><b id="mxName">직진</b> — 소스의 8×8 이미지 배열을 그대로 그린 것입니다.<i class="ev cr">코드 재현</i></figcaption>
+   <figcaption id="mxcap"><b><span id="mxName">직진</span> 이미지.</b> 소스의 8×8 이미지 배열을 그대로 그린 것입니다. <i class="ev cr">시뮬레이션</i></figcaption>
   </figure>
  </div>
- <div class="wrap">
-  <div class="split">
-   <div class="vcard v24">
-    <h3>2024 원본</h3>
-    <p class="st">실제 하드웨어에서 출발→결승 주행 성공</p>
-    <p>외부 인터럽트와 여러 상태 플래그로 직접 만들었습니다. 회전할 때 한쪽 모터를 꺼서 움직임이 거칠었고 결승선에서 안정적으로 멈추지 못했습니다.<i class="ev rec">당시 기록</i></p>
-   </div>
-   <div class="vcard v26">
-    <h3>2026 개선판</h3>
-    <p class="st">구조 개선 코드 · 실차 재검증 전</p>
-    <p>4단계 FSM과 Software PWM 차동 구동을 쓰고 Timer0 설정을 다시 썼습니다. 다만 주석의 1 ms와 달리 ATmega128A 데이터시트 표로는 약 0.5 ms입니다(실측 전). 같은 하드웨어를 가정해 다시 쓴 비교용 코드이며 실물에서는 아직 달려 보지 않았습니다.<i class="ev cr">소스 직접 확인</i></p>
-   </div>
-  </div>
-  <dl class="stats">
-   <div><dd class="num"><b>17</b>→<b>1</b></dd><dt>상태 플래그 → 상태 enum<small>st·right·left·start·end 등 17개를 4단계 하나로</small></dt></div>
-   <div><dd class="num"><b>2</b>가지</dd><dt>Timer0 분주비 해석<small>개선 노트 ÷256 · ATmega128 데이터시트 표 ÷64 (실측 전)</small></dt></div>
-   <div><dd class="num"><b>0%</b>→<b>40%</b></dd><dt>회전 시 안쪽 바퀴 출력<small>한쪽 OFF → duty 4/10</small></dt></div>
-   <div><dd class="num"><b>364</b>/<b>762</b></dd><dt>소스 줄 수(주석 포함)<small>original_2024.c / improved_fsm.c</small></dt></div>
-  </dl>
-  <p class="hero-fn">이 페이지의 시연은 소스의 규칙을 브라우저에서 다시 계산한 것이며 실물 주행 영상이 아닙니다. 사진·영상·회로도는 없고, MCU는 ATmega128A(JMOD 보드)입니다(당시 기억 기준).</p>
- </div>
+ <dl class="uh-stats"><div><dt>상태 플래그 → 상태 enum</dt><dd>17→1</dd><small>st·right·left·start·end 등 17개를 4단계 하나로</small></div><div><dt>Timer0 분주비 해석</dt><dd>2가지</dd><small>개선 노트 ÷256 · ATmega128 데이터시트 표 ÷64 (실측 전)</small></div><div><dt>회전 시 안쪽 바퀴 출력</dt><dd>0%→40%</dd><small>한쪽 OFF → duty 4/10</small></div><div><dt>소스 줄 수(주석 포함)</dt><dd>364/762</dd><small>original_2024.c / improved_fsm.c</small></div></dl>
+</div>
 </section>
 
 <section class="scene" id="overview" aria-labelledby="hov">
  <div class="wrap">
-  <div class="lvl"><b>LEVEL 01</b> 요약</div>
-  <h2 id="hov">잘 달린 코드의 구조를 다시 살펴봤습니다</h2>
+  <div class="lvl"><b>LEVEL 01</b>요약</div>
+  <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">2026년에 그 코드를 다시 읽고 원인을 찾아 구조를 고쳤습니다.</p>
   <div class="ov">
    <div>
     <h3>무엇을 만들었나</h3>
@@ -96,10 +65,10 @@
    <div>
     <h3>자료 종류 표시</h3>
     <ul class="facts">
-     <li><i class="ev rec">당시 기록</i><br>당시에 적어 둔 상태입니다.</li>
-     <li><i class="ev cr">코드 재현</i><br>소스의 조건과 숫자를 그대로 옮겨 브라우저에서 계산한 시연입니다.</li>
+     <li><i class="ev rec">실행 기록</i><br>당시에 적어 둔 상태입니다.</li>
+     <li><i class="ev cr">시뮬레이션</i><br>소스의 조건과 숫자를 그대로 옮겨 브라우저에서 계산한 시연입니다.</li>
      <li><i class="ev sim">시뮬레이션</i><br>단순한 차동 구동 모델로 그린 개념 그림이며 실제 차체의 움직임이 아닙니다.</li>
-     <li><i class="ev con">개념</i><br>설계 원리 설명.</li>
+     <li><i class="ev con">설명용 그림</i><br>설계 원리 설명.</li>
     </ul>
    </div>
   </div>
@@ -107,9 +76,9 @@
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="hsh">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div>
-  <h2 id="hsh">코드가 바뀐 지점을 직접 만져 보기</h2>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것이며 실물 동작이 아닙니다.</p>
+  
+  <h3 class="uh-h" id="hsh">코드가 바뀐 지점을 직접 만져 보기</h3>
 
   <!-- S1 -->
   <div id="s1" class="sc-head" style="margin-top:34px">
@@ -202,7 +171,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <!-- S2 -->
   <div id="s2" class="sc-head" style="margin-top:56px">
    <h3>02 · 4단계 FSM — 센서를 눌러 상태가 바뀌는 것을 보기</h3>
-   <p class="mute">개선판 <code>update_robot()</code>의 조건과 숫자를 그대로 옮긴 시연입니다. 센서 4개를 켜고 끄면서 "루프 1회 실행"을 눌러 보세요.<i class="ev cr">코드 재현</i></p>
+   <p class="mute">개선판 <code>update_robot()</code>의 조건과 숫자를 그대로 옮긴 시연입니다. 센서 4개를 켜고 끄면서 "루프 1회 실행"을 눌러 보세요.<i class="ev cr">시뮬레이션</i></p>
   </div>
   <ol class="fsm" id="fsmNodes">
    <li data-s="WAIT_START_LINE"><b>WAIT_START_LINE</b>모터를 멈춥니다. 센서 4개가 3번 연속 모두 감지되면 다음 단계로 넘어갑니다.<em>출발선 대기</em></li>
@@ -255,7 +224,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <!-- S3 -->
   <div id="s3" class="sc-head" style="margin-top:56px">
    <h3>03 · Timer0 계산 — 한 tick이 몇 ms인가</h3>
-   <p class="mute">tick = (OCR0 + 1) × 분주비 ÷ F_CPU. 같은 OCR0=249라도 분주비가 다르면 4배 차이가 납니다.<i class="ev cr">코드 재현</i></p>
+   <p class="mute">tick = (OCR0 + 1) × 분주비 ÷ F_CPU. 같은 OCR0=249라도 분주비가 다르면 4배 차이가 납니다.<i class="ev cr">시뮬레이션</i></p>
   </div>
   <div class="tm demo" id="tmDemo">
    <div>
@@ -329,11 +298,11 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <p class="mute">증상 → 원인 → 개선 순서로 정리했습니다. 눌러서 펼칩니다.</p>
   </div>
   <details class="prob" open><summary><i>01</i><b>회전할 때 한쪽 바퀴가 완전히 멈춘다</b></summary><div class="body">
-   <div><h4>증상</h4><p>방향을 바꿀 때 움직임이 거칠었습니다.<i class="ev rec">당시 기록</i></p></div>
+   <div><h4>증상</h4><p>방향을 바꿀 때 움직임이 거칠었습니다.<i class="ev rec">실행 기록</i></p></div>
    <div><h4>원인</h4><p>회전 명령이 <code>PORTF</code>에 신호 하나만 남겨 한쪽 모터를 0으로 만듭니다. 그만큼 좌우 속도 차이가 급격합니다.</p></div>
    <div><h4>개선</h4><p>좌우 duty를 따로 두어 안쪽은 4, 바깥쪽은 9로 조절합니다. 실제 차에서는 아직 조정하지 않았습니다.</p></div></div></details>
   <details class="prob"><summary><i>02</i><b>종료가 개별 인터럽트 기록에 달려 있다</b></summary><div class="body">
-   <div><h4>증상</h4><p>결승점에서 모터가 항상 멈추지는 않았습니다.<i class="ev rec">당시 기록</i></p></div>
+   <div><h4>증상</h4><p>결승점에서 모터가 항상 멈추지는 않았습니다.<i class="ev rec">실행 기록</i></p></div>
    <div><h4>원인</h4><p><code>end_1~end_4</code>가 모두 1이어야 끝납니다. 하나라도 놓치면 조건이 채워지지 않을 수 있습니다.</p></div>
    <div><h4>개선</h4><p>현재 센서 4개가 3번 연속 모두 감지되면 FINISHED로 바꾸고, 그 뒤에는 루프마다 정지시킵니다.</p></div></div></details>
   <details class="prob"><summary><i>03</i><b>ISR 공유 변수에 volatile이 없습니다</b></summary><div class="body">
@@ -351,13 +320,10 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
  </div>
 </section>
 
-<section class="deep dark" id="deep" aria-labelledby="hdp">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 03</b> 기술 상세</div>
-  <h2 id="hdp">기술 상세와 검증 범위</h2>
-
-  <h3 id="d1">하드웨어 구성</h3>
-  <p class="mute">핀 배치입니다. MCU는 ATmega128A(JMOD 보드, 당시 기억)입니다. 코드는 PORTA~PORTF, INT4~INT7, Timer0 등을 쓰는 16 MHz 8비트 AVR용입니다.<i class="ev rec">당시 기록</i></p>
+<section class="deep dark" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<h3 id="d1">하드웨어 구성</h3>
+  <p class="mute">핀 배치입니다. MCU는 ATmega128A(JMOD 보드, 당시 기억)입니다. 코드는 PORTA~PORTF, INT4~INT7, Timer0 등을 쓰는 16 MHz 8비트 AVR용입니다.<i class="ev rec">실행 기록</i></p>
   <div class="scroll"><table><thead><tr><th>기능</th><th>핀</th><th>역할</th></tr></thead><tbody>
    <tr><td>IR 센서 1~4</td><td class="mono">PE4~PE7</td><td>라인 위치 감지 (개선판은 왼쪽 바깥 · 왼쪽 안쪽 · 오른쪽 안쪽 · 오른쪽 바깥 순으로 가정)</td></tr>
    <tr><td>모터</td><td class="mono">PF2 / PF3</td><td>좌우 모터 구동 신호</td></tr>
@@ -365,8 +331,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <tr><td>FND 자리 선택</td><td class="mono">PORTB</td><td>4자리 선택</td></tr>
    <tr><td>Dot Matrix 행</td><td class="mono">PORTC</td><td>Row scan</td></tr>
    <tr><td>Dot Matrix 열</td><td class="mono">PORTD</td><td>방향 이미지 출력</td></tr></tbody></table></div>
-
-  <h3 id="d2">항목별 비교표</h3>
+<h3 id="d2">항목별 비교표</h3>
   <div class="scroll"><table><thead><tr><th>항목</th><th class="tag24">2024 원본</th><th class="tag26">2026 개선판</th></tr></thead><tbody>
    <tr><td>제어 구조</td><td>다수 플래그 조합</td><td>4단계 FSM</td></tr>
    <tr><td>센서 처리</td><td>INT4~INT7 개별 인터럽트</td><td>PE4~PE7 현재 값 읽기</td></tr>
@@ -378,29 +343,38 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <tr><td>FND 변환</td><td>if / else if 체인</td><td>lookup table</td></tr>
    <tr><td>라인 이탈</td><td>별도 전략 없음</td><td>직전 방향 기반 재탐색</td></tr>
    <tr><td>실물 검증</td><td>출발→결승 주행 확인</td><td>재검증 필요</td></tr></tbody></table></div>
-
-  <h3 id="d3">검증 범위 — 무엇이 확인됐고 무엇이 아닌가</h3>
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">이 페이지의 시연은 소스의 규칙을 브라우저에서 다시 계산한 것이며 실물 주행 영상이 아닙니다. 사진·영상·회로도는 없고, MCU는 ATmega128A(JMOD 보드)입니다(당시 기억 기준).</p>
+<h3 id="d3">검증 범위 — 무엇이 확인됐고 무엇이 아닌가</h3>
   <div class="grid2">
    <div class="panel"><h4>확인된 것</h4><ul class="facts"><li>2024 원본이 실제 하드웨어에서 출발→결승 주행을 했다는 당시 기록</li><li>원본·개선 소스 전문을 직접 읽어 확인한 구조 차이(플래그, 모터 명령, Timer0 설정, volatile 유무, FND 표)</li><li>개선판의 FSM 규칙과 duty 값 (이 페이지 시연이 같은 규칙으로 계산)</li></ul></div>
    <div class="panel"><h4>확인되지 않은 것</h4><ul class="facts"><li>2026 개선판의 실차 주행</li><li>센서 극성, PF2/PF3의 좌우 매핑, duty 최적값</li><li>Timer0 tick의 실측값 (데이터시트 계산: 원본 1 ms, 개선판 0.5 ms)</li><li>사진·영상·회로도 (없음)</li><li>2024 원본의 정지 실패가 어느 조건에서 얼마나 자주 났는지</li></ul></div>
   </div>
-
-  <h3 id="d4">다음에 개선할 점과 실차 확인 목록</h3>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<h3 id="d4">다음에 개선할 점과 실차 확인 목록</h3>
   <div class="grid2">
    <div>
     <h4>개선판에서 더 고칠 점</h4>
-    <ul class="facts"><li>표시부의 <code>_delay_ms()</code>를 없애 센서 읽기 주기 줄이기(지금은 약 12 ms 이상)</li><li>"연속 3회" 판정을 루프 횟수가 아닌 실제 시간 기준으로 바꾸기</li><li>10단계 Software PWM을 더 잘게 나누기(1 ms tick 기준 약 100 Hz로 짰고, 데이터시트 표로는 그 두 배)</li><li>센서 가중치와 PID 넣기</li><li>표시부를 타이머 기반 비차단 방식으로 분리하기</li></ul>
+    <ul class="facts"><li>표시부의 _delay_ms() 때문에 센서 읽기 주기가 약 12 ms 이상입니다.</li><li>"연속 3회" 판정은 실제 시간이 아닌 루프 횟수 기준입니다.</li><li>Software PWM은 10단계입니다(1 ms tick 기준 약 100 Hz로 짰고, 데이터시트 표로는 그 두 배).</li><li>센서 가중치와 PID는 넣지 않았습니다.</li><li>표시부는 타이머 기반 비차단 방식이 아닙니다.</li></ul>
    </div>
    <div>
     <h4>실차에서 다시 확인할 항목 (개선 노트 목록)</h4>
     <ul class="ck"><li>검은 선에서 센서가 HIGH인지 LOW인지</li><li>PE4~PE7의 실제 좌→우 순서</li><li>PF2·PF3의 실제 좌우 모터</li><li>직진 duty를 모터 편차에 맞게 조정</li><li>좌·우 곡선 duty 튜닝</li><li>출발·결승선 폭에 맞는 감지 기준</li><li>FND 소수점 위치</li><li>Dot Matrix 행·열 극성</li><li>FINISHED에서 모터 드라이버 완전 정지</li></ul>
    </div>
   </div>
-
-  <h3 id="d5">출처와 범위</h3>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</p>
+<h3 id="d5">출처와 범위</h3>
   <p>근거 자료는 2024 원본 소스, 2026 개선 소스, 개선 노트입니다. 저장소 기록상 2024 원본은 AI 코드 생성 도움 없이 직접 작성했습니다.  시연은 소스의 조건·숫자를 브라우저에서 다시 계산한 것입니다.</p>
- </div>
-</section>
+</div>
+</div></section>
+
+
+
+
 </main>
 <footer><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="app.js"></script>

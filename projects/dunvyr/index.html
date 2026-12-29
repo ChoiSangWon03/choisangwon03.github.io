@@ -15,7 +15,7 @@
 .state b{color:#d3d7dd;font:700 13px var(--mono);letter-spacing:.04em}
 @media print{.state{border-color:#999;background:none}.state b{color:#565a60}}
 </style>
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=uh1" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
 </head>
@@ -27,17 +27,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list">
-     <p>LEVEL 01 · 요약</p>
-     <a href="#overview"><b>01</b>현재 상태</a>
-     <p>LEVEL 02 · 구현 장면</p>
-     <a href="#s1"><b>·</b>책임 분리 구조</a>
-     <a href="#s2"><b>·</b>임시 그래픽 화면</a>
-     <p>LEVEL 03 · 기술 상세</p>
-     <a href="#d1"><b>·</b>검증 기록</a>
-     <a href="#d2"><b>·</b>문제 해결</a>
-     <a href="#d3"><b>·</b>다음에 확인할 것</a>
-    </div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -45,28 +35,29 @@
 
 <main>
 <!-- ================= LEVEL 01 ================= -->
-<section class="hero" aria-labelledby="h0">
- <div class="wrap hero-grid">
-  <div class="hero-txt">
-   <div class="state" role="note"><b>개발 초기</b><span>Godot와 Rust를 연결하는 기반 단계입니다. 그래픽과 수치는 임시이고 콘텐츠와 재미, 밸런스 확인은 다음 단계입니다</span></div>
-   <div class="eyebrow">Godot 4.8 · Rust · godot-rust 0.5.6</div>
-   <h1 id="h0">DUNVYR,<br><span>규칙은 Rust로, 화면은 Godot로.</span></h1>
-   <p class="hero-sub">던전을 정복해 채굴장·생산 시설·자동화 공장으로 바꿔 나가는 Windows 오프라인 싱글플레이 게임의 <b>초기 기반</b>입니다. 게임 규칙을 Rust로 작성해 Godot에서 부르는 구조 위에 월드·공장·전투 기반과 캐릭터 체계를 만들었습니다. 완성된 게임은 아닙니다.</p>
-<p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 · AI 적극 활용, 기획·방향은 본인</p>
-   <p class="hero-not">장르 목표: 던전 탐험 · 액션 RPG · 채굴 · 공장 자동화. 탐험, 전투, 정복, 채굴, 건설, 자동화로 이어지는 목표 흐름은 기획이며 아직 모두 구현하지는 않았습니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구조와 화면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#d3">미검증 항목</a></div>
+<section class="hero uh" aria-labelledby="h0">
+<div class="wrap">
+ <div class="uh-grid">
+  <div class="uh-txt">
+   <div class="eyebrow">DUNVYR · Godot 4.8 · Rust · godot-rust 0.5.6</div>
+   <h1 id="h0">규칙은 Rust, 화면은 Godot로 만드는 던전 게임의 기반</h1>
+   <p class="uh-sub">던전을 정복해 채굴장·생산 시설·자동화 공장으로 바꿔 나가는 Windows 오프라인 싱글플레이 게임의 <b>초기 기반</b>입니다. 게임 규칙을 Rust로 작성해 Godot에서 부르는 구조 위에 월드·공장·전투 기반과 캐릭터 체계를 만들었습니다.</p>
+   <p class="uh-who">1인 · AI 적극 활용, 기획·방향은 본인</p>
+   <p class="uh-note">개발 초기 단계이며 그래픽과 수치는 임시입니다.</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="shot" aria-labelledby="heroCap">
    <img src="media/factory.jpg" width="1280" height="720" alt="임시 그래픽의 2D 탑다운 화면. 초록 바닥의 방에 채굴기, 컨베이어, 제련기가 줄지어 놓여 있고 다른 방에는 붉은 몬스터가 있습니다.">
-   <figcaption id="heroCap">합성 입력 테스트 중 캡처한 화면(P1, Release 내보내기 빌드). 모든 그림은 임시 그래픽입니다.<i class="ev shot">테스트 캡처</i></figcaption>
+   <figcaption id="heroCap">합성 입력 테스트 중 캡처한 화면(P1, Release 내보내기 빌드). 모든 그림은 임시 그래픽입니다.<i class="ev shot">실행 기록</i></figcaption>
   </figure>
  </div>
+</div>
 </section>
 
 <section class="scene" id="overview" aria-labelledby="h1o">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
-  <h2 id="h1o">현재 상태</h2>
+  <h2 id="h1o">무엇을, 왜 만들었나</h2><p class="uh-intro">완성된 게임은 아닙니다.</p>
   <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 다음에 확인할 것을 나눠 적었습니다.</p>
   <p class="lead">2026-12-26 기준: 다층 월드, 채굴·전력·층간 물류, 보스·침공·포탑 방어, 세 캐릭터의 네 방향·11동작을 연결한 <b>통합 시험판</b>까지 만들었습니다. 그림과 수치는 개발용 임시입니다. 아래 화면은 P1(2026-12-13) 때의 것입니다.</p>
   <dl class="stats">
@@ -98,18 +89,17 @@
   </div>
   <div class="legend panel" aria-label="자료 종류 표시 안내">
    <b>자료 종류 표시</b>
-   <span><i class="ev shot">테스트 캡처</i> 합성 입력 테스트가 실행 중 남긴 화면</span>
-   <span><i class="ev rec">기록</i> 검증에서 나온 수치</span>
-   <span><i class="ev con">개념</i> 구조를 설명하는 그림</span>
+   <span><i class="ev shot">실행 기록</i> 합성 입력 테스트가 실행 중 남긴 화면</span>
+   <span><i class="ev rec">실행 기록</i> 검증에서 나온 수치</span>
+   <span><i class="ev con">설명용 그림</i> 구조를 설명하는 그림</span>
   </div>
  </div>
 </section>
 
-<!-- ================= LEVEL 02 ================= -->
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 02</b>구현 장면</div>
-  <h2 id="h2s">구조와 화면</h2>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+  
+  
   <p class="lead">플레이 영상은 없습니다. 아래 화면은 사람이 플레이한 것이 아니라 코드가 만든 입력으로 동작을 검사하면서 남긴 것입니다.</p>
  </div>
 </section>
@@ -117,7 +107,7 @@
 <section class="scene" id="s1" aria-labelledby="h-s1">
  <div class="wrap">
   <div class="eyebrow">장면 1</div>
-  <h2 id="h-s1">책임 분리 구조</h2>
+  <h3 class="uh-h" id="h-s1">책임 분리 구조</h3>
   <p class="lead">“언제, 누구에게, 한 번만 피해를 주는가”는 Rust가, “어디에 맞았는가”(형상)와 화면은 Godot가 맡습니다. 임시 그래픽은 파일 하나(<code>placeholder_art.gd</code>)에 모아 두어 최종 스프라이트로 바꿀 때 그 파일만 교체하도록 했습니다.</p>
   <figure class="panel flow">
    <div class="sc">
@@ -131,7 +121,7 @@
     <g class="bx"><rect x="295" y="140" width="170" height="44" rx="8"/><text x="380" y="167" text-anchor="middle">game/data/*.json</text></g>
     <path class="w d" d="M380 110V140"/>
    </svg></div>
-   <figcaption>책임 분리를 그린 그림입니다.<i class="ev con">개념</i></figcaption>
+   <figcaption><b>책임 분리.</b> 책임 분리를 그린 그림입니다.<i class="ev con">설명용 그림</i></figcaption>
   </figure>
  </div>
 </section>
@@ -139,36 +129,20 @@
 <section class="scene dim" id="s2" aria-labelledby="h-s2">
  <div class="wrap">
   <div class="eyebrow">장면 2</div>
-  <h2 id="h-s2">임시 그래픽 화면</h2>
+  <h3 class="uh-h" id="h-s2">임시 그래픽 화면</h3>
   <p class="lead">건설 모드, 공장 물류, 기술 트리, 캐릭터·장비 창입니다. 모두 프로그래머 아트이며 최종 디자인이 아닙니다.</p>
   <div class="gallery two">
-   <figure><img src="media/build.jpg" width="1280" height="720" loading="lazy" alt="건설 모드 화면. 왼쪽 위에 설비 목록과 비용, 방 안에 설치 미리보기가 보입니다."><figcaption><b>건설 모드</b> 설비 목록·비용, 설치 가능 여부 미리보기.<i class="ev shot">테스트 캡처</i></figcaption></figure>
-   <figure><img src="media/factory.jpg" width="1280" height="720" loading="lazy" alt="채굴기에서 컨베이어를 거쳐 제련기로 이어지는 생산 라인."><figcaption><b>생산 라인</b> 채굴기 → 컨베이어 → 제련기.<i class="ev shot">테스트 캡처</i></figcaption></figure>
-   <figure><img src="media/tech.jpg" width="1280" height="720" loading="lazy" alt="기술 창. 기초 도구, 금속 가공, 배선 연구 항목과 비용."><figcaption><b>기술 트리</b> 선행 기술과 비용이 있고, 연구하면 제작법이 열립니다.<i class="ev shot">테스트 캡처</i></figcaption></figure>
-   <figure><img src="media/equipment.jpg" width="1280" height="720" loading="lazy" alt="캐릭터 창. 능력치와 무기·방어구·도구·장신구 장비 칸."><figcaption><b>캐릭터·장비</b> 능력치 계산과 장비 4칸.<i class="ev shot">테스트 캡처</i></figcaption></figure>
+   <figure><img src="media/build.jpg" width="1280" height="720" loading="lazy" alt="건설 모드 화면. 왼쪽 위에 설비 목록과 비용, 방 안에 설치 미리보기가 보입니다."><figcaption><b>건설 모드.</b> 설비 목록·비용, 설치 가능 여부 미리보기.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/factory.jpg" width="1280" height="720" loading="lazy" alt="채굴기에서 컨베이어를 거쳐 제련기로 이어지는 생산 라인."><figcaption><b>생산 라인.</b> 채굴기 → 컨베이어 → 제련기.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/tech.jpg" width="1280" height="720" loading="lazy" alt="기술 창. 기초 도구, 금속 가공, 배선 연구 항목과 비용."><figcaption><b>기술 트리.</b> 선행 기술과 비용이 있고, 연구하면 제작법이 열립니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/equipment.jpg" width="1280" height="720" loading="lazy" alt="캐릭터 창. 능력치와 무기·방어구·도구·장신구 장비 칸."><figcaption><b>캐릭터·장비.</b> 능력치 계산과 장비 4칸.<i class="ev shot">실행 기록</i></figcaption></figure>
   </div>
  </div>
 </section>
 
-<!-- ================= LEVEL 03 ================= -->
-<section class="scene deep" id="deep" aria-labelledby="h3d">
- <div class="wrap">
-  <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
-  <h2 id="h3d">검증 기록, 문제 해결, 개선할 점</h2>
-
-  <div class="dsec" id="d1">
-   <h3>검증 기록</h3>
-   <div class="scroll"><table class="stack"><thead><tr><th>단계(날짜)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
-    <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI 기본 실행 시험, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
-    <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
-    <tr><td data-l="단계">Foundation-1 (회피·자동 저장·손상 저장 복구 등 기반 보강)</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
-    <tr><td data-l="단계">P1 (2026-12-13, 장비·기술 트리·상점 추가)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
-    <tr><td data-l="단계">통합 시험판 (2026-12-26)</td><td data-l="Rust">456개</td><td data-l="통합">Godot 53종 2,087개 검사 통과</td></tr>
-   </tbody></table></div>
-   <p class="small mute">수치는 각 단계에서 검증한 값입니다.<i class="ev rec">기록</i></p>
-  </div>
-
-  <div class="dsec" id="d2">
+<section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<div class="dsec" id="d2">
    <h3>문제 해결</h3>
    <div class="grid2">
     <div class="panel"><h4>새 캐시 import 크래시</h4>
@@ -181,8 +155,24 @@
      <p>예전 형식(M00)의 저장 파일은 읽기만 하고 덮어쓰지 않습니다. 저장 파일이 손상되면 백업에서 복구하고, 둘 다 손상되면 불러오지 않습니다. P1 기준으로 더 새로운 형식(버전 3 이상)도 불러오지 않았고, 이후 빌드의 저장 형식은 v3입니다.</p></div>
    </div>
   </div>
-
-  <div class="dsec" id="d3">
+</div>
+<div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
+<p class="uh-more">개발 초기<span>Godot와 Rust를 연결하는 기반 단계입니다. 그래픽과 수치는 임시이고 콘텐츠와 재미, 밸런스 확인은 아직 하지 않았습니다</span></p>
+<p class="uh-more">장르 목표: 던전 탐험 · 액션 RPG · 채굴 · 공장 자동화. 탐험, 전투, 정복, 채굴, 건설, 자동화로 이어지는 목표 흐름은 기획이며 아직 모두 구현하지는 않았습니다.</p>
+<div class="dsec" id="d1">
+   <h3>검증 기록</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>단계(날짜)</th><th>Rust 테스트</th><th>합성 입력 통합 테스트</th></tr></thead><tbody>
+    <tr><td data-l="단계">기준선</td><td data-l="Rust">Release 빌드, 헤드리스·GUI 기본 실행 시험, Release 내보내기 후 별도 폴더 실행</td><td data-l="통합">—</td></tr>
+    <tr><td data-l="단계">M00 (첫 프로토타입)</td><td data-l="Rust">57개 (core 55 + 연동 2)</td><td data-l="통합">57개 검사</td></tr>
+    <tr><td data-l="단계">Foundation-1 (회피·자동 저장·손상 저장 복구 등 기반 보강)</td><td data-l="Rust">136개 (core 134 + 연동 2), 성능 테스트 1개 별도</td><td data-l="통합">84개 검사. 공장 500개 설비 × 6000틱 468.6ms</td></tr>
+    <tr><td data-l="단계">P1 (2026-12-13, 장비·기술 트리·상점 추가)</td><td data-l="Rust">178개 (core 176 + 연동 2)</td><td data-l="통합">106개 검사. Release 별도 폴더·최소 PATH·격리 프로필에서도 같은 테스트 통과</td></tr>
+    <tr><td data-l="단계">통합 시험판 (2026-12-26)</td><td data-l="Rust">456개</td><td data-l="통합">Godot 53종 2,087개 검사 통과</td></tr>
+   </tbody></table></div>
+   <p class="small mute">수치는 각 단계에서 검증한 값입니다.<i class="ev rec">실행 기록</i></p>
+  </div>
+</div>
+<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
+<div class="dsec" id="d3">
    <h3>다음에 확인할 것</h3>
    <div class="grid2">
     <div class="panel"><h4>다음에 확인할 것</h4>
@@ -201,8 +191,21 @@
    </div>
    <p class="small mute src">화면 이미지는 2026-12-13 빌드의 테스트 캡처입니다.</p>
   </div>
- </div>
-</section>
+</div>
+<div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p>1인 · AI 적극 활용, 기획·방향은 본인</p>
+</div>
+</div></section>
+
+<!-- ================= LEVEL 02 ================= -->
+
+
+
+
+
+
+<!-- ================= LEVEL 03 ================= -->
+
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="app.js"></script>

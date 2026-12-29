@@ -41,7 +41,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <div class="eyebrow">Basys 3 · MicroBlaze V SoC · C 펌웨어</div>
    <h1 id="h0">FPGA 보드의 LED 16개 밝기를 C 펌웨어로 제어한 조명</h1>
    <p class="uh-sub">켜고 끄는 GPIO만 있는 보드에서, 100 µs Timer 인터럽트로 LED 16개의 밝기를 따로 만들었습니다. 하드웨어는 그대로 두고 C 펌웨어만으로 16가지 효과, 스위치·UART 제어, 120초 자동 공연까지 구현했습니다.</p>
-   <p class="uh-who">1인 · 구현·디버깅은 본인, 일부 코드는 AI 도움</p>
+   <p class="uh-who">1인 · AI 활용</p>
    <div class="cta"><a class="btn pri" href="#demo">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="phone">
@@ -506,6 +506,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   </tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
+<p class="uh-more">구현과 디버깅은 제가 했고, 일부 코드는 AI의 도움을 받았습니다.</p>
 <div id="d5"><h3>개발 과정 및 담당 역할</h3><p>수업에서 만든 SoC 위에 펌웨어 기능을 하나씩 추가하고, 디버깅해서 실물 보드로 시험했습니다.</p><div class="cols">
    <div class="box ext"><h4>직접 학습·구현·디버깅·시험</h4><ul><li>Timer Interrupt 주기 변경</li><li>Software PWM, LED별 밝기와 PWM Table</li><li>Counter 범위 오류 디버깅</li><li>Double Buffering 이해와 적용, PWM 갱신 Flag</li><li>비트마스크 효과, 배열 기반 WAVE</li><li><code>static</code>, <code>volatile</code>, unsigned underflow, 배열 이동</li><li>실제 FPGA 보드 시험과 시연 촬영</li></ul></div>
    <div class="box"><h4>AI 도구 활용</h4><ul><li>ChatGPT와 알고리즘·코드 구조 검토</li><li>일부 후반 조명 효과, AUTO SHOW, 최종 UART 통합 코드는 AI 도움을 받아 작성</li></ul></div>

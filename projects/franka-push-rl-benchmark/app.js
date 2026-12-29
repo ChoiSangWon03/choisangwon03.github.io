@@ -11,6 +11,9 @@ document.addEventListener('click',e=>{const i=e.target.closest('img.zoomable');i
 const closeLb=()=>lb.classList.remove('on');$('lbX').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.setAttribute('controls','')});
+/* 첫 화면 영상은 앞뒤의 글자 안내 카드를 건너뛰고 로봇 장면(3.6~15.3초)만 반복합니다 */
+const hv=document.querySelector('.hero video');
+if(hv){const skip=()=>{if(hv.currentTime<3.6||hv.currentTime>15.3)hv.currentTime=3.6};hv.addEventListener('loadedmetadata',skip);hv.addEventListener('timeupdate',skip);if(hv.readyState)skip()}
 /* 점 그래프 */
 const ch=$('dotChart');
 if(ch){

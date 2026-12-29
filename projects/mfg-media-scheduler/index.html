@@ -7,46 +7,72 @@
 <meta name="description" content="정해진 시각마다 사람이 틀던 안내 영상과 음원을 자동으로 재생합니다.">
 <title>Shopfloor Media Scheduler | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=9">
+<link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
+<link rel="stylesheet" href="../../assets/showroom/case.css?v=1">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
-<script src="../../assets/showroom/brief-motion.js?v=2" defer></script>
-<script src="../../assets/showroom/brief-toc.js?v=1" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+<script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 </head>
 <body>
+<a class="skip" href="#overview">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
+  <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#deep">기술 상세</a>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list">
+   <p>LEVEL 01 · 요약</p><a href="#overview"><b>01</b>한눈에 보기</a><a href="#o1"><b>·</b>왜 만들었나</a><p>LEVEL 02 · 구현</p><a href="#s1"><b>·</b>실행 환경</a><a href="#s2"><b>·</b>동작 흐름</a><a href="#s3"><b>·</b>하루 순서</a><a href="#s4"><b>·</b>예약 확인 순서</a><p>LEVEL 03 · 기술 상세</p><a href="#d1"><b>·</b>프로그램 구조</a><a href="#d2"><b>·</b>핵심 코드</a><a href="#d3"><b>·</b>이렇게 정한 이유</a><a href="#d4"><b>·</b>시험한 방법</a><a href="#d5"><b>·</b>담당 범위</a><a href="#d6"><b>·</b>남은 한계</a><p>이동</p><a href="../../index.html">포트폴리오</a>
+  </div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
-  <button type="button" onclick="window.print()">PDF</button>
+  <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
 </div></header>
-<div class="wrap">
-
 <main>
-<h1>Shopfloor Media Scheduler</h1>
-<dl class="sum"><dt>문제</dt><dd>현장에서는 아침 체조, 안전 교육, 쉬는 시간, 점심, 청소 시간마다 사람이 영상과 음원을 직접 틀었습니다. 시간을 놓치거나 담당자마다 달라질 수 있었습니다.</dd><dt>바꾼 방식</dt><dd>특정 시간이 되면 자동으로 노래가 나오고 정해 둔 영상이 틀어집니다.</dd><dt>확인할 점</dt><dd>앞 영상이 길면 다음 순서를 놓칠 수 있습니다.</dd></dl>
-<p class="who">1인 · AI 도움</p>
-<figure><img src="../../assets/hub/thumbs/mfg-sched.jpg" alt="스케줄러 동작 도식"></figure>
+<section class="hero" id="top"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">Python · VLC 제어 · 시각 스케줄링</div>
+   <h1>정해 둔 시간에 <span>음원과 영상을 자동으로</span> 트는 프로그램</h1>
+   <p class="hero-sub">Shopfloor Media Scheduler. 정해진 시각마다 사람이 틀던 안내 영상과 음원을 자동으로 재생합니다.</p>
+   <p class="who-line">1인 · AI 도움</p>
+   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
+  </div>
+  <figure class="hfig"><img src="../../assets/hub/thumbs/mfg-sched.jpg" alt="스케줄러 동작 도식"></figure>
+ </div>
+</div></section>
 
-<section><h2>왜 만들었나</h2><p>생산 현장에서는 체조, 안전 교육, 쉬는 시간, 점심, 청소 시간마다 누군가 영상이나 음원을 직접 틀어야 했습니다.</p><p>시간을 놓치기도 하고 담당자에 따라 달라질 수 있어, 시간표대로 알아서 재생하는 프로그램을 만들었습니다. 새 장비를 들이지 않고 PC와 VLC를 그대로 썼습니다.</p></section>
-<section><h2>실행 환경</h2><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>PC</td><td>Windows PC 한 대를 켜 둡니다.</td></tr><tr><td>프로그램</td><td>Python 스크립트 하나</td></tr><tr><td>재생기</td><td>VLC (설치본을 불러서 씀)</td></tr><tr><td>미디어</td><td>시간대별 영상과 알림 음원, 안전 교육 영상 폴더</td></tr></tbody></table></div></section>
-<section><h2>동작 흐름</h2><ol class="flow"><li>1초마다 시각 확인</li><li>예약 시각인지, 오늘 이미 틀었는지 확인</li><li>실행 표시를 먼저 올림</li><li>VLC 전체 화면으로 재생</li><li>재생이 끝나면 자동 종료</li></ol></section>
-<section><h2>하루 순서</h2><div class="scroll"><table><thead><tr><th>때</th><th>재생 내용</th></tr></thead><tbody><tr><td>아침</td><td>체조 → 행동 약속 → 안전 교육 영상 1개(무작위)</td></tr><tr><td>쉬는 시간 (하루 두 번)</td><td>휴식 영상, 끝날 때 알림 음원</td></tr><tr><td>점심</td><td>점심 영상(앞부분만), 끝날 때 알림 음원</td></tr><tr><td>퇴근 전</td><td>청소 시간 영상 반복</td></tr></tbody></table></div></section>
-<section><h2>예약 확인 순서</h2><figure class="wide"><svg class="dia" viewBox="0 0 360 304" role="img" aria-label="1초마다 시각을 읽고 예약 시각이며 실행 표시가 꺼져 있을 때만 재생한 뒤 처음으로 돌아가는 순서도"><rect class="" x="80" y="2" width="200" height="42" rx="9"/><text x="180.0" y="27.5" text-anchor="middle">1초 기다리고 시각 읽기</text><path class="ln" d="M180 44L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="80" y="66" width="200" height="42" rx="9"/><text x="180.0" y="91.5" text-anchor="middle">예약 시각인가?</text><path class="ln" d="M180 108L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="80" y="130" width="200" height="42" rx="9"/><text x="180.0" y="155.5" text-anchor="middle">실행 표시가 꺼져 있나?</text><path class="ln" d="M180 172L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="80" y="194" width="200" height="42" rx="9"/><text x="180.0" y="219.5" text-anchor="middle">표시를 켠다</text><path class="ln" d="M180 236L180 258"/><path class="tip" d="M180 258L176 251L184 251Z"/><rect class="hw" x="80" y="258" width="200" height="42" rx="9"/><text x="180.0" y="283.5" text-anchor="middle">VLC로 재생하고 기다린다</text><path class="ln" d="M80 87H30"/><path class="ln" d="M80 151H30"/><path class="ln" d="M80 279H30V23"/><path class="ln" d="M30 23L80 23"/><path class="tip" d="M80 23L73 19L73 27Z"/><text class="sub" x="52" y="80" text-anchor="middle">아니오</text><text class="sub" x="52" y="144" text-anchor="middle">아니오</text><text class="sub" x="196" y="188">예</text></svg><figcaption>예약 하나를 확인하는 순서 (설명용)</figcaption></figure></section>
-<section><h2>프로그램 구조</h2><div class="scroll"><table><thead><tr><th>부분</th><th>하는 일</th></tr></thead><tbody><tr><td>메인 반복</td><td>1초마다 현재 시각을 읽고 예약을 차례로 확인합니다.</td></tr><tr><td>하루 초기화</td><td>근무 시작 전에 실행 표시를 모두 지웁니다.</td></tr><tr><td>아침 재생</td><td>체조, 행동 약속, 안전 교육을 이어서 틉니다.</td></tr><tr><td>쉬는 시간·점심</td><td>영상을 틀고, 끝나는 시각에는 알림 음원만 틉니다.</td></tr><tr><td>청소 시간</td><td>같은 영상을 반복해서 틉니다.</td></tr></tbody></table></div><p>예약 하나는 "시각 조건 + 실행 표시" 한 쌍입니다. 조건이 맞고 표시가 꺼져 있으면 표시를 먼저 켜고 재생합니다.</p></section>
-<section><h2>핵심 코드</h2><h3>안전 교육 영상 고르기</h3><pre class="code" tabindex="0"><code>video_files = [f for f in os.listdir(folder) if f.lower().endswith(&#x27;.mp4&#x27;)]
-random_video = random.choice(video_files)</code></pre><p>폴더에 있는 mp4만 모아 하나를 고릅니다. 영상을 늘릴 때는 폴더에 넣기만 하면 됩니다.</p><h3>화면 없이 음원만 재생</h3><pre class="code" tabindex="0"><code>audio_options = [&quot;--intf&quot;, &quot;dummy&quot;, &quot;--no-video&quot;, &quot;--play-and-exit&quot;]
+<section class="scene" id="overview"><div class="wrap">
+ <div class="lvl"><b>LEVEL 01</b>요약</div>
+ <h2>무엇을, 왜 만들었나</h2>
+ <div class="grid4"><div class="card"><div class="kv">어떤 문제를</div><p>현장에서는 아침 체조, 안전 교육, 쉬는 시간, 점심, 청소 시간마다 사람이 영상과 음원을 직접 틀었습니다. 시간을 놓치거나 담당자마다 달라질 수 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>특정 시간이 되면 자동으로 노래가 나오고 정해 둔 영상이 틀어집니다.</p></div><div class="card"><div class="kv">확인할 점</div><p>앞 영상이 길면 다음 순서를 놓칠 수 있습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>VLC 제어</li><li>시각 스케줄링</li></ul></div></div>
+<div class="blk" id="o1"><h3>왜 만들었나</h3><p>생산 현장에서는 체조, 안전 교육, 쉬는 시간, 점심, 청소 시간마다 누군가 영상이나 음원을 직접 틀어야 했습니다.</p><p>시간을 놓치기도 하고 담당자에 따라 달라질 수 있어, 시간표대로 알아서 재생하는 프로그램을 만들었습니다. 새 장비를 들이지 않고 PC와 VLC를 그대로 썼습니다.</p></div>
+</div></section>
+
+<section class="scene dim" id="showcase"><div class="wrap">
+ <div class="lvl"><b>LEVEL 02</b>구현</div>
+ <h2>어떻게 동작하나</h2>
+<div class="blk" id="s1"><h3>실행 환경</h3><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>PC</td><td>Windows PC 한 대를 켜 둡니다.</td></tr><tr><td>프로그램</td><td>Python 스크립트 하나</td></tr><tr><td>재생기</td><td>VLC (설치본을 불러서 씀)</td></tr><tr><td>미디어</td><td>시간대별 영상과 알림 음원, 안전 교육 영상 폴더</td></tr></tbody></table></div></div>
+<div class="blk" id="s2"><h3>동작 흐름</h3><ol class="flow"><li>1초마다 시각 확인</li><li>예약 시각인지, 오늘 이미 틀었는지 확인</li><li>실행 표시를 먼저 올림</li><li>VLC 전체 화면으로 재생</li><li>재생이 끝나면 자동 종료</li></ol></div>
+<div class="blk" id="s3"><h3>하루 순서</h3><div class="scroll"><table><thead><tr><th>때</th><th>재생 내용</th></tr></thead><tbody><tr><td>아침</td><td>체조 → 행동 약속 → 안전 교육 영상 1개(무작위)</td></tr><tr><td>쉬는 시간 (하루 두 번)</td><td>휴식 영상, 끝날 때 알림 음원</td></tr><tr><td>점심</td><td>점심 영상(앞부분만), 끝날 때 알림 음원</td></tr><tr><td>퇴근 전</td><td>청소 시간 영상 반복</td></tr></tbody></table></div></div>
+<div class="blk" id="s4"><h3>예약 확인 순서</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 304" role="img" aria-label="1초마다 시각을 읽고 예약 시각이며 실행 표시가 꺼져 있을 때만 재생한 뒤 처음으로 돌아가는 순서도"><rect class="" x="80" y="2" width="200" height="42" rx="9"/><text x="180.0" y="27.5" text-anchor="middle">1초 기다리고 시각 읽기</text><path class="ln" d="M180 44L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="80" y="66" width="200" height="42" rx="9"/><text x="180.0" y="91.5" text-anchor="middle">예약 시각인가?</text><path class="ln" d="M180 108L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="80" y="130" width="200" height="42" rx="9"/><text x="180.0" y="155.5" text-anchor="middle">실행 표시가 꺼져 있나?</text><path class="ln" d="M180 172L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="80" y="194" width="200" height="42" rx="9"/><text x="180.0" y="219.5" text-anchor="middle">표시를 켠다</text><path class="ln" d="M180 236L180 258"/><path class="tip" d="M180 258L176 251L184 251Z"/><rect class="hw" x="80" y="258" width="200" height="42" rx="9"/><text x="180.0" y="283.5" text-anchor="middle">VLC로 재생하고 기다린다</text><path class="ln" d="M80 87H30"/><path class="ln" d="M80 151H30"/><path class="ln" d="M80 279H30V23"/><path class="ln" d="M30 23L80 23"/><path class="tip" d="M80 23L73 19L73 27Z"/><text class="sub" x="52" y="80" text-anchor="middle">아니오</text><text class="sub" x="52" y="144" text-anchor="middle">아니오</text><text class="sub" x="196" y="188">예</text></svg><figcaption>예약 하나를 확인하는 순서 (설명용)</figcaption></figure></div>
+</div></section>
+
+<section class="scene" id="deep"><div class="wrap">
+ <div class="lvl"><b>LEVEL 03</b>기술 상세</div>
+ <h2>코드와 판단, 한계</h2>
+<div class="blk" id="d1"><h3>프로그램 구조</h3><div class="scroll"><table><thead><tr><th>부분</th><th>하는 일</th></tr></thead><tbody><tr><td>메인 반복</td><td>1초마다 현재 시각을 읽고 예약을 차례로 확인합니다.</td></tr><tr><td>하루 초기화</td><td>근무 시작 전에 실행 표시를 모두 지웁니다.</td></tr><tr><td>아침 재생</td><td>체조, 행동 약속, 안전 교육을 이어서 틉니다.</td></tr><tr><td>쉬는 시간·점심</td><td>영상을 틀고, 끝나는 시각에는 알림 음원만 틉니다.</td></tr><tr><td>청소 시간</td><td>같은 영상을 반복해서 틉니다.</td></tr></tbody></table></div><p>예약 하나는 "시각 조건 + 실행 표시" 한 쌍입니다. 조건이 맞고 표시가 꺼져 있으면 표시를 먼저 켜고 재생합니다.</p></div>
+<div class="blk" id="d2"><h3>핵심 코드</h3><h4>안전 교육 영상 고르기</h4><pre class="code" tabindex="0"><code>video_files = [f for f in os.listdir(folder) if f.lower().endswith(&#x27;.mp4&#x27;)]
+random_video = random.choice(video_files)</code></pre><p>폴더에 있는 mp4만 모아 하나를 고릅니다. 영상을 늘릴 때는 폴더에 넣기만 하면 됩니다.</p><h4>화면 없이 음원만 재생</h4><pre class="code" tabindex="0"><code>audio_options = [&quot;--intf&quot;, &quot;dummy&quot;, &quot;--no-video&quot;, &quot;--play-and-exit&quot;]
 
 def end_audio():
-    subprocess.Popen([vlc_path] + audio_options + [end_sound]).wait()</code></pre><p>VLC 창이 뜨지 않게 하고, 끝나면 알아서 닫히게 합니다.</p><h3>점심 영상은 앞부분만</h3><pre class="code" tabindex="0"><code>subprocess.Popen([vlc_path] + vlc_options + [&quot;--stop-time=60&quot;, lunch_video]).wait()</code></pre><p>VLC 옵션으로 재생 길이를 자릅니다. 영상 파일은 손대지 않습니다.</p><p class="note">코드는 원본에서 필요한 부분만 줄여 옮겼고, 변수 이름 일부를 짧게 바꿨습니다.</p></section>
-<section><h2>이렇게 정한 이유</h2><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>플레이어를 만들지 않고 VLC를 부른다</td><td>이미 잘 돌아가는 VLC를 써서 만들 범위를 줄였습니다.</td></tr><tr><td>예약마다 실행 표시를 둔다</td><td>1초마다 시각을 보기 때문에, 표시가 없으면 같은 1분 동안 여러 번 실행됩니다.</td></tr><tr><td>안전 교육 영상은 무작위로 고른다</td><td>매일 같은 영상만 반복되지 않게 합니다.</td></tr></tbody></table></div><p>영상은 전체 화면으로 자막 없이, 알림 음원은 창 없이 재생합니다. 아침 순서는 9시대에 한 번만 재생하므로 PC를 조금 늦게 켜도 그때 시작합니다.</p></section>
-<section><h2>시험한 방법</h2><p>제 노트북에 공용 노트북과 같은 폴더 구조로 시험 환경을 만들고 직접 돌려 봤습니다.</p><p>정상으로 동작하는 걸 확인한 뒤 공용 노트북에 적용했습니다.</p></section>
-<section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>생산 현장에서 실제로 사용</li></ul></section>
-<section><h2>남은 한계</h2><figure class="wide"><svg class="dia" viewBox="0 0 360 146" role="img" aria-label="앞 영상이 끝나기 전에 다음 예약 시각이 지나가면 실행되지 않는다는 도식"><text x="2" y="30">예약</text><text x="2" y="86">재생</text><path class="ln" d="M60 40H356"/><path class="ln" d="M110 26V40M230 26V40"/><text class="sub" x="110" y="18" text-anchor="middle">예약 1</text><text class="sub" x="230" y="18" text-anchor="middle">예약 2</text><rect x="110" y="66" width="170" height="32" rx="6"/><text x="195" y="87" text-anchor="middle">긴 영상 재생 중</text><rect class="bad" x="206" y="112" width="100" height="30" rx="6"/><text x="256" y="132" text-anchor="middle">놓침</text><path class="ln" d="M230 40L230 66"/><path class="tip" d="M230 66L226 59L234 59Z"/></svg><figcaption>남은 한계: 재생이 끝날 때까지 시각 확인이 멈춥니다. (설명용)</figcaption></figure><ul><li>재생이 끝날 때까지 반복문이 멈춰서, 앞 영상이 길면 다음 순서를 놓칠 수 있습니다. 재생을 별도 스레드로 나누는 것이 다음 계획입니다.</li><li>실행 표시는 메모리에만 있어 프로그램을 다시 켜면 지워집니다.</li><li>휴일·교대 근무는 고려하지 않고, 시간표를 바꾸려면 코드를 고쳐야 합니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
-<ul class="tags"><li>Python</li><li>VLC 제어</li><li>시각 스케줄링</li></ul>
+    subprocess.Popen([vlc_path] + audio_options + [end_sound]).wait()</code></pre><p>VLC 창이 뜨지 않게 하고, 끝나면 알아서 닫히게 합니다.</p><h4>점심 영상은 앞부분만</h4><pre class="code" tabindex="0"><code>subprocess.Popen([vlc_path] + vlc_options + [&quot;--stop-time=60&quot;, lunch_video]).wait()</code></pre><p>VLC 옵션으로 재생 길이를 자릅니다. 영상 파일은 손대지 않습니다.</p><p class="note">코드는 원본에서 필요한 부분만 줄여 옮겼고, 변수 이름 일부를 짧게 바꿨습니다.</p></div>
+<div class="blk" id="d3"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>플레이어를 만들지 않고 VLC를 부른다</td><td>이미 잘 돌아가는 VLC를 써서 만들 범위를 줄였습니다.</td></tr><tr><td>예약마다 실행 표시를 둔다</td><td>1초마다 시각을 보기 때문에, 표시가 없으면 같은 1분 동안 여러 번 실행됩니다.</td></tr><tr><td>안전 교육 영상은 무작위로 고른다</td><td>매일 같은 영상만 반복되지 않게 합니다.</td></tr></tbody></table></div><p>영상은 전체 화면으로 자막 없이, 알림 음원은 창 없이 재생합니다. 아침 순서는 9시대에 한 번만 재생하므로 PC를 조금 늦게 켜도 그때 시작합니다.</p></div>
+<div class="blk" id="d4"><h3>시험한 방법</h3><p>제 노트북에 공용 노트북과 같은 폴더 구조로 시험 환경을 만들고 직접 돌려 봤습니다.</p><p>정상으로 동작하는 걸 확인한 뒤 공용 노트북에 적용했습니다.</p></div>
+<div class="blk" id="d5"><h3>담당 범위</h3><ul><li>1인 · AI 도움</li><li>생산 현장에서 실제로 사용</li></ul></div>
+<div class="blk" id="d6"><h3>남은 한계</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 146" role="img" aria-label="앞 영상이 끝나기 전에 다음 예약 시각이 지나가면 실행되지 않는다는 도식"><text x="2" y="30">예약</text><text x="2" y="86">재생</text><path class="ln" d="M60 40H356"/><path class="ln" d="M110 26V40M230 26V40"/><text class="sub" x="110" y="18" text-anchor="middle">예약 1</text><text class="sub" x="230" y="18" text-anchor="middle">예약 2</text><rect x="110" y="66" width="170" height="32" rx="6"/><text x="195" y="87" text-anchor="middle">긴 영상 재생 중</text><rect class="bad" x="206" y="112" width="100" height="30" rx="6"/><text x="256" y="132" text-anchor="middle">놓침</text><path class="ln" d="M230 40L230 66"/><path class="tip" d="M230 66L226 59L234 59Z"/></svg><figcaption>남은 한계: 재생이 끝날 때까지 시각 확인이 멈춥니다. (설명용)</figcaption></figure><ul><li>재생이 끝날 때까지 반복문이 멈춰서, 앞 영상이 길면 다음 순서를 놓칠 수 있습니다. 재생을 별도 스레드로 나누는 것이 다음 계획입니다.</li><li>실행 표시는 메모리에만 있어 프로그램을 다시 켜면 지워집니다.</li><li>휴일·교대 근무는 고려하지 않고, 시간표를 바꾸려면 코드를 고쳐야 합니다.</li></ul><p class="note">당시 현장에서 쓴 코드와 기록을 보고 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></div>
+</div></section>
 </main>
-</div>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 </body>
 </html>

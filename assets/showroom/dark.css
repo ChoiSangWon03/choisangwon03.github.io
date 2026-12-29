@@ -63,3 +63,10 @@ html[data-hw][data-theme=light]{--label:#8a5312}
 
 /* width·height 속성이 있는 사진은 CSS가 정한 비율(aspect-ratio)대로 높이를 맞춥니다. 속성 높이(예: 720)로 세로로 늘어나 잘리지 않게 합니다. */
 :where(main img[width][height]){height:auto}
+
+/* 첫 화면: 글은 왼쪽, 대표 화면은 오른쪽 (RoboLink-4와 같은 두 칸). 좁은 화면에서는 위아래로 쌓입니다. */
+@media(min-width:960px){
+.hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage){display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:44px;align-items:center}
+.hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage)>figure.stage{margin:0;max-width:none}
+.hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage) h1{font-size:clamp(32px,3.6vw,50px)}
+}

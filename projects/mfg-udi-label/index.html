@@ -1,0 +1,40 @@
+<!doctype html>
+<html data-hw data-g="mfg" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="웹과 라벨 편집기를 오가던 17단계 작업을, 한 화면에 값을 넣으면 라벨 PDF가 나오게 바꿨습니다.">
+<title>Production UDI Label Automation | 최상원</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
+<div class="wrap">
+
+<main>
+<h1>Production UDI Label Automation</h1>
+<dl class="sum"><dt>문제</dt><dd>장비 한 대를 출하하려면 UDI 발급 사이트, 이미지 편집, 라벨 편집기를 오가며 같은 값을 여러 번 넣어야 했습니다. 17단계였습니다.</dd><dt>바꾼 방식</dt><dd>한 화면에 값을 넣으면 라벨 PDF가 나옵니다.</dd><dt>확인할 점</dt><dd>만든 PDF는 사람이 확인한 뒤 인쇄합니다.</dd></dl>
+<p class="who">1인 · AI 도움</p>
+<figure><img src="../../assets/hub/thumbs/mfg-udi.jpg" alt="생산 라벨 자동화 흐름 도식"></figure>
+
+<section><h2>처리 흐름</h2><ol class="flow"><li>제품·국가·번호 범위·날짜 입력</li><li>값 확인</li><li>제품별 설정 읽기</li><li>브라우저 자동 조작으로 UDI 생성</li><li>라벨 3종 PDF 조립</li><li class="ok">사람이 확인한 뒤 인쇄</li></ol></section>
+<section><h2>만드는 라벨</h2><div class="scroll"><table><thead><tr><th>라벨</th><th>용도</th></tr></thead><tbody><tr><td>메인 라벨</td><td>장비 본체 (국가별 양식)</td></tr><tr><td>핸드피스 라벨</td><td>손에 쥐는 부속</td></tr><tr><td>세트 패키지 라벨</td><td>포장 상자</td></tr></tbody></table></div></section>
+<section><h2>구현</h2><ul><li>라벨 크기, 이미지·글자 위치, 매수를 코드에 박지 않고 제품별 설정 파일에서 읽습니다. 새 제품은 설정만 더하면 됩니다.</li><li>번호 범위가 거꾸로이거나 날짜가 6자리 숫자가 아니면 시작하지 않습니다.</li><li>계정 정보는 코드에 쓰지 않고 별도 파일에서 읽습니다.</li></ul></section>
+<section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>생산 현장 출하 라벨 업무에 적용</li></ul></section>
+<section><h2>한계</h2><ul><li>발급 사이트의 화면 구조가 바뀌면 자동 조작 코드를 고쳐야 합니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<ul class="tags"><li>Python</li><li>Tkinter</li><li>Selenium</li><li>ReportLab</li><li>OpenCV</li></ul>
+</main>
+</div>
+</body>
+</html>

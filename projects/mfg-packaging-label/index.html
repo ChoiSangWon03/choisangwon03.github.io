@@ -1,0 +1,39 @@
+<!doctype html>
+<html data-hw data-g="mfg" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="출고 소모품마다 반복하던 UDI 생성과 날짜 입력을, 제품·작업일·유효기간만 넣으면 끝나게 바꿨습니다.">
+<title>Packaging UDI Label Automation | 최상원</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
+<div class="wrap">
+
+<main>
+<h1>Packaging UDI Label Automation</h1>
+<dl class="sum"><dt>문제</dt><dd>포장팀이 따로 출고하는 소모품마다 UDI를 만들고, 이미지를 저장해 편집하고, 작업일과 유효기간을 넣어 인쇄하는 일을 반복했습니다.</dd><dt>바꾼 방식</dt><dd>제품·작업일·유효기간만 넣으면 라벨이 만들어집니다.</dd><dt>확인할 점</dt><dd>인쇄는 사람이 확인한 뒤 직접 실행합니다.</dd></dl>
+<p class="who">1인 · AI 도움</p>
+<figure><img src="../../assets/hub/thumbs/mfg-pack.jpg" alt="포장 라벨 생성 흐름 도식"></figure>
+
+<section><h2>처리 흐름</h2><ol class="flow"><li>제품 선택, 작업일·유효기간 입력</li><li>값 확인</li><li>제품별 설정 읽기</li><li>브라우저 자동 조작으로 UDI 생성</li><li>UDI 이미지와 번호 가져오기</li><li>라벨 PDF 조립</li><li class="ok">사람이 확인한 뒤 인쇄</li></ol></section>
+<section><h2>구현</h2><ul><li>장비 라벨 프로그램과 분리해 포장팀에 필요한 입력만 남겼습니다.</li><li>UDI 이미지와 문자열을 함께 가져와 한 장에 배치합니다.</li><li>PDF 크기와 좌표를 제품별 설정 파일로 분리했습니다.</li><li>작업일과 유효기간이 6자리 숫자가 아니면 시작하지 않습니다.</li></ul></section>
+<section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>포장팀 업무에 적용</li></ul></section>
+<section><h2>한계</h2><ul><li>발급 사이트의 화면 구조나 네트워크 상태에 따라 자동 조작이 실패할 수 있습니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<ul class="tags"><li>Python</li><li>Tkinter</li><li>Selenium</li><li>ReportLab</li><li>OpenCV</li></ul>
+</main>
+</div>
+</body>
+</html>

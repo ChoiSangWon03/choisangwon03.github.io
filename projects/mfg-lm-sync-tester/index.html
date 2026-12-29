@@ -1,0 +1,40 @@
+<!doctype html>
+<html data-hw data-g="mfg" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="눈으로 보던 동기 검사를, 전류 센서 하나로 시간 간격을 재서 판정하는 지그로 바꿨습니다.">
+<title>LM Guide Ass&#x27;y Sync Tester | 최상원</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
+<div class="wrap">
+
+<main>
+<h1>LM Guide Ass&#x27;y Sync Tester</h1>
+<dl class="sum"><dt>문제</dt><dd>부품을 조립하는 업체가 바뀌어, 새로 들어오는 부품이 전처럼 두 쪽이 함께 움직이는지 확인해야 했습니다. 눈으로 비교하면 사람마다 판단이 달랐습니다.</dd><dt>바꾼 방식</dt><dd>전류 센서 하나로 두 기준값 사이의 시간 간격을 재서 판정합니다.</dd><dt>확인할 점</dt><dd>두 구동부의 도착 시각 차를 직접 잰 값은 아닙니다.</dd></dl>
+<p class="who">1인 · AI 도움 · 판정 기준·시험 순서, 회로 구성, 부품 실장·납땜은 직접</p>
+<figure><img src="../../assets/hub/thumbs/mfg-lm.jpg" alt="LM Guide 지그의 전류 판정 도식"></figure>
+
+<section><h2>검사 흐름</h2><ol class="flow"><li>버튼 누름</li><li class="hw">한쪽 끝으로 보내 정렬</li><li class="hw">전진·후진하며 전류 측정</li><li>간격 Δt를 허용 시간과 비교</li><li class="ok">4회 왕복 모두 통과 → 초록 LED</li><li class="bad">하나라도 초과 → 적색 LED·부저, 정지</li></ol></section>
+<section><h2>판정 원리</h2><p>구동부가 끝점에 닿으면 더 움직이지 못해 모터 전류가 올라갑니다. 전류가 낮은 기준 L을 넘는 시각 t1과 높은 기준 H를 넘는 시각 t2를 재고, 간격 Δt = t2 − t1이 허용 시간 이상이면 불합격으로 봅니다. 3초 안에 H에 닿지 않아도 불합격입니다.</p><figure><img src="../manufacturing-automation/media/dt-judgement.svg" alt="전류가 두 기준값을 지나는 시간 간격으로 판정하는 도식"><figcaption>설명용 도식입니다. 실제 기준값은 싣지 않습니다.</figcaption></figure></section>
+<section><h2>구성</h2><div class="scroll"><table><thead><tr><th>부품</th><th>하는 일</th></tr></thead><tbody><tr><td>Arduino Nano</td><td>시작 입력, 전류값 처리, 모터·LED·부저 제어</td></tr><tr><td>INA219</td><td>모터에 흐르는 전류 측정 (I2C)</td></tr><tr><td>모터 드라이버</td><td>정방향·역방향·정지</td></tr><tr><td>12 V 전원 장치와 DC-DC 변환기</td><td>모터용 12 V, 제어기용 5 V</td></tr><tr><td>버튼 · LED 2개 · 부저</td><td>검사 시작과 결과 표시</td></tr><tr><td>커패시터</td><td>모터를 켜고 끌 때 생기는 전압 흔들림 완화</td></tr></tbody></table></div></section>
+<section><h2>담당 범위</h2><ul><li>검사 방법, 합격 기준, 시험 순서</li><li>회로 구성, 부품 실장·납땜</li><li>실제 부품으로 동작을 확인하며 기준값 설정</li><li>외관과 220 V 입력 전원부는 외주 제작</li></ul></section>
+<section><h2>한계</h2><ul><li>전류 센서가 하나라서 두 구동부의 도착 시각 차를 직접 잰 값은 아닙니다.</li><li>기준값은 그때의 모터·기구·전원에 맞춘 값이라 다른 부품에는 다시 정해야 합니다.</li><li>마찰, 전원 변동, 센서 오차가 결과에 영향을 줄 수 있습니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<ul class="tags"><li>Arduino</li><li>C/C++</li><li>INA219 전류센서</li><li>모터 드라이버</li></ul>
+</main>
+</div>
+</body>
+</html>

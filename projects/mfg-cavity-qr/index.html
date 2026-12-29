@@ -1,0 +1,40 @@
+<!doctype html>
+<html data-hw data-g="mfg" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="하나씩 만들던 QR 라벨을, 시작·끝 번호만 넣으면 PDF 한 번으로 만듭니다.">
+<title>Cavity QR Label Generator | 최상원</title>
+<link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<script src="../../assets/showroom/dark.js"></script>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../index.html">최상원</a>
+ <nav aria-label="페이지 이동">
+  <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
+  <button type="button" onclick="window.print()">PDF</button>
+ </nav>
+</div></header>
+<div class="wrap">
+
+<main>
+<h1>Cavity QR Label Generator</h1>
+<dl class="sum"><dt>문제</dt><dd>제품과 그 안에 들어가는 부품 두 가지의 일련번호를 확인해 QR 라벨을 하나씩 손으로 만들었습니다.</dd><dt>바꾼 방식</dt><dd>시작·끝 번호를 넣으면 PDF 한 번으로 만듭니다.</dd><dt>확인할 점</dt><dd>빈 값이나 거꾸로 된 범위는 PDF를 만들기 전에 막습니다.</dd></dl>
+<p class="who">1인 · AI 도움</p>
+<figure><img src="../../assets/hub/thumbs/mfg-cavity.jpg" alt="QR 라벨 배치와 생성 흐름 도식"></figure>
+
+<section><h2>처리 흐름</h2><ol class="flow"><li>제품 코드·날짜·번호 범위 입력</li><li>부품 2종 일련번호 입력</li><li>값 확인</li><li>번호마다 QR 3개 생성</li><li>80×35 mm PDF 배치</li><li class="ok">제품별 폴더에 저장 → 인쇄</li></ol></section>
+<section><h2>라벨 한 장의 내용</h2><div class="scroll"><table><thead><tr><th>항목</th><th>담긴 값</th></tr></thead><tbody><tr><td>QR 1</td><td>제품 일련번호 (제품 코드-날짜-번호)</td></tr><tr><td>QR 2 · 3</td><td>안에 들어가는 부품 2종의 일련번호</td></tr><tr><td>글자</td><td>같은 번호 3개를 사람이 읽을 수 있게 표시</td></tr></tbody></table></div></section>
+<section><h2>구현</h2><ul><li>QR은 버전 2, 오류 정정 H로 고정해 크기가 늘 같습니다. 담을 수 있는 값은 14바이트까지입니다.</li><li>시작 번호만 넣으면 한 장, 끝 번호까지 넣으면 범위 전체를 만듭니다.</li><li>빈 값, 숫자가 아닌 번호, 거꾸로 된 범위는 PDF를 만들기 전에 막습니다.</li></ul></section>
+<section><h2>담당 범위</h2><ul><li>1인 · AI 도움</li><li>라벨 작업에 실제로 적용</li></ul></section>
+<section><h2>한계</h2><ul><li>라벨 모양과 제품 코드가 코드에 고정되어 있습니다.</li><li>이력 데이터베이스는 없고, 라벨을 같은 형식으로 만드는 도구입니다.</li></ul><p class="note">당시 현장에서 쓴 기록을 정리했습니다. 지금 환경에서 다시 실행해 확인하지는 않았습니다.</p></section>
+<ul class="tags"><li>Python</li><li>QR 코드</li><li>PDF 생성</li></ul>
+</main>
+</div>
+</body>
+</html>

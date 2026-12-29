@@ -7,7 +7,7 @@
 <meta name="description" content="장비에 조립한 뒤에야 알던 동작 불량을, 조립 전에 채널 3개로 따로 확인하는 지그입니다.">
 <title>Shutter Ass&#x27;y Functional Tester | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/brief.css?v=4">
+<link rel="stylesheet" href="../../assets/showroom/brief.css?v=5">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
@@ -28,6 +28,7 @@
 <p class="who">1인 · AI 도움 · 판정 기준·시험 순서, 외관 3D 설계·출력은 직접</p>
 <figure><img src="../../assets/hub/thumbs/mfg-shutter.jpg" alt="Shutter 지그의 3채널 판정 도식"></figure>
 
+<section><h2>실물</h2><div class="shots"><figure style="width:220px"><img src="media/shutter_test_jig_operation.jpg" width="220" height="318" alt="검사를 마친 Shutter 지그의 초록 LED 3개와 LCD 표시"><figcaption>검사를 마친 화면</figcaption></figure><figure style="width:180px"><img src="media/shutter_test_jig.jpg" width="180" height="131" alt="3D 출력 케이스에 담은 Shutter 지그 외관"><figcaption>지그 외관</figcaption></figure></div></section>
 <section><h2>검사 흐름</h2><ol class="flow"><li>버튼 누름</li><li>처음 센서 상태 확인</li><li class="hw">릴레이 ON → 부품 구동</li><li>센서가 바뀌었는지 확인</li><li class="hw">릴레이 OFF</li><li>원래 상태로 돌아왔는지 확인</li><li class="ok">4회 모두 통과 → 초록 LED</li><li class="bad">실패 채널 → 적색 LED, 부저</li></ol></section>
 <section><h2>판정 방법</h2><p>채널 3개를 한 번에 검사합니다. 처음부터 센서가 정상이 아닌 채널은 릴레이를 켜지 않고 바로 불합격으로 표시합니다. 구동이나 복귀에서 실패한 채널은 그 뒤 반복에서 빼고, 나머지는 계속 검사합니다. 검사가 끝나면 모든 릴레이를 끕니다.</p></section>
 <section><h2>구성</h2><div class="scroll"><table><thead><tr><th>부품</th><th>하는 일</th></tr></thead><tbody><tr><td>Arduino</td><td>검사 순서와 판정</td></tr><tr><td>릴레이 모듈 3채널</td><td>솔레노이드 전원 켜기·끄기</td></tr><tr><td>부품 보드의 센서</td><td>동작·복귀 상태 확인</td></tr><tr><td>16×2 I2C LCD</td><td>검사 상태와 배터리 잔량 표시</td></tr><tr><td>LED(채널별 초록·적색) · 부저</td><td>작업자에게 결과 알림</td></tr><tr><td>18650 배터리 3개 · 강압 모듈</td><td>휴대용 전원 (구동 약 12 V, 제어 5 V)</td></tr><tr><td>3D 출력 케이스·전면 패널</td><td>버튼·화면·커넥터 배치</td></tr></tbody></table></div></section>

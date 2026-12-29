@@ -120,3 +120,6 @@ a{text-decoration:none}.hero b,.hero strong{color:#111}.foot{display:none!import
 }
 
 @media print{.hero-sub b{color:#111}}
+
+/* 지표 칸이 좁을 때 수치가 칸 밖으로 넘치지 않게 줄을 바꿉니다 */
+main .stats dd.num b{white-space:normal}

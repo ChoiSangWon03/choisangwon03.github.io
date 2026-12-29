@@ -68,5 +68,5 @@ html[data-hw][data-theme=light]{--label:#8a5312}
 @media(min-width:960px){
 .hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage){display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:44px;align-items:center}
 .hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage)>figure.stage{margin:0;max-width:none}
-.hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage) h1{font-size:clamp(32px,3.6vw,50px)}
+.hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage) h1{font-size:clamp(30px,3.2vw,46px);word-break:keep-all}
 }

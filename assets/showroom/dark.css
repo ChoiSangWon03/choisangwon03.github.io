@@ -60,3 +60,6 @@ html[data-hw][data-theme=light]{--label:#8a5312}
 /* 범위·주의 안내 상자는 실패가 아니므로 구리색 */
 :root:not([data-theme=light])[data-g] main .scope{border-color:rgba(212,154,82,.55);background:rgba(212,154,82,.09)}
 :root:not([data-theme=light])[data-g] main .scope b{color:#d49a52}
+
+/* width·height 속성이 있는 사진은 CSS가 정한 비율(aspect-ratio)대로 높이를 맞춥니다. 속성 높이(예: 720)로 세로로 늘어나 잘리지 않게 합니다. */
+:where(main img[width][height]){height:auto}

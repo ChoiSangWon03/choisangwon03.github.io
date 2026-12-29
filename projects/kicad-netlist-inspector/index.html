@@ -10,7 +10,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
 <link rel="stylesheet" href="verdict.css?v=silver1">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone4" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone6" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--ac:var(--tone);--cobalt:var(--tone);}</style>
 </head>
@@ -89,7 +89,7 @@
 
 <section class="scene" id="matrix"><div class="wrap">
  <div class="lvl"><b>LEVEL 02</b>구현 쇼케이스 · 판정 매트릭스</div>
- <div class="head"><h2>합성 회로 10개가 각각 어떤 판정을 받는가</h2>
+ <div class="head"><h2>시험용 입력 10개가 각각 어떤 판정을 받는가</h2>
  <p>M01의 시험용 입력 10개를 돌렸습니다. 오류를 넣은 7개는 FAIL, 근거가 부족한 2개는 UNKNOWN, 정상 1개는 PASS로 나왔습니다. 판정과 코드는 미리 적어 둔 정답과 일치했습니다.</p></div>
  <div class="xp" id="x01"></div>
  <div class="static fold"><div class="scroll"><table class="stack"><thead><tr><th>시험 입력</th><th>변이</th><th>판정</th><th>코드</th></tr></thead><tbody><tr><td><code>good</code></td><td>정상 배선(오탐 비교 시험)</td><td>PASS</td><td>—</td></tr><tr><td><code>uart_swapped</code></td><td>ESP의 UART RX/TX를 서로 바꿔 연결</td><td>FAIL</td><td>PINS_NOT_CONNECTED, PIN_NET_MISMATCH</td></tr><tr><td><code>power_missing</code></td><td>U2의 전원 핀이 연결되지 않음</td><td>FAIL</td><td>PIN_NET_MISMATCH</td></tr><tr><td><code>ground_wrong</code></td><td>ESP의 GND가 VCC에 연결됨</td><td>FAIL</td><td>ISOLATION_VIOLATION, PIN_NET_MISMATCH</td></tr><tr><td><code>component_missing</code></td><td>필수 부품(ESP)이 넷리스트에 없음</td><td>FAIL</td><td>MISSING_COMPONENT</td></tr><tr><td><code>duplicate_pin</code></td><td>같은 핀이 서로 다른 net에 중복 배정됨</td><td>FAIL</td><td>AMBIGUOUS_PIN, PIN_MULTIPLE_NETS</td></tr><tr><td><code>unsupported_version</code></td><td>지원하지 않는 넷리스트 형식 버전</td><td>UNKNOWN</td><td>UNSUPPORTED_FORMAT</td></tr><tr><td><code>insufficient_inventory</code></td><td>핀 목록 정보가 부족해 일부 핀을 관측하지 못함</td><td>UNKNOWN</td><td>PIN_NOT_OBSERVED</td></tr><tr><td><code>malformed_xml</code></td><td>XML이 깨져 있음</td><td>FAIL</td><td>MALFORMED_XML</td></tr><tr><td><code>malformed_contract</code></td><td>규칙 JSON이 잘못됨</td><td>FAIL</td><td>INVALID_CONTRACT</td></tr></tbody></table></div></div>

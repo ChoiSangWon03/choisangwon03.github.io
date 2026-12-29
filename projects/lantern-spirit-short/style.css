@@ -155,3 +155,6 @@ html:not(.js) .tl-bar button{cursor:default}
 .meter{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--rule);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;width:0;background:var(--g)}
 @media print{:root,.hero{--fear:#4d5157;--resolve:#65696f;--surprise:#5c6066;--joy:#676b71}}
+
+/* 비교 이미지는 원래 비율(1280×397) 그대로 보여 줍니다 */
+.gal.two img{aspect-ratio:auto}

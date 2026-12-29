@@ -43,4 +43,13 @@ svg.dia{display:block;width:100%;max-width:520px;height:auto;margin:20px auto 0;
 .dia text{fill:var(--ink)}.dia .sub{fill:var(--ink2);font-size:11.5px}
 .dia .ln{fill:none;stroke:var(--ink2);stroke-width:1.5}.dia .tip{fill:var(--ink2);stroke:none}
 .dia .wave{fill:none;stroke:var(--copper);stroke-width:2}.dia .sig{fill:none;stroke:var(--blue);stroke-width:2}
-@media print{svg.dia{max-width:96mm;break-inside:avoid}figure.wide{width:88%}section{break-inside:avoid}.tags{margin-top:12px;break-before:avoid}}
+@media print{svg.dia{max-width:96mm;break-inside:avoid}figure.wide{width:88%}section{break-inside:auto}figure,table{break-inside:avoid}h2,h3{break-after:avoid;break-inside:avoid}h2::before,h3::before{content:"";display:block;height:50mm;margin-bottom:-50mm}.tags{margin-top:12px;break-before:avoid}}
+/* 제조 도구 상세: 코드 */
+pre.code{margin:14px 0 6px;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font:12.5px/1.6 ui-monospace,Consolas,"D2Coding",monospace;white-space:pre;overflow-x:auto;word-break:normal;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h3{font-size:15.5px;margin:26px 0 8px}
+@media print{pre.code{white-space:pre-wrap;font-size:8.5pt;break-inside:avoid}h3{break-after:avoid}}
+/* 제조 도구 상세: 지그 안쪽 사진 */
+.duo{display:grid;grid-template-columns:1fr 1.45fr;gap:14px;align-items:start;margin-top:14px}.duo figure{margin:0;break-inside:avoid}
+figure.photo img{width:auto;max-width:100%;max-height:480px;margin:0 auto}figure.photo figcaption{text-align:center}
+@media(max-width:560px){.duo{grid-template-columns:1fr}}
+@media print{figure.photo{width:auto}figure.photo img{max-height:75mm}.duo figure{width:auto}.duo img{max-height:68mm;width:auto;max-width:100%}}

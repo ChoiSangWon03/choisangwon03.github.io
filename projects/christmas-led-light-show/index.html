@@ -84,7 +84,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene" id="overview" aria-labelledby="hov">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b> 요약</div>
-  <h2 id="hov">LED를 켜고 끄는 보드에서, 밝기를 그리는 조명 장치로</h2>
+  <h2 id="hov">ON/OFF만 되던 LED를 밝기 제어 조명으로</h2>
   <div class="ov">
    <div class="ov-w">
     <h3>무엇을 만들었나</h3>
@@ -158,7 +158,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 </section>
 
 <!-- ================= LEVEL 02 ================= -->
-<div class="band night" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 쇼케이스</div><p>먼저 실제 보드 영상으로 결과를 보고, 그 밝기가 어떻게 만들어지는지 스크롤하고 조작하며 따라갈 수 있습니다. 시간이 없다면 <a href="#deep">기술 상세</a>로 바로 가세요.</p></div></div>
+<div class="band night" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 쇼케이스</div><p>실제 보드 영상으로 결과를 먼저 보고, 아래에서 밝기가 만들어지는 과정을 직접 조작해 볼 수 있습니다. 바로 <a href="#deep">기술 상세</a>를 봐도 됩니다.</p></div></div>
 
 <section class="scene night" id="demo" aria-labelledby="hd">
  <div class="wrap">
@@ -533,7 +533,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene" id="d5" aria-labelledby="hd5">
  <div class="wrap">
   <h2 id="hd5">개발 과정 및 담당 역할</h2>
-  <p>수업에서 만든 SoC 환경 위에서 펌웨어를 단계적으로 늘리며 구현하고 디버깅하고 실물로 시험했습니다.</p>
+  <p>수업에서 만든 SoC 위에 펌웨어 기능을 하나씩 추가하고, 디버깅해서 실물 보드로 시험했습니다.</p>
   <div class="cols">
    <div class="box ext"><h4>직접 학습·구현·디버깅·시험</h4><ul><li>Timer Interrupt 주기 변경</li><li>Software PWM, LED별 밝기와 PWM Table</li><li>Counter 범위 오류 디버깅</li><li>Double Buffering 이해와 적용, PWM 갱신 Flag</li><li>비트마스크 효과, 배열 기반 WAVE</li><li><code>static</code>, <code>volatile</code>, unsigned underflow, 배열 이동</li><li>실제 FPGA 보드 시험과 시연 촬영</li></ul></div>
    <div class="box"><h4>AI 도구 활용</h4><ul><li>ChatGPT와 알고리즘·코드 구조 검토</li><li>일부 후반 조명 효과, AUTO SHOW, 최종 UART 통합 코드는 AI 도움을 받아 작성</li></ul></div>

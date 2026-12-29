@@ -49,8 +49,8 @@
  <div class="wrap">
   <div class="hero-txt">
    <div class="eyebrow">JavaScript · Three.js · Rapier · Blender · WebGL 2 · 1인칭 SF 물리 액션</div>
-   <h1 id="h0">어느 기둥을 먼저 끊을 것인가.<br><span>부러진 보가 다음 표적을 가립니다.</span></h1>
-   <p class="hero-sub">궤도 도시의 마지막 철거 기사가 되어, 중력 장치로 지지대를 끊어 여섯 개의 코어를 바닥까지 떨어뜨리는 게임입니다. <b>“어떤 부재가 지지를 잃었는가”는 이 프로젝트 코드로 만든 지지 규칙(AI 구현)이 판정하고, 낙하와 접촉은 물리 엔진 Rapier가 계산</b>합니다. 같은 구조라도 사격 순서에 따라 다른 잔해가 생깁니다.</p>
+   <h1 id="h0">어느 기둥을 먼저 끊느냐에 따라<br><span>부러진 보가 다음 표적을 가립니다.</span></h1>
+   <p class="hero-sub">궤도 도시의 철거 기사가 되어 중력 장치로 지지대를 끊고, 코어 6개를 바닥까지 떨어뜨리는 게임입니다. <b>“어떤 부재가 지지를 잃었는가”는 이 프로젝트 코드로 만든 지지 규칙(AI 구현)이 판정하고, 낙하와 접촉은 물리 엔진 Rapier가 계산</b>합니다. 같은 구조라도 사격 순서에 따라 다른 잔해가 생깁니다.</p>
    <p class="who-line">1인 · AI 적극 활용, 목표·평가는 본인</p>
    <p class="hero-not">현재 상태는 플레이 가능한 개발 빌드이며, 일반 모드는 자동 조작으로 세 구역을 끝까지 통과했습니다. <b>품질 평가는 아직</b> 하지 않았습니다.</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#s3">지지 관계 시연</a><a class="btn" href="#s5">성능 측정</a></div>
@@ -101,7 +101,7 @@
   <div class="grid4 decide">
    <article class="panel"><span class="no">1</span><h4>판정은 자체 규칙, 계산은 엔진</h4><p>각 부재가 “자신을 받치는 부모 목록”을 가지고, 부모가 모두 풀리면 고정 강체를 동적 강체로 바꿉니다. 이후 낙하는 Rapier가 맡습니다.</p><a href="#s3">직접 끊어 보기</a></article>
    <article class="panel"><span class="no">2</span><h4>질량을 곱한 충격량</h4><p>밀기 +16, 당기기 −13을 속도 변화량으로 정하고 질량을 곱해 적용합니다. 가벼운 기둥도 무거운 코어도 같은 속도로 밀립니다.</p><a href="#s4">계산해 보기</a></article>
-   <article class="panel"><span class="no">3</span><h4>고정 스텝 1/60초</h4><p>프레임이 길어지면 게임 시계를 늦추고 물리 스텝은 항상 1/60초로 소비해, 프레임 속도가 결과를 바꾸지 않게 했습니다.</p><a href="#s4">프레임 지연 슬라이더</a></article>
+   <article class="panel"><span class="no">3</span><h4>고정 스텝 1/60초</h4><p>프레임이 길어지면 게임 시계를 늦추고 물리는 항상 1/60초 단위로 계산해, 프레임 속도가 결과를 바꾸지 않게 했습니다.</p><a href="#s4">프레임 지연 슬라이더</a></article>
    <article class="panel"><span class="no">4</span><h4>측정 조건까지 기록</h4><p>내장 GPU가 선택된 것을 찾아 고성능 GPU를 요청하고, 전체 화면 API 상태와 창 크기가 다르다는 점까지 함께 남겼습니다.</p><a href="#s5">측정 결과</a></article>
   </div>
 
@@ -164,7 +164,7 @@
   </div>
   <h3 class="sub">시각 개선 전후</h3>
   <div class="cmp2">
-   <figure><img class="zoomable" src="media/v1-sector2.jpg" width="1280" height="720" loading="lazy" alt="첫 빌드의 조석 교량: 단순한 상자 형태의 기둥과 장비" data-cap="첫 빌드(기능 검증 통과)의 02 구역. 기본 도형 위주."><figcaption><b>첫 빌드</b>기능 검증은 통과했지만, 기본 도형 위주의 공간과 장비가 설득력이 부족하다는 평가를 받았습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/v1-sector2.jpg" width="1280" height="720" loading="lazy" alt="첫 빌드의 조석 교량: 단순한 상자 형태의 기둥과 장비" data-cap="첫 빌드(기능 검증 통과)의 02 구역. 기본 도형 위주."><figcaption><b>첫 빌드</b>기능 점검은 통과했지만, 기본 도형 위주라 공간과 장비가 어색하다는 평가가 나왔습니다.</figcaption></figure>
    <figure><img class="zoomable" src="media/sector2.jpg" width="1280" height="720" loading="lazy" alt="개선판의 조석 교량: 배관과 압력 용기가 있는 장비와 질감이 있는 기둥" data-cap="개선판의 같은 구역. 압력 용기, 구리 배관, 측면 버팀대, 회전 터빈을 모델링."><figcaption><b>개선판</b>끊을 수 있는 부분은 주황색, 탐색·회수 신호는 청록색으로 구분했습니다.</figcaption></figure>
   </div>
   <p class="small mute">두 화면 모두 게임 카메라 캡처입니다. 단, 렌더링과 창 조건이 달라 초기 빌드와 개선판의 FPS는 비교하지 않았습니다.<i class="ev rec">실제 게임 화면</i></p>
@@ -239,7 +239,7 @@
  <div class="wrap">
   <div class="eyebrow">장면 5 · 검증</div>
   <h2 id="h-s5">실제 창 성능 측정</h2>
-  <p class="lead">헤드리스 실행은 화면을 실제로 그리는 부담이 달라 성능 근거가 되기 어렵습니다. 그래서 <b>화면에 표시되는 Chrome 창</b>에서 30초 동안 자동 발사·이동·점프를 하며 프레임 간격을 쟀습니다.</p>
+  <p class="lead">헤드리스 실행은 화면을 그리는 부담이 달라서 실제 성능을 재기 어렵습니다. 그래서 <b>화면에 표시되는 Chrome 창</b>에서 30초 동안 자동 발사·이동·점프를 하며 프레임 간격을 쟀습니다.</p>
   <figure class="perf panel">
    <svg viewBox="0 0 720 210" role="img" aria-labelledby="perfT"><title id="perfT">프레임 간격 막대 그래프: 평균 7.16 ms, 95백분위 7.1 ms, 99백분위 13.9 ms, 최장 27.8 ms. 16.7 ms 기준선이 있다.</title>
     <line class="ax" x1="120" y1="20" x2="120" y2="170"/>
@@ -332,7 +332,7 @@ collapse()</code></pre>
     <tbody>
      <tr><td data-l="문제">모든 부품이 흰색으로 보임</td><td data-l="원인과 조치">재질 그룹이 있는 모델에 단일 재질 변환을 적용한 것이 원인이었습니다. 재질 배열을 그대로 전달하고, 같은 카메라에서 구리와 세라믹이 구분되는지 확인했습니다.</td></tr>
      <tr><td data-l="문제">바닥 반사가 표적보다 눈에 띔</td><td data-l="원인과 조치">선명한 반사 위에 거칠기와 패널 마모를 더하고 반사 표본을 분산했습니다. 반사는 여전히 평면에 한정됩니다.</td></tr>
-     <tr><td data-l="문제">기능은 통과했지만 공간이 설득력 부족</td><td data-l="원인과 조치">엔딩까지 도달한 테스트가 재질과 시선 유도 문제를 놓쳤고, 같은 시점의 화면 비교에서 발견했습니다. 장비·배관·버팀대·터빈을 모델링하고 절단 가능 부분(주황)과 신호(청록)를 색으로 구분했습니다.</td></tr>
+     <tr><td data-l="문제">기능은 통과했지만 공간이 설득력 부족</td><td data-l="원인과 조치">자동 플레이는 끝까지 통과했지만 재질과 시선 유도 문제는 못 잡았고, 같은 시점으로 찍은 화면을 비교해 찾았습니다. 장비·배관·버팀대·터빈을 모델링하고 절단 가능 부분(주황)과 신호(청록)를 색으로 구분했습니다.</td></tr>
      <tr><td data-l="문제">측정이 내장 GPU에서 실행됨</td><td data-l="원인과 조치">Chrome에 고성능 GPU를 요청하고 실제 WebGL 렌더러를 기록했습니다. 전체 화면 API 상태와 창 크기가 서로 다르게 보고되므로 재현 시 둘을 함께 확인해야 합니다.</td></tr>
     </tbody></table></div>
   </article>

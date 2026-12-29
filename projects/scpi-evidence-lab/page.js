@@ -28,7 +28,7 @@ function card(c){
     flds=field('query',main.query,'장비에 보낸 질의. 허용 목록은 *IDN?와 MEAS:VOLT:DC? 두 개뿐입니다.')+
     field('raw_response',main.raw_response,'장비가 돌려준 원문 그대로입니다. 해석은 이 원문에서 별도로 합니다.')+
     field('declared_unit',main.declared_unit,'transcript가 선언한 단위입니다. 응답의 단위와 다르면 UNIT_CONFLICT로 UNKNOWN.')+
-    field('parsed_value',main.parsed_value,'Decimal로 해석한 값입니다(mV는 V로 환산). 부동소수점 반올림을 피하려는 선택입니다.')+
+    field('parsed_value',main.parsed_value,'Decimal로 해석한 값입니다(mV는 V로 환산). 부동소수점 반올림을 피하려고 Decimal을 썼습니다.')+
     field('limit',limitTxt(main.limit),'비교한 범위입니다. 대괄호는 경계 포함, 소괄호는 경계 제외입니다.')+
     field('reason_code',main.reason_code,KO[main.reason_code]||'')+
     field('verdict',main.verdict,WHY[main.verdict]||'');

@@ -188,10 +188,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="summary" data-t="요약">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
- <p>데이터시트 질의응답에서는 답이 문서의 어디에서 나왔는지가 가장 중요하다고 봤고, 이 부분을 프로그램 구조로 보장하려고 했습니다.</p>
+ <p>데이터시트 검색에서는 답이 몇 페이지에서 나왔는지가 가장 중요해서, 코드로 출처를 강제했습니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul><li>PyMuPDF 페이지 단위 추출과 SQLite FTS5 / BM25 색인</li><li>근거 없으면 답하지 않는 <code>unsupported</code> 응답</li><li>허용한 근거 ID 목록으로 서버가 인용을 통제</li><li>API key 없는 발췌(Extractive) 기본 모드, Ollama·Hybrid·Hybrid+Embedding 선택 모드</li><li>인용을 누르면 원문 페이지를 보여 주는 소스 뷰어</li></ul></div>
-  <div class="box no"><h3>하지 않은 것</h3><ul><li>답변 텍스트의 정확성 보증</li><li>표 구조를 복원하는 추출 (텍스트를 선형으로 추출)</li><li>여러 문서 동시 검색, 사용자 계정, 클라우드 배포</li><li>프롬프트 인젝션이 완전히 해결되었다는 주장</li><li>모델 기반 benchmark 수치를 결정적 보증처럼 쓰는 것</li></ul></div>
+  <div class="box no"><h3>하지 않은 것</h3><ul><li>답변 텍스트의 정확성 보증</li><li>표 구조를 복원하는 추출 (텍스트를 선형으로 추출)</li><li>여러 문서 동시 검색, 사용자 계정, 클라우드 배포</li><li>프롬프트 인젝션이 완전히 해결되었다는 주장</li><li>모델 평가 수치를 항상 맞는 보증처럼 쓰는 것</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
   <tr><td>구성</td><td>FastAPI 백엔드 + 바닐라 HTML/CSS/JS 프런트엔드. 업로드 PDF와 색인은 로컬에만 저장</td></tr>
@@ -208,7 +208,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <li>인용 페이지를 LLM이 직접 정하지 않습니다.</li>
   <li>LLM이 고른 근거 ID는 서버의 허용 목록을 통과해야 합니다.</li>
   <li>단어가 정확히 일치하는 결과가 있으면 embedding을 호출하지 않습니다.</li>
-  <li>의미 검색은 단어 검색을 대체하지 않고, 어휘 불일치나 넓은 질문을 보완하는 용도로만 씁니다.</li>
+  <li>의미 검색은 단어 검색을 대신하지 않고, 단어가 안 맞거나 넓은 질문에만 보완으로 씁니다.</li>
   <li>사용자 PDF와 로컬 색인·캐시는 Git 저장소에 넣지 않습니다.</li>
  </ul>
 </section>
@@ -272,7 +272,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="small mute" style="margin-top:12px">구성요소와 순서는 <code>docs/ARCHITECTURE.md</code>와 provider 설명을 이 페이지용으로 단순화한 것입니다.</p>
  <h3 style="margin:36px 0 8px">검색: 단어 검색 우선, 보완은 선택</h3>
  <table class="stack"><thead><tr><th>단계</th><th>동작</th></tr></thead><tbody>
-  <tr><td>1차 검색</td><td>질문 토큰(불용어 제외)이 모두 들어간 chunk를 먼저 찾고(<code>exact</code>), 없으면 질문 토큰을 가장 많이 포함한 chunk 순으로 완화해 찾습니다(<code>fallback</code>). 흔한 단어 하나가 BM25 점수를 지배하는 것을 피하려는 설계입니다.</td></tr>
+  <tr><td>1차 검색</td><td>질문 토큰(불용어 제외)이 모두 들어간 chunk를 먼저 찾고(<code>exact</code>), 없으면 질문 토큰을 가장 많이 포함한 chunk 순으로 완화해 찾습니다(<code>fallback</code>). 흔한 단어 하나가 BM25 점수를 다 차지하지 않게 했습니다.</td></tr>
   <tr><td>보완(선택)</td><td>1차 결과가 충분하지 않을 때만 <code>qwen3:8b</code>가 만든 재작성 용어로 빈 자리를 채웁니다. 재작성 용어로 찾은 결과는 <code>rewritten-term</code>으로 따로 표시해 질문 원문의 exact 매치와 같은 신뢰도로 취급하지 않습니다.</td></tr>
   <tr><td>semantic 보완</td><td>Hybrid+Embedding에서만, 그래도 부족할 때 <code>bge-m3</code> 임베딩 검색 결과를 reciprocal-rank fusion으로 합칩니다. semantic으로만 찾은 결과는 <code>semantic</code>으로 표시되어 강한 근거로 승격되지 않습니다.</td></tr>
  </tbody></table>
@@ -287,7 +287,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </div>
  <p class="note">검색 근거가 있어도 모델이 그것을 확인된 근거로 고르지 못하면 <code>EVIDENCE_FOUND_UNRESOLVED</code>로 표시합니다. "근거를 찾았지만 이 답을 뒷받침한다고 확인하지는 못했다"는 뜻이며, 근거를 보여 주되 확인된 것처럼 꾸미지 않기 위한 세 번째 상태입니다.</p>
  <h3 style="margin:36px 0 8px">임베딩 캐시도 믿지 않는다</h3>
- <p class="mute">임베딩 캐시는 최적화 수단이지 신뢰할 데이터가 아니라는 전제로, 아래를 거부하는 검증을 넣었습니다.</p>
+ <p class="mute">임베딩 캐시 값은 그대로 믿지 않고, 아래 같은 잘못된 값은 걸러 냈습니다.</p>
  <ul>
   <li>깨진 JSON, 형식 오류, 숫자가 아닌 원소, 차원 불일치, NaN, ±inf</li>
   <li>원소는 유한하지만 제곱 노름이 overflow되는 벡터, 계산 결과가 유한하지 않은 cosine</li>
@@ -304,7 +304,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <div class="tiers">
   <div class="box"><h3>① 자동 시험 <span>저장소 기록</span></h3><ul><li>기능 개발을 마친 시점의 커밋 <code>415292c</code>에서 <code>104 passed, 1 warning</code></li><li>마지막 검토에서 심각한 결함 없음 (별도 AI 세션으로 검토)</li><li>범위: PDF 파싱, 검색, 업로드·API, Ollama가 없을 때의 대체 동작, 근거 ID 안전성, Hybrid 3상태, 임베딩 캐시 자가 복구, 수치 overflow</li></ul></div>
   <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행</li><li>답 없는 질문의 "확인되지 않음"(근거 0개)와 Ollama 없이도 Hybrid가 동작함을 확인</li><li>짧은 질문에서 단어 검색이 놓치는 사례 1건 관찰(위 “실제 화면”)</li></ul></div>
-  <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 관여하는 인용 선택은 표본 변동이 있어 결정적 보증으로 쓰지 않음</li><li>마지막 점검 때 전체 benchmark를 다시 돌리지 않아 표는 그 전 값</li></ul></div>
+  <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 고른 인용은 실행마다 달라질 수 있어서, 항상 맞는 값으로 보지 않습니다.</li><li>마지막 점검 때 전체 benchmark를 다시 돌리지 않아 표는 그 전 값</li></ul></div>
  </div>
  <h3 style="margin:36px 0 8px">LM358 benchmark 요약 (기록된 한 번의 실행)</h3>
  <div class="scroll"><table class="stack bm"><thead><tr><th>Provider</th><th class="n">인용 페이지 정확도</th><th class="n">Recall@5</th><th class="n">답 없음 거절</th><th class="n">잘못된 "확인 안 됨"</th><th class="n">평균 지연</th></tr></thead><tbody>

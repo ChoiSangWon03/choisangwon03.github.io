@@ -64,7 +64,7 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">한눈에 보기</h2>
-  <p class="lead">FPGA 실습에서 HDL 소스, 회로도, Testbench, 파형을 오가며 이해하던 과정을 <b>하나의 회로 중심 화면</b>에서 할 수 있게 만든 도구입니다. 설계할 때 관찰한 값과 추정한 값을 섞지 않는 것을 기준으로 삼았습니다.</p>
+  <p class="lead">FPGA 실습 때 소스·회로도·파형을 오가던 걸 <b>한 화면</b>에서 보려고 만들었습니다. 실제로 본 값과 추정한 값은 섞지 않습니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>15.9×</b></dd><dt>고속 진행의 엔진 시간 단축<small>독립 Counter 12 Clock · 0.761초 → 0.048초 </small></dt></div>
    <div><dd class="num"><b>32회</b></dd><dt>UART 반복 송신 확인<small>1 Mbaud 독립 UART 앱 · z→a, 터미널 재열기 후 기록 유지 </small></dt></div>
@@ -77,7 +77,7 @@
     <table><tbody>
      <tr><th scope="row">호스트</th><td>C# / .NET 10 / WPF. 파일 작업, 프로세스와 시뮬레이션 수명주기. WebView2로 로컬 웹 UI 연결</td></tr>
      <tr><th scope="row">화면</th><td>JavaScript / SVG / CSS. 계층형 회로, 배선, 직접 조작, 파형, UART 터미널</td></tr>
-     <tr><th scope="row">엔진 연결</th><td>Python 3.12가 분석·모델 정규화·XSim 세션·파형 처리를 조율. Tcl로 Vivado 정교화와 XSim 명령 실행</td></tr>
+     <tr><th scope="row">엔진 연결</th><td>Python 3.12가 분석, XSim 세션, 파형 처리를 맡고 Tcl이 Vivado·XSim 명령을 돌립니다.</td></tr>
      <tr><th scope="row">입력</th><td>Verilog(<code>.v</code>) 중심. 소스 약 1.4만 줄(호스트·UI·Python·Tcl, 검증 코드 포함)</td></tr>
     </tbody></table>
    </div>
@@ -116,10 +116,10 @@
 
   <h3 class="sub" id="decisions">설계 판단 4가지</h3>
   <div class="grid4 decide">
-   <article class="panel"><span class="no">1</span><h4>시뮬레이터를 새로 만들지 않기</h4><p>HDL을 직접 해석하지 않고 설치된 Vivado의 정교화 결과와 XSim 세션을 사용합니다. 학습 화면에 실제 EDA 엔진의 결과가 보이게 하려는 선택입니다.</p><a href="#d1">구조</a></article>
+   <article class="panel"><span class="no">1</span><h4>시뮬레이터를 새로 만들지 않기</h4><p>HDL을 직접 해석하지 않고 설치된 Vivado의 정교화 결과와 XSim 세션을 사용합니다. 실제 EDA 엔진 결과를 그대로 보여 주려고 했습니다.</p><a href="#d1">구조</a></article>
    <article class="panel"><span class="no">2</span><h4>관찰과 추정의 분리</h4><p>XSim이 기록하지 않은 구간은 계획된 입력으로 채우지 않고 시간 범위로 표시합니다. UART 해석도 같은 원칙을 따릅니다.</p><a href="#s2">해석 시연</a></article>
    <article class="panel"><span class="no">3</span><h4>지속 세션과 고속 진행</h4><p>Clock 에지마다 통신하지 않고 XSim 안에서 Clock 생성과 시간 진행을 함께 처리해, 많은 Clock을 진행할 때 드는 호출 비용을 줄였습니다.</p><a href="#d2">성능 기록</a></article>
-   <article class="panel"><span class="no">4</span><h4>연결의 의미 보존</h4><p>같은 Net의 분기와 다른 비트의 Bus Tap, 단순 교차를 구별해 그립니다. 보기 좋은 그림보다 실제 연결의 의미를 우선했습니다.</p><a href="#s3">표현 규칙</a></article>
+   <article class="panel"><span class="no">4</span><h4>연결의 의미 보존</h4><p>같은 Net의 분기와 다른 비트의 Bus Tap, 단순 교차를 구별해 그립니다. 보기 좋은 모양보다 실제 연결을 그대로 그렸습니다.</p><a href="#s3">표현 규칙</a></article>
   </div>
 
   <div class="legend panel" aria-label="자료 종류 표시 안내">
@@ -277,7 +277,7 @@
 
   <article class="dsec" id="d2">
    <h3>지속형 XSim과 고속 진행</h3>
-   <p>Clock 에지마다 호스트와 시뮬레이터가 통신하면 긴 진행에서 호출 비용이 쌓입니다. 지속형 Tcl 세션을 유지하고, 고속 모드에서는 XSim 내부에서 Clock 생성과 시간 진행을 묶어 처리합니다. 일반 진행과 고속 진행은 같은 DUT의 값과 시뮬레이션 시각을 비교해 검증했습니다.</p>
+   <p>클럭마다 통신하면 진행이 길어질수록 느려집니다. 지속형 Tcl 세션을 유지하고, 고속 모드에서는 XSim 내부에서 Clock 생성과 시간 진행을 묶어 처리합니다. 일반 진행과 고속 진행은 같은 DUT의 값과 시뮬레이션 시각을 비교해 검증했습니다.</p>
    <div class="grid2">
     <div class="panel">
      <h4>독립 Counter, 12 Clock <i class="ev rec">기록</i></h4>

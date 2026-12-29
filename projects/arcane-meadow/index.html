@@ -65,7 +65,7 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">한눈에 보기</h2>
-  <p class="lead">전투 방식을 하나로 정하고 코드 구조와 검증도 거기에 맞췄습니다. 기능 목록보다 <b>어떤 판단으로 설계했는지</b>를 중심으로 정리했습니다.</p>
+  <p class="lead">전투 방식을 하나로 정하고, 코드 구조와 검증도 거기에 맞췄습니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>63<small>/ 63</small></b></dd><dt>EditMode 테스트 통과<small>키 배치·저장 횟수·화상·적·페이즈 등</small></dt></div>
    <div><dd class="num"><b>227.6<small>fps</small></b></dd><dt>자동 조종 전체 실행 평균<small>개발 PC 1대, 프레임 제한 해제</small></dt></div>
@@ -264,7 +264,7 @@
   <p class="small mute">구간별 체력은 전환 비율과 전체 체력으로 계산했습니다. 드래곤이 추락하는 장면은 카메라가 따라가지 않아 자동 촬영에 담기지 않았습니다.<i class="ev rec">기록</i></p>
   <div class="gal two">
    <figure><img class="zoomable" src="media/08_dragon_roar.jpg" width="1280" height="720" loading="lazy" alt="성문 앞에서 포효하는 드래곤" data-cap="이그나로스, 성문 앞 포효."><figcaption><b>도입</b>성문 앞에서 포효하며 전투가 시작됩니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/dragon-phase3.jpg" width="1280" height="720" loading="lazy" alt="분노 페이즈의 드래곤과 마법 집중" data-cap="이그나로스 분노(3페이즈)."><figcaption><b>분노 페이즈</b>마법진 여러 개를 동시에 활용해야 하는 구간입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/dragon-phase3.jpg" width="1280" height="720" loading="lazy" alt="분노 페이즈의 드래곤과 마법 집중" data-cap="이그나로스 분노(3페이즈)."><figcaption><b>분노 페이즈</b>마법진 여러 개를 동시에 써야 하는 구간입니다.</figcaption></figure>
   </div>
  </div>
 </section>
@@ -321,7 +321,7 @@
 internal const int SafetyCap = 24;       // performance / readability ceiling, not a design limit
 internal const float ExtraSummonGap = 0.14f; // focus needed for each circle beyond FreeCircles
 internal const float ArmedLifetime = 20f;    // unfired circles fade instead of being stockpiled forever</code></pre>
-     <p class="small mute">마법진은 제한 없이 쌓게 하되 상한과 수명을 따로 상수로 두어, 게임 규칙과 성능 보호를 각각 조정할 수 있게 했습니다.</p>
+     <p class="small mute">마법진은 제한 없이 쌓게 하되, 상한과 수명은 따로 상수로 빼서 게임 규칙과 성능 제한을 따로 조절하게 했습니다.</p>
     </div>
     <div>
      <h4>저장 횟수 (<code>ExpeditionSpellCaster.CastCharges</code>)</h4>

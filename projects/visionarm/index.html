@@ -97,7 +97,7 @@ window.__NOMOTION=r;})();
   <div class="ov">
    <div class="ov-w">
     <h3>무엇을 만들었나</h3>
-    <p class="lead">작은 물체를 집어 옮기는 6서보 로봇팔을 PC에서 원격으로 조작하되, 카메라 영상을 보면서 움직일 수 있게 하는 시스템입니다. 모터 제어, 무선 통신, 카메라, PC 프로그램을 연결해 만들었습니다. 사람이 GUI로 조작하며, 자동 물체 인식·자율 제어·역기구학은 구현하지 않았습니다.</p>
+    <p class="lead">카메라 영상을 보며 PC에서 6서보 로봇팔을 조작해 작은 물체를 집는 시스템입니다. 모터 제어, 무선 통신, 카메라, PC 프로그램을 연결해 만들었습니다. 사람이 GUI로 조작하며, 자동 물체 인식·자율 제어·역기구학은 구현하지 않았습니다.</p>
    </div>
    <div class="ov-d">
     <h3>실제 결과물</h3>
@@ -314,7 +314,7 @@ window.__NOMOTION=r;})();
   <!-- 06 -->
   <div class="o ending" data-s="6" data-a="0.02" data-b="1.5">
     <p class="end-cmd" aria-hidden="true">S2:1200<i class="caret"></i></p>
-    <h2>한 줄의 명령에서,<br>사물을 집는 손까지.</h2>
+    <h2>명령 한 줄로<br>물건을 집기까지</h2>
     <ol class="chain" aria-label="명령 경로">
       <li>Python GUI</li><li>Wi-Fi · TCP</li><li>ESP32-CAM</li><li>UART</li><li>STM32</li><li>PWM 50 Hz</li><li>서보 6개</li>
     </ol>
@@ -364,7 +364,7 @@ window.__NOMOTION=r;})();
    <p class="sc-k">01 · 시작</p>
    <p class="big-cmd" aria-hidden="true">S2:1200</p>
    <h3>로봇팔은 이 한 줄에서 움직이기 시작합니다</h3>
-   <p>PC에서 보낸 한 줄의 글자가 Wi-Fi를 건너 ESP32-CAM과 STM32를 거쳐 서보에 닿습니다. 골판지 프레임에 MG996R 4개, SG90 2개. 집게로 사물을 집는 동작은 PC에서 사람이 조작하는 것입니다.</p>
+   <p>PC에서 보낸 명령 한 줄이 Wi-Fi, ESP32-CAM, STM32를 거쳐 서보로 갑니다. 골판지 프레임에 MG996R 4개, SG90 2개. 집게로 사물을 집는 동작은 PC에서 사람이 조작하는 것입니다.</p>
   </div>
  </article>
  <article class="sc dark" id="ss2">
@@ -385,7 +385,7 @@ window.__NOMOTION=r;})();
    <p>PC · ESP32-CAM · STM32 · 서보 6개. 한 줄의 명령이 실제 경로를 따라 이동합니다.</p>
    <figure class="still"><img src="assets/still_s3.jpg" width="1600" height="900" loading="lazy" alt="PC, ESP32-CAM, NUCLEO 보드, 서보 6개를 잇는 신호 경로의 3D 개념 모델"><figcaption>3D는 부품 규격 기반 <i class="ev c3">개념</i> 모델 · 크기와 배치는 실제와 다름</figcaption></figure>
    <ol class="path">
-    <li><h4>PC · Python Tkinter GUI</h4><p>버튼 하나가 한 줄의 글자가 됩니다. <code>S2:1200</code> 끝에 개행을 붙여 Wi-Fi로 TCP 3333 포트에 보냅니다.
+    <li><h4>PC · Python Tkinter GUI</h4><p>버튼을 누르면 명령 한 줄을 보냅니다. <code>S2:1200</code> 끝에 개행을 붙여 Wi-Fi로 TCP 3333 포트에 보냅니다.
      <span class="bytes sm"><span><b>S</b>53</span><span><b>2</b>32</span><span><b>:</b>3A</span><span><b>1</b>31</span><span><b>2</b>32</span><span><b>0</b>30</span><span><b>0</b>30</span><span class="nl"><b>↵</b>0A</span></span><i class="ev">코드 재현</i></p></li>
     <li><h4>ESP32-CAM · 브리지</h4><p>한 줄을 모아 길이와 문자만 확인한 뒤 UART로 STM32에 전달합니다. 명령의 뜻은 해석하지 않습니다.
      <svg class="wave" viewBox="0 0 640 150" role="img" aria-label="문자 S(0x53)의 UART 파형: 시작 비트, 하위 비트부터 8비트, 정지 비트"><path d="M 10 26 L 61.7 26 L 61.7 96 L 113.3 96 L 113.3 26 L 165.0 26 L 216.7 26 L 216.7 96 L 268.3 96 L 320.0 96 L 320.0 26 L 371.7 26 L 371.7 96 L 423.3 96 L 423.3 26 L 475.0 26 L 475.0 96 L 526.7 96 L 526.7 26 L 578.3 26 L 630.0 26" fill="none" stroke="#95999f" stroke-width="3" stroke-linejoin="round"/><line x1="61.7" y1="14" x2="61.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="87.5" y="138" text-anchor="middle">시작</text><line x1="113.3" y1="14" x2="113.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="139.2" y="138" text-anchor="middle">1</text><line x1="165.0" y1="14" x2="165.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="190.8" y="138" text-anchor="middle">1</text><line x1="216.7" y1="14" x2="216.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="242.5" y="138" text-anchor="middle">0</text><line x1="268.3" y1="14" x2="268.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="294.2" y="138" text-anchor="middle">0</text><line x1="320.0" y1="14" x2="320.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="345.8" y="138" text-anchor="middle">1</text><line x1="371.7" y1="14" x2="371.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="397.5" y="138" text-anchor="middle">0</text><line x1="423.3" y1="14" x2="423.3" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="449.2" y="138" text-anchor="middle">1</text><line x1="475.0" y1="14" x2="475.0" y2="108" stroke="rgba(128,128,128,.25)"/><text class="bit" x="500.8" y="138" text-anchor="middle">0</text><line x1="526.7" y1="14" x2="526.7" y2="108" stroke="rgba(128,128,128,.25)"/><text class="" x="552.5" y="138" text-anchor="middle">정지</text></svg>
@@ -425,7 +425,7 @@ RX  OK: SERVO</pre>
  <article class="sc dark" id="ss6">
   <div class="wrap">
    <p class="sc-k">06 · 다음</p>
-   <h3>한 줄의 명령에서, 사물을 집는 손까지.</h3>
+   <h3>명령 한 줄로 물건을 집기까지</h3>
    <p class="chain-s">Python GUI → Wi-Fi · TCP → ESP32-CAM → UART → STM32 → PWM 50 Hz → 서보 6개</p>
    <div class="cols2">
     <div><h4>지금 할 수 있는 것</h4><ul><li>PC에서 서보 여섯 개를 하나씩 조작</li><li>집게로 사물 집기</li><li>카메라 화면을 보면서 원격 조작</li><li>명령마다 범위 검사 · 어깨는 2200 µs까지</li></ul></div>
@@ -600,7 +600,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <dl><dt>상황</dt><dd>서보 6개의 전류가 STM32 보드를 거치면 보드와 USB 전원에 부담이 됩니다.</dd>
     <dt>판단과 해결</dt><dd>STM32는 USB, 서보는 외부 5 V, ESP32-CAM은 외부 5 V를 쓰고 신호 기준 GND만 공통으로 묶었습니다. UART는 3.3 V 논리이며, 업로드 때만 ESP32-CAM-MB를 쓰고 구동 시에는 분리합니다.</dd>
     <dt>남은 한계</dt><dd>전원장치의 모델·정격을 문서화하지 않았습니다.</dd></dl></article>
-   <article><h4><span>07</span>통신 경로를 단계적으로 넓혔습니다 <small>USB 직접 연결 → Wi-Fi 중계</small></h4>
+   <article><h4><span>07</span>USB 직접 연결에서 Wi-Fi 중계로 바꿨습니다</h4>
     <dl><dt>과정</dt><dd>처음에는 STM32의 USART2(USB 가상 COM)로 PC와 직접 통신해 UART부터 시험했고, 이후 USART1로 ESP32-CAM과 연결하고 PC와는 Wi-Fi TCP로 통신하는 지금 구조로 바꿨습니다.</dd>
     <dt>남은 한계</dt><dd>USART2 설정은 지금 코드에도 남아 있지만 명령 처리에는 쓰지 않습니다.</dd></dl></article>
   </div>
@@ -648,7 +648,7 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
   <h3 class="dh" id="d6">6. 웹 쇼케이스 구현과 검증</h3>
   <p>위 화면은 Three.js로 만들었고, 시연 영상 프레임과 3D 개념 모델을 스크롤에 맞춰 보여 줍니다. 로봇팔 자체의 검증(5번)과는 별개입니다.</p>
   <ul>
-   <li>스크롤이 끊기는 원인이 이미지를 그래픽 카드로 올리는 작업임을 찾아, 미리 변환하도록 바꿔 끊김을 줄였습니다.</li>
+   <li>이미지를 그래픽 카드로 올리는 단계에서 스크롤이 끊겨, 미리 변환해 두도록 바꿨습니다.</li>
    <li>3D 그리기가 중간에 멈추게 만든 뒤에도 화면이 다시 그려지는 것을 확인했습니다.</li>
   </ul>
   <p class="cap">확인하지 못한 것: 실제 마우스 휠·트랙패드 조작, 외장 그래픽, Chrome 외 브라우저, 모바일 실기기, 원격 배포 후 로딩. <i class="ev">기록</i></p>

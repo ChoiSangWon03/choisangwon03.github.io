@@ -49,7 +49,7 @@
  <div class="wrap hero-grid">
   <div>
    <div class="eyebrow">AVR C · Timer0 · FSM · Software PWM</div>
-   <h1 id="h0">달렸던 코드를,<br><span>다시 읽고 다시 설계하다.</span></h1>
+   <h1 id="h0">2024년 주행 코드를<br><span>다시 읽고 고친 기록</span></h1>
    <p class="hero-sub">2024년에 직접 짠 AVR 라인트레이서는 출발선에서 결승선까지 실제로 달렸습니다. 하지만 회전이 거칠고 결승선에서 멈추지 않는 일이 있었습니다. 2026년에 그 코드를 다시 읽고 원인을 찾아 구조를 고쳤습니다.</p>
 <p style="margin:12px 0 0;font-size:14px;opacity:.78">1인 프로젝트 · 2024년 원본 코드는 AI 없이 직접 작성, 이후 정리에는 AI 도움</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 장면</a><a class="btn" href="#overview">요약</a><a class="btn" href="#deep">기술 상세</a></div>
@@ -90,7 +90,7 @@
    <div>
     <h3>무엇을 만들었나</h3>
     <p class="lead">적외선 센서 4개로 바닥 라인을 읽고 좌우 모터를 제어하는 라인트레이서입니다. 8×8 Dot Matrix로 진행 방향을, 4자리 FND로 주행 시간을 보여 줍니다.</p>
-    <p>새 코드를 쓰는 것보다, <b>기존 코드가 왜 거칠었는지를 Timer·인터럽트·상태 모델·모터 제어 관점에서 설명하는 데</b> 중점을 뒀습니다. 원본은 일부러 덮어쓰지 않고 그대로 두고, 개선판을 따로 두어 두 설계를 나란히 비교할 수 있게 했습니다.</p>
+    <p>새 코드를 쓰는 것보다, <b>기존 코드가 Timer·인터럽트·상태 모델·모터 제어에서 왜 거칠었는지</b> 정리했습니다. 원본은 일부러 덮어쓰지 않고 그대로 두고, 개선판을 따로 두어 두 설계를 나란히 비교할 수 있게 했습니다.</p>
     <div class="note"><b>구분해서 읽어 주세요.</b> 실제 주행으로 확인된 것은 <b>2024 원본</b>뿐입니다. 2026 개선판의 PWM 값(9/9, 4/9, 9/4)은 구조를 설명하는 기준값이고, 센서 극성·모터 핀 매핑·튜닝은 실차에서 다시 확인해야 합니다.</div>
    </div>
    <div>
@@ -276,7 +276,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
     <p id="tmImpl" style="margin-top:12px;font-size:14.5px"></p>
    </div>
   </div>
-  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 MCU 모델명이 없지만 사용한 칩은 ATmega128A(JMOD 보드, 당시 기억)이고, 쓰인 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)는 ATmega128 계열을 가리킵니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 따라서 원본은 1 ms, 개선판은 0.5 ms로 결론지었습니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
+  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 MCU 모델명이 없지만 사용한 칩은 ATmega128A(JMOD 보드, 당시 기억)이고, 쓰인 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)는 ATmega128 계열을 가리킵니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 그래서 원본은 1 ms, 개선판은 0.5 ms로 봤습니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
   <div class="nojs panel">
    <h4>계산 요약 (시연 대신)</h4>
    <table><thead><tr><th></th><th>해석</th><th>tick (OCR0=249)</th></tr></thead><tbody>
@@ -398,7 +398,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   </div>
 
   <h3 id="d5">출처와 범위</h3>
-  <p>근거 자료는 2024 원본 소스, 2026 개선 소스, 개선 노트입니다. 2024 원본은 AI 코드 생성 도움 없이 직접 작성했다고 저장소에 기록되어 있습니다. 이 페이지에서 소프트웨어나 실물 장치를 새로 구동해 얻은 측정값은 없습니다. 시연은 소스의 조건·숫자를 브라우저에서 다시 계산한 것입니다.</p>
+  <p>근거 자료는 2024 원본 소스, 2026 개선 소스, 개선 노트입니다. 저장소 기록상 2024 원본은 AI 코드 생성 도움 없이 직접 작성했습니다. 이 페이지에서 소프트웨어나 실물 장치를 새로 구동해 얻은 측정값은 없습니다. 시연은 소스의 조건·숫자를 브라우저에서 다시 계산한 것입니다.</p>
  </div>
 </section>
 </main>

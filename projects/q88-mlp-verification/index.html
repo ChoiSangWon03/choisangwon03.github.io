@@ -235,7 +235,7 @@ details.dd>*{display:block}
   <div class="panel"><h3>무엇을 만들었나</h3><p class="mute" style="margin-top:8px">추론 연산의 의미(입력 형식, 반올림, 포화, 동점 규칙)를 문서로 먼저 정하고, Python 정수 reference, 이식형 C, 기존 RTL 코어를 외부에서 구동하는 testbench와 비교기를 만들었습니다.</p></div>
   <div class="panel"><h3>어떤 문제를 풀었나</h3><p class="mute" style="margin-top:8px">C의 음수 시프트처럼 환경마다 결과가 달라지는 연산, 실제 모델이 밟지 않는 포화 경계, 틀린 결과를 통과시킬 수 있는 검증기의 틈을 막았습니다.</p></div>
   <div class="panel"><h3>기술적으로 특별한 점</h3><p class="mute" style="margin-top:8px">불일치가 나와도 명세를 고쳐 맞추지 않는 규칙, 경계를 강제로 밟는 진단 입력, 결함을 일부러 주입해 검증이 실패하는지 보는 틀린 입력 시험 21개, 그리고 보존한 raw 결과를 더 엄격한 검증기로 다시 검사하는 재검증입니다.</p></div>
-  <div class="panel"><h3>어디까지 확인했나</h3><p class="mute" style="margin-top:8px">정해 둔 입력 묶음에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 구현 리포트까지만 얻었을 뿐 비트스트림을 만들어 보드에서 돌린 것도 아닙니다. 가중치는 학습된 모델이 아니라 seed-42 초기값이라 모델 품질은 주장하지 않습니다.</p></div>
+  <div class="panel"><h3>어디까지 확인했나</h3><p class="mute" style="margin-top:8px">정해 둔 입력 묶음에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 구현 리포트까지만 얻었을 뿐 비트스트림을 만들어 보드에서 돌린 것도 아닙니다. 가중치는 학습하지 않은 seed-42 초기값이라, 모델 품질은 따지지 않았습니다.</p></div>
  </div>
  <h3 style="margin:30px 0 12px">검증 단계와 증거 수준</h3>
  <ol class="ladder">
@@ -288,7 +288,7 @@ details.dd>*{display:block}
    </div>
    <div class="scroll" style="margin-top:14px"><table class="rec" id="trTab"><tr><th></th><th>h0</th><th>h1</th><th>h2</th><th>h3</th><th>h4</th><th>h5</th><th>h6</th><th>h7</th><th>h8</th><th>h9</th><th>h10</th><th>h11</th><th>h12</th><th>h13</th><th>h14</th><th>h15</th><th class="g">s0</th><th class="">s1</th><th class="">s2</th><th class="">s3</th><th class="">s4</th><th class="">s5</th><th class="">s6</th><th class="">s7</th><th class="">s8</th><th class="">s9</th><th class="g">class</th></tr><tr><td>Python 기대값 <i class="ev rec">기록</i></td><td class="">46</td><td class="">70</td><td class="">80</td><td class="">61</td><td class="">39</td><td class="">46</td><td class="">65</td><td class="">96</td><td class="">62</td><td class="">49</td><td class="">79</td><td class="">64</td><td class="">59</td><td class="">77</td><td class="">94</td><td class="">60</td><td class="g">1</td><td class="">-1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">-2</td><td class="">1</td><td class="">-1</td><td class="">-1</td><td class="">-2</td><td class="g">0</td></tr><tr><td>RTL/XSim 결과 <i class="ev sim">시뮬레이션</i></td><td class="">46</td><td class="">70</td><td class="">80</td><td class="">61</td><td class="">39</td><td class="">46</td><td class="">65</td><td class="">96</td><td class="">62</td><td class="">49</td><td class="">79</td><td class="">64</td><td class="">59</td><td class="">77</td><td class="">94</td><td class="">60</td><td class="g">1</td><td class="">-1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">-2</td><td class="">1</td><td class="">-1</td><td class="">-1</td><td class="">-2</td><td class="g">0</td></tr></table></div>
    <p class="verdict ok" id="trVerdict">digits 벡터 0은 최고 점수 1이 s0, s3, s6에서 동률이라 가장 낮은 index인 class 0이 선택됩니다. 표의 두 줄이 같습니다.</p>
-   <p class="small mute">seed-42 모델은 학습되지 않은 초기값이라 digits 1,797개 중 1,775개가 class 0으로 예측됩니다. 이는 모델 품질이 아니라 동점일 때 가장 낮은 index를 고르는 규칙의 결과이며, 이 프로젝트는 정확도를 주장하지 않습니다.</p>
+   <p class="small mute">seed-42 모델은 학습되지 않은 초기값이라 digits 1,797개 중 1,775개가 class 0으로 예측됩니다. 모델 품질이 아니라 동점일 때 가장 낮은 index를 고르는 규칙 때문이고, 이 프로젝트는 정확도를 따지지 않습니다.</p>
   </div>
  </div>
 </div></section>

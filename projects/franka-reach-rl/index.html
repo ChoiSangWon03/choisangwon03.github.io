@@ -48,7 +48,7 @@
 <section id="summary" data-t="요약" data-lv="LEVEL 01">
 <div class="lvl">LEVEL 01 <span>요약</span></div>
 <h2>결과를 보기 전에 규칙부터 정했습니다</h2>
-<p>Franka Panda 7관절 로봇팔의 손(hand-body) 원점을 3D 목표점으로 보내는 reaching 과제를 Gymnasium 환경으로 구현하고, PPO로 학습한 정책을 같은 목표의 무작위 제어와 비교했습니다. 로봇 모델은 MuJoCo Menagerie의 <code>franka_emika_panda</code>를 읽기 전용으로만 쓰고, 환경·제어·보상·평가 파이프라인은 별도로 작성했습니다. 같은 방식을 접촉 조작 과제로 확장한 <a href="../franka-push-rl-benchmark/index.html">Franka Push RL Benchmark</a>와 짝을 이룹니다.</p>
+<p>Franka Panda 7관절 로봇팔의 손(hand-body) 원점을 3D 목표점으로 보내는 reaching 과제를 Gymnasium 환경으로 구현하고, PPO로 학습한 정책을 같은 목표의 무작위 제어와 비교했습니다. 로봇 모델은 MuJoCo Menagerie의 <code>franka_emika_panda</code>를 읽기 전용으로만 쓰고, 환경·제어·보상·평가 파이프라인은 별도로 작성했습니다. 같은 방식을 접촉 과제로 넓힌 <a href="../franka-push-rl-benchmark/index.html">Franka Push RL Benchmark</a>도 함께 볼 수 있습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="설정 고정에서 비교까지">
  <li class="fz"><b>R0 환경 설정</b>목표·관측·보상·성공 판정 고정<code>sha256 2be0a239…</code></li>
  <li class="fz"><b>R1 실행 설정</b>실행 절차·seed 고정<code>sha256 844d2381…</code></li>
@@ -107,7 +107,7 @@
   <div><b id="ckN">14</b><span>성공까지 제어 스텝</span></div>
  </div>
 </div>
-<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><b>체크포인트별 최종 장면.</b> 학습 후 저장 모델로 렌더한 시각화이며 benchmark나 모델 선택에는 쓰지 않았다고 기록되어 있습니다.</figcaption></figure>
+<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><b>체크포인트별 최종 장면.</b> 학습 뒤 저장한 모델로 그린 장면입니다. 성능 평가나 모델 선택에는 쓰지 않았습니다.</figcaption></figure>
 </section>
 
 <section id="design" data-t="설계와 설정" data-lv="LEVEL 03">
@@ -128,7 +128,7 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
       └── 고정한 20개 seed 평가 ── 동일 목표 무작위 제어와 비교</pre>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
  <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
- <tr><td>학습 로그만으로 성능을 주장하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>
+ <tr><td>학습 로그만으로는 성능을 확인하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>
  <tr><td>무작위 제어와의 공정한 비교</td><td>같은 20개 목표 seed로 PPO와 무작위 제어를 쌍으로 평가</td><td><code>evaluation_r2.json</code>, <code>baseline_random.json</code></td></tr>
  <tr><td>재현성과 외부 모델 변경 위험</td><td>Menagerie 특정 commit 고정, 설정 파일별 SHA-256 검증</td><td><code>environment_config.json</code>, <code>CONTRACT_R2.sha256</code></td></tr>
 </tbody></table></div>
@@ -137,7 +137,7 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
 <section id="verify" data-t="검증과 한계" data-lv="LEVEL 03">
 <h2>기록된 평가와 한계</h2>
 <div class="ebrow"><span class="eb rec">기록</span><span class="eb lim">한계</span></div>
-<p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 상자에서 한 번 수행했고 독립적인 20회 학습이 아닙니다.</p>
+<p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 범위에서 한 번만 돌렸습니다. 독립적으로 20번 학습한 결과는 아닙니다.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>기록된 결과</th><th>근거</th></tr></thead><tbody>
  <tr><td>PPO 학습</td><td>512,000 / 512,000 스텝 정상 완료 (CPU, 학습 seed 0 한 번)</td><td><code>training_r2.json</code></td></tr>
  <tr><td>고정 모델 평가 (PPO)</td><td>20/20 성공, 평균 성공까지 13.75 제어 스텝, 평균 최종 거리 1.20 mm</td><td><code>evaluation_r2.json</code></td></tr>
@@ -149,7 +149,7 @@ PPO 정책 (MLP 64×64) ── 7개 action ── MuJoCo physics
  <div class="box no"><h3>한계</h3><ul>
   <li><b>실물 로봇으로 검증하지 않음.</b> 시뮬레이터 hand-body 원점을 제어한 결과이며 실제 TCP가 아님</li>
   <li>단일 학습 seed, 단일 평가 run, 목표 20개. 목표 범위는 home 기준 ±0.08 / ±0.10 / ±0.08 m 상자</li>
-  <li>Menagerie 모델은 저장소에 없고 작성 환경(WSL)의 절대 경로가 설정에 남아 있어 클론 직후 재현은 보장되지 않음</li>
+  <li>Menagerie 모델이 저장소에 없고 WSL 절대 경로가 설정에 남아 있어, 내려받아 바로 재현되지는 않습니다.</li>
   <li>라이선스는 아직 정하지 않았음</li>
  </ul></div>
  <div class="box"><h3>검증하지 못한 것</h3><ul>

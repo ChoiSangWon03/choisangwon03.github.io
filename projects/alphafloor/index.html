@@ -163,13 +163,13 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="problem" data-t="배경">
  <span class="lv">LEVEL 01 · 배경</span>
  <h2>왜 이런 구조가 필요했나</h2>
- <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"이었습니다. 이를 위해 세운 질문은 다음과 같습니다.</p>
+ <p>처음 목표는 "여러 AI 전문가가 같은 근거를 각 관점에서 검토하는 투자 리서치 워룸"이었습니다. 설계할 때 먼저 정리한 질문입니다.</p>
  <ul>
   <li>서로 다른 Provider의 데이터를 어떻게 검증 가능한 근거 구조로 정규화할까?</li>
   <li>LLM이 존재하지 않는 숫자·출처·URL을 만들어 내면 어떻게 막을까?</li>
   <li>무료 로컬 환경에서 몇 분 걸리는 분석을 어떻게 지루하지 않게 보여 줄까?</li>
  </ul>
- <p class="note"><b>가짜 데이터에서 실제 데이터로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 시험용(Mock) 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 이때부터 실제 데이터를 못 가져와도 가짜 데이터로 감추지 않는 것을 원칙으로 삼았습니다.</p>
+ <p class="note"><b>가짜 데이터에서 실제 데이터로.</b> 처음에는 가짜 그래프와 가짜 뉴스를 쓰는 시험용(Mock) 버전이었습니다. 이것으로는 연구 도구가 될 수 없다고 판단해 실제 데이터를 연결했습니다. Mock 상태는 <code>Backup mock MVP before live upgrade</code> 커밋으로 남겨 두었습니다. 그 뒤로는 실제 데이터를 못 가져와도 가짜 데이터로 채우지 않았습니다.</p>
 </section>
 
 <section id="arch" data-t="시스템 구조">
@@ -273,7 +273,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="verification" data-t="검증과 한계">
  <span class="lv">LEVEL 03 · 한계</span>
  <h2>무엇이 확인됐고, 무엇은 아닌가</h2>
- <p>README는 구현·시험 기록이 당시 검증 범위에 한정된다고 적습니다. 아래 분류도 저장소 기록과 소스 읽기에 근거하며, 현재 환경에서 다시 실행한 결과가 아닙니다.</p>
+ <p>README에도 구현·시험 기록은 당시 확인한 범위까지라고 적혀 있습니다. 아래 분류도 저장소 기록과 코드를 보고 정리했고, 지금 환경에서 다시 실행한 결과는 아닙니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>근거·비고</th></tr></thead><tbody id="scope"></tbody></table></div>
  <h3 style="margin:36px 0 8px">알려진 한계</h3>
  <div class="cols">
@@ -284,7 +284,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
 <section id="role" data-t="만든 방식과 역할">
  <h2>AI와 함께 만든 첫 포트폴리오</h2>
- <p>"만들고 싶었던 것"과 "연구 도구가 될 수 있는가"를 기준으로 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p>
+ <p>'만들고 싶은 것'과 '연구 도구로 쓸 수 있는지'를 보고 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p>
  <p>지킨 원칙은 세 가지입니다. 동작하는 기능은 보호하고, 실패를 가짜 데이터로 숨기지 않고, 문서에는 구현한 것만 씁니다.</p>
 </section>
 

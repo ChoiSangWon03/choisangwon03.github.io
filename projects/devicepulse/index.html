@@ -149,7 +149,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="summary" data-t="요약">
  <span class="lv">LEVEL 01 · 요약</span>
  <h2>무엇을 만들었고, 무엇은 만들지 않았나</h2>
- <p>여러 장치를 지켜보려면 장치가 보고한 상태를 화면에 띄우는 것만으로는 부족합니다. 서버가 입력을 검증하고 같은 규칙으로 상태를 판정해야 하며, 통신이 끊긴 것도 알아채야 합니다. DevicePulse V1은 이 과정을 작은 규모로 구현했습니다.</p>
+ <p>장치가 보낸 상태를 그대로 띄우지 않고, 서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것 <span class="simtag">가상 장치 기준</span></h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
   <div class="box no"><h3>하지 않은 것</h3><ul><li>실제 ESP32 / STM32 펌웨어와 하드웨어 연동 (로드맵 항목)</li><li>장치 인증, TLS, 대시보드 로그인·RBAC</li><li>MQTT, WebSocket 실시간 갱신, OTA</li><li>이력 보존·집계 정책, 장치별 임곗값</li><li>이상 탐지 · 온디바이스 AI</li></ul></div>
@@ -164,7 +164,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section id="arch" data-t="시스템 구조">
  <span class="lv">LEVEL 02 · 구조</span>
  <h2>샘플 한 건이 지나가는 길</h2>
- <p>시뮬레이터는 백엔드에 특별한 모드를 요구하지 않고 일반 장치 클라이언트와 같은 API로 말합니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
+ <p>시뮬레이터용 모드를 백엔드에 따로 두지 않고, 시뮬레이터도 일반 장치와 같은 API로 데이터를 보냅니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
   <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
   <div class="lay" id="lay"></div>
@@ -174,7 +174,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <table class="stack" style="margin-top:16px"><thead><tr><th>파일</th><th>역할</th></tr></thead><tbody>
   <tr><td><code>backend/config.py</code></td><td>환경 변수 기반 임곗값·시간·요청 크기·요청 제한 설정을 한 계층에서 관리</td></tr>
   <tr><td><code>backend/models.py</code></td><td>엄격한 텔레메트리 형식 검사(Pydantic)와 상태 열거형</td></tr>
-  <tr><td><code>backend/service.py</code></td><td>권위 있는 상태 판정, 영속화, 상태 전환 이벤트 생성, 오프라인 처리</td></tr>
+  <tr><td><code>backend/service.py</code></td><td>서버 기준 상태 판정, 저장, 상태 전환 이벤트 생성, 오프라인 처리</td></tr>
   <tr><td><code>backend/database.py</code></td><td>테이블 정의, WAL 연결, 매개변수 바인딩 접근, 트랜잭션</td></tr>
   <tr><td><code>backend/main.py</code></td><td>버전 있는 API, 오프라인 모니터, 보안 미들웨어, 프런트엔드 라우트</td></tr>
   <tr><td><code>simulator/device_simulator.py</code></td><td>스레드 5개의 센서·장애 시뮬레이션과 표준 라이브러리 HTTP 전송</td></tr>

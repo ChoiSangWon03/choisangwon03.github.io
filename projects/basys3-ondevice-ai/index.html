@@ -58,7 +58,7 @@ window.__FX=fx;})();
   <div class="hero-txt">
    <div class="eyebrow">Basys 3 · Artix-7 · Verilog RTL</div>
    <h1 id="h0">FPGA가<br><span>직접 배웁니다.</span></h1>
-   <p class="hero-sub">순전파·역전파·가중치 갱신까지, 신경망 학습 전체를 보드 안의 Verilog 로직이 수행합니다. PC는 데이터와 화면만 맡습니다.</p>
+   <p class="hero-sub">순전파부터 가중치 갱신까지 신경망 학습을 보드 안의 Verilog로 돌렸습니다. PC는 데이터 전송과 화면 표시만 합니다.</p>
    <p class="who-line">3인 팀 · 구현은 본인, AI 적극 활용</p>
    <div class="cta"><a class="btn pri" href="#showcase">구현 쇼케이스</a><a class="btn" href="#deep">기술 상세</a></div>
   </div>
@@ -103,7 +103,7 @@ window.__FX=fx;})();
   <div class="ov">
    <div class="ov-w">
     <h3>무엇을 만들었나</h3>
-    <p class="lead">Basys 3 보드 위에 64→16→10 신경망의 <b>순전파·손실·역전파·SGD 갱신</b>을 Verilog로 구현했습니다. PC의 Python은 데이터 전달, 통신, 화면 표시만 맡고, 가중치와 바이어스 1,210개는 FPGA가 직접 고칩니다.</p>
+    <p class="lead">Basys 3 보드에 64→16→10 신경망의 <b>순전파, 손실, 역전파, SGD 갱신</b>을 Verilog로 넣었습니다. PC의 Python은 데이터 전달, 통신, 화면 표시만 맡고, 가중치와 바이어스 1,210개는 FPGA가 직접 고칩니다.</p>
     <p><b>담당</b> · 3인 팀 프로젝트 · 구현은 본인이 맡았고, AI 코딩 도구를 많이 썼습니다.</p>
    </div>
    <div class="ov-d">
@@ -365,7 +365,7 @@ window.__FX=fx;})();
     <div class="dec"><b class="num">epoch 5 채택</b><span>시험 정확도는 epoch 5와 7이 93%로 같았고, 시험 loss가 가장 낮은(0.0883) 5를 택했습니다. 마지막 epoch 8은 89%였습니다.</span></div>
     <div class="dec"><b class="num">400 → 1,697장</b><span>학습 데이터를 늘리자 87%가 93%가 됐습니다.</span></div>
     <div class="dec"><b class="num">이동 증강은 제외</b><span>1칸 이동 입력의 정확도는 38.8%에서 45.7%로 올랐지만 깨끗한 입력의 정확도가 93%에서 81%로 떨어져 쓰지 않았습니다.</span></div>
-    <p class="small mute caveat">epoch 선택에 쓴 시험 100장이 곧 보고한 정확도의 기준이라 93%는 다소 낙관적일 수 있습니다. 별도 검증 세트를 두는 것이 남은 과제입니다.</p>
+    <p class="small mute caveat">epoch를 고른 시험 100장으로 정확도도 냈기 때문에 93%는 실제보다 높게 나왔을 수 있습니다. 다음에는 검증 세트를 따로 두려고 합니다.</p>
    </div>
   </div>
  </div>
@@ -380,7 +380,7 @@ window.__FX=fx;})();
 
   <details class="dd" id="d1" open><summary><b>RTL 아키텍처</b><span>곱셈기 공유, 상태 머신, UART 프로토콜, timingfix 9단계</span></summary>
    <div class="ddb">
-    <p>학습 코어(<code>mlp64x16x10_train_core.v</code>)는 곱셈기 하나를 모든 단계가 나눠 쓰는 순차 구조입니다. 곱셈기에 들어가는 두 값은 상태마다 아래처럼 바뀝니다. <i class="ev">RTL 기반 분석</i></p>
+    <p>학습 코어(<code>mlp64x16x10_train_core.v</code>)는 곱셈기 하나를 모든 단계가 돌아가며 씁니다. 곱셈기에 들어가는 두 값은 상태마다 아래처럼 바뀝니다. <i class="ev">RTL 기반 분석</i></p>
     <div class="scroll"><table class="mux"><thead><tr><th>단계</th><th>입력 A</th><th>입력 B</th><th>곱의 쓰임</th></tr></thead><tbody>
      <tr><td class="num">HF</td><td><code>hidden_weight_q</code> · W₁[j][i]</td><td><code>input_mem</code> · x[i]</td><td>은닉 뉴런 j의 합 → ReLU</td></tr>
      <tr><td class="num">OF</td><td><code>output_weight_mem</code> · W₂[k][j]</td><td><code>hidden_act_mem</code> · h[j]</td><td>출력 점수 s[k]</td></tr>

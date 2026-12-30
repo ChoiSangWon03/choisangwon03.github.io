@@ -160,6 +160,7 @@ html:not(.fx) .vr-tread{animation:none}
 @media(prefers-reduced-motion:reduce){.vr-task-meter i{transition:none}}
 @media print{.vr-task-in,.vr-task-path,.vr-task-out,.vr-task-control,.vr-slot,.vr-servo-slots>span{background:white!important;color:#1a2738!important;border-color:#b8c5d4!important}.vr-task-buttons{display:none}}
 .vr-tires rect{fill:color-mix(in srgb,var(--vr-tire-color) 20%,#141416)}.vr-tires.vr-stopped rect{stroke:#64646c;fill:#15151a}
+#sysfig .vr-hb{stroke:#d49a52;stroke-width:1.8;stroke-dasharray:5 5}#sysfig .vr-ack{stroke-dasharray:none}#sysfig .vr-hb-label text{font:600 12px var(--mono);fill:#d49a52}#sysfig .vr-hb-label{pointer-events:none}#sysfig .vr-hb-dot{pointer-events:none}@media print{#sysfig .vr-hb-dot{display:none}}
 </style>
 </head>
 <body>
@@ -255,12 +256,12 @@ html:not(.fx) .vr-tread{animation:none}
   <div class="sysfig" id="sysfig">
      <svg viewBox="0 0 1040 470" role="img" aria-labelledby="sysT sysD">
       <title id="sysT">시스템 구조도</title>
-      <desc id="sysD">PC GUI에서 ESP32-CAM을 거쳐 STM32로 가는 제어 경로와, 카메라에서 ESP32-CAM을 거쳐 GUI로 가는 영상 경로가 서로 다른 선으로 그려져 있습니다. STM32는 모터 드라이버와 서보를 구동합니다.</desc>
+      <desc id="sysD">PC GUI에서 ESP32-CAM을 거쳐 STM32로 가는 제어 명령과 PING 요청, STM32에서 같은 경로를 거꾸로 거쳐 PC로 돌아오는 PONG 응답, 카메라 영상 경로를 분리해 표시합니다. STM32는 모터 드라이버와 서보를 구동합니다.</desc><defs><marker id="vrPingArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L8 5L1 9" fill="none" stroke="#d49a52" stroke-width="1.7"/></marker><marker id="vrPongArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10Z" fill="#d49a52"/></marker></defs>
       <!-- 경로 -->
       <g fill="none">
-       <path class="pth l base" d="M230 90H415M625 90H810"/>
-       <path id="pC1" class="pth l" d="M230 80H415"/><path id="pC2" class="pth l" d="M625 80H810"/>
-       <path id="pPong" class="pth l base" stroke-dasharray="4 6" d="M810 118H625M415 118H230"/>
+       <path class="pth l base" d="M230 65H415M625 65H810"/>
+       <path id="pC1" class="pth l" d="M230 65H415"/><path id="pC2" class="pth l" d="M625 65H810"/>
+       <path id="pPing1" class="pth l vr-hb" d="M230 100H415" marker-end="url(#vrPingArrow)"/><path id="pPing2" class="pth l vr-hb" d="M625 100H810" marker-end="url(#vrPingArrow)"/><path id="pPong2" class="pth l vr-hb vr-ack" d="M810 136H625" marker-end="url(#vrPongArrow)"/><path id="pPong1" class="pth l vr-hb vr-ack" d="M415 136H230" marker-end="url(#vrPongArrow)"/>
        <path id="pM" class="pth a base" d="M860 150V215H760V320"/><path id="pS" class="pth a base" d="M960 150V320"/>
        <path id="pV1" class="pth v" d="M520 320V150"/><path id="pV2" class="pth v" d="M470 150V235H125V320"/>
        <path id="pC3" class="pth l" style="opacity:0" d="M860 150V215H760V320"/>
@@ -275,19 +276,19 @@ html:not(.fx) .vr-tread{animation:none}
       <g class="nd a"><rect x="660" y="320" width="190" height="100" rx="10"/><text class="t" x="676" y="356">L298N · DC ×4</text><text class="s" x="676" y="380">TIM1 PWM 10 kHz</text></g>
       <g class="nd a"><rect x="870" y="320" width="150" height="100" rx="10"/><text class="t" x="886" y="356">서보 ×4</text><text class="s" x="886" y="380">TIM3 PWM 50 Hz</text></g>
       <!-- 라벨 -->
-      <text class="lbl l" x="322" y="68" text-anchor="middle">TCP :9000 명령</text>
-      <text class="lbl l" x="718" y="68" text-anchor="middle">UART 115200</text>
-      <text class="lbl l" x="322" y="138" text-anchor="middle" style="opacity:.85">PING → · ← PONG</text>
+      <text class="lbl l" x="322" y="53" text-anchor="middle">TCP :9000 명령</text>
+      <text class="lbl l" x="718" y="53" text-anchor="middle">UART 115200</text>
+      <g class="vr-hb-label"><text x="322" y="88" text-anchor="middle">PING 요청 →</text><text x="718" y="88" text-anchor="middle">PING 요청 →</text><text x="322" y="124" text-anchor="middle">← PONG 응답</text><text x="718" y="124" text-anchor="middle">← PONG 응답</text></g>
       <text class="lbl v" x="530" y="240">JPEG</text>
       <text class="lbl v" x="300" y="228" text-anchor="middle">HTTP :81 /stream · MJPEG</text>
       <text class="lbl a" x="770" y="190">DIR + PWM</text><text class="lbl a" x="968" y="190">펄스 µs</text>
       <!-- 끊김 표시 -->
       <g id="xV" style="opacity:0"><path class="pth r" d="M165 225l20 20M185 225l-20 20"/><text class="lbl" x="175" y="264" text-anchor="middle">영상 끊김</text></g>
-      <g id="xC" style="opacity:0"><path class="pth r" d="M313 76l18 18M331 76l-18 18"/><text class="lbl" x="322" y="110" text-anchor="middle">제어 끊김</text></g>
+      <g id="xC" style="opacity:0"><path class="pth r" d="M314 57l16 16M330 57l-16 16"/><text class="lbl" x="322" y="158" text-anchor="middle">제어 끊김</text></g>
       <g id="pkts"></g>
      </svg>
     </div>
-  <p class="figcap"><span class="ev con">설명용 그림</span> <b>제어·영상 분리 구조도.</b> 설계된 통신 경로와 제어 주기(100 ms)를 나타냅니다.</p>
+  <p class="figcap"><span class="ev con">설명용 그림</span> <b>제어·영상 분리 구조도.</b> PING(빈 원)은 PC에서 STM32로 연결 확인을 요청하고, PONG(채운 원)은 같은 순번으로 PC에 돌아옵니다. 애니메이션 속도는 실제 통신 시간의 측정값이 아닙니다.</p>
   <div class="cut interactive" role="group" aria-label="연결 끊어 보기">
    <div class="chips" style="margin:0"><button type="button" data-cut="ok" aria-pressed="true">정상</button><button type="button" data-cut="video" aria-pressed="false" class="dng">영상 끊기</button><button type="button" data-cut="ctrl" aria-pressed="false" class="dng">조종 끊기</button></div>
    <span class="ev code">시뮬레이션</span>
@@ -529,7 +530,7 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
  <p><a href="../../index.html">포트폴리오로 돌아가기</a></p>
 </div></footer>
 <script src="logic.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
 
 (() => {

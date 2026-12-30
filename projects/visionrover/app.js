@@ -47,12 +47,30 @@ document.querySelectorAll('.chain li').forEach(x => x.classList.add('on'));
   let step = 2, cut = 'ok';
   const dots = [];
   const mk = (id, n, cls, rev) => { const path = P(id), len = path.getTotalLength(); for (let i = 0; i < n; i++) { const c = svgEl('circle', { r: 5.5, class: 'pk', fill: cls === 'v' ? '#6ea0dc' : '#d49a52' }, pkts); dots.push({ c, path, len, off: i / n, rev: rev, cls }); } };
-  ctrlPaths.forEach(id => mk(id, 3, 'l', false)); mk('pPong', 2, 'l', true); vidPaths.forEach(id => mk(id, 4, 'v', false));
+  ctrlPaths.forEach(id => mk(id, 3, 'l', false)); vidPaths.forEach(id => mk(id, 4, 'v', false));
+  // PING and PONG travel along explicitly directed, separate segments.
+  // Slow schematic animation: two in-flight heartbeats offset from one another.
+  const hbIds = ['pPing1','pPing2','pPong2','pPong1'];
+  const heartbeat = hbIds.map((id,i) => ({
+    path:P(id),
+    dot:svgEl('circle',{r:4.6,class:'vr-hb-dot',fill:i<2?'#080809':'#d49a52',stroke:'#d49a52','stroke-width':i<2?2:1,'data-hb':id},pkts)
+  }));
+  let heartbeatTime=0;
+  function renderHeartbeat(t,enabled) {
+    const phase = ((t * .95) % 2 + 2) % 2;
+    heartbeat.forEach((h,i) => {
+      const active = REDUCED || (i % 2 === Math.floor(phase));
+      const u= REDUCED ? .5 : phase % 1;
+      const pt=h.path.getPointAtLength((.04 + .92*u)*h.path.getTotalLength());
+      h.dot.setAttribute('cx',pt.x); h.dot.setAttribute('cy',pt.y);
+      h.dot.style.opacity=enabled&&active ? 1 : 0;
+    });
+  }
   const state = () => ({ ctrl: cut !== 'ctrl' && (step === 0 || step === 2), vid: cut !== 'video' && (step === 1 || step === 2) });
   function apply() {
     const s = state();
     ctrlPaths.forEach(id => P(id).style.opacity = s.ctrl ? .9 : .16);
-    P('pPong').style.opacity = s.ctrl ? .35 : .08;
+    hbIds.forEach(id => P(id).style.opacity = s.ctrl ? .9 : .12); renderHeartbeat(heartbeatTime,s.ctrl);
     vidPaths.forEach(id => P(id).style.opacity = s.vid ? .9 : .16);
     $('xV').style.opacity = cut === 'video' ? 1 : 0; $('xC').style.opacity = cut === 'ctrl' ? 1 : 0;
     caps.forEach((li, i) => li.classList.toggle('on', FX ? i === step : true));
@@ -77,7 +95,7 @@ document.querySelectorAll('.chain li').forEach(x => x.classList.add('on'));
   let raf = 0, vis = false, t0 = performance.now();
   function frame(now) {
     raf = 0; if (!vis) return;
-    const t = (now - t0) / 1000;
+    const t = (now - t0) / 1000; heartbeatTime=t; renderHeartbeat(t,state().ctrl);
     dots.forEach(d => {
       let u = ((t * (d.cls === 'v' ? .22 : .4) + d.off) % 1); if (d.rev) u = 1 - u;
       const pt = d.path.getPointAtLength(u * d.len); d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);

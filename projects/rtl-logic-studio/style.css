@@ -3,6 +3,7 @@
 --bg:light-dark(#f3f5f8,#101010);--bg2:light-dark(#e8edf3,#181818);--panel:light-dark(#fff,#1f1f1f);
 --ink:light-dark(#1a1a1a,#e8ecf2);--ink2:light-dark(#53575d,#a5a9af);--rule:light-dark(#d5d9df,#333333);
 --g:light-dark(#61656b,#a2a6ac);--g2:light-dark(#e2e6ec,#282828);--on:light-dark(#fff,#101010);
+--cobalt:light-dark(#2b5f9e,#6ea0dc);
 --am:light-dark(#61656b,#bec2c8);--rd:light-dark(#b3322e,#ff7a72);--ok:light-dark(#1a7a45,#5ee08f);
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 --serif:var(--sans);
@@ -56,12 +57,12 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 .stats div{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column-reverse}
-.stats dd{margin:0}.stats dd b{font:700 clamp(28px,3.4vw,42px)/1.1 var(--serif);color:var(--g);white-space:normal;overflow-wrap:anywhere}
+.stats dd{margin:0}.stats dd b{font:700 clamp(28px,3.4vw,42px)/1.1 var(--serif);color:var(--cobalt);white-space:normal;overflow-wrap:anywhere}
 .stats dt{font-weight:700}.stats dt small{display:block;font-weight:400;color:var(--ink2);font-size:12.5px;margin-top:2px}
-.facts th{width:5.5em}
+.facts th{width:5.5em;color:var(--cobalt)}
 .decide .panel{position:relative;display:flex;flex-direction:column}
-.decide .no{font:700 13px var(--mono);color:var(--on);background:var(--g);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
-.decide p{font-size:14.5px;color:var(--ink2);flex:1}.decide a{font-size:13px;font-weight:600;color:var(--g)}
+.decide .no{font:700 13px var(--mono);color:var(--on);background:var(--cobalt);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.decide p{font-size:14.5px;color:var(--ink2);flex:1}.decide a{font-size:13px;font-weight:600;color:var(--cobalt)}
 .legend{margin-top:30px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;align-items:center}
 .scene.dim{background:var(--bg2)}
 .gallery{margin-top:6px}
@@ -95,8 +96,8 @@ html:not(.js) .demo{display:none}
 .arch{margin:18px 0}.arch svg{width:100%;height:auto;max-width:800px}
 .arch .bx rect{fill:var(--panel);stroke:var(--g);stroke-width:1.5}.arch .bx rect.hub{fill:var(--g2)}
 .arch .bx text{fill:var(--ink);font:700 12.5px var(--sans);text-anchor:middle}.arch .bx text.s{font:500 10.5px var(--sans);fill:var(--ink2)}
-.arch .ln{stroke:var(--g);stroke-width:2;fill:none}.arch .ln .alt,.arch .ln.alt{stroke:var(--am)}
-.arch .cap{fill:var(--ink2);font:600 11px var(--mono)}
+.arch .ln{stroke:var(--cobalt);stroke-width:2;fill:none}.arch .ln .alt,.arch .ln.alt{stroke:var(--am)}
+.arch .cap{fill:var(--cobalt);font:600 11px var(--mono)}
 .conc .bx rect{fill:var(--bg)}
 .conc .dot{fill:var(--g)}
 .conc .lb text{fill:var(--ink);font:700 12.5px var(--sans)}.conc .lb text.s{font:500 11px var(--sans);fill:var(--ink2)}
@@ -106,7 +107,7 @@ html:not(.js) .demo{display:none}
 .dsec h3{margin-bottom:12px}
 .bars{display:grid;gap:8px;margin:10px 0}
 .bars div{display:grid;grid-template-columns:3em 1fr auto;gap:10px;align-items:center;font-size:14px}
-.bars i{display:block;height:14px;background:var(--g);border-radius:3px;min-width:4px}
+.bars i{display:block;height:14px;background:var(--cobalt);border-radius:3px;min-width:4px}
 .bars span{color:var(--ink2);font-weight:600}
 .src{margin-top:18px}
 .foot{padding:30px 0;border-top:1px solid var(--rule)}
@@ -116,7 +117,7 @@ html:not(.js) .demo{display:none}
 :root{color-scheme:light}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:#111;font-size:9.6pt;line-height:1.5}
-:root,.hero{--bg:#fff;--bg2:#f2f4f7;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:#50545a;--g2:#e2e6ec;--on:#fff}
+:root,.hero{--bg:#fff;--bg2:#f2f4f7;--panel:#fff;--ink:#111;--ink2:#4d5157;--rule:#cfd2d6;--g:#50545a;--g2:#e2e6ec;--on:#fff;--cobalt:#1d4f91}
 .top,.btn,.chips,.skip,.cta,.tabs,.foot{display:none!important}
 main{padding:0!important}
 .scene{padding:6mm 0!important;background:none!important}.scene.dim,.deep{background:none!important}

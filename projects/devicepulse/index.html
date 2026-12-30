@@ -135,7 +135,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <figure class="hfig">
     <div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="DevicePulse 전체 장치 화면: 장치 5대의 상태 집계와 장치 카드" data-cap="전체 장치 화면. 시뮬레이션 데이터입니다. 실제 장치에서 수집한 값이 아닙니다."></div>
-    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션</span> 데이터</b> 가상 장치 5대의 현재 상태.</figcaption>
+    <figcaption><span class="simtag">시뮬레이션</span> <b>전체 장치 화면.</b> 가상 장치 5대의 현재 상태입니다(시뮬레이션 데이터).</figcaption>
    </figure>
  </div>
  <dl class="uh-stats"><div><dt>가상 장치 (시뮬레이션)</dt><dd>5</dd></div><div><dt>서버 판정 상태</dt><dd>4</dd></div><div><dt>REST 엔드포인트</dt><dd>6</dd></div><div><dt>pytest 통과</dt><dd>12/12</dd></div></dl>
@@ -153,7 +153,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>가상 장치 5대의 값을 검증해 상태를 판정하고 기록하는 모니터링 시스템입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>가상 장치 시뮬레이션 기준 분기 커버리지 81%</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 ESP32·STM32 장치 연동, 처리량과 장시간 실행</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li><li>REST API</li><li>JavaScript</li></ul></div></div>
  <p>서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
  <div class="cols">
-  <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 가상 장치 기준</h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
+  <div class="box yes"><h3>구현한 것 (가상 장치 시뮬레이션 기준)</h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>
   <div class="box no"><h3>하지 않은 것</h3><ul><li>실제 ESP32 / STM32 펌웨어와 하드웨어 연동 (로드맵 항목)</li><li>장치 인증, TLS, 대시보드 로그인·RBAC</li><li>MQTT, WebSocket 실시간 갱신, OTA</li><li>이력 보존·집계 정책, 장치별 임곗값</li><li>이상 탐지 · 온디바이스 AI</li></ul></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
@@ -168,7 +168,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">샘플 한 건이 지나가는 길</h3>
  <p>시뮬레이터용 모드를 백엔드에 따로 두지 않고, 시뮬레이터도 일반 장치와 같은 API로 데이터를 보냅니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
-  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 그림 · 실행 기록 아님</span></div>
+  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 그림</span></div>
   <div class="lay" id="lay"></div>
   <ol class="steps" id="steps" aria-live="polite"></ol>
  </div>
@@ -215,7 +215,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
  <p class="small mute" style="margin-top:10px">임곗값과 오프라인 판단 시간은 환경 변수(<code>DEVICEPULSE_*</code>)로 조정됩니다. 아래 계산기는 위 <b>기본값</b>을 그대로 옮긴 설명용 도구입니다.</p>
  <div class="calc" id="calc">
-  <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 그림 · 입력값은 시뮬레이션 값 · 규칙은 README 기본값</span></div>
+  <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 그림</span></div>
   <div class="presets" id="presets" role="group" aria-label="예시 입력"></div>
   <div class="cin">
    <label>온도 (°C)<input type="number" id="cT" step="0.1" value="36.4"></label>
@@ -241,14 +241,14 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="box"><h3>설계 포인트</h3><ul><li><code>devices.status</code>는 4개 값만 허용(CHECK 제약), 이벤트 severity는 INFO/WARNING/ERROR만 허용</li><li>이력·이벤트에 <code>(device_id, timestamp DESC, id DESC)</code> 인덱스</li><li>WAL 모드로 대시보드 읽기와 텔레메트리 쓰기 경합 완화</li><li>모든 SQL 값은 매개변수 바인딩, 샘플+스냅샷+이벤트는 한 트랜잭션</li><li><code>ON DELETE CASCADE</code>로 장치 삭제 시 이력도 정리</li></ul></div>
   <div class="box"><h3>이벤트 생성 규칙 (<code>service.py</code>)</h3><ul><li>상태가 <b>바뀔 때만</b> 이벤트 1건 생성</li><li>OFFLINE에서 복귀 → <code>communication_restored</code></li><li>ERROR 진입 → <code>device_error</code>, WARNING 진입 → <code>telemetry_warning</code></li><li>WARNING/ERROR에서 NORMAL → <code>telemetry_normalized</code></li><li>첫 수신 → <code>device_registered</code>, 타임아웃 → <code>device_offline</code></li></ul></div>
  </div></div>
-<div id="screens"><h3>실행 중인 대시보드 화면 시뮬레이션 데이터</h3><p>시뮬레이터를 연결해 실행한 화면입니다. 표시된 모든 값은 가상 장치의 값입니다.</p><div class="shots just" style="--sum:2.6447">
+<div id="screens"><h3>실행 중인 대시보드 화면 (시뮬레이션 데이터)</h3><p>시뮬레이터를 연결해 실행한 화면입니다. 표시된 모든 값은 가상 장치의 값입니다.</p><div class="shots just" style="--sum:2.6447">
   <figure style="--r:1.3735" class="wide"><div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="전체 장치 화면: NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1" data-cap="전체 장치 화면. 상태 집계와 장치 카드. 시뮬레이션 데이터." loading="lazy"></div><figcaption><span class="simtag">실행 기록</span> <b>전체 장치.</b> 위에는 상태별 개수(NORMAL 1, WARNING 2, ERROR 1, OFFLINE 1), 아래에는 장치 카드가 있습니다. 5초마다 API를 다시 조회합니다.</figcaption></figure>
   <figure style="--r:0.8261"><div class="plate"><img class="zoomable" src="media/device-detail.jpg" width="1140" height="1380" alt="장치 상세 화면: 현재 값, 온도·전압 차트, 최근 이벤트" data-cap="장치 상세 화면(Device-03, ERROR). 온도·전압 Canvas 차트와 상태 전환 이벤트. 시뮬레이션 데이터." loading="lazy"></div><figcaption><span class="simtag">실행 기록</span> <b>장치 상세 (Device-03).</b> 현재 값, error_code, 온도·전압 이력 차트, 최근 상태 전환 이벤트. 이벤트 목록에는 오프라인과 복구가 반복해서 기록되어 있습니다.</figcaption></figure>
   <figure style="--r:0.4451" class="m"><div class="plate"><img class="zoomable" src="media/mobile-375.jpg" width="361" height="811" alt="375px 모바일 화면: 상태 집계와 장치 카드가 한 열로 쌓임" data-cap="콘텐츠 너비 375px 모바일 화면. 시뮬레이션 데이터." loading="lazy"></div><figcaption><span class="simtag">실행 기록</span> <b>모바일 1열.</b> 375px에서 가로 넘침이 없음을 확인했습니다.</figcaption></figure></div>
  <ul style="margin-top:20px">
   <li>데스크톱 2열, 모바일 1열 반응형 레이아웃 · 로딩/빈 데이터/오류 상태를 명시적으로 표시</li>
-  <li>DOM 갱신에 <code>textContent</code>만 사용하고 안전하지 않은 HTML 렌더링은 쓰지 않음 </li>
-  <li>차트는 외부 라이브러리 없이 Canvas로 직접 그림 (장치 상세는 최근 샘플 120건 요청)</li>
+  <li>DOM 갱신에 <code>textContent</code>만 사용하며 안전하지 않은 HTML 렌더링은 쓰지 않습니다.</li>
+  <li>차트는 외부 라이브러리 없이 Canvas로 직접 그립니다(장치 상세는 최근 샘플 120건을 요청합니다).</li>
  </ul></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
@@ -372,21 +372,21 @@ const P=[['Device-01 · 정상',36.4,3.31,-55,0,0],['Device-02 · 과열 경고'
 $('presets').innerHTML=P.map((p,i)=>`<button type="button" class="btn" data-i="${i}">${esc(p[0])}</button>`).join('');
 const calc=()=>{const t=parseFloat($('cT').value),v=parseFloat($('cV').value),r=parseFloat($('cR').value),e=$('cE').checked,o=$('cO').checked;
  let s='NORMAL';const w=[];
- if(o){s='OFFLINE';w.push('20초 이상 텔레메트리를 받지 못함')}
+ if(o){s='OFFLINE';w.push('20초 이상 텔레메트리를 받지 못했습니다.')}
  else if([t,v,r].some(Number.isNaN)){s='NORMAL';w.push('값을 입력하세요')}
  else{
   const er=[],wr=[];
-  if(e)er.push('error_code가 있음');
+  if(e)er.push('error_code가 있습니다.');
   if(t>=T.et)er.push(`온도 ${t}°C ≥ ${T.et}°C`);
   if(v<=T.ev)er.push(`전압 ${v}V ≤ ${T.ev.toFixed(2)}V`);
   if(t>=T.wt)wr.push(`온도 ${t}°C ≥ ${T.wt}°C`);
   if(v<=T.wv)wr.push(`전압 ${v}V ≤ ${T.wv.toFixed(2)}V`);
   if(r<=T.wr)wr.push(`RSSI ${r}dBm ≤ ${T.wr}dBm`);
-  if(er.length){s='ERROR';w.push(...er);if(wr.length)w.push('경고 조건도 있으나 오류가 우선')}
+  if(er.length){s='ERROR';w.push(...er);if(wr.length)w.push('경고 조건도 있으나 오류가 우선합니다.')}
   else if(wr.length){s='WARNING';w.push(...wr)}
-  else w.push('경고·오류 조건 없음')}
+  else w.push('경고·오류 조건이 없습니다.')}
  const rep=$('cS').value;
- if(rep)w.push(`장치가 보고한 status(${rep})는 저장만 하고 판정에는 쓰지 않음`);
+ if(rep)w.push(`장치가 보고한 status(${rep})는 저장만 하고 판정에는 쓰지 않습니다.`);
  $('badge').dataset.s=s;$('badge').textContent=s;$('why').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('')};
 ['cT','cV','cR','cS','cE','cO'].forEach(id=>$(id).addEventListener('input',calc));
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];$('cT').value=p[1];$('cV').value=p[2];$('cR').value=p[3];$('cE').checked=!!p[4];$('cO').checked=!!p[5];calc()});

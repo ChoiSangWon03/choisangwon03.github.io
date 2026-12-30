@@ -12,7 +12,28 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}
+.wf-wrap{margin-top:20px;max-width:560px}
+.wf-wrap svg.dia{margin-top:0}
+.wf-node{cursor:pointer;outline:none}
+.wf-node rect{transition:fill .2s ease,stroke .2s ease,stroke-width .2s ease}
+.wf-node:hover rect,.wf-node:focus-visible rect{stroke:var(--tone,#6ea0dc);stroke-width:2}
+.wf-node.is-on rect{stroke:var(--tone,#6ea0dc);stroke-width:2.4;fill:color-mix(in srgb,var(--tone,#6ea0dc) 22%,transparent)}
+.wf-node.is-on rect.hw{stroke:var(--copper,#d49a52);fill:color-mix(in srgb,var(--copper,#d49a52) 22%,transparent)}
+.wf-edge .ln{transition:stroke .2s ease,stroke-width .2s ease}
+.wf-edge .tip{transition:fill .2s ease}
+.wf-edge.is-on .ln{stroke:var(--tone,#6ea0dc);stroke-width:2.2}
+.wf-edge.is-on .tip{fill:var(--tone,#6ea0dc)}
+.wf-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.wf-ctl .btn{padding:6px 12px;font-size:12.5px}
+.wf-step-num{margin-left:auto;font:600 12px var(--mono);color:var(--tone,#6ea0dc)}
+.wf-panel{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--tone,#6ea0dc);border-radius:10px;padding:12px 14px;box-sizing:border-box;max-width:100%}
+.wf-panel-k{font:600 11.5px var(--mono);color:var(--tone,#6ea0dc);letter-spacing:.04em;margin-bottom:4px}
+.wf-panel-t{font-size:14.5px;line-height:1.65;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:break-word}
+html[data-wf-static="1"] .wf-ctl{display:none}
+html[data-wf-static="1"] .wf-node rect,html[data-wf-static="1"] .wf-edge .ln,html[data-wf-static="1"] .wf-edge .tip{transition:none}
+@media (prefers-reduced-motion:reduce){.wf-node rect,.wf-edge .ln,.wf-edge .tip{transition:none!important}}
+</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
 </head>
 <body>
@@ -53,13 +74,24 @@
  
  
 <div class="blk" id="s1"><h3>손 모양마다 다른 종목</h3><table><tbody><tr><th scope="row">주먹</th><td>삼성전자</td></tr><tr><th scope="row">검지</th><td>SK hynix</td></tr><tr><th scope="row">검지·중지</th><td>NVIDIA</td></tr><tr><th scope="row">세 손가락</th><td>현대차</td></tr><tr><th scope="row">네 손가락</th><td>Alphabet A</td></tr><tr><th scope="row">다섯 손가락</th><td>SOXX</td></tr></tbody></table></div>
-<div class="blk" id="s2"><h3>동작 흐름</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 306" role="img" aria-label="웹캠 손 인식, 0.6초 유지 판정, 5초마다 현재가 조회, serial 전송, Arduino TFT 표시로 이어지는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">웹캠</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">MediaPipe Hands가 손 21개 점을 찾음</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">손 모양 판정</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">0.6초 유지될 때만 종목 변경</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">현재가 조회</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">API로 5초마다</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">serial 전송</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">이름 · 기호 · 가격 · 통화 한 줄</text><path class="ln" d="M180 240L180 258"/><path class="tip" d="M180 258L176 251L184 251Z"/><rect class="hw" x="40" y="258" width="280" height="46" rx="9"/><text x="180.0" y="278.0" text-anchor="middle">Arduino TFT</text><text class="sub" x="180.0" y="294.0" text-anchor="middle">화면에 표시</text></svg><figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 동작 순서를 그린 것입니다.</figcaption></figure></div>
+<div class="blk" id="s2"><h3>동작 흐름</h3><figure class="wide wf-wrap" id="wf-gesture"><svg class="dia" viewBox="0 0 360 306" role="img" aria-label="웹캠 손 인식, 0.6초 유지 판정, 5초마다 현재가 조회, serial 전송, Arduino TFT 표시로 이어지는 흐름"><g class="wf-node is-on" data-step="0" role="button" tabindex="0" aria-pressed="true" aria-label="1단계: 웹캠 손 랜드마크 검출"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">웹캠</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">MediaPipe Hands가 손 21개 점을 찾음</text></g><g class="wf-edge" data-edge="1"><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/></g><g class="wf-node" data-step="1" role="button" tabindex="0" aria-pressed="false" aria-label="2단계: 손 모양 판정"><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">손 모양 판정</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">0.6초 유지될 때만 종목 변경</text></g><g class="wf-edge" data-edge="2"><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/></g><g class="wf-node" data-step="2" role="button" tabindex="0" aria-pressed="false" aria-label="3단계: 현재가 조회"><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">현재가 조회</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">API로 5초마다</text></g><g class="wf-edge" data-edge="3"><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/></g><g class="wf-node" data-step="3" role="button" tabindex="0" aria-pressed="false" aria-label="4단계: serial 전송"><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">serial 전송</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">이름 · 기호 · 가격 · 통화 한 줄</text></g><g class="wf-edge" data-edge="4"><path class="ln" d="M180 240L180 258"/><path class="tip" d="M180 258L176 251L184 251Z"/></g><g class="wf-node" data-step="4" role="button" tabindex="0" aria-pressed="false" aria-label="5단계: Arduino TFT 표시"><rect class="hw" x="40" y="258" width="280" height="46" rx="9"/><text x="180.0" y="278.0" text-anchor="middle">Arduino TFT</text><text class="sub" x="180.0" y="294.0" text-anchor="middle">화면에 표시</text></g></svg>
+<div class="wf-ctl cta" role="group" aria-label="동작 흐름 단계 제어">
+ <button type="button" class="btn" data-act="prev" aria-label="이전 단계">이전</button>
+ <button type="button" class="btn" data-act="play" aria-pressed="false">자동 재생</button>
+ <button type="button" class="btn" data-act="next" aria-label="다음 단계">다음</button>
+ <span class="wf-step-num" aria-live="off">1 / 5</span>
+</div>
+<div class="wf-panel" aria-live="polite">
+ <div class="wf-panel-k">STEP 1 · 웹캠 (MediaPipe Hands)</div>
+ <p class="wf-panel-t">웹캠 영상에서 MediaPipe Hands가 한 손의 21개 랜드마크 점을 찾습니다. 손이 돌아가거나 가려지면 잘못 인식할 수 있습니다.</p>
+</div>
+<figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 각 단계를 누르거나 버튼으로 동작 순서를 따라가며 볼 수 있습니다.</figcaption></figure></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <div class="blk" id="d1"><h3>인증 정보</h3><p>API 접속 토큰은 파일에 저장하지 않고 메모리에만 두며, 401 응답이 오면 새로 받아 다시 요청합니다. 인증 정보는 .env에만 둡니다.</p></div>
-<div class="blk" id="d2"><h3>확인한 것</h3><ul><li>Python 문법 검사(py_compile) 통과</li><li>Python↔Arduino 형식과 9600 baud 설정의 정적 일치</li></ul></div>
+<div class="blk" id="d2"><h3>확인한 것</h3><ul><li>Python 문법 검사(py_compile)를 통과했습니다.</li><li>Python↔Arduino 전송 형식과 9600 baud 설정의 정적 일치를 확인했습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="blk" id="d3"><ul><li>하드웨어를 연결해 동작하는 사진·영상은 없습니다.</li><li>펌웨어 컴파일은 확인하지 않았습니다.</li><li>손이 돌아가거나 가려지면 잘못 인식할 수 있습니다.</li></ul></div>
@@ -75,5 +107,67 @@
 
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function(){
+  var root=document.getElementById('wf-gesture');
+  if(!root)return;
+  var isStatic=/[?&](static|reduced)\b/.test(location.search);
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(isStatic)document.documentElement.dataset.wfStatic='1';
+  var steps=[
+    {k:'STEP 1 · 웹캠 (MediaPipe Hands)',t:'웹캠 영상에서 MediaPipe Hands가 한 손의 21개 랜드마크 점을 찾습니다. 손이 돌아가거나 가려지면 잘못 인식할 수 있습니다.'},
+    {k:'STEP 2 · 손 모양 판정 (0.6초 유지)',t:'인식한 손가락 조합이 0.6초 동안 유지되고 이전 선택과 다를 때만 매핑된 종목(주먹=삼성전자 ~ 다섯 손가락=SOXX)으로 변경합니다.'},
+    {k:'STEP 3 · 현재가 조회 (토스증권 Open API)',t:'선택한 종목의 현재가를 API로 5초마다 조회합니다. 접속 토큰은 메모리에만 두고 401 응답 시 새로 받으며, 계좌·주문 기능은 없습니다.'},
+    {k:'STEP 4 · serial 전송 (9600 baud)',t:'종목명 · 기호 · 가격 · 통화 네 항목을 한 줄 형식으로 9600 baud 시리얼 통신으로 보냅니다.'},
+    {k:'STEP 5 · Arduino TFT (2.8인치 화면 표시)',t:'Arduino UNO가 시리얼 한 줄을 받아 2.8인치 TFT 화면에 현재가 텍스트를 표시합니다. 실제 보드 동작 영상과 펌웨어 컴파일은 아직 확인하지 않았습니다.'}
+  ];
+  var nodes=[].slice.call(root.querySelectorAll('.wf-node'));
+  var edges=[].slice.call(root.querySelectorAll('.wf-edge'));
+  var numEl=root.querySelector('.wf-step-num');
+  var kEl=root.querySelector('.wf-panel-k');
+  var tEl=root.querySelector('.wf-panel-t');
+  var playBtn=root.querySelector('[data-act="play"]');
+  var idx=0,timer=null;
+  function show(n){
+    idx=(n+steps.length)%steps.length;
+    nodes.forEach(function(el,i){
+      var on=i===idx;
+      el.classList.toggle('is-on',on);
+      el.setAttribute('aria-pressed',on?'true':'false');
+    });
+    edges.forEach(function(el,i){
+      el.classList.toggle('is-on',i<idx);
+    });
+    if(numEl)numEl.textContent=(idx+1)+' / '+steps.length;
+    if(kEl)kEl.textContent=steps[idx].k;
+    if(tEl)tEl.textContent=steps[idx].t;
+  }
+  function stop(){
+    if(timer){clearInterval(timer);timer=null;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','false');playBtn.textContent='자동 재생';}
+  }
+  function togglePlay(){
+    if(isStatic||reduced)return;
+    if(timer){stop();return;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','true');playBtn.textContent='일시정지';}
+    timer=setInterval(function(){show(idx+1);},2200);
+  }
+  if(reduced&&playBtn){playBtn.disabled=true;playBtn.title='움직임 줄이기 설정이 켜져 있습니다';}
+  nodes.forEach(function(el,i){
+    el.addEventListener('click',function(){stop();show(i);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(i);}
+      else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stop();show(idx+1);nodes[idx].focus();}
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stop();show(idx-1);nodes[idx].focus();}
+    });
+  });
+  var prevBtn=root.querySelector('[data-act="prev"]');
+  var nextBtn=root.querySelector('[data-act="next"]');
+  if(prevBtn)prevBtn.addEventListener('click',function(){stop();show(idx-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){stop();show(idx+1);});
+  if(playBtn)playBtn.addEventListener('click',togglePlay);
+  show(0);
+})();
+</script>
 </body>
 </html>

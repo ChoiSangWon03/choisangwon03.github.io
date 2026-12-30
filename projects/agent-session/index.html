@@ -13,7 +13,35 @@
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
+<style media="screen">
+.ev-line{display:block;margin-top:6px}.ev-line .ev{margin-left:0}
+:root:not([data-theme=light]) #overview p,
+:root:not([data-theme=light]) #overview li,
+:root:not([data-theme=light]) #overview td,
+:root:not([data-theme=light]) #overview .uh-sum p,
+:root:not([data-theme=light]) #overview .uh-sum .tags li{color:#f5f5f7}
+:root:not([data-theme=light]) .uh-sum .kv,
+:root:not([data-theme=light]) .eyebrow,
+:root:not([data-theme=light]) .as-step-num{color:#6ea0dc}
+.as-walk{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px;max-width:860px}
+.as-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.as-tabs button{border:1px solid var(--rule);background:var(--bg2);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;min-height:40px;text-align:left}
+.as-tabs button:hover{border-color:#6ea0dc}
+.as-tabs button[aria-pressed=true]{background:#6ea0dc;color:#0b1017;border-color:#6ea0dc}
+.as-panel{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.as-panel h4{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.as-panel p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.as-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.as-meta li{font:500 12px var(--mono);color:var(--ink2);border:1px solid var(--rule);border-radius:8px;padding:4px 9px;background:var(--panel);overflow-wrap:anywhere}
+.as-static-list{display:grid;gap:10px;margin-top:12px}
+.as-static-item{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.as-static-item strong{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.as-static-item p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.as-js .as-static-list{display:none}
+.as-walk:not(.as-js) .as-tabs,.as-walk:not(.as-js) .as-panel{display:none}
+@media(prefers-reduced-motion:reduce){.as-walk *{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -35,10 +63,10 @@
   <div class="uh-txt">
    <div class="eyebrow">Agent Session Studio · Electron · React · TypeScript · Vite · Node.js</div>
    <h1>Claude Code 세션 기록을 읽기 쉬운 화면으로 보여 주는 앱</h1>
-   <p class="uh-sub">Agent Session Studio. Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.</p>
+   <p class="uh-sub">Agent Session Studio는 긴 JSONL 형식의 Claude Code 세션 기록을 목록, 시간순 타임라인, 이벤트 상세로 정리해 보여 주는 읽기 전용 Electron 앱입니다. 기록 속 명령은 실행하지 않습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
   </div>
-  <figure class="hfig"><img src="media/session-studio.png" alt="실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)"><figcaption><i class="ev">실행 기록</i> <b>앱 창.</b> 목록, 타임라인, 상세를 합성 데이터로 띄운 Electron 창입니다.</figcaption></figure>
+  <figure class="hfig"><img src="media/session-studio.png" alt="실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)"><figcaption><b>앱 창.</b> 목록, 타임라인, 상세를 합성 데이터로 띄운 Electron 창입니다.<span class="ev-line"><i class="ev">실행 기록</i></span></figcaption></figure>
  </div>
 </div>
 </section>
@@ -46,33 +74,123 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>Claude Code의 긴 JSONL 세션 기록을 화면으로 읽는 Electron 앱입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 개인 세션 파일로 호환 확인하기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>Claude Code의 긴 JSONL 세션 기록을 읽기 전용 화면으로 살펴보는 Electron 앱입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 데이터로 단위 시험 21/21과 실제 Electron UI 점검 21/21을 통과했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 개인 세션 파일 호환과 대용량 기록의 화면 반응을 확인할 예정입니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
- 
- 
-<div class="blk" id="s1"><h3>선택한 폴더만 읽습니다</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="사용자가 고른 폴더에서 메타데이터로 목록을 만들고, 순서를 지킨 타임라인을 거쳐 이벤트 하나를 상세로 보는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">폴더 선택</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">사용자가 직접 고름</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">세션 목록</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">메타데이터만 훑어 만듦</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">타임라인</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">파일 순서 유지, 원하는 이벤트만 거름</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">이벤트 상세</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">하나를 골라 확인</text></svg><figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 동작 순서를 그린 것입니다.</figcaption></figure></div>
-<div class="blk" id="s2"><h3>파일을 고치지도 실행하지도 않습니다</h3><ul><li>sandbox와 contextIsolation을 켜고 nodeIntegration을 끕니다.</li><li>화면에는 파일·셸·네트워크 API가 없습니다.</li><li>파일은 64 MiB, 이벤트는 100,000개까지만 읽습니다.</li><li>한 메시지의 여러 블록을 따로 나누고, 사용자 기록 안의 도구 결과를 실제 사용자 입력과 구분합니다. 명령 글은 기록일 뿐 실행 사실로 보지 않습니다.</li></ul></div>
+
+<div class="blk" id="s1"><h3>선택한 폴더만 읽습니다</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="사용자가 고른 폴더에서 메타데이터로 목록을 만들고, 순서를 지킨 타임라인을 거쳐 이벤트 하나를 상세로 보는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">폴더 선택</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">사용자가 직접 고름</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">세션 목록</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">메타데이터만 훑어 만듦</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">타임라인</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">파일 순서 유지, 원하는 이벤트만 거름</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">이벤트 상세</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">하나를 골라 확인</text></svg><figcaption><b>흐름도.</b> 폴더 선택부터 이벤트 상세 확인까지의 동작 순서를 그린 그림입니다.<span class="ev-line"><i class="ev">설명용 그림</i></span></figcaption></figure></div>
+
+<div class="blk" id="s2"><h3>JSONL · IPC 경계와 읽기 전용 격리</h3>
+<ul>
+ <li>렌더러는 <code>contextIsolation: true</code>, <code>sandbox: true</code>, <code>nodeIntegration: false</code>, <code>webviewTag: false</code>로 격리했습니다. <code>file:</code>·<code>devtools:</code> 외 네트워크 요청과 팝업·내비게이션도 메인 프로세스에서 차단합니다.</li>
+ <li><code>preload.cts</code>는 <code>window.archive</code>에 <code>chooseLibrary</code>, <code>openSession(id)</code>, <code>sample</code> 3개 IPC 메서드만 노출합니다. 렌더러에는 일반 파일·셸·네트워크 API가 없습니다.</li>
+ <li><code>SessionLibrary</code>는 사용자가 고른 폴더에서 심볼릭 링크와 보호 경로(<code>.ssh</code>·<code>.aws</code>·<code>.codex</code>·<code>credentials</code> 등)를 건너뛰고 깊이 1까지 UUID 이름의 <code>.jsonl</code> 파일만 탐색해 불투명 <code>randomUUID()</code> ID를 부여합니다. 임의 경로 요청은 거부하며, 열기 직전 <code>realpath</code>와 <code>dev</code>·<code>ino</code>를 다시 확인합니다.</li>
+ <li>파서(<code>parse.ts</code>)는 파일 <code>64 MiB</code>, 한 줄 <code>2 MiB</code>, 최대 <code>200,000</code>줄·<code>100,000</code>이벤트, 이벤트당 <code>16,000</code>자·전체 <code>16 MiB</code> 텍스트 상한 안에서 줄 단위로 읽습니다. 한 메시지의 여러 블록을 분리하고 <code>user</code> 기록 안의 <code>tool_result</code>를 실제 사용자 입력과 구분합니다.</li>
+ <li><code>history-suppression</code> 마커가 있으면 본문 표시를 비우고, 손상·초과 줄은 원문을 복사하지 않은 채 <code>unknown</code> 이벤트로 기록합니다. 명령 문자열은 기록으로만 표시하며 실행 사실로 해석하지 않습니다.</li>
+</ul>
+
+<div class="as-walk" id="asWalk" aria-label="JSONL 및 IPC 경계 단계 점검">
+ <div class="as-tabs" role="group" aria-label="경계 단계 선택">
+  <button type="button" data-step="0" aria-pressed="true">1. Renderer · Preload</button>
+  <button type="button" data-step="1" aria-pressed="false">2. Main IPC 검증</button>
+  <button type="button" data-step="2" aria-pressed="false">3. 불투명 ID · 경계 읽기</button>
+  <button type="button" data-step="3" aria-pressed="false">4. JSONL 파서 · 블록 분리</button>
+ </div>
+ <div class="as-panel" id="asPanel" aria-live="polite">
+  <h4 id="asTitle">1. Renderer · Preload 격리</h4>
+  <p id="asDesc">React 화면은 sandbox와 contextIsolation 안에서 실행되며, preload.cts가 노출한 window.archive의 3개 메서드(chooseLibrary, openSession, sample)만 호출할 수 있습니다.</p>
+  <ul class="as-meta" id="asMeta">
+   <li>nodeIntegration: false</li>
+   <li>sandbox: true</li>
+   <li>IPC 채널: archive:choose · archive:open · archive:sample</li>
+  </ul>
+ </div>
+ <div class="as-static-list">
+  <div class="as-static-item"><strong>1. Renderer · Preload 격리</strong><p>sandbox·contextIsolation을 켜고 nodeIntegration·webviewTag를 끕니다. window.archive의 3개 메서드만 노출하고 file:·devtools: 외 네트워크 요청을 차단합니다.</p></div>
+  <div class="as-static-item"><strong>2. Main IPC 검증</strong><p>ipcMain.handle에서 요청 발신자가 메인 창(webContents·mainFrame)과 trustedUrl인지 검증하고, 단일 실행 busy 잠금으로 동시 읽기를 막습니다.</p></div>
+  <div class="as-static-item"><strong>3. 불투명 ID · 경계 읽기</strong><p>탐색한 UUID .jsonl 파일에만 randomUUID() ID를 부여해 임의 경로 입력을 차단합니다. 열기 시 realpath와 dev·ino를 재확인하고 64 MiB 상한으로 청크 읽기합니다.</p></div>
+  <div class="as-static-item"><strong>4. JSONL 파서 · 블록 분리</strong><p>줄 단위 스캔(2 MiB/줄, 100,000 이벤트 상한)으로 user_message와 tool_result, assistant_message와 tool_call을 분리하며, history-suppression 마커와 파일 순서를 유지합니다.</p></div>
+ </div>
+ <p class="note ev-line"><i class="ev">설명용 그림</i></p>
+</div>
+</div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21</li><li>typecheck·lint·build 통과 (저장된 기록)</li></ul></div>
+<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21을 통과했습니다(<code>evidence/ui-smoke.json</code>).</li><li><code>typecheck</code>·<code>lint</code>·<code>main-compile</code>·<code>build</code>가 모두 오류 0건으로 통과했습니다(<code>evidence/verification.json</code>).</li><li>UI 점검에서 렌더러 오류·HTTP/WS 요청 0건과 선택한 파일 바이트·mtime 무변경(읽기 전용)을 확인했습니다.</li></ul><p class="note ev-line"><i class="ev">실행 기록</i></p></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div class="blk" id="d2"><ul><li>실제 개인 세션 파일과의 호환은 아직 확인하지 않았습니다.</li><li>비밀값 가리기는 알려진 형식만 처리하는 보조 기능입니다.</li><li>대용량 기록에서의 화면 반응은 아직 확인하지 않았습니다.</li></ul></div>
+<div class="blk" id="d2"><ul><li>실제 개인 세션 파일과의 호환은 아직 확인하지 않았습니다.</li><li>비밀값 가리기는 알려진 형식(<code>sk-</code>, <code>ghp_</code>, <code>Bearer</code> 등)만 처리하는 보조 기능입니다.</li><li>대용량 기록에서의 화면 반응은 아직 확인하지 않았습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
 <p>AI를 적극 활용했고, 기획과 방향은 제가 정했습니다.</p>
+<p><b>범위:</b> 로컬 읽기 전용 뷰어 V1 구현과 합성 픽스처 검증까지이며, 실제 개인 세션 호환 검증과 대용량 성능 최적화는 다음 단계로 남겼습니다.</p>
 </div>
 </div></section>
 
-
-
-
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  var walk = document.getElementById('asWalk');
+  if (!walk) return;
+  if (new URLSearchParams(window.location.search).has('static')) return;
+  var steps = [
+    {
+      title: '1. Renderer · Preload 격리',
+      desc: 'React 화면은 sandbox와 contextIsolation 안에서 실행되며, preload.cts가 노출한 window.archive의 3개 메서드(chooseLibrary, openSession, sample)만 호출할 수 있습니다. file:·devtools: 외 네트워크 요청과 새 창 열기는 메인 프로세스에서 차단합니다.',
+      meta: ['src/main/preload.cts', 'contextIsolation: true · sandbox: true', 'IPC: archive:choose · archive:open · archive:sample']
+    },
+    {
+      title: '2. Main IPC 프레임·동시 실행 검증',
+      desc: '메인 프로세스의 ipcMain.handle은 모든 요청에서 event.sender, senderFrame, trustedUrl 일치 여부를 검사해 신뢰할 수 없는 프레임을 거부합니다. 또한 단일 실행 busy 잠금으로 동시 세션 읽기를 막고, 허용된 오류 문구만 렌더러에 전달합니다.',
+      meta: ['src/main/index.ts', 'senderFrame.url === trustedUrl', '단일 실행 busy 잠금']
+    },
+    {
+      title: '3. 불투명 ID · 64 MiB 경계 읽기',
+      desc: 'SessionLibrary는 보호 경로(.ssh, .aws, .codex, credentials 등)와 심볼릭 링크를 건너뛰고 깊이 1까지 UUID .jsonl 파일만 탐색해 randomUUID() 불투명 ID를 발급합니다. 열기 시 임의 경로를 거부하고 realpath 및 dev·ino를 재확인한 뒤 64 MiB 상한으로 청크 읽기합니다.',
+      meta: ['src/main/library.ts', '최대 20,000항목 · 5,000세션', 'lstat + handle.stat(dev/ino) · 64 MiB 상한']
+    },
+    {
+      title: '4. JSONL 줄 단위 파서 · 블록 분리',
+      desc: 'parseTranscript는 전체 split 없이 줄 단위로 스캔하며 2 MiB/줄, 200,000줄, 100,000이벤트, 16,000자/이벤트(총 16 MiB) 상한을 적용합니다. user 내 tool_result와 사용자 입력을 구분하고, history-suppression 마커와 파일 순서를 그대로 유지합니다.',
+      meta: ['src/adapters/claude/parse.ts', '100,000 이벤트 · 16 MiB 텍스트 상한', '명령 텍스트 실행 없음 · 패턴 기반 보조 가리기']
+    }
+  ];
+  var btns = Array.prototype.slice.call(walk.querySelectorAll('.as-tabs button'));
+  var titleEl = document.getElementById('asTitle');
+  var descEl = document.getElementById('asDesc');
+  var metaEl = document.getElementById('asMeta');
+  function select(idx) {
+    var s = steps[idx] || steps[0];
+    btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === idx)); });
+    titleEl.textContent = s.title;
+    descEl.textContent = s.desc;
+    metaEl.innerHTML = s.meta.map(function (m) { return '<li>' + m + '</li>'; }).join('');
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { select(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = (i + 1) % btns.length;
+        btns[next].focus();
+        select(next);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = (i - 1 + btns.length) % btns.length;
+        btns[prev].focus();
+        select(prev);
+      }
+    });
+  });
+  walk.classList.add('as-js');
+  select(0);
+})();
+</script>
 </body>
 </html>

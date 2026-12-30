@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}@media(min-width:701px){.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch;margin:14px 0 18px}.flow li{margin:0!important;max-width:none;display:flex;align-items:center;min-height:64px}.flow li::before{top:50%;transform:translateY(-50%)}.flow li:not(:last-child)::after{content:"→";left:calc(100% + 7px);top:50%;transform:translateY(-50%);width:auto;height:auto;background:none;color:var(--tone);font:700 16px/1 var(--sans)}}@media(max-width:700px){.flow li:not(:last-child)::after{content:"↓";left:14px;top:calc(100% + 3px);width:auto;height:auto;background:none;color:var(--tone);font:700 14px/1 var(--sans)}}</style>
 <style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
@@ -25,7 +25,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나요</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나요</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -46,15 +46,15 @@
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>렌즈에 본드를 묻히고 UV기에 넣어 굳혀 붙이는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>UV기 안의 받침대에 렌즈를 하나하나 올려 두면서 작업해야 했습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>바깥쪽에 떨어지지 않게 턱을 두르고 손잡이를 단 트레이를 만들어, 렌즈를 한 번에 올려 본딩하고 꺼내게 했습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
+ <h2>무엇을, 왜 만들었나요</h2>
+ <div class="grid4"><div class="card"><div class="kv">작업 내용</div><p>렌즈에 본드를 묻히고 UV기에 넣어 굳혀 붙이는 작업입니다.</p></div><div class="card"><div class="kv">문제 상황</div><p>UV기 안의 받침대에 렌즈를 하나하나 올려 두면서 작업해야 했습니다.</p></div><div class="card"><div class="kv">개선 내용</div><p>바깥쪽에 떨어지지 않게 턱을 두르고 손잡이를 단 트레이를 만들어, 렌즈를 한 번에 올려 본딩하고 꺼내게 했습니다.</p></div><div class="card"><div class="kv">사용 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나요</h2>
  
- <h3 class="uh-h">어떻게 바뀌었나</h3>
+ <h3 class="uh-h">어떻게 바뀌었나요</h3>
 <div class="blk" id="s1"><h3>Before · After</h3><div class="duo even just" style="--sum:2.8202"><figure style="--r:1.3582"><img src="media/before.jpg" alt="UV기 안의 파란 받침대 위에 하나씩 올려 둔 렌즈 부품들" loading="lazy"><figcaption><i class="ev">실물</i> <b>Before.</b> UV기 받침대에 렌즈를 하나하나 올려 두었습니다.</figcaption></figure><figure style="--r:1.4620"><img src="media/after.jpg" alt="바깥 턱과 손잡이 구멍이 있는 회색 트레이에 렌즈 부품을 올려 UV기에 넣은 모습" loading="lazy"><figcaption><i class="ev">실물</i> <b>After.</b> 턱과 손잡이를 단 트레이째 넣고 뺍니다.</figcaption></figure></div></div>
-<div class="blk" id="s2"><h3>작업 순서</h3><ol class="flow"><li>본드를 묻힌 렌즈를 트레이에 올림</li><li>손잡이로 트레이째 UV기에 넣음</li><li class="ok">한 번에 본딩하고 트레이째 꺼냄</li></ol><p>바깥쪽 턱 덕분에 옮기는 동안 렌즈가 떨어지지 않고, 하나씩 올리고 내리던 시간이 줄어 작업이 더 안정적이고 빨라졌습니다.</p></div>
+<div class="blk" id="s2"><h3>작업 순서</h3><ol class="flow"><li>본드를 묻힌 렌즈를 트레이에 올립니다.</li><li>손잡이로 트레이째 UV기에 넣습니다.</li><li class="ok">한 번에 본딩한 뒤 트레이째 꺼냅니다.</li></ol><p>바깥쪽 턱 덕분에 옮기는 동안 렌즈가 떨어지지 않고, 하나씩 올리고 내리던 시간이 줄어 작업이 더 안정적이고 빨라졌습니다.</p></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>

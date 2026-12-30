@@ -128,6 +128,29 @@ table.api td:first-child{white-space:nowrap}
 .arch .ln{stroke:var(--g);stroke-width:2;fill:none}
 .foot{padding:30px 0;border-top:1px solid var(--rule)}
 .foot a{font-weight:600}
+.ev-line{display:block;margin-top:6px}.ev-line .ev{margin-left:0}
+@media screen{
+:root:not([data-theme=light]) #overview p,
+:root:not([data-theme=light]) #overview li,
+:root:not([data-theme=light]) #overview td,
+:root:not([data-theme=light]) #overview th,
+:root:not([data-theme=light]) #overview .lead,
+:root:not([data-theme=light]) #overview .stats dt,
+:root:not([data-theme=light]) #overview .stats dt small,
+:root:not([data-theme=light]) #overview .decide p,
+:root:not([data-theme=light]) #overview .uh-sum p,
+:root:not([data-theme=light]) #overview .uh-sum .tags li{color:#f5f5f7}
+:root:not([data-theme=light]) .eyebrow,
+:root:not([data-theme=light]) .uh-sum .kv,
+:root:not([data-theme=light]) .decide a,
+:root:not([data-theme=light]) .stats dd b,
+:root:not([data-theme=light]) .flow .st.on text{color:#6ea0dc;fill:#6ea0dc}
+:root:not([data-theme=light]) .decide .no{background:#6ea0dc;color:#0b1017}
+:root:not([data-theme=light]) .flow .st.on path{stroke:#6ea0dc}
+:root:not([data-theme=light]) .flow .st.on rect{stroke:#6ea0dc;fill:rgba(110,160,220,.14)}
+:root:not([data-theme=light]) .authsteps button[aria-pressed=true]{border-color:#6ea0dc;background:rgba(110,160,220,.12)}
+:root:not([data-theme=light]) .authsteps button[aria-pressed=true] b{background:#6ea0dc;color:#0b1017}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* 인쇄 */
 @media print{

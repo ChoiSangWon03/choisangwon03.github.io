@@ -47,9 +47,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 .demo{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
 .demo .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .demo .seg{flex-wrap:wrap}
-.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.pipe .nd{border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--ink2);line-height:1.4}
-.pipe .nd b{display:block;font:500 12px var(--mono);color:var(--ink2);margin-bottom:4px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 24px}
+.pipe .nd{position:relative;border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--ink2);line-height:1.4}
+.pipe .nd:not(:nth-child(4n))::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--ink2);font:600 15px var(--mono);pointer-events:none}
+.pipe .nd b{display:block;font:500 12px var(--mono);color:var(--cobalt);margin-bottom:4px}
 .pipe .nd strong{display:block;font:500 16px var(--mono);color:var(--ink)}
 .pipe .nd.on{background:var(--cobalt-bg);border-color:var(--cobalt)}
 .pipe .nd.bad{background:var(--verm-bg);border-color:var(--verm)}
@@ -81,7 +82,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 .tl .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .tl .cmd{font:500 15px var(--mono);background:var(--panel);border-radius:6px;padding:10px 14px;margin-bottom:12px}
 .lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.lanes .ln{font:500 12px var(--mono);color:var(--ink2);padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.lanes .ln{font:500 12px var(--mono);color:var(--cobalt);padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
 .lanes .ln:nth-child(4n){border-right:0}
 .lanes .cl{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:54px;padding:6px;display:flex;align-items:center}
 .lanes .cl:nth-child(4n){border-right:0}
@@ -113,7 +114,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 @media print{.tl .nav2,.gfil,.ba .seg{display:none!important}.gal figure[hidden]{display:block}.ba .fr{max-height:none;overflow:visible;background:#fff;text-align:center}.ba .fr img{width:auto;max-width:100%;max-height:230mm}}
 @media(max-width:1100px){.body{grid-template-columns:1fr;gap:0}.toc{position:sticky;top:var(--top);z-index:20;padding:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(4vw,16px))}
  .toc b,.toc .back{display:none}.toc li{flex:none}.toc ol{display:flex;overflow-x:auto;border:0;scrollbar-width:none;padding:0 max(4vw,16px)}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:12px 10px;margin:0}.toc a.on{border-bottom-color:var(--cobalt)}
- .spec{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .spec{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pipe .nd::after{display:none}}
 @media(max-width:700px){.cols,.gal,.tiers,.prob .in,.rel{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.demo .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}}
 @media(max-width:700px){.hero .shot{aspect-ratio:1/1.15}}
 @media(max-width:480px){.pipe{grid-template-columns:1fr}}
@@ -188,10 +189,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">어디까지가 시뮬레이션이고, 어디부터 실물인가</h3>
  <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. </p>
  <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>분류</th><th>확인된 내용</th></tr></thead><tbody>
-  <tr><td>로컬 Mock Robot</td><td><span class="st sim">시뮬레이션</span></td><td>이 PC 안에서만 연결되는 가상 장치(Mock). 실제 TCP 왕복은 하지만 실제 액추에이터·타이밍·Wi-Fi 모델이 없고 펌웨어와 완전히 같다는 보장이 없음</td></tr>
-  <tr><td>합성 세션 파일</td><td><span class="st sim">합성 입력</span></td><td>다시 보기·분석·비교 시험용 가짜 기록. 화면의 비교 예시도 이 파일들</td></tr>
-  <tr><td>PC 안 네트워크 시험</td><td><span class="st ok">로컬 시험</span></td><td>14/14 통과. 실제 장치가 아닌 PC 내부 시험</td></tr>
-  <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">일부 확인</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 눈으로 확인. 앞선 시험의 간헐적 시간 초과는 미해결. 서보는 분리, LIGHT·서보 실물 시험 없음</td></tr>
+  <tr><td>로컬 Mock Robot</td><td><span class="st sim">시뮬레이션</span></td><td>이 PC 안에서만 연결되는 가상 장치(Mock). 실제 TCP 왕복은 하지만 실제 액추에이터·타이밍·Wi-Fi 모델이 없고 펌웨어와 완전히 같다는 보장이 없습니다.</td></tr>
+  <tr><td>합성 세션 파일</td><td><span class="st sim">합성 입력</span></td><td>다시 보기·분석·비교 시험용 가짜 기록. 화면의 비교 예시도 이 파일들입니다.</td></tr>
+  <tr><td>PC 안 네트워크 시험</td><td><span class="st ok">로컬 시험</span></td><td>14/14 통과. 실제 장치가 아닌 PC 내부 시험입니다.</td></tr>
+  <tr><td>실물 ESP-01S / TFT</td><td><span class="st part">일부 확인</span></td><td>10/18 H3: FACE 7종 1회씩 ACK·STATE 7/7(세션 파일 기준), ACK 지연 평균 284 ms(219~393, 7건). TFT 변화 7/7은 눈으로 확인했습니다. 앞선 시험의 간헐적 시간 초과는 미해결이며, 서보는 분리했고 LIGHT·서보 실물 시험은 하지 않았습니다.</td></tr>
  </tbody></table></div>
  <p class="note warn"><b>읽는 법.</b> “화면에 LOVE가 표시됨” 같은 장면은 Mock 응답에 대한 앱의 반응이며 실물 로봇의 얼굴이 아닙니다. 앱 안의 장치 일러스트도 “Illustration is symbolic”으로 표기되어 있습니다.</p>
 </div></section>
@@ -199,9 +200,9 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene dim" id="timeline" data-t="명령 타임라인"><div class="wrap">
  
  <h3 class="uh-h">버튼 한 번이 TCP, ACK, STATE, 화면, 재생까지 가는 길</h3>
- <p>명령을 고르고 단계를 눌러 보면, 단계별 처리와 <b>화면 값이 바뀌는 시점</b>을 볼 수 있습니다. 규칙은 PROTOCOL.md와 원본 소스 대조 기록 기준이며, 아래 얼굴 그림은 앱 안의 상징적 일러스트입니다.</p>
+ <p>시나리오별로 명령 처리 흐름과 <b>화면 값이 바뀌는 시점</b>을 확인할 수 있습니다. 규칙은 PROTOCOL.md와 원본 소스 대조 기록 기준이며, 아래 얼굴 그림은 앱 안의 상징적 일러스트입니다.</p>
  <div class="tl" id="tl">
-  <div class="hd"><div class="seg" id="tlSeg" role="group" aria-label="시나리오 선택"></div><span class="ev sim" title="로컬 Mock 또는 규칙 도식">시뮬레이션</span> 규칙 도식<span class="explain">설명용 그림 · 실제 로그 아님</span></div>
+  <div class="hd"><div class="seg" id="tlSeg" role="group" aria-label="시나리오 선택"></div><span class="ev sw" title="PROTOCOL.md와 원본 소스 대조 기록 기준">설명용 그림</span><span class="explain">규칙 도식 · 실제 로그 아님</span></div>
   <div class="cmd" id="tlCmd"></div>
   <div class="lanes" id="tlLanes" role="group" aria-label="단계"></div>
   <div class="tlb">
@@ -220,16 +221,16 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <div class="gfil"><div class="seg" id="gSeg" role="group" aria-label="화면 분류"></div></div>
  <div class="gal" id="gal">
   <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/awaiting-ack.jpg" alt="명령 FACE:SAD를 보낸 뒤 ACK를 기다리는 화면" data-cap="Mock 연결. FACE:SAD 송신 후 ACK 대기 중(0.6초/3초)으로, 장치 얼굴은 아직 이전 값(IDLE)입니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>ACK 대기 (Mock).</b> 3초 타이머가 진행 중이고 명령 데스크는 한 번에 한 명령만 허용합니다. 장치 필드는 아직 바뀌지 않았습니다.</figcaption></figure>
-  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/timeout-guidance.jpg" alt="ACK 시간 초과 후 UNKNOWN 상태와 안내 문구" data-cap="Mock 연결에서 ACK 시간 초과를 일으킨 화면. 연결이 닫히고 모든 장치 값이 "알 수 없음"이 되며, 원인과 복구 방법이 연결 패널에 표시됩니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>ACK 시간 초과 (Mock).</b> “추측하지 않고 세션을 닫았다”는 안내와 함께 모든 값이 "알 수 없음". 명령 기록에는 TIMEOUT이 남습니다.</figcaption></figure>
-  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/journal-filter.jpg" alt="프로토콜 로그 탐색기에서 blink를 검색한 화면" data-cap="M02 Protocol Log Explorer. 검색어 bLiNk(대소문자 무시), 방향 RX, 유형 STATE, 상태 OK로 필터해 5건이 표시됩니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>프로토콜 저널 필터 (M02).</b> 40개 중 조건에 맞는 5건. 필터는 저널을 바꾸지 않습니다.</figcaption></figure>
-  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/replay-active.jpg" alt="오프라인 Replay 중인 화면" data-cap="M03 Replay. 'OFFLINE VISUALIZATION · NO TRANSMISSION' 표시와 비활성 명령 데스크." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>오프라인 Replay (M03).</b> 명령 버튼은 모두 잠기고 전송이 없음을 표시.</figcaption></figure>
-  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/analytics-panel.jpg" alt="Session Analytics 패널: 명령 수, ACK율, 지연 분포" data-cap="M07 Live Analytics 영역. 명령 4개, ACK 지연 중앙값 1 ms는 로컬 Mock 응답이며 실제 장치 처리 시간이 아닙니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>세션 분석 (M07, Mock).</b> 표본이 적어 P90은 표시하지 않음(“needs 10”).</figcaption></figure>
-  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-metrics.jpg" alt="Baseline A와 Candidate B 비교 표" data-cap="합성 세션 synthetic-baseline.json / synthetic-candidate.json의 비교. 경고(NOTE/CAUTION)로 표본·구성 차이를 먼저 알립니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>두 세션 비교 (합성 세션).</b> 표본 부족 지표는 withheld로 표기.</figcaption></figure>
-  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-two.jpg" alt="합성 세션 두 개를 불러온 비교 화면 상단" data-cap="M07 비교 화면 상단: 두 합성 세션을 슬롯 A/B에 불러온 상태." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>비교 워크스페이스 (합성 세션).</b> 슬롯 A/B에 세션을 불러온 상태.</figcaption></figure>
-  <figure data-g="hw"><div class="plate shot"><img class="zoomable" src="media/hardware-warning.jpg" alt="Hardware LAN 모드 경고와 확인 체크박스" data-cap="M07 Hardware LAN opt-in 화면. 평문 TCP·무인증 경고를 확인해야 서버를 시작할 수 있습니다. 입력란은 비어 있는 상태입니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>Hardware LAN opt-in (M07).</b> 서버 시작 전 경고 확인 필요, 장치는 연결되지 않은 상태.</figcaption></figure>
+  <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/timeout-guidance.jpg" alt="ACK 시간 초과 후 UNKNOWN 상태와 안내 문구" data-cap="Mock 연결에서 ACK 시간 초과를 일으킨 화면. 연결이 닫히고 모든 장치 값이 “알 수 없음”이 되며, 원인과 복구 방법이 연결 패널에 표시됩니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>ACK 시간 초과 (Mock).</b> “추측하지 않고 세션을 닫았다”는 안내와 함께 모든 값이 “알 수 없음”으로 바뀝니다. 명령 기록에는 TIMEOUT이 남습니다.</figcaption></figure>
+  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/journal-filter.jpg" alt="프로토콜 로그 탐색기에서 blink를 검색한 화면" data-cap="M02 Protocol Log Explorer. 검색어 bLiNk(대소문자 무시), 방향 RX, 유형 STATE, 상태 OK로 필터해 5건이 표시됩니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>프로토콜 저널 필터 (M02).</b> 40개 중 조건에 맞는 5건입니다. 필터는 저널을 바꾸지 않습니다.</figcaption></figure>
+  <figure data-g="log"><div class="plate shot"><img class="zoomable" src="media/replay-active.jpg" alt="오프라인 Replay 중인 화면" data-cap="M03 Replay. 'OFFLINE VISUALIZATION · NO TRANSMISSION' 표시와 비활성 명령 데스크." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>오프라인 Replay (M03).</b> 명령 버튼은 모두 잠기고 전송이 없음을 표시합니다.</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/analytics-panel.jpg" alt="Session Analytics 패널: 명령 수, ACK율, 지연 분포" data-cap="M07 Live Analytics 영역. 명령 4개, ACK 지연 중앙값 1 ms는 로컬 Mock 응답이며 실제 장치 처리 시간이 아닙니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>세션 분석 (M07, Mock).</b> 표본이 적어 P90은 표시하지 않습니다(“needs 10”).</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-metrics.jpg" alt="Baseline A와 Candidate B 비교 표" data-cap="합성 세션 synthetic-baseline.json / synthetic-candidate.json의 비교. 경고(NOTE/CAUTION)로 표본·구성 차이를 먼저 알립니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>두 세션 비교 (합성 세션).</b> 표본 부족 지표는 withheld로 표기합니다.</figcaption></figure>
+  <figure data-g="ana"><div class="plate shot"><img class="zoomable" src="media/compare-two.jpg" alt="합성 세션 두 개를 불러온 비교 화면 상단" data-cap="M07 비교 화면 상단: 두 합성 세션을 슬롯 A/B에 불러온 상태." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>비교 워크스페이스 (합성 세션).</b> 슬롯 A/B에 세션을 불러온 상태입니다.</figcaption></figure>
+  <figure data-g="hw"><div class="plate shot"><img class="zoomable" src="media/hardware-warning.jpg" alt="Hardware LAN 모드 경고와 확인 체크박스" data-cap="M07 Hardware LAN opt-in 화면. 평문 TCP·무인증 경고를 확인해야 서버를 시작할 수 있습니다. 입력란은 비어 있는 상태입니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>Hardware LAN opt-in (M07).</b> 서버 시작 전 경고 확인이 필요하며, 장치는 연결되지 않은 상태입니다.</figcaption></figure>
  </div>
  <h3 style="margin:36px 0 8px">M07 UX 감사: 같은 오류 화면의 전과 후</h3>
- <p class="mute">손상된 세션 파일을 불러왔을 때의 화면입니다(합성 세션). 수정 전후를 바꿔 보며 안내 위치와 문구를 비교해 보세요. 이미지 안에서 스크롤할 수 있습니다.</p>
+ <p class="mute">손상된 세션 파일을 불러왔을 때의 화면입니다(합성 세션). 수정 전후의 안내 위치와 문구 변화를 비교할 수 있으며, 이미지 영역 안에서 스크롤됩니다.</p>
  <div class="ba">
   <div class="hd"><div class="seg" id="baSeg" role="group" aria-label="전후 선택"><button type="button" data-k="before" aria-pressed="true">수정 전</button><button type="button" data-k="after" aria-pressed="false">수정 후</button></div><span class="ev sw">실행 기록</span> 실제 앱 창 · Mock</div>
   <div class="fr" tabindex="0" role="region" aria-label="전후 캡처 (스크롤 가능)"><img id="baImg" src="media/import-error-before.jpg" alt="세션 불러오기 실패 화면, 수정 전" width="1200" height="2093" loading="lazy"></div>
@@ -252,7 +253,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  </ul>
  <p class="small mute">도식은 전체 구조를 이 페이지용으로 단순화한 것입니다.</p></div>
 <div id="proto"><p>원본 펌웨어는 명령마다 <code>ACK:&lt;명령&gt;</code> 한 줄과 여섯 줄의 STATE 보고를 돌려줍니다. 앱은 ACK만으로 장치 필드를 바꾸지 않고, 검증된 STATE가 올 때만 갱신합니다. 아래 “명령 타임라인”에서 세 가지 경우를 단계별로 볼 수 있습니다.</p><h3 style="margin:36px 0 8px">TCP 메시지 경계 처리</h3>
- <p>받은 데이터 조각을 바로 응답으로 보지 않고 줄바꿈(LF) 단위로 잘라 읽습니다. 조각이 나뉘거나 합쳐졌을 때, 마지막 줄이 끝나지 않았을 때 어떻게 처리하는지 확인해 보세요.</p>
+ <p>받은 데이터 조각을 바로 응답으로 보지 않고 줄바꿈(LF) 단위로 잘라 읽습니다. 조각이 나뉘거나 합쳐졌을 때, 마지막 줄이 끝나지 않았을 때의 처리 규칙입니다.</p>
  <div class="demo" id="frdemo">
   <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용 그림</span></div>
   <h4>수신 chunk</h4><div class="chunks" id="frIn"></div>
@@ -363,7 +364,7 @@ const SCN={
   {l:1,t:'ACKNOWLEDGED',x:'<p>상태 변화가 필요 없는 명령은 ACK만 받아도 정상입니다. 결과는 <b>ACKNOWLEDGED</b>로 분류하고, STATE 확인율의 분모에서는 제외합니다. 장치 필드는 바꾸지 않습니다.</p>',f:0,fl:['reported','ACKNOWLEDGED']},
   {l:0,t:'저널 · 분석',x:'<p>화면 명령 활동에는 “ACKNOWLEDGED”로 남습니다. 서보가 실제로 움직였는지는 이 앱이 알 수 없고, 서보·LIGHT의 실물 시험은 하지 않았습니다.</p>',f:0,fl:['reported','ACKNOWLEDGED']}]},
  to:{n:'ACK 시간 초과',c:'FACE:ANGRY',steps:()=>[...pre('FACE:ANGRY',0),
-  {l:3,t:'ACK 없음',x:'<p>3초가 지나도 ACK가 오지 않습니다(Mock의 응답을 막아 만든 상황). 장치가 명령을 실행했는지, 못 받았는지, ACK만 못 보냈는지 앱은 구분할 수 없습니다. 실물 ESP-01S에서도 FACE:IDLE이 이렇게 시간 초과되었고 원인은 미확정입니다(아래 C5).</p>',w:'(3초 동안 RX 없음)',f:0,fl:['reported','대기 3 s'],bad:1},
+  {l:3,t:'ACK 없음',x:'<p>3초가 지나도 ACK가 오지 않습니다(Mock의 응답을 막아 만든 상황). 장치가 명령을 실행했는지, 못 받았는지, ACK만 못 보냈는지 앱은 구분할 수 없습니다. 실물 ESP-01S에서도 FACE:IDLE이 이렇게 시간 초과되었고 원인은 미확정입니다(아래 “문제와 해결” 참고).</p>',w:'(3초 동안 RX 없음)',f:0,fl:['reported','대기 3 s'],bad:1},
   {l:1,t:'닫고 재시도 안 함',x:'<p>상태가 모호하므로 자동 재시도하지 않고 연결을 닫습니다. 마지막 STATE를 그대로 두지 않고 모든 필드를 UNKNOWN으로 전환합니다.</p>',f:7,fl:['UNKNOWN','TIMEOUT'],bad:1,ch:1},
   {l:0,t:'안내 표시',x:'<p>연결 패널에 “Command not acknowledged — 3초 안에 답하지 않아 상태를 추측하지 않고 세션을 닫았다”는 원인·복구 안내가 표시되고, 명령 기록에 TIMEOUT이 남습니다(아래 실제 화면).</p>',f:7,fl:['UNKNOWN','TIMEOUT'],bad:1}]}};
 const SK=Object.keys(SCN);let tk='ok',ti=0,TS=[];

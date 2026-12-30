@@ -15,6 +15,30 @@
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}.poster-print{display:none}@media print{video,.shot video{display:none!important}.poster-print{display:block!important;max-width:36%;height:auto;margin:0 0 3mm;break-inside:avoid}}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<style media="screen">
+.ft-flow{margin-top:18px;max-width:520px}
+.ft-flow li{--c:#6ea0dc;max-width:520px;margin:0 0 28px!important;padding:12px 16px 12px 46px;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.ft-flow li:last-child{margin-bottom:0!important}
+.ft-flow li b{display:block;font-size:14.5px;margin-bottom:2px;color:var(--ink)}
+.ft-flow li span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.ft-flow li:not(:last-child)::after{height:24px;left:19px}
+.ft-flow li:not(:last-child){overflow:visible}
+.ft-flow .ft-arrow{position:absolute;left:14px;top:calc(100% + 18px);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--c);pointer-events:none}
+.ft-flow li.is-active{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.ft-demo{margin-top:18px;max-width:520px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.ft-demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ft-demo-title{font:600 11px var(--mono);color:#6ea0dc;letter-spacing:.06em;text-transform:uppercase}
+.ft-leds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.ft-led{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:13px;color:var(--ink2)}
+.ft-dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:color-mix(in srgb,var(--ink2) 30%,transparent);border:1px solid var(--rule);transition:background-color .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ft-led.on-green{border-color:var(--ok);color:var(--ink)}
+.ft-led.on-green .ft-dot{background:#22c55e;border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.7)}
+.ft-led.on-red{border-color:var(--bad);color:var(--ink)}
+.ft-led.on-red .ft-dot{background:#ef4444;border-color:#ef4444;box-shadow:0 0 10px rgba(239,68,68,.7)}
+.ft-led small{display:block;font-size:11.5px;color:var(--ink2)}
+.ft-status{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+@media(max-width:520px){.ft-leds{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -46,13 +70,13 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>풋스위치가 장비에 인식되고 눌렀을 때 동작하는지 확인하는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>자재 불량의 원인을 찾는 데 오래 걸린 적이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>꽂고 눌러 보면 LED로 확인되는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>검사 지그</li></ul></div></div>
+ <div class="uh-sum"><div class="card"><div class="kv">어떤 작업인가</div><p>풋스위치가 장비에 인식되고 눌렀을 때 동작하는지 확인하는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>자재 불량의 원인을 찾는 데 오래 걸린 적이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>꽂고 눌러 보면 LED로 확인되는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>검사 지그</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">어떻게 쓰나</h3>
-<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><img class="poster-print" src="media/poster.jpg" alt="LED가 켜진 풋스위치 동작 확인 지그"><p class="small"><i class="ev">실물</i> 영상</p><ol class="flow"><li>꽂으면 초록 LED: 장비가 인식함</li><li class="ok">풋스위치를 누르면 빨간 LED: 정상 동작</li></ol></div>
+<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><img class="poster-print" src="media/poster.jpg" alt="LED가 켜진 풋스위치 동작 확인 지그"><p class="small"><i class="ev">실물</i> 동작 확인 영상입니다.</p><ol class="flow ft-flow"><li data-ft-step="1"><b>1단계 · 꽂기 (초록 LED)</b><span>지그에 풋스위치를 꽂으면 초록 LED가 켜져 장비가 인식합니다.</span><i class="ft-arrow" aria-hidden="true"></i></li><li class="ok" data-ft-step="2"><b>2단계 · 누르기 (빨간 LED)</b><span>풋스위치를 누르면 빨간 LED가 켜져 정상 동작을 확인합니다.</span></li></ol><div id="ft-walkthrough"></div></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
@@ -70,5 +94,54 @@
 
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function(){
+  if(/(?:^|[?&])static(?:=|$|&)/i.test(location.search))return;
+  var host=document.getElementById('ft-walkthrough');
+  if(!host)return;
+  var steps=[
+    {id:0,label:'연결 전',green:false,red:false,desc:'풋스위치를 지그에 꽂기 전 상태입니다. 두 LED 모두 꺼져 있습니다.'},
+    {id:1,label:'1단계 · 꽂기',green:true,red:false,desc:'지그에 풋스위치를 꽂으면 초록 LED가 켜져 장비 인식을 확인합니다.'},
+    {id:2,label:'2단계 · 누르기',green:true,red:true,desc:'풋스위치를 누르면 빨간 LED가 함께 켜져 정상 동작을 확인합니다.'}
+  ];
+  var wrap=document.createElement('div');
+  wrap.className='ft-demo';
+  wrap.innerHTML='<div class="ft-demo-head"><span class="ft-demo-title">2단계 LED 동작 확인</span><i class="ev">설명용 그림</i></div>'
+    +'<div class="chips" role="group" aria-label="풋스위치 2단계 확인"></div>'
+    +'<div class="ft-leds">'
+    +'<div class="ft-led" data-led="green"><span class="ft-dot" aria-hidden="true"></span><div><b>초록 LED</b><small>장비 인식</small></div></div>'
+    +'<div class="ft-led" data-led="red"><span class="ft-dot" aria-hidden="true"></span><div><b>빨간 LED</b><small>정상 동작</small></div></div>'
+    +'</div>'
+    +'<p class="ft-status" aria-live="polite"></p>';
+  var chips=wrap.querySelector('.chips');
+  var ledG=wrap.querySelector('[data-led="green"]');
+  var ledR=wrap.querySelector('[data-led="red"]');
+  var status=wrap.querySelector('.ft-status');
+  var flowItems=document.querySelectorAll('.ft-flow [data-ft-step]');
+  var btns=[];
+  function apply(idx){
+    var st=steps[idx]||steps[0];
+    btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===st.id?'true':'false');});
+    ledG.classList.toggle('on-green',st.green);
+    ledR.classList.toggle('on-red',st.red);
+    status.textContent=st.desc;
+    flowItems.forEach(function(li){
+      li.classList.toggle('is-active',Number(li.getAttribute('data-ft-step'))===st.id);
+    });
+  }
+  steps.forEach(function(st,i){
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=st.label;
+    btn.addEventListener('click',function(){apply(i);});
+    chips.appendChild(btn);
+    btns.push(btn);
+  });
+  host.appendChild(wrap);
+  apply(1);
+  window.addEventListener('beforeprint',function(){wrap.hidden=true;});
+  window.addEventListener('afterprint',function(){wrap.hidden=false;});
+})();
+</script>
 </body>
 </html>

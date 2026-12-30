@@ -44,7 +44,7 @@
   <figure class="stage">
    <div class="frame"><video src="media/spectra-demo.mp4" poster="media/spectra-demo-poster.jpg" width="960" height="600" controls muted loop playsinline preload="metadata" aria-label="SPECTRA 데모 화면 녹화(소리 없음)"></video></div>
    <img class="poster-print" src="media/spectra-demo-poster.jpg" width="960" height="600" alt="">
-   <figcaption><b>실제 실행 화면 녹화(약 24초, 소리 없음).</b> Chromium에서 작품을 실행해 캡처한 화면을 이어 붙였습니다. 데모 음악을 재생한 뒤 드래그로 돌리고 확대하고, 빛의 강도를 바꾸고, 시험용 WAV 3개를 차례로 들려줍니다.<i class="ev rec">실행 기록</i></figcaption>
+   <figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>실제 실행 화면 녹화(약 24초, 소리 없음).</b> Chromium에서 작품을 실행해 캡처한 화면을 이어 붙였습니다. 데모 음악을 재생한 뒤 드래그로 돌리고 확대하고, 빛의 강도를 바꾸고, 시험용 WAV 3개를 차례로 들려줍니다.</figcaption>
   </figure>
  </div>
 </div>
@@ -62,16 +62,17 @@
    <div><dd class="num"><b>7<small>/7</small></b></dd><dt>신호 처리 단위 테스트<small>Node 테스트 러너</small></dt></div>
    <div><dd class="num"><b>1</b></dd><dt>런타임 의존성<small>Three.js 0.185.1 (MIT, 저장소에 포함)</small></dt></div>
   </dl>
-  <p class="small mute">수치는 2026-11-15에 잰 값이며, 일부는 2026-12-04에 다시 확인했습니다.<i class="ev rec">실행 기록</i></p>
+  <p class="small mute">수치는 2026-11-15에 잰 값이며, 일부는 2026-12-04에 다시 확인했습니다.</p>
+  <p class="ev-line"><i class="ev rec">실행 기록</i></p>
 
   <div class="grid2 facts" style="margin-top:22px">
    <div class="panel">
     <h3>구성</h3>
     <table><tbody>
-     <tr><th scope="row">형태</th><td>수식으로 만든 3차원 매듭 곡선 위에 입자를 배치하고, 정점 셰이더에서 맥동·폭·꼬임을 계산</td></tr>
-     <tr><th scope="row">입력</th><td>코드로 합성한 데모 음악 “AFTERIMAGE”(108 BPM, 약 35.6초 루프) 또는 사용자가 연 로컬 오디오 파일</td></tr>
-     <tr><th scope="row">조작</th><td>드래그 회전, 휠 확대, 빛의 강도, 볼륨, 장면 초기화, 자동 시점, 전체 화면</td></tr>
-     <tr><th scope="row">실행</th><td>서버·DB·계정 없이 로컬 정적 서버에서 동작(소스는 4개 모듈)</td></tr>
+     <tr><th scope="row">형태</th><td>수식으로 만든 3차원 매듭 곡선 위에 입자를 배치하고, 정점 셰이더에서 맥동·폭·꼬임을 계산합니다.</td></tr>
+     <tr><th scope="row">입력</th><td>코드로 합성한 데모 음악 “AFTERIMAGE”(108 BPM, 약 35.6초 루프) 또는 사용자가 연 로컬 오디오 파일을 사용합니다.</td></tr>
+     <tr><th scope="row">조작</th><td>드래그 회전, 휠 확대, 빛의 강도, 볼륨, 장면 초기화, 자동 시점, 전체 화면을 지원합니다.</td></tr>
+     <tr><th scope="row">실행</th><td>서버·DB·계정 없이 로컬 정적 서버에서 동작합니다(소스는 4개 모듈).</td></tr>
     </tbody></table>
    </div>
    <div class="panel">
@@ -119,7 +120,7 @@
     <tr class="h"><td data-l="대역">고음 2,400–12,000 Hz</td><td data-l="신호 처리">같은 방식 × 8.0</td><td data-l="렌더 반응">입자 섬광, 차가운 색 혼합, 블룸</td></tr>
     <tr><td data-l="대역">전체 RMS</td><td data-l="신호 처리">시간 영역 파형 RMS × 3.6</td><td data-l="렌더 반응">전체 알파·발광</td></tr>
    </tbody></table></div>
-  <p class="small mute src">대역 경계와 배수는 <code>signal.js</code>·<code>audio.js</code>의 값입니다. FFT 크기 2048, AnalyserNode 내장 평활 0.66, 최소 데시벨 −100 dB. beat는 저음이 직전보다 오른 만큼(×3, 최대 1)에서 시작해 초당 e<sup>−7</sup> 비율로 줄어듭니다.<i class="ev cr">시뮬레이션</i></p>
+  <p class="small mute src">대역 경계와 배수는 <code>src/signal.js</code>·<code>src/audio.js</code>의 값입니다. FFT 크기 2048, <code>AnalyserNode</code> 내장 평활 0.66, 최소·최대 데시벨 −100 / −5 dB로 주파수·파형을 읽습니다. <code>beat</code>는 저음이 직전 프레임보다 0.09 넘게 오르고 직전 펄스 후 0.23초가 지났을 때(증가분 × 3, 최대 1) 시작해 초당 e<sup>−7</sup> 비율로 줄어듭니다. 프레임 간격 <code>dt</code>는 <code>app.js</code>에서 최대 0.05 s로 제한합니다.</p>
  </div>
 </section>
 
@@ -130,13 +131,18 @@
   <p class="lead">대역 에너지(0–1)와 빛의 강도를 움직이면 소스에 적힌 식으로 매듭 배율·리본 폭·블룸 강도가 계산됩니다. 화면의 3차원 렌더가 아니라 식의 값입니다.</p>
   <div class="grid2">
    <div class="panel ctlbox live">
-    <h3>소스의 식을 그대로 계산 <i class="ev cr">시뮬레이션</i></h3>
+    <span class="ev-line"><i class="ev sim">시뮬레이션</i></span>
+    <h3>소스의 식을 그대로 계산</h3>
     <label for="mb">저음 에너지 <output id="mbV" for="mb"></output></label><input id="mb" type="range" min="0" max="1" step="0.01" value="0.4">
     <label for="mm">중음 에너지 <output id="mmV" for="mm"></output></label><input id="mm" type="range" min="0" max="1" step="0.01" value="0.5">
     <label for="mh">고음 에너지 <output id="mhV" for="mh"></output></label><input id="mh" type="range" min="0" max="1" step="0.01" value="0.6">
     <label for="mt">beat(순간 펄스) <output id="mtV" for="mt"></output></label><input id="mt" type="range" min="0" max="1" step="0.01" value="0">
     <label for="mi">빛의 강도 intensity <output id="miV" for="mi"></output></label><input id="mi" type="range" min="0" max="1.5" step="0.01" value="1">
-    <div class="btns"><button type="button" class="btn" id="mcal">82 Hz 입력과 비슷한 값 (저음 0.43)</button></div>
+    <div class="btns">
+     <button type="button" class="btn" id="mcal" data-preset="82">82 Hz 저음 (0.43)</button>
+     <button type="button" class="btn" id="mcalMid" data-preset="750">750 Hz 중음 (0.56)</button>
+     <button type="button" class="btn" id="mcalHigh" data-preset="6500">6,500 Hz 고음 (0.77)</button>
+    </div>
    </div>
    <div class="panel live">
     <h4>계산 결과</h4>
@@ -158,24 +164,36 @@
  <div class="wrap">
   <div class="eyebrow">장면 3</div>
   <h3 class="uh-h" id="h-s3">프레임률과 무관한 부드러움</h3>
-  <p class="lead">에너지 값을 그대로 쓰면 화면이 떨리므로 <code>smooth()</code>로 따라가게 합니다. 오를 때는 빠르게(attack τ=0.055 s), 내릴 때는 천천히(release τ=0.28 s) 움직이고, 프레임 간격 dt를 지수에 넣어 프레임률이 달라도 같은 시간에는 같은 값이 됩니다.</p>
+  <p class="lead">에너지 값을 그대로 쓰면 화면이 떨리므로 <code>smooth()</code>로 따라가게 합니다. 오를 때는 빠르게(attack τ=0.055 s), 내릴 때는 천천히(release τ=0.28 s) 움직이고, 프레임 간격 <code>dt</code>를 지수에 넣어 프레임률이 달라도 같은 시간에는 같은 값이 됩니다. 반면 프레임마다 고정 계수를 곱하는 보간은 프레임률이 높을수록 빠르게 변해 화면 반응이 달라집니다.</p>
   <div class="grid2" style="align-items:start">
    <div class="panel">
-    <h3>같은 입력, 두 프레임률 <i class="ev cr">시뮬레이션</i></h3>
-    <p class="small mute" style="margin-top:0">입력(점선)이 1/6초에 켜지고 5/6초에 꺼질 때(각 프레임은 직전 간격 동안의 목표값을 따라감) 30 fps와 144 fps의 출력을 <code>smooth()</code> 그대로 계산했습니다. 두 시각이 겹치는 지점의 값 차이를 아래에 표시합니다.</p>
+    <span class="ev-line"><i class="ev sim">시뮬레이션</i></span>
+    <h3>같은 입력, 두 프레임률 비교</h3>
+    <p class="small mute" style="margin-top:0">입력(점선)이 1/6초에 켜지고 5/6초에 꺼질 때 30 fps와 비교 프레임률의 출력을 계산했습니다. 아래 버튼으로 SPECTRA의 <code>dt</code> 지수 보간과 프레임률에 의존하는 고정 계수 보간(60 fps 기준 계수 고정)을 비교해 볼 수 있습니다.</p>
+    <div class="sm-ctl live" role="group" aria-label="보간 방식 선택">
+     <button type="button" class="btn pri" id="smExp" aria-pressed="true">dt 지수 보간 (SPECTRA)</button>
+     <button type="button" class="btn" id="smNaive" aria-pressed="false">고정 계수 비교 (프레임률 의존)</button>
+    </div>
+    <div class="sm-ctl live" role="group" aria-label="비교 프레임률 선택">
+     <button type="button" class="btn" data-fps="60" aria-pressed="false">30 vs 60 fps</button>
+     <button type="button" class="btn" data-fps="120" aria-pressed="false">30 vs 120 fps</button>
+     <button type="button" class="btn pri" data-fps="144" aria-pressed="true">30 vs 144 fps</button>
+     <button type="button" class="btn" id="smPlay" aria-pressed="false">진행선 재생</button>
+    </div>
     <p class="out live" id="so" aria-live="polite"></p>
+    <p class="small mute" style="margin:8px 0 0">참고: <code>AnalyserNode.smoothingTimeConstant = 0.66</code>은 Web Audio 분석기 단계의 프레임별 평활이며, 위 <code>smooth()</code>는 추출된 대역 에너지에 적용하는 <code>dt</code> 기반 보간입니다.</p>
     <div class="nojs"><p class="small mute">식: 값 = 현재 + (목표 − 현재) × (1 − e<sup>−dt/τ</sup>). 테스트에서 1초 동안 30프레임으로 감쇠한 값과 144프레임으로 감쇠한 값의 차이가 1e−10 미만임을 확인합니다.</p></div>
    </div>
    <figure class="chart live">
-    <svg viewBox="0 0 660 230" role="img" aria-labelledby="smT"><title id="smT">입력 펄스와 30 fps, 144 fps 평활 결과 곡선</title>
+    <svg viewBox="0 0 660 230" role="img" aria-labelledby="smT"><title id="smT">입력 펄스와 30 fps, 비교 프레임률의 평활 결과 곡선</title>
      <g class="gr"><path d="M40 20H640M40 110H640M40 200H640"/></g>
      <g class="ax"><text x="34" y="24" text-anchor="end">1</text><text x="34" y="204" text-anchor="end">0</text><text x="40" y="222">0 s</text><text x="640" y="222" text-anchor="end">1.6 s</text></g>
      <polyline id="sIn" class="c-in" points=""/>
      <polyline id="s144" class="c-hi" points=""/>
      <g id="s30"></g>
-     <g class="lg" transform="translate(300,238)"></g>
+     <line id="sPlay" class="c-play" x1="40" y1="20" x2="40" y2="200" hidden/>
     </svg>
-    <figcaption><i class="ev cr">시뮬레이션</i> <b>프레임률 비교.</b> 입력은 144 fps(선)와 30 fps(점)입니다.</figcaption>
+    <figcaption><span class="ev-line"><i class="ev sim">시뮬레이션</i></span><b>프레임률 비교.</b> 비교 프레임률(선)과 30 fps(점)의 출력 곡선입니다.</figcaption>
    </figure>
   </div>
  </div>
@@ -187,9 +205,9 @@
   <h3 class="uh-h" id="h-s4">정말 소리에 반응하는지 확인한 방법</h3>
   <p class="lead">한 주파수만 담은 WAV 파일(82 / 750 / 6,500 Hz)을 열어 해당 대역만 반응하는지 확인했습니다. 데모 음악 AFTERIMAGE는 외부 음원 없이 드럼과 베이스, 패드, 멜로디를 코드로 만든 것입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><i class="ev rec">실행 기록</i> <b>저음.</b> 82 Hz 입력에서 LOW 막대가 반응합니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><i class="ev rec">실행 기록</i> <b>중음.</b> 750 Hz 입력에서 MID 막대가 반응합니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><i class="ev rec">실행 기록</i> <b>고음.</b> 6,500 Hz 입력에서 AIR 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>저음.</b> 82 Hz 입력에서 LOW 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>중음.</b> 750 Hz 입력에서 MID 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>고음.</b> 6,500 Hz 입력에서 AIR 막대가 반응합니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>입력</th><th>저음</th><th>중음</th><th>고음</th><th>렌더 파라미터</th></tr></thead>
@@ -198,7 +216,8 @@
     <tr><td data-l="입력">750 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음" class="num">0.5602</td><td data-l="고음">≤ 0.009</td><td data-l="렌더 파라미터" class="num">리본 폭 0.4232</td></tr>
     <tr><td data-l="입력">6,500 Hz</td><td data-l="저음">≤ 0.009</td><td data-l="중음">≤ 0.009</td><td data-l="고음" class="num">0.7723</td><td data-l="렌더 파라미터" class="num">블룸 1.0654</td></tr>
    </tbody></table></div>
-  <p class="small mute src"><i class="ev rec">실행 기록</i> 위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
+  <p class="ev-line"><i class="ev rec">실행 기록</i></p>
+  <p class="small mute src" style="margin-top:4px">위 렌더 파라미터는 장면 2의 식에 강도 1.0, beat 0을 넣은 값과 같습니다(0.4346×0.16+1 ≈ 1.0695). 화면 캡처는 카메라가 자동으로 도는 중이라 화면 차이 전부가 주파수 반응 때문은 아니며, 대역 분리와 렌더 파라미터 연결은 위 수치로 따로 확인했습니다.</p>
  </div>
 </section>
 
@@ -222,7 +241,7 @@
      <path class="ln" d="M404 172h-50M204 172h-50"/>
      <text class="cap" x="390" y="238">단순화한 데이터 흐름 · 실제 소스 모듈 기준</text>
     </svg>
-    <figcaption><b>모듈 구성.</b> 모듈 구성과 흐름을 단순화한 그림입니다.<i class="ev con">설명용 그림</i></figcaption>
+    <figcaption><span class="ev-line"><i class="ev con">설명용 그림</i></span><b>모듈 구성.</b> 모듈 구성과 흐름을 단순화한 그림입니다.</figcaption>
    </figure>
    <div class="scroll"><table class="stack" style="margin-top:20px">
     <thead><tr><th>파일</th><th>줄 수</th><th>역할</th></tr></thead>
@@ -248,24 +267,25 @@ export function smooth(current, target, dt, attack = .055, release = .28) {
 
 // 대역별: 해당 FFT 구간의 진폭 제곱합의 제곱근 × 배수(저 4.5 / 중 5.8 / 고 8.0), 0-1로 제한
 result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' ? 5.8 : 8.0));</code></pre>
-   <p class="small mute">단위 테스트 7개는 무음 입력, 82 / 750 / 6,500 Hz가 각자의 대역에만 들어가는지, attack이 release보다 빠르고 넘치지 않는지, 30·144프레임 감쇠 일치, 시간 표기와 값 제한을 확인합니다.<i class="ev rec">실행 기록</i></p>
+   <p class="ev-line"><i class="ev rec">실행 기록</i></p>
+   <p class="small mute" style="margin-top:4px">단위 테스트 7개는 무음 입력, 82 / 750 / 6,500 Hz가 각자의 대역에만 들어가는지, attack이 release보다 빠르고 넘치지 않는지, 30·144프레임 감쇠 일치, 시간 표기와 값 제한을 확인합니다.</p>
   </article>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><i class="ev rec">실행 기록</i> <b>① 첫 렌더.</b> 점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><i class="ev rec">실행 기록</i> <b>② 중간.</b> 입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><i class="ev rec">실행 기록</i> <b>③ 보정 후.</b> 연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><i class="ev rec">실행 기록</i> <b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>① 첫 렌더.</b> 점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>② 중간.</b> 입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>③ 보정 후.</b> 연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><span class="ev-line"><i class="ev rec">실행 기록</i></span><b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>문제</th><th>해결</th></tr></thead>
    <tbody>
-    <tr><td data-l="문제">점묘 같은 첫 화면</td><td data-l="해결">입자 사이에 연속 선 섬유를 추가하고, 어두운 영역을 누르는 그레이딩 패스를 더함</td></tr>
-    <tr><td data-l="문제">브라우저 점검이 11/12에서 멈춤</td><td data-l="해결">재생 위치 막대가 키보드로 한 번에 움직이는 양을 테스트가 잘못 알고 있었고, 구현은 정상이었습니다. 구현은 그대로 두고 막대의 58% 지점을 클릭해 확인하도록 테스트를 고쳤습니다</td></tr>
-    <tr><td data-l="문제">저음 시각 반응이 약함(20/21)</td><td data-l="해결">대역 분리는 맞았지만 형태 변화가 기준에 못 미쳤습니다. 임계값은 낮추지 않고 시각 감도를 저음 2.8→4.5, 중음 4.8→5.8로 올려 다시 확인했고 최종 34/34를 통과했습니다</td></tr>
-    <tr><td data-l="문제">재생 소스 경쟁 조건</td><td data-l="해결">version 카운터로 오래된 디코딩 결과를 버리고, 일시정지 때 소스를 해제하며, 반복 후에도 활성 소스 1개와 GPU 자원 수가 유지되는지 점검</td></tr>
+    <tr><td data-l="문제">점묘 같은 첫 화면</td><td data-l="해결">입자 사이에 연속 선 섬유를 추가하고, 어두운 영역을 누르는 그레이딩 패스를 더했습니다.</td></tr>
+    <tr><td data-l="문제">브라우저 점검이 11/12에서 멈춤</td><td data-l="해결">재생 위치 막대가 키보드로 한 번에 움직이는 양을 테스트가 잘못 알고 있었고, 구현은 정상이었습니다. 구현은 그대로 두고 막대의 58% 지점을 클릭해 확인하도록 테스트를 고쳤습니다.</td></tr>
+    <tr><td data-l="문제">저음 시각 반응이 약함(20/21)</td><td data-l="해결">대역 분리는 맞았지만 형태 변화가 기준에 못 미쳤습니다. 임계값은 낮추지 않고 시각 감도를 저음 2.8→4.5, 중음 4.8→5.8로 올려 다시 확인했고 최종 34/34를 통과했습니다.</td></tr>
+    <tr><td data-l="문제">재생 소스 경쟁 조건</td><td data-l="해결">version 카운터로 오래된 디코딩 결과를 버리고, 일시정지 때 소스를 해제하며, 반복 후에도 활성 소스 1개와 GPU 자원 수가 유지되는지 점검했습니다.</td></tr>
    </tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>

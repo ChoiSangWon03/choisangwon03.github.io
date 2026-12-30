@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}</style>
 <style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
@@ -25,7 +25,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나요</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나요</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -46,13 +46,13 @@
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>완제품에 라벨을 붙이는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>쇠자를 대고 길이를 보며 붙이다 보니 스크래치가 날 위험이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>길이를 명확히 표시한 지그를 만들어 쇠자 대신 댔습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
+ <h2>무엇을, 왜 만들었나요</h2>
+ <div class="grid4"><div class="card"><div class="kv">어떤 작업인가요</div><p>완제품에 라벨을 붙이는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나요</div><p>쇠자를 대고 길이를 보며 붙이다 보니 스크래치가 날 위험이 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나요</div><p>길이를 명확히 표시한 지그를 만들어 쇠자 대신 댔습니다.</p></div><div class="card"><div class="kv">사용한 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나요</h2>
  
- <h3 class="uh-h">어떻게 바뀌었나</h3>
+ <h3 class="uh-h">어떻게 바뀌었나요</h3>
 <div class="blk" id="s1"><h3>Before · After</h3><div class="duo even shot just" style="--sum:1.1533"><figure style="--r:0.5898"><img src="media/before.jpg" alt="완제품에 쇠자를 대고 라벨 위치를 재는 모습" loading="lazy"><figcaption><i class="ev">실물</i> <b>Before.</b> 쇠자를 대고 길이를 보며 붙였습니다.</figcaption></figure><figure style="--r:0.5635"><img src="media/after.jpg" alt="길이를 표시한 회색 3D 프린팅 지그를 대고 있는 모습" loading="lazy"><figcaption><i class="ev">실물</i> <b>After.</b> 길이를 표시한 지그를 대고 붙입니다.</figcaption></figure></div></div>
 </div></section>
 

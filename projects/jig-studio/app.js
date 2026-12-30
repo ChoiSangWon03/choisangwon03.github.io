@@ -140,7 +140,7 @@ function render2() {
     (list.length ? `<p><b>${codes.length}개 규칙 위반</b> → 이 입력은 CAD 엔진을 호출하기 전에 거부됩니다.</p><ul class="viol">${list.map(x => `<li><code>${x.code}</code> ${x.message}${x.measured !== undefined && x.measured !== null ? ` <span class="mute">(측정 ${x.measured}, 기준 ${x.limit})</span>` : ''}</li>`).join('')}</ul>` : '<p class="okmsg">스키마와 설계 규칙 20종을 모두 통과했습니다. 이 입력은 CAD 생성 단계로 넘어갑니다.</p>');
   const c = C.core(p2), g = (c.holes[0][2] - c.pins[0][2]), mn = g - (c.td + c.tp) / 2, need = c.th + c.tq, mg = mn - need;
   $('#fitOut').innerHTML = `<div><b>${g.toFixed(3)}</b><span>반지름 간격 노미널 (mm)</span></div><div><b>${mn.toFixed(3)}</b><span>최악 최소 간격 (mm)</span></div><div><b>${need.toFixed(3)}</b><span>필요 위치 누적 (mm)</span></div><div class="${mg < 0 ? 'bad' : ''}"><b>${mg.toFixed(3)}</b><span>${mg < 0 ? '여유 부족 · 과구속 위험' : '여유 (mm)'}</span></div>`;
-  $('#v2tag').textContent = same ? '시뮬레이션 형상 · 기록 입력' : '시뮬레이션 형상 · 변경된 입력';
+  $('#v2tag').textContent = '시뮬레이션';
 }
 async function load2(d) {
   d2 = d; base2 = JSON.parse(JSON.stringify(REC[d].params)); p2 = JSON.parse(JSON.stringify(base2));

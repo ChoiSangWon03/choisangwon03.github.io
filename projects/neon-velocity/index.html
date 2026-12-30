@@ -44,6 +44,29 @@
 @media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}}
 @media print{.tool .seg,.tool input{display:none}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
+@media screen{
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 12px}
+.stage-bar button,.ba-btns button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:99px;padding:5px 12px;font:600 12.5px var(--sans);cursor:pointer;min-height:34px}
+.stage-bar button:hover,.ba-btns button:hover{border-color:var(--cobalt);color:var(--ink)}
+.stage-bar button.on,.ba-btns button.on{background:var(--cobalt);color:#0b0d12;border-color:var(--cobalt)}
+.stage-gal figure.off{display:none}
+.stage-gal.single{grid-template-columns:minmax(0,1fr)}
+.ba-cmp{border:1px solid var(--rule);border-radius:var(--r);padding:14px;background:var(--raise);margin:16px 0 20px}
+.ba-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ba-btns{display:flex;flex-wrap:wrap;gap:6px}
+.ba-stage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);user-select:none}
+.ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 var(--split,50%))}
+.ba-div{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#f5f5f7;box-shadow:0 0 8px rgba(0,0,0,.8);transform:translateX(-1px);pointer-events:none}
+.ba-tag{position:absolute;top:10px;padding:3px 9px;border-radius:99px;background:rgba(11,13,18,.78);border:1px solid rgba(255,255,255,.22);color:#f5f5f7;font:600 11.5px var(--mono);pointer-events:none}
+.ba-tag.l{left:10px}.ba-tag.r{right:10px}
+.ba-range{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.ba-range input[type=range]{flex:1;accent-color:var(--cobalt);min-height:32px}
+.ba-range output{font:600 12px var(--mono);color:var(--cobalt);min-width:9.5em;text-align:right}
+.gc-row{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 8px;border-radius:8px;border:1px solid transparent;transition:border-color .15s ease,background-color .15s ease}
+.gc-row.ok{border-color:color-mix(in srgb,var(--cobalt) 35%,transparent);background:color-mix(in srgb,var(--cobalt) 8%,transparent)}
+.gc-row.off{border-color:color-mix(in srgb,var(--verm) 45%,transparent);background:color-mix(in srgb,var(--verm) 10%,transparent)}
+}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
@@ -71,36 +94,36 @@
   <div class="uh-txt">
    <div class="eyebrow">아케이드 레이싱 · Unity 6 · URP · C# · HLSL · Blender</div>
    <h1>야간 고가도로를 달리는 타임어택 게임</h1>
-   <p class="uh-sub">NEON VELOCITY는 밤의 도시 고가도로를 달리는 Windows용 타임어택 프로토타입입니다. 도시와 도로, 소품, 소리는 실행할 때 코드로 만들고 외부의 3D 모델이나 텍스처, 음원, 폰트는 쓰지 않았습니다.</p>
-   <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">수치는 자동 입력으로 실행한 결과입니다.</p>
+   <p class="uh-sub">NEON VELOCITY는 밤의 도시 고가도로를 달리는 Windows용 타임어택 프로토타입입니다. <b>차체 교체 첫 실행에서 바퀴 회전 중심(import) 검사로 2.08 m 위치 오류를 검출하고, 모델의 연결 순서를 수정했습니다.</b></p>
+   <p class="uh-who">1인 · AI 활용 (본인: 기획·방향 설정, 실행 결과 기반 반복 개선)</p>
+   <p class="uh-note">도시·도로·소품·소리는 런타임 코드로 생성하며, 수치는 합성 입력으로 실행한 기록입니다.</p>
   </div>
-  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/game-06-harbor-pursuit.jpg" alt="야간 고가도로를 달리는 차량의 추격 카메라 게임 화면" data-cap="실제 Windows Player 화면. 합성 입력으로 구동한 검사 실행에서 캡처했습니다."></div><figcaption><i class="ev">실행 기록</i> <b>실제 Player 캡처(추격 카메라).</b> 사람이 운전한 것이 아니라 코드가 만든 입력(SYNTHETIC)으로 검사를 돌리면서 캡처한 화면입니다.</figcaption></figure>
+  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/game-06-harbor-pursuit.jpg" alt="야간 고가도로를 달리는 차량의 추격 카메라 게임 화면" data-cap="실제 Windows Player 화면입니다. 합성 입력으로 구동한 검사 실행에서 캡처했습니다."></div><figcaption><i class="ev">실행 기록</i> <b>실제 Player 캡처(추격 카메라).</b> 사람이 운전한 것이 아니라 코드가 만든 입력(SYNTHETIC)으로 검사를 실행하며 캡처한 화면입니다.</figcaption></figure>
  </div>
  <dl class="uh-stats"><div><dt>통합 검사 통과(합성 입력)</dt><dd>24 / 24</dd></div><div><dt>한 코스, 체크포인트 3개 + 도착</dt><dd>1.64 km</dd></div><div><dt>자동 조향 완주 시간(1회)</dt><dd>25.56 s</dd></div><div><dt>외부 모델·텍스처·음원</dt><dd>0</dd></div></dl>
- <p class="uh-cap">수치는 2026-11-18에 RTX 4060 Laptop, 1600×900에서 잰 값입니다. 사람이 직접 완주한 적은 아직 없습니다.</p>
+ <p class="uh-cap">수치는 2026-11-18에 RTX 4060 Laptop, 1600×900(120 FPS 제한)에서 측정한 값입니다. 사람이 직접 완주한 적은 아직 없습니다.</p>
 </div>
 </section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">차체만 Blender 스크립트로 직접 만든 FBX 모델입니다.</p>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>코드로 만든 도시를 달리는 Unity 타임어택입니다. 차체만 Blender 스크립트로 직접 만들었습니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 활용</p></div><div class="card"><div class="kv">확인한 것</div><p>실제 GPU Windows Player, 합성 입력 통합 검사 24/24</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP</li><li>C#</li><li>HLSL</li><li>Blender</li></ul></div></div>
+ <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">차체를 교체한 첫 실행에서 바퀴 회전 중심 검사로 2.08 m의 위치 오류를 발견하고 모델 연결 순서를 수정한 것이 핵심 엔지니어링 사례입니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>런타임 코드로 생성한 도시 고가도로를 달리는 Unity 타임어택입니다. 차체는 Blender 스크립트로 생성한 FBX 모델입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>실제 GPU Windows Player 합성 입력 통합 검사 24/24, 바퀴 피벗 검사로 2.08 m 오류 검출·수정</p></div><div class="card"><div class="kv">남은 한계</div><p>사람의 완주·조작감 평가는 미확인이며, Unity EditMode·PlayMode 테스트 러너는 별도 실행 전입니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP</li><li>C#</li><li>HLSL</li><li>Blender</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
-<div class="blk" id="build"><h3>직접 구현한 것</h3><p>모든 것이 하나의 씬 루트(NeonRace)에서 런타임에 생성됩니다.</p><div class="gal"><figure><img class="zoomable" src="media/game-01-title.jpg" alt="NEON VELOCITY 타이틀 화면" loading="lazy" data-cap="타이틀 화면. 차체는 Blender에서 만든 자체 모델입니다."><figcaption><i class="ev">실행 기록</i> <b>타이틀 화면.</b> 차체는 Blender에서 만든 자체 모델입니다.</figcaption></figure><figure><img class="zoomable" src="media/game-02-drift.jpg" alt="드리프트 중인 차량과 SLIP / DRIFT 표시" loading="lazy" data-cap="드리프트(Space + 조향, 속도 조건 있음)."><figcaption><i class="ev">실행 기록</i> <b>드리프트.</b> Space와 조향을 함께 누릅니다(속도 조건 있음).</figcaption></figure><figure><img class="zoomable" src="media/game-07-result.jpg" alt="00:25.56 결과 화면" loading="lazy" data-cap="결과 화면. 25.56초는 합성 입력으로 완주한 시간입니다."><figcaption><i class="ev">실행 기록</i> <b>결과 화면.</b> 25.56초는 합성 입력으로 완주한 시간입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>영역</th><th>내용</th></tr></thead><tbody><tr><td data-l="영역">트랙</td><td data-l="내용">제어점 12개를 Catmull-Rom 곡선으로 샘플링한 중심선 하나에서 거리·좌우 오프셋·진행 방향을 계산하고, 도로·가드레일·게이트 메시도 같은 선에서 생성</td></tr><tr><td data-l="영역">도시·환경</td><td data-l="내용">고정 시드로 만든 타워 215개(창문 셰이더), 고가 기둥, 도로등, 사장교 케이블, 항만 수면. 재질별로 메시를 합쳐 드로우콜 감소</td></tr><tr><td data-l="영역">셰이더</td><td data-l="내용">URP용 HLSL 3개: 표면(조명·가짜 반사·젖은 도로), 도시 창문, 밤하늘</td></tr><tr><td data-l="영역">주행 모델</td><td data-l="내용">고정 시간 간격으로 계산하고 렌더링 때 이전/현재 상태를 보간. 속도가 높을수록 최대 회전각속도 감소, 드리프트·카운터 스티어 보정</td></tr><tr><td data-l="영역">반사</td><td data-l="내용">시작 시 URP 렌더 요청 6번으로 128px 큐브맵을 만들어 근사 반사(정확한 반사가 아님)</td></tr><tr><td data-l="영역">오디오</td><td data-l="내용">부팅 때 PCM을 직접 생성(전기 구동 배음·공기·타이어). 속도·부스트·드리프트에 따라 볼륨·피치 조절</td></tr><tr><td data-l="영역">검사 도구</td><td data-l="내용"><code>-nv-test</code>로 켜지는 통합 검사 24개. 실제 Player 안에서 합성 입력을 넣고 결과를 텍스트로 저장</td></tr></tbody></table></div></div>
-<div class="blk" id="before-after"><h3>차체 교체 전후</h3><p>같은 추격 캡처 트리거로 찍은 전후 화면과, 같은 PC에서 순차 실행한 각 1회 측정입니다.</p><div class="gal two"><figure><img class="zoomable" src="media/before-06-pursuit.jpg" alt="교체 전 차체의 추격 화면" loading="lazy" data-cap="교체 전(M00-10) 추격 화면."><figcaption><i class="ev">실행 기록</i> <b>교체 전.</b> 이전 차체의 추격 화면입니다.</figcaption></figure><figure><img class="zoomable" src="media/game-06-harbor-pursuit.jpg" alt="교체 후 차체의 추격 화면" loading="lazy" data-cap="교체 후 추격 화면."><figcaption><i class="ev">실행 기록</i> <b>교체 후.</b> 새 차체의 추격 화면입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>교체 전</th><th>교체 후</th></tr></thead><tbody><tr><td data-l="항목">정지 후 3초 가속 속도</td><td data-l="교체 전">46.76 m/s</td><td data-l="교체 후">51.36 m/s</td></tr><tr><td data-l="항목">자동 조향 완주 시간 / 레일 접촉</td><td data-l="교체 전">25.42초 / 2회</td><td data-l="교체 후">25.56초 / 3회</td></tr><tr><td data-l="항목">평균 FPS(120 제한)</td><td data-l="교체 전">119.51</td><td data-l="교체 후">119.95</td></tr><tr><td data-l="항목">p95 / p99 프레임 시간</td><td data-l="교체 전">8.341 / 8.466 ms</td><td data-l="교체 후">8.339 / 8.446 ms</td></tr></tbody></table></div><p class="note warn">볼 때 주의할 점이 세 가지 있습니다. 완주는 차의 위치를 읽고 조향하는 코드가 한 것이라 같은 키 입력의 재생이 아닙니다. FPS는 120으로 제한한 상태라 최대 성능을 뜻하지 않습니다. 측정은 한 번씩만 했습니다.</p></div>
+<div class="blk" id="build"><h3>구현 구성</h3><p>모든 요소가 하나의 씬 루트(NeonRace)에서 런타임에 생성됩니다. 아래 단계 버튼으로 타이틀부터 결과 화면까지 실제 실행 캡처를 선택해 볼 수 있습니다.</p><div class="stage-bar" id="stageBar" role="group" aria-label="실행 화면 단계 선택"><button type="button" class="on" data-st="all" aria-pressed="true">전체 보기</button><button type="button" data-st="title" aria-pressed="false">1. 타이틀</button><button type="button" data-st="drift" aria-pressed="false">2. 주행·드리프트</button><button type="button" data-st="pursuit" aria-pressed="false">3. 추격 카메라</button><button type="button" data-st="result" aria-pressed="false">4. 결과 화면</button></div><div class="gal stage-gal" id="stageGal"><figure data-st="title"><img class="zoomable" src="media/game-01-title.jpg" alt="NEON VELOCITY 타이틀 화면" loading="lazy" data-cap="타이틀 화면입니다. 차체는 Blender 스크립트로 생성한 모델입니다."><figcaption><i class="ev">실행 기록</i> <b>타이틀 화면.</b> 차체는 Blender 스크립트로 생성한 모델입니다.</figcaption></figure><figure data-st="drift"><img class="zoomable" src="media/game-02-drift.jpg" alt="드리프트 중인 차량과 SLIP / DRIFT 표시" loading="lazy" data-cap="드리프트 실행 화면입니다(Space + 조향, 속도 조건 있음)."><figcaption><i class="ev">실행 기록</i> <b>드리프트.</b> Space와 조향을 함께 누릅니다(속도 조건 있음).</figcaption></figure><figure data-st="pursuit"><img class="zoomable" src="media/game-06-harbor-pursuit.jpg" alt="야간 고가도로를 달리는 차량의 추격 카메라 게임 화면" loading="lazy" data-cap="추격 카메라 실행 화면입니다. 합성 입력으로 구동한 검사에서 캡처했습니다."><figcaption><i class="ev">실행 기록</i> <b>추격 카메라.</b> 합성 입력 검사 실행 중 캡처한 화면입니다.</figcaption></figure><figure data-st="result"><img class="zoomable" src="media/game-07-result.jpg" alt="00:25.56 결과 화면" loading="lazy" data-cap="결과 화면입니다. 25.56초는 합성 입력으로 완주한 시간입니다."><figcaption><i class="ev">실행 기록</i> <b>결과 화면.</b> 25.56초는 합성 입력으로 완주한 시간입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>영역</th><th>내용</th></tr></thead><tbody><tr><td data-l="영역">트랙</td><td data-l="내용">제어점 12개를 Catmull-Rom 곡선으로 샘플링한 중심선 하나에서 거리·좌우 오프셋·진행 방향을 계산하고, 도로·가드레일·게이트 메시도 같은 선에서 생성합니다.</td></tr><tr><td data-l="영역">도시·환경</td><td data-l="내용">고정 시드로 만든 타워 215개(창문 셰이더), 고가 기둥, 도로등, 사장교 케이블, 항만 수면을 구성하고 재질별로 메시를 합쳐 드로우콜을 줄였습니다.</td></tr><tr><td data-l="영역">셰이더</td><td data-l="내용">URP용 HLSL 3개(표면 조명·가짜 반사·젖은 도로, 도시 창문, 밤하늘)를 사용합니다.</td></tr><tr><td data-l="영역">주행 모델</td><td data-l="내용">고정 시간 간격으로 계산하고 렌더링 때 이전·현재 상태를 보간합니다. 속도가 높을수록 최대 회전각속도가 줄어들며 드리프트와 카운터 스티어를 보정합니다.</td></tr><tr><td data-l="영역">반사</td><td data-l="내용">시작 시 URP 렌더 요청 6번으로 128px 큐브맵을 만들어 근사 반사를 적용합니다(정확한 실시간 반사는 아닙니다).</td></tr><tr><td data-l="영역">오디오</td><td data-l="내용">부팅 때 PCM을 직접 생성(전기 구동 배음·공기·타이어)하고 속도·부스트·드리프트에 따라 볼륨과 피치를 조절합니다.</td></tr><tr><td data-l="영역">검사 도구</td><td data-l="내용"><code>-nv-test</code>로 켜지는 통합 검사 24개를 두고, 실제 Player 안에서 합성 입력을 넣어 결과를 텍스트로 저장합니다.</td></tr></tbody></table></div></div>
+<div class="blk" id="before-after"><h3>차체 교체 전후 실행 기록</h3><p>같은 추격 캡처 트리거로 찍은 전후 화면과, 같은 PC에서 순차 실행한 각 1회 측정 기록입니다. 주행 성능 개선을 입증하는 자료가 아니라 차체 교체 전후의 실제 실행 기록입니다.</p><div class="ba-cmp" id="baCmp"><div class="ba-hd"><b>추격 카메라 전후 비교</b><div class="ba-btns" role="group" aria-label="전후 빠른 전환"><button type="button" data-p="100">교체 전</button><button type="button" class="on" data-p="50">반반 비교</button><button type="button" data-p="0">교체 후</button></div></div><div class="ba-stage" id="baStage" style="--split:50%"><img src="media/before-06-pursuit.jpg" alt="교체 전 차체의 추격 화면"><img class="ba-after" src="media/game-06-harbor-pursuit.jpg" alt="교체 후 차체의 추격 화면"><div class="ba-div" aria-hidden="true"></div><span class="ba-tag l">교체 전</span><span class="ba-tag r">교체 후</span></div><div class="ba-range"><label for="baSlider">비교 위치</label><input id="baSlider" type="range" min="0" max="100" value="50" aria-label="교체 전후 이미지 비교 위치"><output id="baOut" for="baSlider">전 50% · 후 50%</output></div></div><div class="gal two"><figure><img class="zoomable" src="media/before-06-pursuit.jpg" alt="교체 전 차체의 추격 화면" loading="lazy" data-cap="교체 전(M00-10) 추격 화면입니다."><figcaption><i class="ev">실행 기록</i> <b>교체 전.</b> 이전 차체의 추격 화면입니다.</figcaption></figure><figure><img class="zoomable" src="media/game-06-harbor-pursuit.jpg" alt="교체 후 차체의 추격 화면" loading="lazy" data-cap="교체 후 추격 화면입니다."><figcaption><i class="ev">실행 기록</i> <b>교체 후.</b> 새 차체의 추격 화면입니다.</figcaption></figure></div><div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>교체 전 (1회)</th><th>교체 후 (1회)</th></tr></thead><tbody><tr><td data-l="항목">정지 후 3초 가속 속도</td><td data-l="교체 전 (1회)">46.76 m/s</td><td data-l="교체 후 (1회)">51.36 m/s</td></tr><tr><td data-l="항목">자동 조향 완주 시간 / 레일 접촉</td><td data-l="교체 전 (1회)">25.42초 / 2회</td><td data-l="교체 후 (1회)">25.56초 / 3회</td></tr><tr><td data-l="항목">평균 FPS (120 제한)</td><td data-l="교체 전 (1회)">119.51</td><td data-l="교체 후 (1회)">119.95</td></tr><tr><td data-l="항목">p95 / p99 프레임 시간</td><td data-l="교체 전 (1회)">8.341 / 8.466 ms</td><td data-l="교체 후 (1회)">8.339 / 8.446 ms</td></tr></tbody></table></div><p class="note warn">해석 시 주의할 한계가 있습니다. 전후 측정은 각 1회씩만 진행했으며, 자동 조향은 차량 위치를 읽고 조향하는 방식이라 동일 키 입력 재생이 아닙니다. 교체 후 완주 시간은 25.42초에서 25.56초로, 레일 접촉도 2회에서 3회로 늘었습니다. 평균 FPS는 120 제한 조건이며 사람의 조작감 평가는 아직 미확인입니다.</p></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<div class="blk" id="judgement"><h3>엔지니어링 판단</h3><div class="cols3"><div class="box "><span class="m">트랙</span><h3>한 줄 트랙 표현</h3><p>차량 위치를 곡선에 투영해 “진행 거리”와 “중심선에서 벗어난 정도”만 얻으면, 가드레일 충돌·이탈·체크포인트가 이 두 값으로 처리됩니다.</p></div><div class="box "><span class="m">시간 간격</span><h3>고정 시간 간격 + 렌더 보간</h3><p>주행은 물리 갱신 때만 계산하고, 화면을 그릴 때 이전 상태와 현재 상태 사이를 채워 넣습니다. 화면 갱신 속도와 물리 갱신 속도가 달라도 차와 카메라가 덜 떨립니다.</p></div><div class="box "><span class="m">가져오기 검사</span><h3>차체 가져오기 검사</h3><p>FBX를 불러온 뒤에는 원점과 앞, 위 표식으로 단위와 방향을 확인합니다. 바퀴 4개의 회전 중심이 기대 위치에서 25 mm를 벗어나면 예외를 내고 멈춥니다.</p></div></div><div class="tool"><div class="hd"><b>체크포인트 인정 조건</b><span class="explain">설명용 그림</span></div><label style="display:block;min-height:32px"><input class="gc" type="checkbox" checked data-n="(a) 순서대로 통과"> (a) 순서대로 통과</label><label style="display:block;min-height:32px"><input class="gc" type="checkbox" checked data-n="(b) 앞쪽으로 지나감"> (b) 앞쪽으로 지나감</label><label style="display:block;min-height:32px"><input class="gc" type="checkbox" checked data-n="(c) 프레임 간 이동 12 m 미만"> (c) 프레임 간 이동 12 m 미만</label><label style="display:block;min-height:32px"><input class="gc" type="checkbox" checked data-n="(d) 도로 폭 안"> (d) 도로 폭 안</label><label style="display:block;min-height:32px"><input class="gc" type="checkbox" checked data-n="(e) 진행 방향 속도 성분 2 m/s 초과"> (e) 진행 방향 속도 성분 2 m/s 초과</label><div class="out" id="gOut" aria-live="polite" style="margin-top:10px"></div></div><div class="scroll"><table class="stack"><thead><tr><th>겪은 문제</th><th>원인과 해결</th></tr></thead><tbody><tr><td data-l="겪은 문제">새 차체 첫 실행이 즉시 중단</td><td data-l="원인과 해결">Blender에서 FBX로 옮기며 좌우 부호가 반대로 들어왔고 바퀴 피벗 검사가 2.08 m 오차를 잡아냈습니다. 앞뒤 축과 실측 바퀴 위치를 대조해 연결 순서를 고쳤습니다</td></tr><tr><td data-l="겪은 문제">중간 후보에서 완주가 오히려 느려짐</td><td data-l="원인과 해결">완주 시간이 27.66초, 레일 접촉 6회로 나빠져 고속에서의 조향 상한을 고쳤습니다. 최종 결과는 25.56초에 접촉 3회였습니다</td></tr><tr><td data-l="겪은 문제">오디오 검사가 0을 반환</td><td data-l="원인과 해결">GetOutputData가 0을 돌려줘 PCM·소스 재생·오디오 콜백·리스너 믹스로 나눠 측정했고, 오디오 콜백에서 실제 신호가 나오는 것을 확인했습니다(스피커 청취 평가는 안 함)</td></tr><tr><td data-l="겪은 문제">재시작 뒤 레일 충돌 검사 실패</td><td data-l="원인과 해결">재시작해도 충돌 쿨다운이 남는 결함이 있어 재시작할 때 초기화하게 했습니다</td></tr></tbody></table></div></div>
+<div class="blk" id="judgement"><h3>엔지니어링 판단</h3><div class="cols3"><div class="box "><span class="m">트랙</span><h3>한 줄 트랙 표현</h3><p>차량 위치를 곡선에 투영해 “진행 거리”와 “중심선에서 벗어난 정도”만 얻으면, 가드레일 충돌·이탈·체크포인트가 이 두 값으로 처리됩니다.</p></div><div class="box "><span class="m">시간 간격</span><h3>고정 시간 간격 + 렌더 보간</h3><p>주행은 물리 갱신 때만 계산하고, 화면을 그릴 때 이전 상태와 현재 상태 사이를 채워 넣습니다. 화면 갱신 속도와 물리 갱신 속도가 달라도 차와 카메라가 덜 떨립니다.</p></div><div class="box "><span class="m">가져오기 검사</span><h3>차체 가져오기 검사</h3><p>FBX를 불러온 뒤에는 원점과 앞, 위 표식으로 단위와 방향을 확인합니다. 바퀴 4개의 회전 중심이 기대 위치에서 25 mm를 벗어나면 예외를 내고 멈춥니다.</p></div></div><div class="tool"><div class="hd"><b>체크포인트 인정 조건</b><span class="explain"><i class="ev">설명용 그림</i></span></div><label class="gc-row ok"><input class="gc" type="checkbox" checked data-n="(a) 순서대로 통과"> (a) 순서대로 통과</label><label class="gc-row ok"><input class="gc" type="checkbox" checked data-n="(b) 앞쪽으로 지나감"> (b) 앞쪽으로 지나감</label><label class="gc-row ok"><input class="gc" type="checkbox" checked data-n="(c) 프레임 간 이동 12 m 미만"> (c) 프레임 간 이동 12 m 미만</label><label class="gc-row ok"><input class="gc" type="checkbox" checked data-n="(d) 도로 폭 안"> (d) 도로 폭 안</label><label class="gc-row ok"><input class="gc" type="checkbox" checked data-n="(e) 진행 방향 속도 성분 2 m/s 초과"> (e) 진행 방향 속도 성분 2 m/s 초과</label><div class="out" id="gOut" aria-live="polite" style="margin-top:10px"></div></div><div class="scroll"><table class="stack"><thead><tr><th>겪은 문제</th><th>원인과 해결</th></tr></thead><tbody><tr><td data-l="겪은 문제">새 차체 첫 실행이 즉시 중단</td><td data-l="원인과 해결">Blender에서 FBX로 옮기며 좌우 부호가 반대로 들어왔고 바퀴 피벗 검사가 2.08 m 오차를 잡아냈습니다. 앞뒤 축과 실측 바퀴 위치를 대조해 연결 순서를 고쳤습니다.</td></tr><tr><td data-l="겪은 문제">중간 후보에서 완주가 오히려 느려짐</td><td data-l="원인과 해결">완주 시간이 27.66초, 레일 접촉 6회로 나빠져 고속에서의 조향 상한을 고쳤습니다. 최종 결과는 25.56초에 접촉 3회였습니다.</td></tr><tr><td data-l="겪은 문제">오디오 검사가 0을 반환</td><td data-l="원인과 해결">GetOutputData가 0을 돌려줘 PCM·소스 재생·오디오 콜백·리스너 믹스로 나눠 측정했고, 오디오 콜백에서 실제 신호가 나오는 것을 확인했습니다(스피커 청취 평가는 하지 않았습니다).</td></tr><tr><td data-l="겪은 문제">재시작 뒤 레일 충돌 검사 실패</td><td data-l="원인과 해결">재시작해도 충돌 쿨다운이 남는 결함이 있어 재시작할 때 초기화하게 했습니다.</td></tr></tbody></table></div></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="evidence"><h3>확인한 것</h3><div class="cols"><div class="box yes"><ul><li>실제 GPU Windows Player, 합성 입력 통합 검사 24/24</li><li>Windows x64 빌드 오류 0 / 경고 3</li><li>EditMode·PlayMode 테스트 러너는 다음에 실행</li></ul></div></div><div class="cols"></div></div>
+<div class="blk" id="evidence"><h3>확인한 것</h3><div class="cols"><div class="box yes"><ul><li>실제 GPU Windows Player에서 합성 입력 통합 검사 24/24를 통과했습니다.</li><li>Windows x64 빌드에서 오류 0건, 경고 3건을 기록했습니다.</li><li>별도 Unity Test Runner(EditMode·PlayMode)는 아직 실행하지 않았으며 통합 검사 24/24와 구분해 관리합니다.</li></ul></div></div><div class="cols"></div></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="box no"><ul><li>시각·조작감·재미 평가는 아직 받지 않았습니다.</li><li>사람이 키보드로 끝까지 완주하지는 않았습니다.</li><li>타워·창문이 반복되고 차량 표면이 단순합니다.</li><li>AI 경쟁 차량, 두 번째 코스, 기록 저장, 멀티플레이는 없습니다.</li><li>합성 엔진음은 청취 평가를 하지 않았습니다.</li></ul></div>
@@ -109,7 +132,7 @@
 <p>1인 · AI 활용</p>
 <p>AI를 적극 활용했고, 기획과 방향은 제가 정했습니다.</p>
 <div class="box "><h3>제작 방식</h3><p>AI 코딩 에이전트의 도움을 받아 구현했고, Unity Editor 빌드와 GPU Player 실행으로 확인하며 반복 개선했습니다.</p></div>
-<div class="box "><h3>에셋 출처</h3><p>차체는 Blender 스크립트로 직접 생성, 텍스처·오디오·폰트 파일은 없음(런타임 생성, IMGUI 기본 글꼴). 프로젝트 라이선스는 미지정입니다.</p></div>
+<div class="box "><h3>에셋 출처</h3><p>차체는 Blender 스크립트로 생성했으며, 텍스처·오디오·폰트 파일은 없습니다(런타임 생성, IMGUI 기본 글꼴). 프로젝트 라이선스는 미지정입니다.</p></div>
 </div>
 </div></section>
 
@@ -124,8 +147,64 @@ const lb=document.getElementById('lb');document.querySelectorAll('.zoomable').fo
 const cl=()=>lb.classList.remove('on');document.getElementById('lbX').onclick=cl;lb.addEventListener('click',e=>{if(e.target===lb)cl()});addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 
 const $$=s=>[...document.querySelectorAll(s)];
-function gate(){const v=$$('.gc').map(c=>c.checked);const ok=v.every(Boolean);const bad=$$('.gc').filter(c=>!c.checked).map(c=>c.dataset.n);
-const o=document.getElementById('gOut');o.innerHTML=ok?'<b>게이트 인정</b> · 다섯 조건을 모두 만족했습니다.':'<b style="color:var(--verm)">게이트 거부</b> · 만족하지 못한 조건: '+bad.join(', ');}
-$$('.gc').forEach(c=>c.onchange=gate);gate();</script>
+function gate(){
+  const checks=$$('.gc');
+  checks.forEach(c=>{
+    const row=c.closest('.gc-row');
+    if(row){row.classList.toggle('ok',c.checked);row.classList.toggle('off',!c.checked);}
+  });
+  const ok=checks.every(c=>c.checked);
+  const bad=checks.filter(c=>!c.checked).map(c=>c.dataset.n);
+  const o=document.getElementById('gOut');
+  o.innerHTML=ok?'<b>게이트 인정</b> · 다섯 조건을 모두 만족했습니다.':'<b style="color:var(--verm)">게이트 거부</b> · 만족하지 못한 조건: '+bad.join(', ');
+}
+$$('.gc').forEach(c=>c.onchange=gate);gate();
+
+const stageBtns=$$('#stageBar button'),stageFigs=$$('#stageGal figure'),stageGal=document.getElementById('stageGal');
+function setStage(st){
+  stageBtns.forEach(b=>{
+    const on=b.dataset.st===st;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  stageFigs.forEach(f=>f.classList.toggle('off',st!=='all'&&f.dataset.st!==st));
+  if(stageGal)stageGal.classList.toggle('single',st!=='all');
+}
+stageBtns.forEach((b,idx)=>{
+  b.addEventListener('click',()=>setStage(b.dataset.st));
+  b.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'&&stageBtns[idx+1]){e.preventDefault();stageBtns[idx+1].focus();setStage(stageBtns[idx+1].dataset.st);}
+    else if(e.key==='ArrowLeft'&&stageBtns[idx-1]){e.preventDefault();stageBtns[idx-1].focus();setStage(stageBtns[idx-1].dataset.st);}
+  });
+});
+
+const baStage=document.getElementById('baStage'),baSlider=document.getElementById('baSlider'),baOut=document.getElementById('baOut'),baBtns=$$('#baCmp .ba-btns button');
+function setSplit(pct){
+  const v=Math.max(0,Math.min(100,Math.round(pct)));
+  if(baStage)baStage.style.setProperty('--split',v+'%');
+  if(baSlider)baSlider.value=String(v);
+  if(baOut)baOut.textContent=`전 ${v}% · 후 ${100-v}%`;
+  baBtns.forEach(b=>{
+    const on=+b.dataset.p===v;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+if(baSlider)baSlider.addEventListener('input',()=>setSplit(+baSlider.value));
+baBtns.forEach(b=>b.addEventListener('click',()=>setSplit(+b.dataset.p)));
+if(baStage){
+  let dragging=false;
+  const move=e=>{
+    if(!dragging)return;
+    const r=baStage.getBoundingClientRect();
+    const x=(e.clientX-r.left)/Math.max(1,r.width);
+    setSplit(x*100);
+  };
+  baStage.addEventListener('pointerdown',e=>{dragging=true;baStage.setPointerCapture(e.pointerId);move(e);});
+  baStage.addEventListener('pointermove',move);
+  baStage.addEventListener('pointerup',()=>{dragging=false;});
+  baStage.addEventListener('pointercancel',()=>{dragging=false;});
+}
+setSplit(50);</script>
 </body>
 </html>

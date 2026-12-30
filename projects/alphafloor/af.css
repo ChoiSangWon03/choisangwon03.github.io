@@ -25,4 +25,21 @@
 .uimap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .uimap div{background:var(--panel);border-radius:var(--r);padding:14px 16px;font-size:14px}
 .uimap b{display:block;font:500 12px var(--mono);color:var(--cobalt);margin-bottom:4px}
+.ev-line{display:block;margin:0 0 6px;line-height:1.4}
+.ev{font:500 11px var(--mono);color:var(--ink2);font-style:normal;white-space:nowrap;display:inline-flex;align-items:center}
+.ev::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--cobalt)}
+.ev.rec::before{background:var(--grn,#4cc780)}.ev.sim::before{background:var(--am,#d49a52)}.ev.con::before{background:transparent;border:1px solid var(--ink2)}
+.qs,.vd,.arch,.scroll,.box{min-width:0;max-width:100%}
+.is-static *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media screen{
+:root:not([data-theme=light]) #summary p,
+:root:not([data-theme=light]) #summary li,
+:root:not([data-theme=light]) #summary td,
+:root:not([data-theme=light]) #summary th{color:#f5f5f7}
+:root:not([data-theme=light]) .eyebrow,
+:root:not([data-theme=light]) .lvl b,
+:root:not([data-theme=light]) .uh-sum .kv,
+:root:not([data-theme=light]) .uimap b,
+:root:not([data-theme=light]) .lv{color:#6ea0dc}
+}
 @media(max-width:700px){.qs .ctl,.uimap{grid-template-columns:1fr}}

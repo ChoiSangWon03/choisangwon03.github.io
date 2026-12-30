@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-hw data-g="fpga" lang="ko">
+<html data-g="fpga" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,10 +49,10 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <video id="vHero" src="media/auto-show.mp4" poster="media/poster-auto.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Basys3 보드에서 LED가 자동 공연을 하는 영상"></video>
     <img class="printimg" src="media/poster-auto.jpg" alt="자동 공연 중인 Basys3 보드">
    </div>
-   <figcaption><b>보드 촬영.</b> 실제 Basys3 보드의 자동 공연 2분 4초 영상입니다. <i class="ev">실행 기록</i></figcaption>
+   <figcaption><b>보드 촬영.</b> 실제 Basys3 보드의 자동 공연 2분 4초 영상입니다. <i class="ev">실물</i></figcaption>
   </figure>
  </div>
- <dl class="uh-stats"><div><dt>개별 밝기 LED 채널</dt><dd>16</dd></div><div><dt>조명 효과</dt><dd>16</dd></div><div><dt>Timer 인터럽트 주기</dt><dd>100 µs</dd></div><div><dt>PWM 주파수</dt><dd>100 Hz</dd><small>설계 계산값</small></div></dl>
+ <dl class="uh-stats"><div><dt>개별 밝기 LED 채널</dt><dd>16</dd></div><div><dt>조명 효과</dt><dd>16</dd></div><div><dt>Timer 인터럽트 주기</dt><dd>100 µs</dd><small>설계값 · 실측 전</small></div><div><dt>PWM 주파수</dt><dd>100 Hz</dd><small>설계 계산값 · 실측 전</small></div></dl>
 </div>
 </section>
 
@@ -85,7 +85,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <ul class="ach">
      <li><b class="num">16 × 101</b><span>채널 × 밝기 단계 <i class="ev">시뮬레이션</i></span></li>
      <li><b class="num">16 효과</b><span>스위치 번호와 1:1 대응하는 비트마스크 enum <i class="ev">시뮬레이션</i></span></li>
-     <li><b class="num">120 s</b><span>16단계 자동 공연, 보드 시연 영상 <i class="ev">실행 기록</i></span></li>
+     <li><b class="num">120 s</b><span>16단계 자동 공연, 보드 시연 영상 <i class="ev">실물</i></span></li>
      <li><b class="num">WNS +1.347 ns</b><span>수업에서 받은 SoC 하드웨어를 저장소 파일로 다시 만들어 확인한 타이밍 <i class="ev">실행 기록</i></span></li>
     </ul>
    </div>
@@ -152,6 +152,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <div class="eyebrow">구조</div>
   <h3 class="uh-h" id="h1">하드웨어 유지와 작업 분담</h3>
   <p class="lead">정해진 시간에 해야 하는 일은 Timer ISR에, 계산과 통신은 Main Loop에 두었습니다. <b>ISR에는 UART 문자열 출력과 조명 효과 계산을 넣지 않았습니다.</b></p>
+  <p class="small mute" style="max-width:74ch;margin-top:8px">100 MHz CPU 클록에서 100 µs 인터럽트 한 주기는 <b>10,000 CPU 클록 사이클</b>에 해당합니다. 이 예산 안에서 Timer ISR 처리와 GPIO 출력이 모두 끝나야 하므로(설계 기준, 실측 전), ISR에는 배열 조회와 출력만 남기고 효과 계산과 UART 처리는 Main Loop로 분리했습니다.</p>
   <figure class="sysfig">
    <svg viewBox="0 0 1100 380" role="img" aria-labelledby="sysT sysD">
     <title id="sysT">Basys3 SoC와 펌웨어의 역할 분담</title>
@@ -186,7 +187,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <p class="lead">Timer가 100 µs마다 인터럽트를 걸면 그 한 번이 slot 하나입니다. 100 slot이 PWM 한 주기(10 ms)이고, duty가 <i>d</i>인 LED는 앞 <i>d</i> slot 동안 HIGH입니다.</p>
    </div>
    <div class="lab needs-js" id="lab">
-    <div class="labtop"><span class="num" id="slotTxt">slot 0 · 0.0 ms</span><span class="ev-note"><i class="ev">시뮬레이션</i> 설계값 기반 파형</span></div>
+    <div class="labtop"><span class="num" id="slotTxt">slot 0 · 0.0 ms</span><span class="ev-note"><i class="ev">시뮬레이션</i> 설계 파형 · 실측 전</span></div>
     <svg class="wave" id="wave" role="img" aria-label="LED 4개의 PWM 파형 2주기"></svg>
     <div class="readout">
      <div class="gpio"><span class="k">GPIO 출력 <code>pwm_table[active][slot]</code></span><b class="num" id="mask">0x0000</b><span class="num bits" id="bits">0000 0000 0000 0000</span></div>
@@ -205,7 +206,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
  <div class="wrap">
   <table class="specs"><thead><tr><th>항목</th><th>값 (설계 계산값)</th></tr></thead><tbody>
    <tr><td>Timer clock</td><td class="num">100 MHz</td></tr>
-   <tr><td>Timer tick / reset value</td><td><span class="num">10,000 cycles / 9,998</span> (down count 주기 = (reset value + 2) / clock)</td></tr>
+   <tr><td>Timer tick / reset value</td><td><span class="num">10,000 cycles / 9,998</span> (100 MHz 기준 100 µs = 10,000 CPU 클록 예산 · 설계 기준, 실측 전 / down count 주기 = (reset value + 2) / clock)</td></tr>
    <tr><td>Timer interrupt</td><td class="num">100 µs</td></tr>
    <tr><td>PWM slot / 주기 / 주파수</td><td class="num">100개 / 10 ms / 100 Hz</td></tr>
    <tr><td>Duty 표현</td><td>0~100%, 101단계. 표현 가능한 값의 개수이며 눈으로 구별되는 밝기 단계 수가 아닙니다</td></tr>
@@ -216,7 +217,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene night dim" id="s3" aria-labelledby="h3">
  <div class="wrap">
   <div class="eyebrow">PWM 테이블과 Double Buffering</div>
-  <h3 class="uh-h" id="h3">ISR 계산의 Main 사전 처리</h3>
+  <h3 class="uh-h" id="h3">메인 루프에서 PWM 테이블을 미리 계산합니다</h3>
   <p class="lead">Main이 slot마다 켜야 할 LED를 16 bit GPIO 마스크로 만들어 두면, ISR은 배열 한 칸을 읽어 그대로 출력합니다. 읽는 중인 테이블은 고치지 않고, 비활성 버퍼에만 씁니다.</p>
   <div class="dbuf needs-js" id="dbuf">
    <div class="hd"><b id="bt"></b><span class="ev-note"><i class="ev">설명용 그림</i> 동작 원리 도식</span></div>
@@ -233,6 +234,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <li><code>volatile</code>: ISR과 Main이 함께 보는 값(<code>interrupt_count</code>, <code>pwm_table</code>, <code>active_buffer</code>, <code>buffer_ready</code>, <code>running_flag</code>)의 읽기·쓰기를 컴파일러가 생략하지 않게 합니다. 여러 값을 한 번에 안전하게 바꿔 주지는 않습니다.</li>
    <li>일관성 규칙: Main은 <code>buffer_ready == 0</code>일 때만 새 테이블을 쓰고, 다 쓴 뒤 1로 올립니다. ISR은 slot 99를 출력한 직후에만 <code>active_buffer</code>를 바꾸고 0으로 내립니다.</li>
   </ul>
+  <div class="note" style="margin-top:14px"><b>정상 교체와 정지·재시작 예외 구분.</b> 정상 갱신에서는 <code>slot 99</code> 경계에서만 버퍼를 교체하므로 한 PWM 주기 안에 두 패턴이 섞이지 않습니다. 다만 <code>STOP</code> 직후 빠르게 <code>START</code>를 입력하면 새 테이블이 준비되기 전 짧은 구간 동안 이전 활성 버퍼가 잠시 출력될 수 있습니다(미보완 예외 케이스).</div>
  </div>
 </section>
 
@@ -345,24 +347,30 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div id="d1"><h3>하드웨어·제약</h3><p>MicroBlaze V(rv32i, 100 MHz)와 LMB BRAM 64 KB에 AXI GPIO, UARTLite, Timer, Interrupt Controller가 연결된 구성입니다. 인터럽트 소스는 AXI Timer 하나이며 UART 인터럽트는 연결되어 있지 않습니다.</p><figure class="dg"><img class="zoomable" src="media/vivado-block-design.png" alt="Vivado Block Design: MicroBlaze V와 AXI GPIO, UARTLite, Timer, INTC" data-cap="Vivado Block Design 실제 화면. 이번 프로젝트에서 수정하지 않았습니다." loading="lazy"><figcaption><b>Block Design.</b> <i class="ev">실행 기록</i> Vivado Block Design이며 이번 프로젝트에서 수정하지 않았습니다.</figcaption></figure>
-  <figure class="dg" style="max-width:300px"><img class="zoomable" src="media/basys3-board.png" alt="LED 16개가 켜진 Basys3 보드 실물" data-cap="Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다." loading="lazy" width="267" height="422"><figcaption><i class="ev">실행 기록</i> Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다.</figcaption></figure>
+  <figure class="dg" style="max-width:300px"><img class="zoomable" src="media/basys3-board.png" alt="LED 16개가 켜진 Basys3 보드 실물" data-cap="Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다." loading="lazy" width="267" height="422"><figcaption><i class="ev">실물</i> Basys3 실물. LED 16개 점등. 7-segment는 이 펌웨어가 쓰지 않습니다.</figcaption></figure>
   <table><thead><tr><th>블록</th><th>주소</th><th>이 펌웨어에서의 역할</th></tr></thead><tbody>
    <tr><td>AXI GPIO (dual channel)</td><td class="num">0x4000_0000</td><td>ch1 LED 16개 출력, ch2 스위치 16개 입력</td></tr>
    <tr><td>AXI Timer</td><td class="num">0x41C0_0000</td><td>100 µs 주기 인터럽트</td></tr>
    <tr><td>AXI INTC</td><td class="num">0x4120_0000</td><td>Timer 인터럽트를 CPU에 전달</td></tr>
    <tr><td>AXI UARTLite</td><td class="num">0x4060_0000</td><td>115200 8N1, polling</td></tr>
   </tbody></table></div>
-<div id="d2"><h3>PWM 파형 예시 (설계값)</h3>
+<div id="d2"><h3>PWM 파형 예시 (설계 파형 · 실측 전)</h3>
   <figure class="dg wf">
-   <svg viewBox="0 0 720 240" role="img" aria-label="Duty 30%와 72%의 PWM 파형 2주기. 30%는 한 주기 10ms 중 HIGH 3ms, 72%는 HIGH 7.2ms입니다.">
-    <g class="wg"><path d="M60 24V196M380 24V196M700 24V196" class="per"/><path d="M60 80H700M60 180H700" class="grid"/></g>
+   <svg viewBox="0 -44 720 290" role="img" aria-label="Duty 30%와 72%의 설계 PWM 파형 2주기. 100마이크로초 슬롯 100개가 10ms 주기를 이루며, 10ms 경계에서 버퍼 A에서 B로 교체됩니다. 30%는 HIGH 3ms, 72%는 HIGH 7.2ms입니다.">
+    <g class="wg"><path d="M60 12V196M380 12V196M700 12V196" class="per"/><path d="M60 80H700M60 180H700" class="grid"/>
+     <path d="M92 192V198M124 192V198M156 192V198M188 192V198M220 192V198M252 192V198M284 192V198M316 192V198M348 192V198M412 192V198M444 192V198M476 192V198M508 192V198M540 192V198M572 192V198M604 192V198M636 192V198M668 192V198" class="grid"/></g>
+    <text x="60" y="-28" style="font-size:11px">1 slot = 100 µs (눈금 1 ms = 10 slot)</text>
+    <text x="700" y="-28" text-anchor="end" style="font-size:11px">설계 파형 · 실측 전</text>
+    <text x="380" y="-10" text-anchor="middle" class="s" style="font-size:11px">10 ms 주기 경계 · 버퍼 A → B 교체 (slot 99 → 0)</text>
+    <text x="220" y="10" text-anchor="middle" style="font-size:10.5px">주기 1 · 버퍼 A (100 slot)</text>
+    <text x="540" y="10" text-anchor="middle" style="font-size:10.5px">주기 2 · 버퍼 B (100 slot)</text>
     <text x="0" y="36">HIGH</text><text x="0" y="86">LOW</text><text x="2" y="52" class="s">30%</text>
     <text x="0" y="136">HIGH</text><text x="0" y="186">LOW</text><text x="2" y="152" class="s">72%</text>
     <path class="hi" d="M60 30H156V80H60zM380 30H476V80H380z"/><path class="hi" d="M60 130H290.4V180H60zM380 130H610.4V180H380z"/>
     <path class="sig" d="M60 30H156V80H380V30H476V80H700"/><path class="sig" d="M60 130H290.4V180H380V130H610.4V180H700"/>
-    <g class="ax"><text x="60" y="214" text-anchor="middle">0</text><text x="220" y="214" text-anchor="middle">5</text><text x="380" y="214" text-anchor="middle">10</text><text x="540" y="214" text-anchor="middle">15</text><text x="700" y="214" text-anchor="middle">20</text><text x="380" y="234" text-anchor="middle">Time (ms)</text></g>
+    <g class="ax"><text x="60" y="214" text-anchor="middle">0</text><text x="220" y="214" text-anchor="middle">5</text><text x="380" y="214" text-anchor="middle">10</text><text x="540" y="214" text-anchor="middle">15</text><text x="700" y="214" text-anchor="middle">20</text><text x="380" y="234" text-anchor="middle">Time (ms) · 100 µs slot × 100 = 10 ms 주기</text></g>
    </svg>
-   <figcaption><i class="ev">설명용 그림</i> 한 주기 10 ms(100 slot). 30%는 HIGH 3.0 ms·LOW 7.0 ms, 72%는 HIGH 7.2 ms·LOW 2.8 ms. 오실로스코프 측정이 아닙니다.</figcaption>
+   <figcaption><i class="ev">설명용 그림</i> <b>설계 파형 · 실측 전.</b> 100 µs 슬롯 100개가 한 주기(10 ms, 100 Hz)를 이룹니다. 30%는 HIGH 3.0 ms(30 slot)·LOW 7.0 ms, 72%는 HIGH 7.2 ms(72 slot)·LOW 2.8 ms이며, 10 ms 주기 경계(slot 99 직후)에서 버퍼 A → B 교체가 일어납니다. 오실로스코프 실측 파형이 아닙니다.</figcaption>
   </figure></div>
 </div>
 <div class="uh-cat" id="uh-c2"><h2>핵심 코드</h2>

@@ -39,11 +39,11 @@
    <h1 id="h0">상태가 불확실하면 멈추는 가상 생산 라인</h1>
    <p class="uh-sub">부품을 분류해 버퍼에 쌓고, 클램프와 프레스로 조립한 뒤 치수를 검사해 PASS와 REJECT로 내보내는 시뮬레이션입니다. 부품이 어디까지 진행됐는지는 예약·소비 장부로 추적합니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">Unity 시뮬레이션입니다.</p>
+   <p class="uh-note">Unity 6 가상 생산 라인 시뮬레이션입니다. 실제 카메라·AI 비전·실물 설비는 포함하지 않습니다.</p>
   </div>
   <figure>
    <div class="plate"><a class="zoom" href="media/factory-overview.jpg" data-cap="Unity 플레이어 캡처(합성 시뮬레이션). 시작 전 상태(Ready)의 전체 뷰. 시험 시나리오 REJECT-SECOND."><img src="media/factory-overview.jpg" width="1280" height="720" alt="로봇 셀, A/B 버퍼, 조립 스테이션, QC, 출력 컨베이어가 보이는 가상 생산 라인의 Unity 전체 뷰"></a></div>
-   <figcaption><b>Unity 플레이어 캡처 <span class="ev sim">시뮬레이션</span></b> 시작 전 상태(Ready)의 전체 뷰입니다. 실물 설비 사진이 아닙니다.</figcaption>
+   <figcaption><span class="ev sim">시뮬레이션</span> <b>Unity 플레이어 캡처.</b> 시작 전 상태(Ready)의 전체 뷰이며, 실물 설비 사진이 아닙니다.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>EditMode 시험</dt><dd>60/60</dd><small>기록 · 다중 스테이션(M02) 기준, 기존 40 + 신규 20</small></div><div><dt>GPU PlayMode 시험</dt><dd>8/8</dd><small>기록 · M02 기준, 기존 4 + 신규 4</small></div><div><dt>빌드 실행 Runtime 검사</dt><dd>21/21</dd><small>기록 · M02 기준, 1920×1080</small></div><div><dt>Windows 빌드 오류 / 경고</dt><dd>0 / 0</dd><small>기록 · M02 기준</small></div></dl>
@@ -100,13 +100,13 @@
   </div>
   <div class="grid2">
    <div class="box"><h3>멈추는 조건</h3><ul>
-    <li>QC 측정값을 판단할 수 없는 UNKNOWN은 PASS로 보내지 않고 FAULT HOLD</li>
-    <li>슬라이더로 부품을 집을 때 위치 차이가 2 mm를 넘으면 FAULT</li>
-    <li>버퍼가 가득 차거나 부품 쌍이 없으면 WAIT로 유지</li>
-    <li>출력이 경로마다 8개에 도달하면 RESET을 기다림</li>
-    <li>시간 입력 <code>Tick(dt)</code>가 유한값이 아니거나 음수이거나 0.25초를 넘으면 거부</li>
+    <li>QC 측정값을 판단할 수 없는 UNKNOWN은 PASS로 보내지 않고 FAULT HOLD로 멈춥니다.</li>
+    <li>슬라이더로 부품을 집을 때 위치 차이가 2 mm를 넘으면 FAULT로 멈춥니다.</li>
+    <li>버퍼가 가득 차거나 부품 쌍이 없으면 WAIT 상태로 유지합니다.</li>
+    <li>출력이 경로마다 8개에 도달하면 RESET을 기다립니다.</li>
+    <li>시간 입력 <code>Tick(dt)</code>가 유한값이 아니거나 음수이거나 0.25초를 넘으면 거부합니다.</li>
    </ul></div>
-   <div class="box"><h3>일부러 단순화한 것 <span class="ev con">설명용 그림</span></h3><ul>
+   <div class="box"><h3>일부러 단순화한 것</h3><ul>
     <li>“광학 검사”는 스캔 지점 1 mm 안, 0.7초, 입력된 부품 정보 읽기입니다.</li>
     <li>조립은 두 부품이 쌓인 합성 접촉이며 실제 압입이 아닙니다.</li>
     <li>힘·충돌·안전은 모델링하지 않았습니다.</li>
@@ -120,7 +120,7 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h2s">예약·소비 장부 체험</h3>
-  <p class="lead">버퍼는 종류마다 2칸이고, 조립하려고 예약한 부품도 실제로 쓰기 전까지는 자리를 차지합니다. 그래서 지금까지 분류한 수와 버퍼에 있는 수는 다릅니다. 버튼을 눌러 직접 확인해 보세요. <span class="ev code">시뮬레이션</span></p>
+  <p class="lead">버퍼는 종류마다 2칸이고, 조립하려고 예약한 부품도 실제로 쓰기 전까지는 자리를 차지합니다. 그래서 지금까지 분류한 수와 버퍼에 있는 수는 다릅니다.</p>
   <div class="demo needjs" id="ledgerDemo">
    <div class="ph"><h3>A/B 버퍼와 조립 예약</h3><span class="ev code">시뮬레이션</span> 규칙을 단순화한 웹 재현</div>
    <div class="btnrow">
@@ -156,7 +156,7 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h3s">조립·품질·도착 판정 조건 계산기</h3>
-  <p class="lead">조립 확정과 QC 판정, 도착 확인에는 각각 수치 조건이 있습니다. 값을 바꿔 어느 조건에 걸리는지 확인해 보세요. “REJECT-SECOND” 버튼은 소스의 시험 시나리오처럼 조립 뒤 옆으로 40 mm 어긋난 제품을 만듭니다. <span class="ev code">시뮬레이션</span></p>
+  <p class="lead">조립 확정, 기하 QC, 도착 확인에는 각각 수치 조건이 적용됩니다. “REJECT-SECOND”는 소스의 시험 시나리오처럼 조립 뒤 옆으로 40 mm 어긋난 제품 조건입니다.</p>
   <div class="demo needjs" id="gateDemo">
    <div class="ph"><h3>판정 조건</h3><span class="ev code">시뮬레이션</span> 소스의 상수를 옮긴 웹 재현</div>
    <div class="btnrow"><button class="btn" type="button" id="gOk">정상값</button><button class="btn" type="button" id="gRej">REJECT-SECOND (옆으로 40 mm)</button></div>
@@ -194,11 +194,11 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h4s">실제 Unity GPU 플레이어가 저장한 화면</h3>
-  <p class="lead">빌드한 실행 파일이 1920×1080으로 저장한 화면을 줄여 실었습니다. 가상의 라인이며 실물 사진이 아닙니다. <span class="ev sim">시뮬레이션</span></p>
+  <p class="lead">빌드한 실행 파일이 1920×1080으로 저장한 화면을 줄여 실었습니다. 가상의 라인이며 실물 사진이 아닙니다.</p>
   <div class="shots">
-   <figure><div class="plate"><a class="zoom" href="media/robot-sorting.jpg" data-cap="로봇 팔의 부품 분류 단계."><img src="media/robot-sorting.jpg" width="1280" height="720" alt="로봇 팔이 부품을 분류하는 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>Robot Sorting.</b> 로봇 팔의 부품 분류 단계.</figcaption></figure>
+   <figure><div class="plate"><a class="zoom" href="media/robot-sorting.jpg" data-cap="로봇 팔의 부품 분류 단계."><img src="media/robot-sorting.jpg" width="1280" height="720" alt="로봇 팔이 부품을 분류하는 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>Robot Sorting.</b> 로봇 팔의 부품 분류 단계입니다.</figcaption></figure>
    <figure><div class="plate"><a class="zoom" href="media/robot-cell-optical.jpg" data-cap="로봇 셀과 합성 광학 검사 지점 근접 뷰."><img src="media/robot-cell-optical.jpg" width="1280" height="720" alt="로봇 셀과 합성 광학 검사 지점의 근접 뷰" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>로봇 셀 · 광학 검사 지점.</b> 이미지 추론이 아니라 위치와 시간 조건으로 동작하는 합성 판정 조건입니다.</figcaption></figure>
-   <figure><div class="plate"><a class="zoom" href="media/assembly-press.jpg" data-cap="클램프·프레스 조립 단계. 일부 기둥과 3D 라벨이 설비를 가릴 수 있습니다."><img src="media/assembly-press.jpg" width="1280" height="720" alt="클램프와 프레스로 조립하는 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>Assembly Press.</b> 클램프·프레스 조립 단계. 일부 기둥과 3D 라벨이 설비를 가릴 수 있습니다.</figcaption></figure>
+   <figure><div class="plate"><a class="zoom" href="media/assembly-press.jpg" data-cap="클램프·프레스 조립 단계. 일부 기둥과 3D 라벨이 설비를 가릴 수 있습니다."><img src="media/assembly-press.jpg" width="1280" height="720" alt="클램프와 프레스로 조립하는 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>Assembly Press.</b> 클램프·프레스 조립 단계입니다. 일부 기둥과 3D 라벨이 설비를 가릴 수 있습니다.</figcaption></figure>
    <figure><div class="plate"><a class="zoom" href="media/qc-gauge.jpg" data-cap="QC 기하 게이지 장면."><img src="media/qc-gauge.jpg" width="1280" height="720" alt="QC 기하 게이지 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>QC 게이지.</b> 평면·수직 오차로 PASS/REJECT를 가르는 단계입니다.</figcaption></figure>
    <figure class="wide"><div class="plate"><a class="zoom" href="media/completed-hud.jpg" data-cap="REJECT가 도착한 직후(96.1 s)의 HUD. 입력 4, 분류 A2 B2, 조립 2, PASS 1, REJECT 1이 모두 들어왔고, 상태 칸은 아직 Running으로 남아 있습니다. REJECT를 두 번째로 내는 시험 시나리오이며 기본 실행은 QC PASS입니다."><img src="media/completed-hud.jpg" width="1280" height="720" alt="REJECT 도착 직후의 HUD와 전체 라인" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>마지막 부품 도착 직후.</b> 입력 4 / 분류 A2·B2 / 조립 2 / PASS 1·REJECT 1이 모두 들어온 96.1 s 화면이고, 상태 칸은 아직 Running입니다. 이 캡처는 시험 시나리오이며 기본 실행은 QC PASS입니다.</figcaption></figure>
   </div>
@@ -209,7 +209,8 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h5s">한 프로젝트 안의 세 단계</h3>
-  <p class="lead">셀 하나로 시작해 외관을 보강한 뒤 여러 스테이션으로 늘렸습니다. 단계마다 시험 구성이 달라 아래 숫자는 서로 합치지 않았습니다. <span class="ev rec">실행 기록</span></p>
+  <p class="lead">셀 하나로 시작해 외관을 보강한 뒤 여러 스테이션으로 늘렸습니다. 단계마다 시험 구성이 달라 숫자는 서로 합치지 않았습니다.</p>
+  <p class="small"><span class="ev rec">실행 기록</span></p>
   <ul class="vers">
    <li><span class="tag">M01 · 단일 셀</span><h3>분류 셀</h3><ul><li>로봇 팔(2링크 역기구학), 컨베이어, 분류 로직, HUD</li><li>Editor 생성기</li></ul><div class="tests">EditMode 26/26<br>PlayMode 1/1<br>Runtime 12/12<br>빌드 0 / 0</div></li>
    <li><span class="tag">외관 개선</span><h3>외관 보강</h3><ul><li>Blender FBX 3개, URP 재질, 조명·카메라 보정</li><li>원본 M01의 263개 파일 SHA와 12개 런타임 소스가 그대로임을 확인</li></ul><div class="tests" style="display:block;margin-top:10px">EditMode 40/40<br>GPU PlayMode 3/3 (상단 시점 수정 포함 4/4)<br>Runtime 26/26 (자동 명령)</div></li>

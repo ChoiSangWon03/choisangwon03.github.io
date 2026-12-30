@@ -36,8 +36,8 @@ function draw(){
  const age=t-ls;
  const items=[];
  items.push(`마지막 수신 ${ls}s · 경과 ${age}s`);
- if(t>CUT&&t<RESUME)items.push(age<=OFF?`경과가 ${OFF}초 이하라 아직 판정은 바뀌지 않음`:(t<sc.off?`${OFF}초를 넘었지만 다음 2초 주기 점검(${sc.off}s) 전이라 아직 ${st}`:`점검에서 ${OFF}초 초과를 확인해 OFFLINE`));
- if(t>=RESUME)items.push(`복귀 샘플: ${sc.val.txt} → 서버 계산 ${sc.kind}`+(sc.rep&&sc.kind!=='NORMAL'?' (장치가 보고한 status는 NORMAL이지만 판정에는 쓰지 않음)':''));
+ if(t>CUT&&t<RESUME)items.push(age<=OFF?`경과가 ${OFF}초 이하라 아직 판정이 바뀌지 않았습니다.`:(t<sc.off?`${OFF}초를 넘었지만 다음 2초 주기 점검(${sc.off}s) 전이라 아직 ${st} 상태입니다.`:`점검에서 ${OFF}초 초과를 확인해 OFFLINE으로 판정했습니다.`));
+ if(t>=RESUME)items.push(`복귀 샘플: ${sc.val.txt} → 서버 계산 ${sc.kind}`+(sc.rep&&sc.kind!=='NORMAL'?' (장치가 보고한 status는 NORMAL이지만 판정에는 쓰지 않습니다.)':''));
  if(t<RESUME&&t<=CUT)items.push('온도 36.4°C · 경고 조건 없음');
  $('tlwhy').innerHTML=items.map(x=>`<li>${x}</li>`).join('');
  const shown=sc.ev.filter(e=>e.t<=t);

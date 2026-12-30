@@ -182,3 +182,22 @@ table.ev-t td.num{white-space:nowrap}
 
 /* 인쇄용 정지 화면은 화면에서는 숨깁니다(인쇄 때만 보임) */
 .printimg,.stage .printimg{display:none}
+
+/* 영상 제어 · 구조 강조 · 단계 선택 (화면 전용) */
+@media screen{
+.vctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.arch-note{margin:18px 0 0;border-left:3px solid var(--g);background:var(--panel)}
+.arch-note a{color:var(--g);font-weight:600}
+.seq-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:16px 0 14px}
+.seq-nav button[data-st]{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;min-height:40px}
+.seq-nav button[data-st]:hover{border-color:var(--g)}
+.seq-nav button[data-st][aria-pressed=true]{background:var(--g);color:var(--on);border-color:var(--g)}
+.seq-focus{margin:0 0 16px;padding:14px}
+.seq-focus img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--rule);display:block;cursor:zoom-in}
+.seq-focus figcaption{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.6}
+.seq-focus figcaption b{color:var(--ink);margin-right:6px}
+.seq-role{display:inline-block;margin-left:6px;color:var(--g);font-size:12.5px}
+.seq figure{cursor:pointer;padding:6px;border-radius:12px;border:1px solid transparent;transition:border-color .15s,background .15s}
+.seq figure.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,transparent)}
+.sim .blk.just-freed rect{stroke:#fff;stroke-width:3}
+}

@@ -55,9 +55,14 @@
     }
     [E, P, S].forEach(function (el) { el.addEventListener('input', drift); });
     var play = $('#tdPlay'), reset = $('#tdReset');
+    var isStatic = new URLSearchParams(window.location.search).has('static');
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; play.textContent = '▶ 25분을 빠르게 재생'; } }
+    if (isStatic && play) { play.disabled = true; play.title = '정적 모드에서는 자동 재생을 비활성화했습니다.'; }
     play.addEventListener('click', function () {
+      if (isStatic) return;
       if (raf) { stop(); return; }
+      if (reducedMotion) { E.value = +E.value >= TOTAL ? 600 : TOTAL; drift(); return; }
       if (+E.value >= TOTAL) E.value = 0;
       play.textContent = '⏸ 멈춤';
       var last = performance.now(), pos = +E.value; // 슬라이더 step 때문에 소수 위치는 따로 보관

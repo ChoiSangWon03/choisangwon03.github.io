@@ -127,3 +127,29 @@ main .stats dd,main .stats dd b{white-space:normal}
 /* 긴 수치도 한 줄에 들어가게 글자 크기를 조금 줄입니다 */
 main .stats dd,main .stats dd b,main .stats dd.num b{white-space:nowrap;overflow-wrap:normal}
 main .stats dd b{font-size:clamp(22px,2.4vw,34px)}
+
+/* 화면 다크 테마 가독성·도식 통일 (인쇄 CSS 미변경) */
+@media screen{
+ :root:not([data-theme=light]){--tone:#6ea0dc;--cobalt:#6ea0dc;--cy:#6ea0dc;--label:#6ea0dc;--g:#6ea0dc}
+ :root:not([data-theme=light]) .hero{color:#f5f5f7}
+ :root:not([data-theme=light]) .lead,
+ :root:not([data-theme=light]) .decide p,
+ :root:not([data-theme=light]) .panel p:not(.small),
+ :root:not([data-theme=light]) .panel li,
+ :root:not([data-theme=light]) .dsec p:not(.small),
+ :root:not([data-theme=light]) .dsec li,
+ :root:not([data-theme=light]) .dsec td,
+ :root:not([data-theme=light]) .accept dd,
+ :root:not([data-theme=light]) .uh-more,
+ :root:not([data-theme=light]) .note{color:#f5f5f7;opacity:1}
+ :root:not([data-theme=light]) .flow .bx rect{fill:#141416;stroke:rgba(110,160,220,.45);stroke-width:1.5}
+ :root:not([data-theme=light]) .flow .bx.k rect,
+ :root:not([data-theme=light]) .flow .bx.p rect{fill:rgba(110,160,220,.14);stroke:#6ea0dc;stroke-width:1.6}
+ :root:not([data-theme=light]) .flow text{fill:#f5f5f7}
+ :root:not([data-theme=light]) .flow text.m{fill:#c7d3e3}
+ :root:not([data-theme=light]) .flow .w{stroke:#6ea0dc;stroke-width:2}
+ :root:not([data-theme=light]) .flow .ah{fill:#6ea0dc}
+ .flow .ah{fill:var(--ink2)}
+ .flow{max-width:100%;min-width:0}
+ .scroll{max-width:100%;overflow-x:auto}
+}

@@ -42,11 +42,11 @@ const CSV = `1,0.28286985937960374,0.5992928697701827,0.17394683837890626,0.8
 8,0.09413209014874595,0.9222156747200942,0.11607940673828125,0.89`;
 const CD = CSV.split('\n').map(l => l.split(',').map(Number)); // epoch, train_loss, online_acc, test_loss, test_acc
 const PB = [
-  ['고정소수점 반올림이 부호마다 달랐다', '학습이 한쪽으로 치우칠 위험', '학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1', '산술 시프트는 음수를 항상 아래쪽으로 내립니다.', '절댓값을 반올림해 시프트하고 부호를 다시 붙이는 회로를 직접 만들었습니다.'],
-  ['100 MHz 타이밍 위반', 'WNS −5.090 ns, 실패 경로 693', '기울기 계산, 반올림, 갱신, 포화, 메모리 쓰기가 한 클럭에 몰려 있었습니다.', '10 ns 안에 끝나지 않는 긴 조합 회로였습니다.', '계산을 여러 클럭으로 나눠서 타이밍을 맞췄습니다. 여유는 +0.311 ns입니다.'],
-  ['파이프라인을 넣어도 타이밍이 그대로', '추가한 레지스터가 효과 없음', '합성 결과에서 추가한 중간 레지스터가 사라졌습니다.', 'Vivado가 결과에 영향이 없다고 보고 중간 레지스터를 제거했습니다.', '중요한 레지스터에 keep 속성을 붙이고 피연산자와 주소를 먼저 저장하도록 바꿨습니다.'],
-  ['코드를 고쳐도 리포트가 바뀌지 않음', '수정이 반영되지 않은 것처럼 보임', '코드를 고쳐도 예전 결과가 계속 나왔습니다.', 'Vivado가 갱신되지 않은 실행 결과를 보여 주고 있었습니다.', 'RTL을 고칠 때마다 합성과 구현 run을 초기화하고 다시 실행했습니다.'],
-  ['전체 흐름 시험에서 train_step = 3201, 기대 1', 'FPGA 학습 오류처럼 보임', 'Model Load 후에도 step 카운터가 이전 값에서 이어짐', 'Model Load는 가중치와 바이어스만 초기화하므로 step 값이 남는 것이 정상이었고, 잘못은 시험 스크립트에 있었습니다.', '현재 step을 읽은 뒤 1이 늘었는지 확인하도록 스크립트를 고치자 모든 항목이 통과했습니다.']];
+  ['고정소수점 반올림이 부호마다 달랐습니다', '학습이 한쪽으로 치우칠 위험', '학습률을 시프트로 적용할 때 +15/32 → 0, −15/32 → −1로 결과가 달랐습니다.', '산술 시프트는 음수를 항상 아래쪽으로 내립니다.', '절댓값에 오프셋을 더해 시프트한 뒤 부호를 복원하는 대칭 반올림 회로를 직접 구현했습니다.'],
+  ['100 MHz 타이밍 위반', 'WNS −5.090 ns, 실패 경로 693', '기울기 계산, 학습률 반올림, 갱신, 포화, 메모리 쓰기가 한 클럭에 몰려 있었습니다.', '10 ns 안에 끝나지 않는 긴 조합 회로 경로였습니다.', 'Loss와 각 가중치·바이어스 갱신 경로를 파이프라인으로 분리해 타이밍을 맞췄습니다(WNS +0.311 ns).'],
+  ['파이프라인을 넣어도 타이밍이 그대로', '추가한 레지스터가 효과 없음', '합성 결과에서 추가한 중간 레지스터가 사라졌습니다.', 'Vivado가 결과에 영향이 없다고 보고 중간 레지스터를 제거했습니다.', '중요 레지스터에 (* keep = "true" *) 속성을 붙이고 피연산자와 주소를 먼저 레지스터에 저장하도록 바꿨습니다.'],
+  ['코드를 고쳐도 리포트가 바뀌지 않음', '수정이 반영되지 않은 것처럼 보임', '코드를 고쳐도 이전 합성·구현 결과가 계속 표시됐습니다.', 'Vivado가 갱신되지 않은 이전 실행 결과를 보여 주고 있었습니다.', 'RTL을 고칠 때마다 reset_run synth_1과 impl_1을 실행한 뒤 다시 합성·구현하고 보드 시험까지 확인했습니다.'],
+  ['전체 흐름 시험에서 train_step = 3201, 기대 1', 'FPGA 학습 오류처럼 보임', 'Model Load 후에도 step 카운터가 이전 값에서 이어졌습니다.', 'Model Load는 가중치와 바이어스만 초기화하므로 step 값이 남는 것이 정상이었고, 원인은 시험 스크립트에 있었습니다.', '현재 step을 읽은 뒤 1회 학습 후 1이 늘었는지 확인하도록 스크립트를 고쳐 전 항목 통과를 확인했습니다.']];
 const PT = ['UART 통신', '두 수 전송', '곱셈', 'MAC', '단일 뉴런', '단일 뉴런 학습', '2입력 학습', 'ReLU 순·역방향', '2→2→1 XOR', 'XOR FPGA 역전파', 'Streaming MAC', '64→8 FC', '64→8→10 MLP', '64→8→10 FPGA 학습', '64→16→10 FPGA 학습', '실제 8×8 숫자 학습', '100 MHz 타이밍', 'Python GUI', '온디바이스 추가 학습'];
 const MK = new Set([9, 14, 16, 18]);
 const VF = ['Signature', 'Prediction', 'Loss', '16 hidden activations', '10 output scores', '16 hidden deltas', '160 output weight updates', '10 output bias updates', '1024 hidden weight updates', '16 hidden bias updates', 'Train step increment', 'Inference no parameter update'];
@@ -103,7 +103,7 @@ function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag)
 function buildWave(w, idx) {
   const card = document.createElement('div'); card.className = 'wv panel idle'; card.id = w.id;
   const bits = bitsOf(w.byte), hex = '0x' + w.byte.toString(16).toUpperCase().padStart(2, '0'), bin = w.byte.toString(2).padStart(8, '0');
-  card.innerHTML = `<header><b>${hex}</b><span>${esc(w.title)}</span><i class="ev">RTL 기반 분석</i><span class="small mute">${bin.slice(0, 4)} ${bin.slice(4)} · 보내는 순서(하위 비트부터) 시작 0 · ${bits.join(' ')} · 정지 1</span></header>
+  card.innerHTML = `<header><b>${hex}</b><span>${esc(w.title)}</span><i class="ev">시뮬레이션</i><span class="small mute">${bin.slice(0, 4)} ${bin.slice(4)} · 보내는 순서(하위 비트부터) 시작 0 · ${bits.join(' ')} · 정지 1</span></header>
   <div class="svgw"><svg viewBox="0 0 ${WV_W} 124" role="img" aria-label="${hex} 바이트의 UART 파형"></svg></div>
   <div class="fsm"><span class="small mute">${w.dir === 'rx' ? 'uart_rx' : 'uart_tx'}</span><span class="st" data-s="IDLE">IDLE</span><span class="st" data-s="START">START</span><span class="st" data-s="DATA">DATA</span><span class="st" data-s="STOP">STOP</span><span class="ctr num" data-ctr></span>
   <span class="reg" aria-hidden="true"><small>${w.dir === 'rx' ? 'data[7:0] ←' : 'data_reg →'}</small>${[7, 6, 5, 4, 3, 2, 1, 0].map(k => `<b data-r="${k}">${w.dir === 'rx' ? '·' : bits[k]}</b>`).join('')}</span></div>`;

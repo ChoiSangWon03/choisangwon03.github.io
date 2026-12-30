@@ -13,7 +13,42 @@
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
+<style media="screen">
+.ev-line{display:block;margin-top:6px}.ev-line .ev{margin-left:0}
+:root:not([data-theme=light]) #overview p,
+:root:not([data-theme=light]) #overview li,
+:root:not([data-theme=light]) #overview td,
+:root:not([data-theme=light]) #overview .uh-sum p,
+:root:not([data-theme=light]) #overview .uh-sum .tags li{color:#f5f5f7}
+:root:not([data-theme=light]) .uh-sum .kv,
+:root:not([data-theme=light]) .eyebrow{color:#6ea0dc}
+.ca-walk{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px;max-width:860px}
+.ca-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ca-tabs button{border:1px solid var(--rule);background:var(--bg2);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;min-height:40px}
+.ca-tabs button:hover{border-color:#6ea0dc}
+.ca-tabs button[aria-pressed=true]{background:#6ea0dc;color:#0b1017;border-color:#6ea0dc}
+.ca-frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 14px}
+@media(max-width:600px){.ca-frames{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ca-f{border:1px solid var(--rule);background:var(--bg2);border-radius:10px;padding:10px 8px;text-align:center;font:600 12px var(--mono);color:var(--ink2);min-width:0}
+.ca-f b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+.ca-f span{display:block;font-size:11px;font-family:var(--sans);font-weight:500}
+.ca-f.on{border-color:#6ea0dc;background:rgba(110,160,220,.14)}
+.ca-f.pub{border-color:var(--ok);background:rgba(76,199,128,.14)}
+.ca-f.pub b{color:var(--ok)}
+.ca-panel{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.ca-panel h4{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.ca-panel p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.ca-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ca-meta li{font:500 12px var(--mono);color:var(--ink2);border:1px solid var(--rule);border-radius:8px;padding:4px 9px;background:var(--panel);overflow-wrap:anywhere}
+.ca-static-list{display:grid;gap:10px;margin-top:12px}
+.ca-static-item{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.ca-static-item strong{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.ca-static-item p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.ca-js .ca-static-list{display:none}
+.ca-walk:not(.ca-js) .ca-tabs,.ca-walk:not(.ca-js) .ca-frames,.ca-walk:not(.ca-js) .ca-panel{display:none}
+@media(prefers-reduced-motion:reduce){.ca-walk *{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -35,10 +70,10 @@
   <div class="uh-txt">
    <div class="eyebrow">Codex Arena · React · TypeScript · Vite · Canvas · Vitest</div>
    <h1>Q·W·E·R 스킬로 타워를 공략하는 브라우저 게임</h1>
-   <p class="uh-sub">Codex Arena. 우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p>
+   <p class="uh-sub">Codex Arena는 우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형과 효과는 모두 코드로 그립니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
   </div>
-  <figure class="hfig"><img src="media/card.jpg" alt="게임 화면"><figcaption><i class="ev">실행 기록</i> <b>게임 화면.</b> 실행 중인 화면입니다.</figcaption></figure>
+  <figure class="hfig"><img src="media/card.jpg" alt="게임 화면"><figcaption><b>게임 화면.</b> 실행 중인 아레나 전투 화면입니다.<span class="ev-line"><i class="ev">실행 기록</i></span></figcaption></figure>
  </div>
 </div>
 </section>
@@ -46,33 +81,154 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>typecheck·lint 0, 테스트 8/8 (2026-08-25 기록)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>완성도 평가 받기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Canvas</li><li>Vitest</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>우클릭으로 움직이고 Q, W, E, R 스킬을 쓰면서 미니언 웨이브를 넘어 타워를 공략하는 브라우저 게임입니다. 화면의 도형은 모두 코드로 그립니다.</p></div><div class="card"><div class="kv">확인한 것</div><p><code>typecheck</code>·<code>lint</code> 오류 0건과 단위 테스트 8/8 통과(2026-08-25 기록)를 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>외부 완성도 평가를 받고 게임 밸런스를 다듬을 예정입니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Canvas</li><li>Vitest</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
- 
- 
-<div class="blk" id="s1"><h3>조작</h3><table><tbody><tr><th scope="row">우클릭</th><td>이동 · 대상 공격</td></tr><tr><th scope="row">Q · W</th><td>펄스 탄 · 보호막</td></tr><tr><th scope="row">E · R</th><td>돌진 · 광역 장판</td></tr><tr><th scope="row">Esc</th><td>취소 · 일시정지</td></tr></tbody></table></div>
-<div class="blk" id="s2"><h3>게임과 화면 표시를 분리</h3><ul><li>위치·투사체·AI는 게임 엔진 안에서 매 프레임 갱신합니다.</li><li>React에는 1초에 10번 요약한 값(체력·자원)만 넘깁니다.</li><li>그림은 Canvas와 코드 효과만 사용합니다.</li></ul></div>
+
+<div class="blk" id="s1"><h3>조작</h3><table><tbody><tr><th scope="row">우클릭</th><td>이동 · 대상 공격</td></tr><tr><th scope="row">Q · W</th><td>펄스 탄 · 보호막</td></tr><tr><th scope="row">E · R</th><td>돌진 · 광역 장판</td></tr><tr><th scope="row">Esc</th><td>조준 취소 · 일시정지</td></tr></tbody></table></div>
+
+<div class="blk" id="s2"><h3>60 fps 시뮬레이션과 10 Hz HUD 브리지 분리</h3>
+<ul>
+ <li><code>GameEngine.ts</code>는 <code>requestAnimationFrame</code> 루프(약 60 fps)에서 <code>delta</code>를 최대 <code>0.05초</code>로 제한한 뒤 위치·투사체·AI 상태(<code>IDLE</code>·<code>CHASE</code>·<code>ATTACK</code>·<code>RETREAT</code>·<code>DEAD</code>)·미니언·타워·카메라를 매 프레임 갱신하고 2D <code>&lt;canvas&gt;</code>에 직접 그립니다.</li>
+ <li>React UI에는 매 프레임 상태를 넘기지 않고, <code>snapshotClock &gt;= 0.1</code>(100 ms, 10 Hz)이 될 때마다 <code>createSnapshot()</code>으로 요약한 <code>UiSnapshot</code>(체력·자원·쿨다운·미니맵 좌표·공지)을 발행합니다.</li>
+ <li><code>GameProvider.tsx</code>는 <code>useSyncExternalStore(engine.subscribe, engine.getSnapshot)</code>로 이 스냅샷만 구독하므로 60 fps 전투 렌더링이 React 재렌더링에 묶이지 않습니다.</li>
+ <li>시작·일시정지·스킬 조준/시전·타워 파괴 승패처럼 즉각적인 피드백이 필요한 상태 전이는 100 ms 주기를 기다리지 않고 즉시 <code>publish()</code>를 호출합니다.</li>
+</ul>
+
+<div class="ca-walk" id="caWalk" aria-label="60 fps 시뮬레이션과 10 Hz HUD 브리지 동작 보기">
+ <div class="ca-tabs" role="group" aria-label="프레임 시나리오 선택">
+  <button type="button" data-mode="0" aria-pressed="true">일반 프레임 (16.7~83.3 ms)</button>
+  <button type="button" data-mode="1" aria-pressed="false">100 ms 누적 (10 Hz 발행)</button>
+  <button type="button" data-mode="2" aria-pressed="false">즉시 전이 (스킬·일시정지·승패)</button>
+ </div>
+ <div class="ca-frames" id="caFrames" aria-hidden="true">
+  <div class="ca-f on"><b>F1 · 17 ms</b><span>Canvas 렌더</span></div>
+  <div class="ca-f on"><b>F2 · 33 ms</b><span>Canvas 렌더</span></div>
+  <div class="ca-f on"><b>F3 · 50 ms</b><span>Canvas 렌더</span></div>
+  <div class="ca-f on"><b>F4 · 67 ms</b><span>Canvas 렌더</span></div>
+  <div class="ca-f on"><b>F5 · 83 ms</b><span>Canvas 렌더</span></div>
+  <div class="ca-f"><b>F6 · 100 ms</b><span>HUD 발행 대기</span></div>
+ </div>
+ <div class="ca-panel" id="caPanel" aria-live="polite">
+  <h4 id="caTitle">일반 프레임: Canvas만 60 fps로 갱신</h4>
+  <p id="caDesc">F1~F5 구간에서는 snapshotClock이 0.1초 미만입니다. GameEngine은 위치·투사체·AI·이펙트를 갱신하고 2D Canvas에 바로 그리지만, React HUD는 다시 그리지 않습니다.</p>
+  <ul class="ca-meta" id="caMeta">
+   <li>GameEngine.loop(): requestAnimationFrame</li>
+   <li>delta clamp: Math.min(0.05, dt)</li>
+   <li>React HUD 재렌더: 0회</li>
+  </ul>
+ </div>
+ <div class="ca-static-list">
+  <div class="ca-static-item"><strong>일반 프레임 (16.7~83.3 ms)</strong><p>snapshotClock이 0.1초 미만인 구간에서는 update(delta)와 renderGame()만 Canvas에서 실행되고 React HUD는 재렌더링하지 않습니다.</p></div>
+  <div class="ca-static-item"><strong>100 ms 누적 (10 Hz 발행)</strong><p>snapshotClock &gt;= 0.1에 도달하면 시계를 0으로 초기화하고 createSnapshot()을 발행해 useSyncExternalStore로 HUD를 1회 갱신합니다.</p></div>
+  <div class="ca-static-item"><strong>즉시 상태 전이 (스킬·일시정지·승패)</strong><p>스킬 조준/시전, 일시정지, 타워 파괴 승패 시에는 100 ms 주기를 기다리지 않고 즉시 publish()를 호출해 오버레이와 HUD를 바로 반영합니다.</p></div>
+ </div>
+ <p class="note ev-line"><i class="ev">시뮬레이션</i></p>
+</div>
+</div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>테스트 대상으로 고른 전투·시스템 로직의 커버리지 100%(전체 코드 아님)</li><li>1366×768·1920×1080 화면 점검, 승리·패배·재시작 확인(화면 관찰 기록)</li></ul></div>
+<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>테스트 대상으로 고른 전투·시스템 로직의 커버리지 100%(전체 코드 기준 아님)를 확인했습니다.</li><li><code>1366×768</code>·<code>1920×1080</code> 화면 점검과 시작·이동·스킬(Q/W/E/R)·사망·부활·승리·패배·재시작 동작을 확인했습니다(<code>VERIFICATION_REPORT.md</code>).</li></ul><p class="note ev-line"><i class="ev">실행 기록</i></p></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div class="blk" id="d2"><ul><li>완성도 평가는 아직 받지 않았습니다.</li><li>백엔드·멀티플레이·상점은 없습니다.</li></ul></div>
+<div class="blk" id="d2"><ul><li>외부 완성도 평가는 아직 받지 않았습니다.</li><li>백엔드·멀티플레이·상점은 구현하지 않았습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
 <p>AI를 적극 활용했고, 기획과 방향은 제가 정했습니다.</p>
+<p><b>범위:</b> 단일 브라우저 플레이어블 V1 프로토타입까지이며, 백엔드·멀티플레이·상점과 외부 완성도 평가는 이번 범위에서 제외했습니다.</p>
 </div>
 </div></section>
 
-
-
-
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  var walk = document.getElementById('caWalk');
+  if (!walk) return;
+  if (new URLSearchParams(window.location.search).has('static')) return;
+  var modes = [
+    {
+      title: '일반 프레임 (16.7~83.3 ms): Canvas만 60 fps로 갱신',
+      desc: 'F1~F5 구간에서는 snapshotClock이 0.1초 미만입니다. GameEngine은 위치·투사체·AI·이펙트를 갱신하고 2D Canvas에 바로 그리지만, React HUD는 다시 그리지 않습니다.',
+      meta: ['GameEngine.loop(): requestAnimationFrame', 'delta clamp: Math.min(0.05, dt)', 'React HUD 재렌더: 0회'],
+      frames: [
+        { cls: 'on', note: 'Canvas 렌더' },
+        { cls: 'on', note: 'Canvas 렌더' },
+        { cls: 'on', note: 'Canvas 렌더' },
+        { cls: 'on', note: 'Canvas 렌더' },
+        { cls: 'on', note: 'Canvas 렌더' },
+        { cls: '', note: '100 ms 대기' }
+      ]
+    },
+    {
+      title: '100 ms 누적 (10 Hz 발행): 요약 스냅샷만 React로 전달',
+      desc: 'F6에서 snapshotClock >= 0.1에 도달하면 시계를 0으로 초기화하고 createSnapshot()으로 체력·자원·쿨다운·미니맵 좌표를 발행합니다. GameProvider의 useSyncExternalStore가 이 시점에만 HUD를 갱신합니다.',
+      meta: ['snapshotClock >= 0.1 -> publish()', 'useSyncExternalStore(subscribe, getSnapshot)', 'React HUD 재렌더: 1회 (10 Hz)'],
+      frames: [
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: 'pub', note: 'Canvas + HUD' }
+      ]
+    },
+    {
+      title: '즉시 상태 전이: 100 ms를 기다리지 않고 바로 발행',
+      desc: '스킬 조준/시전(prepareSkill·castTargetedSkill), 일시정지(togglePause), 타워 파괴 승패(damage)처럼 즉각 반응이 필요한 이벤트는 프레임 주기와 무관하게 즉시 publish()를 호출합니다.',
+      meta: ['start / togglePause / castTargetedSkill', 'tower collapse -> victory / defeat', 'React 오버레이·공지 즉시 갱신'],
+      frames: [
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: 'pub', note: '즉시 publish()' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: '', note: 'Canvas 렌더' },
+        { cls: 'pub', note: '정기 10 Hz' }
+      ]
+    }
+  ];
+  var btns = Array.prototype.slice.call(walk.querySelectorAll('.ca-tabs button'));
+  var frameEls = Array.prototype.slice.call(walk.querySelectorAll('#caFrames .ca-f'));
+  var titleEl = document.getElementById('caTitle');
+  var descEl = document.getElementById('caDesc');
+  var metaEl = document.getElementById('caMeta');
+  function select(idx) {
+    var m = modes[idx] || modes[0];
+    btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === idx)); });
+    titleEl.textContent = m.title;
+    descEl.textContent = m.desc;
+    metaEl.innerHTML = m.meta.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    frameEls.forEach(function (el, i) {
+      var f = m.frames[i];
+      el.className = 'ca-f' + (f && f.cls ? ' ' + f.cls : '');
+      var sp = el.querySelector('span');
+      if (sp && f) sp.textContent = f.note;
+    });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { select(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = (i + 1) % btns.length;
+        btns[next].focus();
+        select(next);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = (i - 1 + btns.length) % btns.length;
+        btns[prev].focus();
+        select(prev);
+      }
+    });
+  });
+  walk.classList.add('ca-js');
+  select(0);
+})();
+</script>
 </body>
 </html>

@@ -19,17 +19,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classLis
 
 /* ---- 웨이퍼 공정 시뮬레이터: FabSimulation.cs의 규칙을 옮긴 것 (코드 재현) ----
    마스크 개구 {0,0,1,1,0,1,0,1}, 목표 산화막 = 마스크의 반전.
-   노광: exposed[i] = mask[(i + (정렬오류 ? 7 : 0)) % 8]  */
+   노광: exposed[i] = mask[(i + (정렬오류 ? 7 : 0)) % 8]
+   소유권: FOUP_IN -> TRANSPORT -> 점유 장비명 -> FOUP_OUT (Pick/Deliver 거리 <= 0.01 m = 10 mm) */
 var MASK=[0,0,1,1,0,1,0,1];
 var TARGET=MASK.map(function(m){return 1-m});
 var NAMES=['투입','세정','산화','PR 도포','노광','현상','식각','PR 제거','검사','반출'];
 var EN=['Load','Clean','Oxidize','Coat','Expose','Develop','Etch','Strip','Inspect','Unload'];
+var TOOLS=['LOAD PORT','WET BENCH','OXIDATION FURNACE','COATER / DEVELOPER','LITHOGRAPHY','OXIDE ETCH','METROLOGY'];
+var ROUTE=[0,1,2,3,4,3,5,1,6,0];
+var STATIC_MODE=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||/[?&](reduced|static)\b/.test(location.search);
 function z(){return [0,0,0,0,0,0,0,0]}
 function all(a){return a.every(function(x){return x===1})}
 function any(a){return a.some(function(x){return x===1})}
 function bits(a){return a.join('')}
-var W;
-function fresh(err){return {err:err,done:0,cleaned:false,ox:z(),pr:z(),ex:z(),verdict:'Pending',mm:0}}
+var W,farGate=false;
+function fresh(err){return {err:err,done:0,owner:'FOUP_IN',cleaned:false,ox:z(),pr:z(),ex:z(),verdict:'Pending',mm:0}}
 function precond(w,s){
   switch(s){
     case 1:return w.done===1;
@@ -59,11 +63,14 @@ function apply(w,s){
       w.verdict=w.mm===0?'PASS':'REJECT';break;
   }
 }
-/* TryBegin + 처리 완료를 한 번에: 오류 코드는 소스의 문자열 그대로 */
-function tryStep(w,s){
+/* TryBegin + Pick/Deliver(10 mm 게이트) + 처리 완료: 오류 코드는 소스의 문자열 그대로 */
+function tryStep(w,s,ignoreGate){
   if(s!==w.done)return 'RECIPE_ORDER';
   if(!precond(w,s))return 'MATERIAL_PRECONDITION';
-  apply(w,s);w.done++;return 'COMPLETE';
+  if(!ignoreGate&&farGate)return 'PICK_OWNERSHIP_OR_POSITION';
+  apply(w,s);w.done++;
+  w.owner=w.done===10?'FOUP_OUT':TOOLS[ROUTE[s]];
+  return 'COMPLETE';
 }
 
 var ROWS=[
@@ -102,40 +109,49 @@ function drawSteps(){
   }
   $$('button',stepsEl).forEach(function(b,i){
     b.dataset.st=i<W.done?'done':(i===W.done?'next':'');
-    b.setAttribute('aria-label',(i+1)+'단계 '+NAMES[i]+(i<W.done?' 완료':(i===W.done?' 다음 단계':' 아직 순서가 아님')));
+    b.setAttribute('aria-label',(i+1)+'단계 '+NAMES[i]+' ('+TOOLS[ROUTE[i]]+')'+(i<W.done?' 완료':(i===W.done?' 다음 단계':' 아직 순서가 아님')));
   });
 }
-var msgEl=$('rMsg'),log;
-function show(msg,cls){
+var msgEl=$('rMsg');
+function show(msg){
   $('rDone').textContent=W.done+' / 10';
+  if($('rOwner'))$('rOwner').textContent=W.owner;
+  if($('rTool'))$('rTool').textContent=W.done<10?TOOLS[ROUTE[W.done]]:'완료 (FOUP_OUT)';
   msgEl.textContent=msg;msgEl.className='';
   $('rMm').textContent=W.done>=9?(W.mm+' / 8'):'-';
   var v=$('rVd');v.textContent=W.done>=9?W.verdict:'대기';
   v.className=W.done>=9?(W.verdict==='PASS'?'state ok':'state er'):'';
   var n=$('wNote');
-  if(W.done===0)n.textContent=(W.err?'마스크 정렬 오류 웨이퍼: 노광 때 개구가 오른쪽으로 한 영역 순환 이동해 기록됩니다. ':'정상 웨이퍼: ')+'위에서 단계 버튼을 순서대로 누르거나 “다음 단계 진행”을 눌러 보세요.';
+  if(W.done===0)n.textContent=(W.err?'마스크 정렬 오류 웨이퍼: 노광 때 개구가 오른쪽으로 한 영역 순환 이동해 기록됩니다. ':'정상 웨이퍼: ')+(farGate?'인계 거리 > 10 mm 거부 시험이 켜져 있습니다. 단계를 누르면 게이트 거부 동작을 확인할 수 있습니다.':'위에서 단계 버튼을 순서대로 누르거나 “다음 단계 진행”을 눌러 보세요.');
   else if(W.done>=9)n.textContent=W.verdict==='PASS'?'식각 후 산화막이 목표와 같고 PR 잔존이 없어 PASS입니다.':'식각 후 산화막이 목표와 '+W.mm+'개 영역에서 달라 REJECT입니다. 목표는 바꾸지 않았습니다.';
-  else n.textContent=NAMES[W.done-1]+' 완료. 다음은 '+NAMES[W.done]+'입니다.';
+  else n.textContent=NAMES[W.done-1]+' 완료 (소유권: '+W.owner+'). 다음 단계는 '+NAMES[W.done]+'('+TOOLS[ROUTE[W.done]]+')입니다.';
   drawLayers();drawSteps();
 }
 function request(i){
-  var r=tryStep(W,i);
+  var r=tryStep(W,i,false);
   show(r==='COMPLETE'?(i+1)+'. '+NAMES[i]+' 완료':(i+1)+'. '+NAMES[i]+' 거부: '+r);
   msgEl.className=r==='COMPLETE'?'':'x';
   if(r!=='COMPLETE'){
     var n=$('wNote');
-    n.textContent=(r==='RECIPE_ORDER'?'레시피 순서 위반입니다. 모델은 “완료한 단계 수”와 같은 번호의 단계만 받습니다. 상태는 바뀌지 않았습니다.':'층 상태가 이 단계의 시작 조건을 만족하지 않아 거부했습니다.');
+    if(r==='PICK_OWNERSHIP_OR_POSITION')n.textContent='인계 거리가 10 mm(0.01 m)를 넘어 도메인이 인계를 거부했습니다(PICK_OWNERSHIP_OR_POSITION). 소유권('+W.owner+')과 층 상태는 바뀌지 않습니다.';
+    else n.textContent=(r==='RECIPE_ORDER'?'레시피 순서 위반입니다. 모델은 “완료한 단계 수”와 같은 번호의 단계만 받습니다. 상태는 바뀌지 않았습니다.':'층 상태가 이 단계의 시작 조건을 만족하지 않아 거부했습니다.');
   }
 }
 if(stepsEl){
   W=fresh(0);
+  if(STATIC_MODE)document.documentElement.dataset.static='1';
   stepsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)request(+b.dataset.i)});
   $('wNext').addEventListener('click',function(){if(W.done<10)request(W.done);else $('wNote').textContent='10단계가 모두 끝났습니다. “처음으로”를 눌러 다시 시작하세요.'});
-  $('wAll').addEventListener('click',function(){while(W.done<10)tryStep(W,W.done);show('10단계 완료')});
+  $('wAll').addEventListener('click',function(){if(farGate){request(W.done);return}while(W.done<10)tryStep(W,W.done,true);show('10단계 완료')});
   $('wReset').addEventListener('click',function(){W=fresh(W.err);show('초기화')});
   $$('#wSel button').forEach(function(b){b.addEventListener('click',function(){
     $$('#wSel button').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');W=fresh(+b.dataset.err);show('웨이퍼 변경');
+  })});
+  $$('#wGate button').forEach(function(b){b.addEventListener('click',function(){
+    $$('#wGate button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');farGate=b.dataset.far==='1';
+    show(farGate?'10 mm 초과 거부 시험 활성':'10 mm 이내 정상 인계');
   })});
   show('-');
 }

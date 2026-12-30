@@ -120,7 +120,7 @@ addEventListener('resize', () => { tracks.forEach(t => t.last = -1); schedule();
   function show(id) {
     $$('.nd', svg).forEach(g => g.classList.toggle('sel', g.dataset.id === id));
     const d = map[id].d;
-    det.innerHTML = `<h3>${esc(d.t)}</h3><div class="files">${esc(d.f)}</div><p>${d.p}</p><ul>${d.l.map(x => `<li>${x}</li>`).join('')}</ul><p class="small" style="margin-top:12px"><i class="ev cr">소스 기준</i></p>`;
+    det.innerHTML = `<h3>${esc(d.t)}</h3><div class="files">${esc(d.f)}</div><p>${d.p}</p><ul>${d.l.map(x => `<li>${x}</li>`).join('')}</ul><p class="small" style="margin-top:12px"><i class="ev cr">설명용 그림</i></p>`;
   }
   show('eng');
 })();

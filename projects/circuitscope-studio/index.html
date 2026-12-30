@@ -32,7 +32,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#demo">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#demo">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">문제와 해결</a><p>LEVEL 02</p><a href="#demo">동작 방식</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()">PDF</button>
  </nav>
@@ -42,11 +42,11 @@
 <div class="wrap">
  <div class="uh-grid">
   <div class="uh-txt">
-   <div class="eyebrow"></div>
+   <div class="eyebrow">CircuitScope Studio · 동작 모델 시뮬레이터</div>
    <h1>설정별 예상 파형을 보드 없이 확인하는 도구</h1>
    <p class="uh-sub">가상 Basys 3과 NUCLEO-F411RE의 동작 모델을 브라우저에서 돌려, 설정이 만드는 파형을 정수 ps 단위로 결정적으로 그립니다. 범위를 벗어난 값은 조용히 보정하지 않고 이유와 함께 거부합니다.</p>
-   <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">실제 보드가 아닌 동작 모델 기준입니다.</p>
+   <p class="uh-who">1인 · AI 활용 (범위 결정·검증 평가 주도)</p>
+   <p class="uh-note">실제 보드·펌웨어 실행이 아닌 브라우저 동작 모델(시뮬레이션 신호) 기준입니다.</p>
   </div>
   <div class="cmp" style="margin:0;grid-template-columns:1fr">
    <div><h4>검증 기록</h4><div class="cnt" style="margin-top:6px"><span class="p">Node 19/19</span><span class="p">Python 18개 모두 통과</span></div></div>
@@ -59,16 +59,16 @@
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <div class="head"><h2>무엇을, 왜 만들었나</h2>
+ <div class="head"><h2>문제와 해결</h2>
  <p>의존 패키지와 외부 통신 없이 JavaScript만으로 만든 앱입니다. 측정(주파수·주기·듀티·Δt)과 UART·SPI 디코더는 파형의 transition만 읽고, 정답 데이터는 쓰지 않습니다.</p></div>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>보드 없이 설정별 예상 파형을 그려 보는 브라우저 도구입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>동작 모델 기준: 내보낸 파일을 다시 읽어 비교하고 Python 검사기로 확인</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 보드 대조, ST 공식 문서와 핀·클럭 대조</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>JavaScript</li><li>Logic Analyzer</li><li>UART·SPI 디코더</li><li>VCD</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>보드 없이 설정별 예상 파형을 그려 보는 브라우저 도구입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>동작 모델 기준으로 내보낸 파일을 다시 읽어 비교하고, Python 독립 검사기로 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 보드 측정값 대조와 ST 공식 문서 기준 핀·클럭 재검증이 남아 있습니다.</p></div><div class="card"><div class="kv">사용 기술</div><ul class="tags"><li>JavaScript</li><li>Logic Analyzer</li><li>UART·SPI 디코더</li><li>VCD</li></ul></div></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
-  <div class="st"><small>입력</small><b>Lab 설정</b><p>PSC·ARR·CCR, PCLK1·baud 같은 파라미터와 가상 스위치·버튼.</p></div>
-  <div class="st"><small>기준</small><b>유효 범위 검사</b><p>범위를 벗어난 값은 이유를 알리고 거부하며 이전 파형은 그대로 둡니다.</p></div>
-  <div class="st hl"><small>판정</small><b>정수 ps 파형 생성</b><p>같은 입력은 같은 타임라인 해시. 디코더·측정은 파형만 읽습니다.</p><div class="vs"><span class="vb" data-v="PASS">검증됨(모델)</span><span class="vb" data-v="UNKNOWN">STM32 핀표 미재검증</span></div></div>
-  <div class="st"><small>근거 출력</small><b>CSV · VCD · PNG · 설정 JSON</b><p>내보낸 파일은 즉시 다시 읽어 비교하고, 별도 Python 검사기도 확인합니다.</p></div>
+  <div class="st"><small>입력</small><b>Lab 설정</b><p>PSC·ARR·CCR, PCLK1·baud 파라미터와 가상 스위치·버튼 입력을 받습니다.</p></div>
+  <div class="st"><small>기준</small><b>유효 범위 검사</b><p>범위를 벗어난 값은 이유를 알리고 거부하며, 이전 파형은 그대로 둡니다.</p></div>
+  <div class="st hl"><small>판정</small><b>정수 ps 파형 생성</b><p>같은 입력이면 같은 타임라인 해시를 생성하며, 디코더와 측정은 파형 전이만 읽습니다.</p><div class="vs"><span class="vb" data-v="PASS">검증됨(모델)</span><span class="vb" data-v="UNKNOWN">STM32 핀표 미재검증</span></div></div>
+  <div class="st"><small>근거 출력</small><b>CSV · VCD · PNG · 설정 JSON</b><p>내보낸 파일은 즉시 다시 읽어 비교하고, 별도 Python 검사기로도 확인합니다.</p></div>
  </div>
- <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 구조를 풀어 쓴 설명용 그림입니다.</p>
+ <p class="small" style="font-size:12.5px;color:var(--ink2);margin-top:10px"><i class="ev">설명용 그림</i><br>입력에서 검증 근거 출력까지의 구조를 단계별로 정리한 흐름도입니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul>
    <li>Basys 3: A 스위치→LED, B 클럭·카운터, C 7-세그먼트</li>
@@ -82,10 +82,10 @@
  </div>
 </div></section>
 
-<section class="scene dim" id="demo"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+<section class="scene dim" id="demo"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>동작 방식</h2>
  
- <div class="head"><h3 class="uh-h">숫자를 바꾸면 파형과 측정값이 어떻게 달라지는가</h3>
- <p><span class="explain">설명용 그림</span> 이 페이지 안에서 문서의 공식으로 계산한 값입니다. 앱의 원본 코드를 가져온 것이 아니며, 기본값 결과는 제작 시 원본 엔진과 Node로 대조해 일치함을 확인했습니다(PWM 2 kHz·40.00 %, UART BRR 139·−0.080 %·4비트 34.75 µs).</p></div>
+ <div class="head"><h3 class="uh-h">파라미터 변경에 따른 파형·측정값 계산</h3>
+ <p><i class="ev">설명용 그림</i><br>이 페이지 안에서 문서의 공식으로 계산한 값입니다. 앱의 원본 코드를 가져온 것이 아니며, 기본값 결과는 제작 시 원본 엔진과 Node로 대조해 일치함을 확인했습니다(PWM 2 kHz·40.00 %, UART BRR 139·−0.080 %·4비트 34.75 µs).</p></div>
  <div class="cols">
   <div class="box"><h3>TIM2 PWM (TIMCLK 16 MHz)</h3>
    <div class="pre"><button type="button" data-preset="7,999,400">PSC 7, ARR 999, CCR 400</button><button type="button" data-preset="15,999,250">PSC 15, ARR 999, CCR 250</button><button type="button" data-preset="70000,999,400">범위 밖 PSC 70000</button></div>
@@ -95,20 +95,20 @@
   <div class="box"><h3>USART2 송신 (BRR 모델)</h3>
    <div class="calc"><label>PCLK1 (MHz)<input id="pclk" inputmode="decimal" value="16"></label><label>Baud<input id="baud" inputmode="numeric" value="115200"></label></div>
    <div id="uartOut" aria-live="polite"></div>
-   <p style="font-size:13px;color:var(--ink2)">허용 BRR은 16–65535입니다. 바깥이면 값을 보정하지 않고 거부합니다. 예: 3125000 baud는 BRR 5라 거부.</p></div>
+   <p style="font-size:13px;color:var(--ink2)">허용 BRR은 16–65535입니다. 범위를 벗어나면 값을 보정하지 않고 거부합니다(예: 3125000 baud는 BRR 5로 거부).</p></div>
  </div>
 </div></section>
 
 <section class="scene" id="evidence"><div class="wrap">
  
- <div class="head"><h3 class="uh-h">무엇을 어떻게 확인했는가</h3>
- <p>Node 검증 19개의 이름과 기록된 결과, 그리고 내보낸 파일을 코드가 겹치지 않는 Python으로 다시 확인한 18개 항목입니다. 항목을 펼치면 기록된 숫자가 나옵니다.</p></div>
+ <div class="head"><h3 class="uh-h">검증 항목과 기록</h3>
+ <p>Node 검증 19개와 JS 코드를 공유하지 않는 Python 독립 검증 18개의 기록된 결과입니다.</p></div>
  <div id="tests"></div>
  <div class="static fold" aria-label="표로 보기"><div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>확인한 것</th><th>기록된 결과</th></tr></thead><tbody><tr><td><code>V04</code></td><td>Basys3 SW -&gt; LD (combinational): every LED equals its switch at every probe time</td><td>3856 probes</td></tr><tr><td><code>V04b</code></td><td>Basys3 registered LED lags SW by &lt;=1 clock and never early</td><td>lag 4997 ps</td></tr><tr><td><code>V05</code></td><td>Clock divider: div_clk period/frequency equals 100MHz/(2M) for several M</td><td>M=1:50 MHz M=2:25 MHz M=3:16.667 MHz M=25:2 MHz M=2500:20 kHz M=12345:4.0502 kHz</td></tr><tr><td><code>V06</code></td><td>Counter value == number of enabled div_clk rising edges; 7-seg shows its hex digits (active-low)</td><td>4 probe instants x 7seg decode</td></tr><tr><td><code>V06b</code></td><td>Seven-seg lab: displays SW hex, scan timing, DP mask</td><td>frame 400 µs</td></tr><tr><td><code>V07</code></td><td>STM32 GPIO: B1 press (PC13 low) drives PA5 in follow/toggle; blink period exact</td><td>blink 1 kHz measured 1 kHz</td></tr><tr><td><code>V08</code></td><td>PWM: measured period/frequency/duty equals formulas (many configs)</td><td>6 configs + CCR=0 / CCR&gt;ARR</td></tr><tr><td><code>V09</code></td><td>UART 8N1 bit order: 0x55 / 0xA3 / &quot;A&quot; exact bit positions (start,LSB..MSB,stop)</td><td>BRR=139, actual 115107.9 baud (-0.080%)</td></tr><tr><td><code>V10</code></td><td>UART independent decode of the waveform (several strings/configs) + error detection</td><td>50 chars decoded in 4 configs; wrong-baud/corruption/parity detected</td></tr><tr><td><code>V10b</code></td><td>SPI mode 0 independent decode (loopback + slave)</td><td>SCK 1 MHz</td></tr><tr><td><code>V11</code></td><td>Zoom does not move transitions; transition times independent of view window</td><td>5 edges stable</td></tr><tr><td><code>V12</code></td><td>Cursor delta == exact edge time difference (snap to edge)</td><td>delta 750 µs</td></tr><tr><td><code>V13</code></td><td>Determinism: identical inputs -&gt; identical timeline hash (repeat x5, all labs)</td><td>basys3.switch-led=a8d4656a basys3.clock-counter=dc293266 basys3.seven-seg=96dc5015 stm32.gpio=bf639c59 stm32.pwm=abdada84 stm32.uart=34e3f496 stm32.spi=78e7712b</td></tr><tr><td><code>V14</code></td><td>CSV export -&gt; parse -&gt; compare (every lab, full &amp; sub-window)</td><td>7 labs</td></tr><tr><td><code>V15</code></td><td>VCD export -&gt; parse -&gt; compare; format rules (timescale, $var, monotonic #time)</td><td>7 labs</td></tr><tr><td><code>V16</code></td><td>Invalid parameters are rejected with explicit messages (no silent clamping)</td><td>21 rejected, e.g. &quot;Baud too high for this PCLK1: BRR=5 &lt; 16 (USARTDIV must be ≥ 1)&quot;</td></tr><tr><td><code>V17</code></td><td>Signal-state consistency: LED/board values derive from the same Sig (probe PWM LED brightness == high fraction)</td><td>integrated duty 25.000%</td></tr><tr><td><code>CFG</code></td><td>Config save/restore reproduces identical timeline hash</td><td>hash 63b62fd6074543c9</td></tr><tr><td><code>ESC</code></td><td>HTML escaping: escapeHtml neutralises &lt; &gt; &amp; &quot; &#x27;; UART decode of such text stays exact (raw) and escaped form is inert</td><td>escaped: &amp;lt;img src=x onerror=alert(1)&amp;gt;&amp;amp;&amp;quot;&amp;#39;</td></tr></tbody></table></div></div>
  <details class="dd" style="margin-top:14px"><summary><b>Python 독립 검증 18개</b><span>JS와 코드를 공유하지 않는 내보내기 검사기</span></summary><div><ul id="py"></ul></div></details>
  <div class="cols" style="margin-top:14px">
   <div class="box"><h3>Basys 3 핀</h3><p><span class="stamp ok">검증</span> Digilent 공식 XDC와 대조했습니다.</p></div>
-  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">미확인</span> ST 공식 문서와의 <b>재검증</b>은 아직 하지 않았습니다(앱에도 다시 확인하지 않았다고 표시).</p></div>
+  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">미확인</span> ST 공식 문서와의 <b>재검증</b>은 아직 하지 않았습니다(앱에도 미확인 상태로 표시했습니다).</p></div>
  </div>
 </div></section>
 
@@ -116,27 +116,27 @@
  
  <div class="head"><h3 class="uh-h">제작 중 찾아 고친 문제</h3></div>
  <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>해결</th></tr></thead><tbody>
-  <tr><td>보드 화면 값과 파형이 어긋날 수 있음</td><td>LED·보드 표시를 같은 신호(Sig)에서 파생. 보드 요소 37개 대조(같은 데이터를 쓰므로 자명하다는 한계 함께 기록)</td></tr>
-  <tr><td>한 곳을 고친 뒤 검증·측정 패널에서도 같은 HTML 삽입 취약점 발견</td><td>모두 고치고 escape 함수를 단위 테스트할 수 있는 모듈로 분리했습니다. Chromium에서 img 요소가 0개이고 스크립트가 실행되지 않는 것을 확인했습니다</td></tr>
-  <tr><td>디코더가 정답 데이터를 쓰면 의미가 없음</td><td>디코더는 파형만 읽게 하고, baud가 틀리거나 파형이 손상되거나 패리티가 어긋날 때 오류를 잡는지 테스트를 추가했습니다</td></tr>
-  <tr><td>정수 분주로 UART 실제 baud가 달라짐</td><td>BRR=round(PCLK/baud)로 실제 baud와 오차를 숫자로 표시</td></tr>
-  <tr><td>“기능은 있지만 사용법이 복잡하다”는 평가</td><td>처음 쓰는 사람을 위한 안내(first-step hint)를 추가했고, 사용성은 평가 전입니다</td></tr></tbody></table></div>
+  <tr><td>보드 화면 값과 파형이 어긋날 수 있음</td><td>LED·보드 표시를 같은 신호(Sig)에서 파생하도록 통합하고 보드 요소 37개를 대조했습니다(같은 데이터를 쓰므로 자명하다는 한계도 함께 기록했습니다).</td></tr>
+  <tr><td>한 곳을 고친 뒤 검증·측정 패널에서도 같은 HTML 삽입 취약점 발견</td><td>모두 수정하고 escape 함수를 단위 테스트할 수 있는 모듈로 분리했습니다. Chromium에서 img 요소가 0개이고 스크립트가 실행되지 않는 것을 확인했습니다.</td></tr>
+  <tr><td>디코더가 정답 데이터를 쓰면 의미가 없음</td><td>디코더는 파형만 읽게 하고, baud가 틀리거나 파형이 손상되거나 패리티가 어긋날 때 오류를 잡는지 테스트를 추가했습니다.</td></tr>
+  <tr><td>정수 분주로 UART 실제 baud가 달라짐</td><td>BRR=round(PCLK/baud)로 실제 baud와 오차를 숫자로 표시했습니다.</td></tr>
+  <tr><td>“기능은 있지만 사용법이 복잡하다”는 평가</td><td>처음 쓰는 사람을 위한 안내(first-step hint)를 추가했으며, 사용성은 평가 전입니다.</td></tr></tbody></table></div>
 </div></section>
 
 <section class="scene" id="shots"><div class="wrap">
  
- <div class="head"><h3 class="uh-h">스크립트로 구동한 Chromium 화면</h3><p>1600×940 화면 기록입니다. 사람이 직접 사용성을 평가한 기록이 아닙니다.</p></div>
+ <div class="head"><h3 class="uh-h">스크립트로 구동한 Chromium 화면</h3><p>스크립트로 구동한 Chromium 실행 화면 기록입니다. 사람이 직접 사용성을 평가한 기록은 아닙니다.</p></div>
  <div class="shots">
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/first-screen.jpg" width="1280" height="752" alt="CircuitScope 첫 화면" data-cap="첫 화면. 첫 사용 안내와 Basys 3 스위치→LED 파형" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>첫 화면.</b> Basys 3 스위치→LED Lab 화면. 왼쪽 위에 “처음이라면 스위치에서 LED까지” 안내가 보이고, 스위치와 LED는 같은 신호에서 파생됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/pwm.jpg" width="1600" height="940" alt="STM32 PWM Lab, PSC 7 ARR 999 CCR 400" data-cap="PWM. PSC=7, ARR=999, CCR=400" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>PWM 측정.</b> <b>PWM</b> 2 kHz, 듀티 40.00 %로 측정됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/rejected.jpg" width="1600" height="940" alt="PSC 70000 입력이 거부된 화면" data-cap="범위 밖 입력 거부. PSC=70000" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>범위 밖 입력 거부.</b> PARAMS REJECTED를 표시하고 이전 파형을 유지합니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/uart-decode.jpg" width="1600" height="940" alt="UART 디코드 화면" data-cap="UART 디코드. 보안 수정 이전 캡처" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>UART 디코드</b> 파형만 읽는 디코더 결과. 이 캡처는 HTML 삽입 수정 이전에 촬영했습니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/uart-wrong-baud.jpg" width="1280" height="752" alt="잘못된 baud로 디코드해 오류가 나는 화면" data-cap="틀린 baud(9600)로 디코드하면 UART ERRORS가 표시됩니다" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>틀린 baud 디코드 오류.</b> 디코더 baud를 9600으로 틀리게 두면 “UART ERRORS”와 incomplete frame이 표시됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/cursor.jpg" width="1600" height="940" alt="커서 Δt 측정" data-cap="커서 측정. 수정 이후 캡처" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>커서 측정.</b> <b>커서 측정</b> 엣지에 맞춘 커서의 Δt 값입니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/spi-decode.jpg" width="1280" height="752" alt="SPI Mode 0 디코드 화면" data-cap="SPI Mode 0 디코드" loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>SPI 디코드.</b> <b>SPI Mode 0 디코드</b> SCK 1 MHz 디코더 결과입니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/first-screen.jpg" width="1280" height="752" alt="CircuitScope 첫 화면" data-cap="첫 화면. 첫 사용 안내와 Basys 3 스위치→LED 파형" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>첫 화면.</b> Basys 3 스위치→LED Lab 화면입니다. 왼쪽 위에 “처음이라면 스위치에서 LED까지” 안내가 보이고, 스위치와 LED는 같은 신호에서 파생됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/pwm.jpg" width="1600" height="940" alt="STM32 PWM Lab, PSC 7 ARR 999 CCR 400" data-cap="PWM. PSC=7, ARR=999, CCR=400" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>PWM 측정.</b> 2 kHz, 듀티 40.00 %로 측정됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/rejected.jpg" width="1600" height="940" alt="PSC 70000 입력이 거부된 화면" data-cap="범위 밖 입력 거부. PSC=70000" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>범위 밖 입력 거부.</b> PARAMS REJECTED를 표시하고 이전 파형을 유지합니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/uart-decode.jpg" width="1600" height="940" alt="UART 디코드 화면" data-cap="UART 디코드. 보안 수정 이전 캡처" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>UART 디코드.</b> 파형만 읽는 디코더 결과이며, 이 캡처는 HTML 삽입 수정 이전에 촬영했습니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/uart-wrong-baud.jpg" width="1280" height="752" alt="잘못된 baud로 디코드해 오류가 나는 화면" data-cap="틀린 baud(9600)로 디코드하면 UART ERRORS가 표시됩니다" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>틀린 baud 디코드 오류.</b> 디코더 baud를 9600으로 틀리게 두면 “UART ERRORS”와 incomplete frame이 표시됩니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/cursor.jpg" width="1600" height="940" alt="커서 Δt 측정" data-cap="커서 측정. 수정 이후 캡처" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>커서 측정.</b> 엣지에 맞춘 커서의 Δt 값입니다.</figcaption></figure><figure class="fig"><div class="plate white"><img class="zoomable" src="media/spi-decode.jpg" width="1280" height="752" alt="SPI Mode 0 디코드 화면" data-cap="SPI Mode 0 디코드" loading="lazy"></div><figcaption><i class="ev">실행 기록</i><br><b>SPI Mode 0 디코드.</b> SCK 1 MHz 디코더 결과입니다.</figcaption></figure>
  </div>
 </div></section>
 
 <section class="scene dim" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <details class="dd" id="d1"><summary><b>구현 범위</b><span>동작 모델의 정확한 범위</span></summary><div><ul>
-  <li>정수 ps 시간 축, 이벤트 예산 실행당 400,000개·내보내기 transition 2,000,000개</li>
-  <li>범위 밖 값은 이유와 함께 거부하고 조용히 보정하지 않음</li>
-  <li>CSV·VCD는 내보낸 직후 다시 읽어 비교</li></ul></div></details>
+  <li>정수 ps 시간 축을 사용하며, 이벤트 예산은 실행당 400,000개·내보내기 transition은 2,000,000개로 제한했습니다.</li>
+  <li>범위 밖 값은 조용히 보정하지 않고 이유와 함께 거부합니다.</li>
+  <li>CSV·VCD는 내보낸 직후 다시 읽어 원본 신호와 비교합니다.</li></ul></div></details>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">실제 보드·실제 펌웨어가 아닌 동작 모델입니다. Basys 3는 이상적인 0 ps 동기 논리, STM32는 단순화한 주변장치 모델이며 RCC 클럭 트리·인터럽트·DMA는 없습니다.</p>

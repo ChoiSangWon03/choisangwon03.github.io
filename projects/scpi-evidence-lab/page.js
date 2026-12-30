@@ -10,12 +10,16 @@ function limitTxt(l){if(!l)return '—';return (l.lower_inclusive?'[':'(')+l.low
 function field(name,val,exp){return '<details class="fld"><summary><code>'+esc(name)+'</code><span>'+esc(val===null||val===undefined||val===''?'null':String(val))+'</span></summary><div>'+esc(exp)+'</div></details>'}
 function flow(c){
   var st=[['입력','Transcript JSON'],['입력 검사','schema · 크기 · 중복 key'],['allowlist','*IDN? · MEAS:VOLT:DC?'],['Decimal·Limit','단위 변환 후 비교'],['근거 출력','JSON + Markdown']];
-  var stop=c.verdict==='INPUT_ERROR'?1:c.code==='COMMAND_REJECTED'?2:-1;
-  var s='<svg class="dg" viewBox="0 0 700 80" role="img" aria-label="입력부터 근거 출력까지의 흐름과 이 케이스가 멈춘 단계">';
-  st.forEach(function(x,i){var X=8+i*138;var on=(i===stop);var cl='hop'+(on?(c.verdict==='INPUT_ERROR'?' on':' on'):'');
-    s+='<g class="'+cl+'"><rect x="'+X+'" y="10" width="124" height="60" rx="8"/><text x="'+(X+8)+'" y="32" style="font-weight:700">'+x[0]+'</text><text x="'+(X+8)+'" y="52" class="mu" style="font-size:10.5px">'+esc(x[1])+'</text></g>';
-    if(i<4)s+='<path class="ln" d="M'+(X+124)+' 40 H'+(X+138)+'"/>'});
-  return '<div class="plate" style="padding:6px 8px">'+s+'</svg></div><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span class="explain">설명용 그림</span> '+(stop<0?'이 케이스는 입력 검사와 allowlist를 모두 통과해 값 비교에서 결과가 정해지므로 붉은 칸이 없습니다.':'붉은 칸은 이 케이스에서 결과가 갈린 단계입니다.')+'</p>';
+  var isIE=c.verdict==='INPUT_ERROR';
+  var stop=isIE?1:c.code==='COMMAND_REJECTED'?2:-1;
+  var s='<svg class="dg" viewBox="0 0 700 132" role="img" aria-label="입력부터 근거 출력까지의 흐름과 INPUT_ERROR 분기">';
+  st.forEach(function(x,i){var X=8+i*138;var on=(i===stop);var cl='hop'+(on?(isIE?' ie':' on'):'');
+    s+='<g class="'+cl+'"><rect x="'+X+'" y="8" width="124" height="54" rx="8"/><text x="'+(X+8)+'" y="28" style="font-weight:700">'+x[0]+'</text><text x="'+(X+8)+'" y="47" class="mu" style="font-size:10.5px">'+esc(x[1])+'</text></g>';
+    if(i<4)s+='<path class="ln" d="M'+(X+124)+' 35 H'+(X+138)+'"/>'});
+  /* 입력 검사(1번 칸)에서 INPUT_ERROR로 내려가는 분기 */
+  s+='<path class="ie-ln" d="M208 62 V84"/>';
+  s+='<g class="hop'+(isIE?' ie':'')+'"><rect x="116" y="84" width="220" height="40" rx="8"/><text x="126" y="102" style="font-weight:700">INPUT_ERROR 분기 (판정 null)</text><text x="126" y="117" class="mu" style="font-size:10.5px">종료 코드 3 · 판정 전에 입력 거부</text></g>';
+  return '<div class="plate" style="padding:6px 8px">'+s+'</svg></div><p class="cap-line"><span class="explain">설명용 그림</span><span>'+(isIE?'입력 검사 단계에서 규칙 위반이 확인되어 판정하지 않고 INPUT_ERROR(판정 null)로 분기했습니다.':stop<0?'이 케이스는 입력 검사와 allowlist를 모두 통과해 값 비교에서 결과가 정해졌습니다.':'붉은 칸은 이 케이스에서 allowlist 거부로 결과가 갈린 단계입니다.')+'</span></p>';
 }
 function card(c){
   var items=c.items||[];
@@ -35,7 +39,7 @@ function card(c){
   }
   var shaRow='<p style="margin:0;font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere">입력 SHA-256: <code>'+esc(c.sha.transcript.slice(0,16))+'…</code> · Limit SHA-256: <code>'+esc(c.sha.limits.slice(0,16))+'…</code> · 검증기 소스 SHA <code>'+esc(c.codeSha.slice(0,12))+'…</code> · 버전 '+esc(c.version)+'</p>';
   var al=c.verdict==='UNKNOWN'?'<div class="alert unk"><b>UNKNOWN은 FAIL이 아닙니다.</b> 값이 틀렸다고 확인한 것이 아니라 판정할 근거가 부족한 상태입니다.</div>':c.verdict==='INPUT_ERROR'?'<div class="alert" style="border-color:var(--ie);background:var(--ie2)"><b style="color:var(--ie)">INPUT_ERROR는 판정이 아닙니다.</b> 입력이 규칙에 맞지 않아 PASS/FAIL/UNKNOWN을 내기 전에 거부했습니다(판정 값은 null).</div>':c.verdict==='FAIL'?'<div class="alert"><b>FAIL.</b> '+esc(KO[c.code]||'')+'</div>':'<div class="alert ok"><b>PASS.</b> 선언한 Limit 범위 안에서 조건을 충족했습니다. 실제 장비 측정의 정확도를 뜻하지 않습니다.</div>';
-  return '<div class="hd"><div class="t"><h3>'+esc(c.title)+' <span class="explain">합성 transcript 재생</span></h3><p><code>'+esc(c.id)+'</code> · 종료 코드 '+EXIT[c.verdict]+' · '+(c.code?'<code>'+esc(c.code)+'</code>':'사유 코드 없음')+'</p></div>'+VC.badge(c.verdict,true)+'</div>'+
+  return '<div class="hd"><div class="t"><h3>'+esc(c.title)+'</h3><p><span class="explain" style="margin:0 6px 0 0">합성 입력</span><code>'+esc(c.id)+'</code> · 종료 코드 '+EXIT[c.verdict]+' · '+(c.code?'<code>'+esc(c.code)+'</code>':'사유 코드 없음')+'</p></div>'+VC.badge(c.verdict,true)+'</div>'+
   '<div class="bd">'+al+(c.verdict!=='INPUT_ERROR'?'<div class="cnt"><span class="p">PASS '+c.counts.PASS+'</span><span class="f">FAIL '+c.counts.FAIL+'</span><span class="u">UNKNOWN '+c.counts.UNKNOWN+'</span></div>':'')+
   tbl+ie+rawBox+flow(c)+
   (flds?'<div><h4 style="margin-bottom:8px">Evidence JSON의 필드별 의미</h4>'+flds+'</div>':'')+shaRow+'</div>';
@@ -45,6 +49,6 @@ VC.explorer({root:'xs',label:'합성 transcript 케이스',cases:cases,groups:{P
 var nr=document.getElementById('neg');
 if(nr&&SD.neg){
   nr.innerHTML=SD.neg.map(function(n){var c=cases.filter(function(x){return x.id===n.case})[0];
-    return '<div class="cmp miss" style="margin-bottom:12px"><div><h4>변이(고장 낸 구현)</h4><p style="margin:0;font-size:14px">'+esc(n.mutation)+'</p><div style="margin-top:8px"><span class="vb" data-v="'+esc(n.mutant_verdict)+'">'+esc(n.mutant_verdict)+'</span></div></div><div><h4>독립 oracle</h4><p style="margin:0;font-size:14px">케이스 <code>'+esc(n.case)+'</code>의 정답은 <b>'+(c?esc(c.verdict):'?')+'</b></p><div style="margin-top:8px"><span class="vb" data-v="'+(c?esc(c.verdict):'UNKNOWN')+'">'+(c?esc(c.verdict):'?')+'</span> <b>'+(n.independent_oracle_rejects?'변이 거부(불일치 검출)':'변이 통과')+'</b></div></div></div>'}).join('');
+    return '<div class="cmp miss" style="margin-bottom:12px"><div><h4>오류 주입 구현</h4><p style="margin:0;font-size:14px">'+esc(n.mutation)+'</p><div style="margin-top:8px"><span class="vb" data-v="'+esc(n.mutant_verdict)+'">'+esc(n.mutant_verdict)+'</span></div></div><div><h4>독립 oracle</h4><p style="margin:0;font-size:14px">케이스 <code>'+esc(n.case)+'</code>의 정답은 <b>'+(c?esc(c.verdict):'?')+'</b></p><div style="margin-top:8px"><span class="vb" data-v="'+(c?esc(c.verdict):'UNKNOWN')+'">'+(c?esc(c.verdict):'?')+'</span> <b>'+(n.independent_oracle_rejects?'오류 검출(불일치 거부)':'오류 미검출')+'</b></div></div></div>'}).join('');
 }
 })();

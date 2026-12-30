@@ -51,9 +51,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 .arch,.sim{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
 .arch .hd,.sim .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .seg{flex-wrap:wrap}
-.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.lay .col{border:1px dashed var(--ink2);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start}
-.lay .col>b{font-size:12px;font-weight:500;color:var(--ink2);font-family:var(--mono)}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.lay .col{position:relative;border:1px dashed var(--ink2);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start}
+.lay .col:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--ink2);font:600 15px var(--mono);pointer-events:none}
+.lay .col>b{font-size:12px;font-weight:500;color:var(--cobalt);font-family:var(--mono)}
 .lay .nd{border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--ink2);line-height:1.4;transition:background .25s,border-color .25s}
 .lay .nd small{display:block;font:11.5px var(--mono);opacity:.85}
 .lay .nd.on{background:var(--cobalt-bg);border-color:var(--cobalt);color:var(--ink);font-weight:600}
@@ -82,9 +83,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
 .jr{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
 .jr .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .jr .q{font:500 15px var(--mono);background:var(--panel);border-radius:6px;padding:10px 14px;margin-bottom:14px;overflow-wrap:anywhere}
-.jr .stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
-.jr .stg button{font:inherit;text-align:left;border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;color:var(--ink2);cursor:pointer;min-height:64px;display:grid;gap:2px;align-content:start}
-.jr .stg button b{font:500 12px var(--mono)}
+.jr .stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.jr .stg button{position:relative;font:inherit;text-align:left;border:1.5px solid var(--rule);background:var(--panel);border-radius:6px;padding:10px 12px;color:var(--ink2);cursor:pointer;min-height:64px;display:grid;gap:2px;align-content:start}
+.jr .stg button:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--ink2);font:600 14px var(--mono);pointer-events:none}
+.jr .stg button b{font:500 12px var(--mono);color:var(--cobalt)}
 .jr .stg button span{font-size:14px;color:var(--ink);font-weight:600;line-height:1.3}
 .jr .stg button.done{border-color:var(--cobalt);background:var(--cobalt-bg)}
 .jr .stg button[aria-current=step]{border-color:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt) inset}
@@ -126,11 +128,11 @@ article h2+p{color:var(--ink2);max-width:66ch}
 .reg li b{display:block;font:500 20px var(--mono);margin:2px 0 6px}
 .reg li.bad{border-top:3px solid var(--verm)}.reg li.bad b{color:var(--verm)}
 .reg li.good{border-top:3px solid var(--cobalt)}
-@media(max-width:900px){.jr .stg{grid-template-columns:repeat(2,minmax(0,1fr))}.reg{grid-template-columns:repeat(2,minmax(0,1fr))}.bq tr.dt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.jr .stg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jr .stg button:not(:last-child)::after{display:none}.reg{grid-template-columns:repeat(2,minmax(0,1fr))}.bq tr.dt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.jr .stg{grid-template-columns:1fr}.reg{grid-template-columns:1fr}.bq tr.dt dl{grid-template-columns:1fr}.bx{padding:12px 10px}}
 @media(max-width:1100px){.body{grid-template-columns:1fr;gap:0}.toc{position:sticky;top:var(--top);z-index:20;padding:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(4vw,16px))}
  .toc b,.toc .back{display:none}.toc li{flex:none}.toc ol{display:flex;overflow-x:auto;border:0;scrollbar-width:none;padding:0 max(4vw,16px)}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:12px 10px;margin:0}.toc a.on{border-bottom-color:var(--cobalt)}
- .lay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .lay{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lay .col:not(:last-child)::after{display:none}}
 @media(max-width:700px){.cols,.gal,.tiers,.rel{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.sim .out{grid-template-columns:1fr}}
 @media(max-width:480px){.lay{grid-template-columns:1fr}}
 @media print{.series,.toc,.seg{display:none!important}.body{display:block}
@@ -208,7 +210,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene dim" id="journey" data-t="질문의 여정"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">질문 하나가 인용이 되기까지, 또는 “확인되지 않음”이 되기까지</h3>
- <p>같은 합성 문서(ACME AX100, 5페이지)에 던진 질문 세 가지를 단계별로 따라갑니다. 1·2번은 실제 앱 화면의 결과이고, 3번은 같은 문서에서 관찰한 검색 실패 사례입니다. 단계를 눌러 이동하세요.</p>
+ <p>같은 합성 문서(ACME AX100, 5페이지)에 던진 질문 세 가지를 단계별로 따라갑니다. 1·2번은 실제 앱 화면의 결과이고, 3번은 같은 문서에서 관찰한 검색 실패 사례입니다.</p>
  <div class="jr" id="jr">
   <div class="hd"><div class="seg" id="jrSeg" role="group" aria-label="질문 선택"></div><span class="ev sw" title="합성 문서로 앱을 실행해 확인">설명용 그림</span><span class="explain">단계 설명은 규칙 요약</span></div>
   <div class="q" id="jrQ"></div>
@@ -246,9 +248,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="mute">개발 중 benchmark 점수가 떨어졌다가 되찾은 과정입니다.</p>
  <ol class="reg">
   <li class="good"><b>6/11</b>발췌 방식 기준. 인용 페이지 정확도 6/11, Recall@5 9/11.</li>
-  <li class="bad"><b>1/11</b>원문 질문과 재작성 용어의 검색 결과를 “몇 개의 질의가 찾았는가”로 합치자 인용 정확도가 급락. “pin”, “function” 같은 일반적인 재작성 용어가 정확한 원문 매치를 밀어냈습니다.</li>
+  <li class="bad"><b>1/11</b>원문 질문과 재작성 용어의 검색 결과를 “몇 개의 질의가 찾았는가”로 합치자 인용 정확도가 급락했습니다. “pin”, “function” 같은 일반적인 재작성 용어가 정확한 원문 매치를 밀어냈습니다.</li>
   <li class="good"><b>9/11</b>Recall@5 기준. “원문 단어 검색 우선, 약할 때만 재작성이 빈자리를 채움”으로 바꿔 인용 정확도 급락을 대부분 되돌렸고, 정확히 일치하는 결과가 하나라도 있으면 재작성을 건너뛰게 해 Recall@5를 Extractive와 같은 9/11로 맞췄습니다.</li>
-  <li class="bad"><b>0/2 → 2/2</b>재작성 용어의 hit를 exact와 같은 신뢰도로 취급해 답 없는 질문까지 “근거를 찾았음”으로 올리는 문제도 benchmark로 찾았고, 원인 단계에서 고쳐 답 없음 거절 2/2로 복구.</li>
+  <li class="bad"><b>0/2 → 2/2</b>재작성 용어의 hit를 exact와 같은 신뢰도로 취급해 답 없는 질문까지 “근거를 찾았음”으로 올리는 문제도 benchmark로 찾았고, 원인 단계에서 고쳐 답 없음 거절 2/2로 복구했습니다.</li>
  </ol>
 </div></section>
 
@@ -276,9 +278,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <ul>
   <li>깨진 JSON, 형식 오류, 숫자가 아닌 원소, 차원 불일치, NaN, ±inf</li>
   <li>원소는 유한하지만 제곱 노름이 overflow되는 벡터, 계산 결과가 유한하지 않은 cosine</li>
-  <li>손상된 행만 삭제해 다음 호출에서 재생성하고 정상 행은 유지</li>
-  <li>질문 임베딩 자체가 잘못된 경우 정상 캐시를 지우지 않고 semantic 경로만 중단 (단어 검색만 사용)</li>
-  <li>대체 동작의 예외 범위를 <code>sqlite3.Error</code>로 제한해 프로그래밍 오류를 숨기지 않음</li>
+  <li>손상된 행만 삭제해 다음 호출에서 재생성하고 정상 행은 유지합니다.</li>
+  <li>질문 임베딩 자체가 잘못된 경우 정상 캐시를 지우지 않고 semantic 경로만 중단합니다(단어 검색만 사용).</li>
+  <li>대체 동작의 예외 범위를 <code>sqlite3.Error</code>로 제한해 프로그래밍 오류를 숨기지 않습니다.</li>
  </ul></div>
 <h3 style="margin:36px 0 8px">LM358 benchmark 요약 (기록된 한 번의 실행)</h3>
  <div class="scroll"><table class="stack bm"><thead><tr><th>Provider</th><th class="n">인용 페이지 정확도</th><th class="n">Recall@5</th><th class="n">답 없음 거절</th><th class="n">잘못된 "확인 안 됨"</th><th class="n">평균 지연</th></tr></thead><tbody>
@@ -294,8 +296,8 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <p class="uh-more">이 도구는 답변 텍스트의 정확성을 보증하지 않습니다. 서버가 통제하는 것은 인용 메타데이터(페이지·발췌)의 무결성입니다. 복잡한 표가 있는 페이지는 PDF 텍스트 추출 한계로 여전히 어렵고, 상용 제품이나 정확도 보증을 주장하지 않습니다.</p>
 <div id="verify"><p>시험 종류가 서로 달라 숫자를 합치지 않았습니다.</p><div class="tiers">
   <div class="box"><h3>① 자동 시험 <span>저장소 기록</span></h3><ul><li>기능 개발을 마친 시점의 커밋 <code>415292c</code>에서 자동 시험 <b>104개가 모두 통과</b>했습니다(<code>104 passed, 1 warning</code>)</li><li>범위: PDF 파싱, 검색, 업로드·API, Ollama가 없을 때의 대체 동작, 근거 ID 안전성, Hybrid 3상태, 임베딩 캐시 자가 복구, 수치 overflow</li></ul></div>
-  <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행</li><li>답 없는 질문의 "확인되지 않음"(근거 0개)와 Ollama 없이도 Hybrid가 동작함을 확인</li><li>짧은 질문에서 단어 검색이 놓치는 사례 1건 관찰(합성 문서 실행 화면)</li></ul></div>
-  <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 고른 인용은 실행마다 달라질 수 있어서, 항상 맞는 값으로 보지 않습니다.</li><li>마지막 점검 때 전체 benchmark를 다시 돌리지 않아 표는 그 전 값</li></ul></div>
+  <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행했습니다.</li><li>답 없는 질문의 "확인되지 않음"(근거 0개)와 Ollama 없이도 Hybrid가 동작함을 확인했습니다.</li><li>짧은 질문에서 단어 검색이 놓치는 사례 1건을 관찰했습니다(합성 문서 실행 화면).</li></ul></div>
+  <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 고른 인용은 실행마다 달라질 수 있어서, 항상 맞는 값으로 보지 않습니다.</li><li>마지막 점검 때 전체 benchmark를 다시 돌리지 않아 표는 그 전 값입니다.</li></ul></div>
  </div></div>
 <div id="role"><h3>개발과 검증 방식</h3><ul>
   <li>마지막 검토는 코드를 고치지 않는 별도 AI 세션에 맡겼습니다.</li>
@@ -377,10 +379,10 @@ const COLS=[['1 · 검색',[['lex','FTS5 / BM25','exact → fallback 순'],['ing
  ['3 · 답변',[['ext','Extractive','수치 후보 또는 발췌'],['llm','qwen3:8b 근거 기반 답변','evidence id를 골라 반환']]],
  ['4 · 서버 검증',[['val','evidence-id 화이트리스트','목록 밖 id 폐기'],['out','답 + 인용','서버가 가진 페이지·발췌만']]]];
 const P={
- extractive:{n:'Extractive',on:['ing','lex','ext','out'],s:['업로드 PDF를 페이지 단위로 추출·색인','질문 토큰으로 FTS5 검색(exact → fallback)','근거 발췌 안에서 질문과 가까운 수치를 후보로 제시, 없으면 발췌 자체를 표시','검색된 SearchHit의 페이지·발췌가 그대로 인용. 근거가 없으면 unsupported와 인용 0개']},
- ollama:{n:'Ollama',on:['ing','lex','rw','llm','val','out'],s:['원문 질문으로 lexical 검색을 먼저 수행','1차 결과가 충분하지 않을 때만 재작성 용어로 빈 자리를 채움','모델은 검색된 근거(E1, E2…)만 보고 답과 사용한 evidence id를 JSON으로 반환','서버가 id를 화이트리스트와 대조. 유효한 id가 없으면 supported 대신 EVIDENCE_FOUND_UNRESOLVED']},
- hybrid:{n:'Hybrid',on:['ing','lex','rw','llm','val','out'],s:['lexical 검색을 항상 우선, 강한 exact 근거가 있으면 그대로 사용','필요할 때만 Ollama의 도움을 받음. Ollama가 없으면 발췌 방식(extractive)으로 전환','모델이 unsupported라 해도 원문 exact 근거가 있으면 EVIDENCE_FOUND_UNRESOLVED로 올려 실제 페이지를 보여 줌','약한 fallback·재작성 매치만 있으면 unsupported 유지']},
- emb:{n:'Hybrid + Embedding',on:['ing','lex','rw','emb','llm','val','out'],s:['Hybrid의 검색 결과를 그대로 먼저 얻음 (충분하면 임베딩은 호출하지 않음)','부족할 때만 문서 chunk를 지연 임베딩(캐시)하고 질문과 cosine 유사도로 순위화','lexical·semantic 순위를 reciprocal-rank fusion으로 합침. semantic-only hit는 별도 표시','답변 단계는 Hybrid와 동일. 임베딩은 검색 보조일 뿐 답을 만들지 않음']}};
+ extractive:{n:'Extractive',on:['ing','lex','ext','out'],s:['업로드 PDF를 페이지 단위로 추출·색인합니다.','질문 토큰으로 FTS5 검색(exact → fallback)을 수행합니다.','근거 발췌 안에서 질문과 가까운 수치를 후보로 제시하고, 없으면 발췌 자체를 표시합니다.','검색된 SearchHit의 페이지·발췌가 그대로 인용됩니다. 근거가 없으면 unsupported와 인용 0개를 반환합니다.']},
+ ollama:{n:'Ollama',on:['ing','lex','rw','llm','val','out'],s:['원문 질문으로 lexical 검색을 먼저 수행합니다.','1차 결과가 충분하지 않을 때만 재작성 용어로 빈 자리를 채웁니다.','모델은 검색된 근거(E1, E2…)만 보고 답과 사용한 evidence id를 JSON으로 반환합니다.','서버가 id를 화이트리스트와 대조합니다. 유효한 id가 없으면 supported 대신 EVIDENCE_FOUND_UNRESOLVED로 표시합니다.']},
+ hybrid:{n:'Hybrid',on:['ing','lex','rw','llm','val','out'],s:['lexical 검색을 항상 우선하고, 강한 exact 근거가 있으면 그대로 사용합니다.','필요할 때만 Ollama의 도움을 받습니다. Ollama가 없으면 발췌 방식(extractive)으로 전환합니다.','모델이 unsupported라 해도 원문 exact 근거가 있으면 EVIDENCE_FOUND_UNRESOLVED로 올려 실제 페이지를 보여 줍니다.','약한 fallback·재작성 매치만 있으면 unsupported를 유지합니다.']},
+ emb:{n:'Hybrid + Embedding',on:['ing','lex','rw','emb','llm','val','out'],s:['Hybrid의 검색 결과를 그대로 먼저 얻습니다(충분하면 임베딩은 호출하지 않습니다).','부족할 때만 문서 chunk를 지연 임베딩(캐시)하고 질문과 cosine 유사도로 순위화합니다.','lexical·semantic 순위를 reciprocal-rank fusion으로 합칩니다. semantic-only hit는 별도로 표시합니다.','답변 단계는 Hybrid와 동일합니다. 임베딩은 검색 보조일 뿐 답을 만들지 않습니다.']}};
 let prov='extractive';
 $('provSeg').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${k===prov}">${esc(v.n)}</button>`).join('');
 $('lay').innerHTML=COLS.map(([t,ns])=>`<div class="col"><b>${esc(t)}</b>${ns.map(n=>`<div class="nd" data-n="${n[0]}">${esc(n[1])}<small>${esc(n[2])}</small></div>`).join('')}</div>`).join('');

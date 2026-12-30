@@ -144,6 +144,7 @@ table.spells tr.fire td:first-child{color:var(--fire)}table.spells tr.frost td:f
 .pips{display:flex;gap:10px;margin:2px 0 14px}
 .pips i{width:34px;height:34px;border-radius:50%;border:2px solid var(--rule);background:transparent;display:block;transition:.15s}
 .pips i.on{border-color:var(--g);background:radial-gradient(circle,var(--g) 0 34%,var(--g2) 36% 100%);box-shadow:0 0 18px color-mix(in srgb,var(--g) 40%,transparent)}
+@media screen{.pips i.refilling{border-color:var(--am);border-style:dashed;background:color-mix(in srgb,var(--am) 14%,transparent)}}
 .meter{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--rule);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;width:0;background:var(--g)}
 .phase{display:flex;gap:4px;margin:20px 0 10px;min-height:72px}

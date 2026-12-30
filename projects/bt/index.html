@@ -12,7 +12,28 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}
+.wf-wrap{margin-top:20px;max-width:560px}
+.wf-wrap svg.dia{margin-top:0}
+.wf-node{cursor:pointer;outline:none}
+.wf-node rect{transition:fill .2s ease,stroke .2s ease,stroke-width .2s ease}
+.wf-node:hover rect,.wf-node:focus-visible rect{stroke:var(--tone,#6ea0dc);stroke-width:2}
+.wf-node.is-on rect{stroke:var(--tone,#6ea0dc);stroke-width:2.4;fill:color-mix(in srgb,var(--tone,#6ea0dc) 22%,transparent)}
+.wf-node.is-on rect.hw{stroke:var(--copper,#d49a52);fill:color-mix(in srgb,var(--copper,#d49a52) 22%,transparent)}
+.wf-edge .ln{transition:stroke .2s ease,stroke-width .2s ease}
+.wf-edge .tip{transition:fill .2s ease}
+.wf-edge.is-on .ln{stroke:var(--tone,#6ea0dc);stroke-width:2.2}
+.wf-edge.is-on .tip{fill:var(--tone,#6ea0dc)}
+.wf-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.wf-ctl .btn{padding:6px 12px;font-size:12.5px}
+.wf-step-num{margin-left:auto;font:600 12px var(--mono);color:var(--tone,#6ea0dc)}
+.wf-panel{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--tone,#6ea0dc);border-radius:10px;padding:12px 14px;box-sizing:border-box;max-width:100%}
+.wf-panel-k{font:600 11.5px var(--mono);color:var(--tone,#6ea0dc);letter-spacing:.04em;margin-bottom:4px}
+.wf-panel-t{font-size:14.5px;line-height:1.65;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:break-word}
+html[data-wf-static="1"] .wf-ctl{display:none}
+html[data-wf-static="1"] .wf-node rect,html[data-wf-static="1"] .wf-edge .ln,html[data-wf-static="1"] .wf-edge .tip{transition:none}
+@media (prefers-reduced-motion:reduce){.wf-node rect,.wf-edge .ln,.wf-edge .tip{transition:none!important}}
+</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
 </head>
 <body>
@@ -52,13 +73,24 @@
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
-<div class="blk" id="s1"><h3>명령이 전등까지 가는 길</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="스마트폰 앱의 명령이 Bluetooth로 Arduino에 가고, 서보모터가 기존 스위치를 눌러 전등이 켜지거나 꺼지는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">스마트폰 앱</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">1 = ON, 0 = OFF 전송</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="hw" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Arduino</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">Bluetooth로 명령 수신</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">서보모터</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">기존 벽 스위치를 누름</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">전등</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">켜지거나 꺼짐</text></svg><figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 동작 순서를 그린 것입니다.</figcaption></figure></div>
+<div class="blk" id="s1"><h3>명령이 전등까지 가는 길</h3><figure class="wide wf-wrap" id="wf-bt"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="스마트폰 앱의 명령이 Bluetooth로 Arduino에 가고, 서보모터가 기존 스위치를 눌러 전등이 켜지거나 꺼지는 흐름"><g class="wf-node is-on" data-step="0" role="button" tabindex="0" aria-pressed="true" aria-label="1단계: 스마트폰 앱 명령 전송"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">스마트폰 앱</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">1 = ON, 0 = OFF 전송</text></g><g class="wf-edge" data-edge="1"><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/></g><g class="wf-node" data-step="1" role="button" tabindex="0" aria-pressed="false" aria-label="2단계: Arduino Bluetooth 명령 수신"><rect class="hw" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Arduino</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">Bluetooth로 명령 수신</text></g><g class="wf-edge" data-edge="2"><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/></g><g class="wf-node" data-step="2" role="button" tabindex="0" aria-pressed="false" aria-label="3단계: 서보모터 스위치 조작"><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">서보모터</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">기존 벽 스위치를 누름</text></g><g class="wf-edge" data-edge="3"><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/></g><g class="wf-node" data-step="3" role="button" tabindex="0" aria-pressed="false" aria-label="4단계: 전등 켜짐·꺼짐"><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">전등</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">켜지거나 꺼짐</text></g></svg>
+<div class="wf-ctl cta" role="group" aria-label="동작 흐름 단계 제어">
+ <button type="button" class="btn" data-act="prev" aria-label="이전 단계">이전</button>
+ <button type="button" class="btn" data-act="play" aria-pressed="false">자동 재생</button>
+ <button type="button" class="btn" data-act="next" aria-label="다음 단계">다음</button>
+ <span class="wf-step-num" aria-live="off">1 / 4</span>
+</div>
+<div class="wf-panel" aria-live="polite">
+ <div class="wf-panel-k">STEP 1 · 스마트폰 앱</div>
+ <p class="wf-panel-t">MIT App Inventor로 직접 만든 스마트폰 앱에서 Bluetooth로 1(ON) 또는 0(OFF) 명령을 보냅니다.</p>
+</div>
+<figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 각 단계를 누르거나 버튼으로 동작 순서를 따라가며 볼 수 있습니다.</figcaption></figure></div>
 <div class="blk" id="s2"><h3>동작</h3><p>앱은 MIT App Inventor로 직접 만들었습니다. 앱이 Bluetooth로 1을 보내면 서보가 ON 쪽, 0을 보내면 OFF 쪽으로 스위치를 누르고, 300 ms 뒤 중립 위치로 돌아와 스위치에 계속 힘을 주지 않습니다. 보드에 단 버튼(D8)으로도 직접 켜고 끌 수 있어 통신이 없어도 쓸 수 있습니다.</p><figure class="photo"><img src="media/app.jpg" width="540" height="1210" alt="블루투스 연결 시작·해제 버튼과 큰 ON, OFF 버튼이 있는 스마트폰 앱 화면" style="max-height:420px"><figcaption><i class="ev">실행 기록</i> <b>조작 앱.</b> MIT App Inventor로 직접 만든 화면입니다.</figcaption></figure></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>소스 기준 동작: 1 → ON, 0 → OFF, 누른 뒤 중립 복귀, D8 버튼 수동 조작</li><li>직접 만들어 회사에 적용해 사용</li></ul></div>
+<div class="blk" id="d1"><h3>확인한 것</h3><ul><li>소스 기준 동작은 1 → ON, 0 → OFF, 누른 뒤 중립 복귀, D8 버튼 수동 조작입니다.</li><li>직접 만들어 회사에 적용해 사용했습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="blk" id="d2"><ul><li>Bluetooth 모듈의 모델명과 시험 수치는 따로 기록하지 않았습니다.</li><li>서보 각도는 당시 기구물 기준 값입니다.</li></ul></div>
@@ -74,5 +106,66 @@
 
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function(){
+  var root=document.getElementById('wf-bt');
+  if(!root)return;
+  var isStatic=/[?&](static|reduced)\b/.test(location.search);
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(isStatic)document.documentElement.dataset.wfStatic='1';
+  var steps=[
+    {k:'STEP 1 · 스마트폰 앱',t:'MIT App Inventor로 직접 만든 스마트폰 앱에서 Bluetooth로 1(ON) 또는 0(OFF) 명령을 보냅니다.'},
+    {k:'STEP 2 · Arduino (Bluetooth 수신 · D8 수동 버튼)',t:'Arduino가 Bluetooth로 명령을 받아 동작을 제어합니다. 통신이 없어도 보드에 단 D8 버튼으로 직접 켜고 끌 수 있습니다.'},
+    {k:'STEP 3 · 서보모터 (조작 후 중립 복귀)',t:'1이면 ON 쪽, 0이면 OFF 쪽으로 기존 벽 스위치를 누른 뒤 300 ms 후 중립 위치로 돌아와 스위치에 계속 힘을 주지 않습니다.'},
+    {k:'STEP 4 · 전등 (배선 변경 없음)',t:'기존 벽면 배선은 바꾸지 않고 물리 스위치를 눌러 전등을 켜거나 끕니다. 서보 각도는 당시 기구물 기준 값입니다.'}
+  ];
+  var nodes=[].slice.call(root.querySelectorAll('.wf-node'));
+  var edges=[].slice.call(root.querySelectorAll('.wf-edge'));
+  var numEl=root.querySelector('.wf-step-num');
+  var kEl=root.querySelector('.wf-panel-k');
+  var tEl=root.querySelector('.wf-panel-t');
+  var playBtn=root.querySelector('[data-act="play"]');
+  var idx=0,timer=null;
+  function show(n){
+    idx=(n+steps.length)%steps.length;
+    nodes.forEach(function(el,i){
+      var on=i===idx;
+      el.classList.toggle('is-on',on);
+      el.setAttribute('aria-pressed',on?'true':'false');
+    });
+    edges.forEach(function(el,i){
+      el.classList.toggle('is-on',i<idx);
+    });
+    if(numEl)numEl.textContent=(idx+1)+' / '+steps.length;
+    if(kEl)kEl.textContent=steps[idx].k;
+    if(tEl)tEl.textContent=steps[idx].t;
+  }
+  function stop(){
+    if(timer){clearInterval(timer);timer=null;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','false');playBtn.textContent='자동 재생';}
+  }
+  function togglePlay(){
+    if(isStatic||reduced)return;
+    if(timer){stop();return;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','true');playBtn.textContent='일시정지';}
+    timer=setInterval(function(){show(idx+1);},2200);
+  }
+  if(reduced&&playBtn){playBtn.disabled=true;playBtn.title='움직임 줄이기 설정이 켜져 있습니다';}
+  nodes.forEach(function(el,i){
+    el.addEventListener('click',function(){stop();show(i);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(i);}
+      else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stop();show(idx+1);nodes[idx].focus();}
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stop();show(idx-1);nodes[idx].focus();}
+    });
+  });
+  var prevBtn=root.querySelector('[data-act="prev"]');
+  var nextBtn=root.querySelector('[data-act="next"]');
+  if(prevBtn)prevBtn.addEventListener('click',function(){stop();show(idx-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){stop();show(idx+1);});
+  if(playBtn)playBtn.addEventListener('click',togglePlay);
+  show(0);
+})();
+</script>
 </body>
 </html>

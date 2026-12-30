@@ -160,3 +160,25 @@ td code,th code{white-space:nowrap}
 /* 숫자 줄 마지막 칸이 잘리지 않게 */
 .stats>*{min-width:0}
 .stats>* *{white-space:normal!important}
+
+/* 페이지 전용: 어두운 배경 요약 본문 흰색, 파란 라벨(#6ea0dc), 10 mm 게이트·모바일 0 오버플로 */
+.gate-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:4px}
+.readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+.readout div{min-width:0;overflow-wrap:anywhere}
+.readout span.x{color:var(--red)}
+@media(max-width:700px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen{
+ :root:not([data-theme=light]) #overview p,
+ :root:not([data-theme=light]) #overview li,
+ :root:not([data-theme=light]) #overview td,
+ :root:not([data-theme=light]) #overview .lead,
+ :root:not([data-theme=light]) #overview .callout,
+ :root:not([data-theme=light]) .uh-sum p,
+ :root:not([data-theme=light]) .uh-sum .tags li{color:#f5f5f7}
+ :root:not([data-theme=light]) .eyebrow,
+ :root:not([data-theme=light]) .lvl b,
+ :root:not([data-theme=light]) .uh-sum .kv,
+ :root:not([data-theme=light]) .qa h3,
+ :root:not([data-theme=light]) .chain>li::before,
+ :root:not([data-theme=light]) details.dd summary{color:#6ea0dc}
+}

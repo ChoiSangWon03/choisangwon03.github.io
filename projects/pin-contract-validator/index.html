@@ -44,22 +44,22 @@
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">선언 입력 14개와 HAL C 코드 12개를 실행한 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
   </div>
  </div>
- <dl class="uh-stats"><div><dt>합성 케이스의 PASS/FAIL/UNKNOWN</dt><dd>26</dd></div><div><dt>1차 테스트</dt><dd>55/55</dd></div><div><dt>1차에서 검출한 오류 종류</dt><dd>9</dd></div><div><dt>1차에서 UNKNOWN 유지</dt><dd>4</dd></div></dl>
+ <dl class="uh-stats"><div><dt>합성 케이스 판정</dt><dd>26건</dd><small>선언 14 + HAL C 12</small></div><div><dt>1차 단위 테스트(선언)</dt><dd>55/55</dd><small>오류 9종 검출 · UNKNOWN 4건</small></div><div><dt>2차 단위 테스트(HAL C)</dt><dd>37/37</dd><small>CLI 36회 실행(12건 × 3회)</small></div><div><dt>합성 판정 분포</dt><dd>3 · 15 · 8</dd><small>PASS 3 · FAIL 15 · UNKNOWN 8</small></div></dl>
 </div>
 </section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <div class="head"><h2>무엇을, 왜 만들었나</h2><p class="uh-intro">근거가 부족하면 UNKNOWN으로 남기고, 보고서에는 입력의 SHA-256을 함께 기록합니다.</p>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>회로 연결과 펌웨어 핀 설정을 검토한 STM32F401 핀·AF 표와 대조하는 도구입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 입력 26개: PASS 3 · FAIL 15 · UNKNOWN 8</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>KiCad·PCB</li><li>STM32</li><li>C/C++</li><li>정적 분석</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>STM32F401의 핀 기능표를 기준으로 회로 배선과 펌웨어 설정이 일치하는지 검사합니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 입력 26건(PASS 3 · FAIL 15 · UNKNOWN 8), 1차 테스트 55/55 · 2차 HAL C 테스트 37/37</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>컴파일된 펌웨어, 실제 MCU 레지스터, 실물 보드</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>KiCad·PCB</li><li>STM32</li><li>C/C++</li><li>정적 분석</li></ul></div></div>
  <p>같은 신호(<code>console_tx</code> 등)에 대해 보드 배선 요구의 의도, KiCad 넷리스트의 물리 연결, 펌웨어의 핀·기능 선언이 서로 맞는지 검토된 STM32F401 핀·AF 프로필과 대조합니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
-  <div class="st"><small>입력</small><b>KiCad XML · 보드 배선 요구서 · 펌웨어 선언</b><p>선언 JSON 또는 지원 범위의 HAL C 초기화 코드(<code>hal_adapter.py</code>를 읽으며, C를 컴파일하거나 실행하지는 않습니다).</p></div>
+  <div class="st"><small>입력</small><b>KiCad XML · 보드 배선 요구서 · 펌웨어 선언</b><p>선언 JSON 또는 HAL C 초기화 코드를 입력받습니다. <code>hal_adapter.py</code>가 지원 범위의 HAL C 초기화 코드를 정적으로 분석하며, C를 컴파일하거나 실행하지는 않습니다.</p></div>
   <div class="st"><small>기준</small><b>검토된 핀·AF 프로필</b><p>DS10086 Rev 5 Preliminary와 RM0368에서 검토한 부분만 표로 만들었습니다. 표에 없는 것은 추측하지 않습니다.</p></div>
   <div class="st hl"><small>판정</small><b>engine.py</b><p>FAIL, UNKNOWN, PASS 순으로 우선합니다. AF 번호만 보고 UART 방향을 정하지 않습니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span></div></div>
   <div class="st"><small>근거 출력</small><b>report.json · .md</b><p>검사 ID마다 코드와 관측값을 남기고 입력 SHA-256을 기록합니다. 같은 입력이면 출력도 같습니다.</p></div>
  </div>
- <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 저장소 구조를 풀어 쓴 <span class="explain">설명용 그림</span>입니다.</p>
+ <p class="cap-line"><span class="explain">설명용 그림</span><span>저장소 구조를 풀어 쓴 흐름도입니다. 실제 실행 결과가 아닙니다.</span></p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul>
    <li>입력 읽기(<code>inputs.py</code>)와 판정(<code>engine.py</code>)을 분리한 Python CLI</li>
@@ -76,7 +76,7 @@
 <section class="scene dim" id="matrix"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <div class="head"><h3 class="uh-h">합성 입력 26개가 각각 어떤 판정을 받는가</h3>
- <p>선언 입력 14개는 정상 입력에 오류를 하나씩 심거나 근거를 일부 뺀 것이고, HAL C 12개는 HAL C 코드를 바꿔 본 것입니다. 칸을 누르면 어느 단계에서 어떤 코드로 판정했는지 나옵니다. 아래 도식에서 붉은 칸이 문제가 확인된 단계입니다.</p></div>
+ <p>선언 입력 14개는 정상 입력에 오류를 하나씩 심거나 근거를 일부 뺀 것이고, HAL C 12개는 HAL C 코드를 바꿔 본 것입니다. 칸을 누르면 어느 단계에서 어떤 코드로 판정했는지 나옵니다. 아래 도식에서는 확인된 불일치(빨강), 근거 부족(노랑), 선행 검사 때문에 보류된 후속 검사(회색 점선)를 사유 코드와 함께 구분해 보여 줍니다.</p></div>
  <div class="xp" id="xp"></div>
  <div class="static fold" aria-label="표로 보기"><div class="scroll"><table class="stack"><thead><tr><th>그룹</th><th>케이스</th><th>변이</th><th>판정</th><th>코드</th></tr></thead><tbody><tr><td>선언</td><td><code>P00</code></td><td>정상: GPIO별 같은 AF 번호 재사용 허용</td><td>PASS</td><td>—</td></tr><tr><td>선언</td><td><code>F01</code></td><td>PA2: USART1_TX 불가능 조합</td><td>FAIL</td><td>E_AF_MAPPING, U_BLOCKED</td></tr><tr><td>선언</td><td><code>F02</code></td><td>PA2: AF7 대신 AF6 선언</td><td>FAIL</td><td>E_AF_SELECTION</td></tr><tr><td>선언</td><td><code>F03</code></td><td>PA2: RUN profile USART2_TX/TIM5_CH3 동시 점유</td><td>FAIL</td><td>E_PIN_CONFLICT, U_BLOCKED</td></tr><tr><td>선언</td><td><code>F04</code></td><td>J1의 UART RX/TX 배선 교환</td><td>FAIL</td><td>E_CONNECTION_INTENT, E_CONNECTION_INTENT</td></tr><tr><td>선언</td><td><code>F05</code></td><td>PA5: output 의도에 input mode</td><td>FAIL</td><td>E_GPIO_MODE</td></tr><tr><td>선언</td><td><code>F06</code></td><td>PA13: SWD 보존 중 일반 GPIO 점유</td><td>FAIL</td><td>E_DEBUG_RESERVED, U_BLOCKED</td></tr><tr><td>선언</td><td><code>F07</code></td><td>J1.2 required peer 미연결</td><td>FAIL</td><td>E_REQUIRED_PEER</td></tr><tr><td>선언</td><td><code>F08</code></td><td>PA2: physical pin 16 대신 17 선언</td><td>FAIL</td><td>E_PACKAGE_PIN, U_BLOCKED</td></tr><tr><td>선언</td><td><code>F09</code></td><td>USART2 RX enable OFF</td><td>FAIL</td><td>E_PERIPHERAL_DISABLED</td></tr><tr><td>선언</td><td><code>U01</code></td><td>J1.2 미관측 + library inventory 없음</td><td>UNKNOWN</td><td>U_PIN_UNOBSERVED</td></tr><tr><td>선언</td><td><code>U02</code></td><td>미지원 firmware MCU</td><td>UNKNOWN</td><td>U_UNSUPPORTED_TARGET</td></tr><tr><td>선언</td><td><code>U03</code></td><td>불완전 firmware 선언 / PA2 항목 없음</td><td>UNKNOWN</td><td>U_FIRMWARE_INCOMPLETE, U_FIRMWARE_INCOMPLETE</td></tr><tr><td>선언</td><td><code>U04</code></td><td>.ioc 유래 function만 있고 selector 미관측</td><td>UNKNOWN</td><td>U_AF_UNOBSERVED, U_AF_UNOBSERVED</td></tr><tr><td>HAL C</td><td><code>normal</code></td><td>정상: USART2 PA2/PA3, AF7</td><td>PASS</td><td>—</td></tr><tr><td>HAL C</td><td><code>wrong_af</code></td><td>AF7 대신 AF5_SPI1을 선언</td><td>FAIL</td><td>E_AF_SELECTION</td></tr><tr><td>HAL C</td><td><code>wrong_port</code></td><td>GPIOA 대신 GPIOB를 초기화</td><td>FAIL</td><td>E_FIRMWARE_SIGNAL_MISSING</td></tr><tr><td>HAL C</td><td><code>missing_pin</code></td><td>PA3 선언이 빠짐</td><td>FAIL</td><td>E_FIRMWARE_SIGNAL_MISSING</td></tr><tr><td>HAL C</td><td><code>conflict</code></td><td>PA2를 GPIO 출력과 USART2_TX가 동시에 점유</td><td>FAIL</td><td>E_PIN_CONFLICT</td></tr><tr><td>HAL C</td><td><code>swd_conflict</code></td><td>SWD 핀 PA13을 일반 GPIO로 점유</td><td>FAIL</td><td>E_DEBUG_RESERVED</td></tr><tr><td>HAL C</td><td><code>unsupported</code></td><td>지원하지 않는 C 패턴(매크로 핀 지정)</td><td>UNKNOWN</td><td>U_C_UNSUPPORTED</td></tr><tr><td>HAL C</td><td><code>insufficient</code></td><td>C 초기화에서 Mode 줄이 빠져 정보 부족</td><td>UNKNOWN</td><td>U_C_FIELD</td></tr><tr><td>HAL C</td><td><code>usart1_unreviewed</code></td><td>USART1 사용(이 프로필에서 검토하지 않은 매핑)</td><td>UNKNOWN</td><td>U_C_MAPPING</td></tr><tr><td>HAL C</td><td><code>no_main</code></td><td>main.c가 없어 USART enable 여부를 관측하지 못함</td><td>UNKNOWN</td><td>U_ENABLE_UNOBSERVED</td></tr><tr><td>HAL C</td><td><code>normal_usart1</code></td><td>정상: USART1 케이스(별도 배선 요구서)</td><td>PASS</td><td>—</td></tr><tr><td>HAL C</td><td><code>usart1_rx_disabled</code></td><td>USART1 RX가 비활성(UART_MODE_TX)</td><td>FAIL</td><td>E_PERIPHERAL_DISABLED</td></tr></tbody></table></div></div>
  <p class="small" style="font-size:12.5px;color:var(--ink2);margin-top:12px">기대 판정은 같은 개발자가 시험 입력에 미리 적어 둔 값이며, 제3자의 맹검 평가는 아닙니다. 모든 입력은 합성 입력입니다.</p>
@@ -86,13 +86,23 @@
  
  <div class="head"><h3 class="uh-h">무엇을 FAIL로, 무엇을 UNKNOWN으로 두는가</h3></div>
  <div class="cols">
-  <div class="box"><h3>판정</h3><ul>
-   <li>FAIL &gt; UNKNOWN &gt; PASS 순으로 집계</li>
-   <li>AF 번호만으로 UART 방향(TX/RX)을 결정하지 않음</li>
-   <li>앞선 검사가 FAIL/UNKNOWN이면 같은 신호의 후속 검사는 차단 사유와 함께 UNKNOWN으로 남김</li></ul></div>
+  <div class="box"><h3>판정 규칙</h3><ul>
+   <li>FAIL &gt; UNKNOWN &gt; PASS 순으로 집계합니다</li>
+   <li>AF 번호만으로 UART 방향(TX/RX)을 결정하지 않습니다</li>
+   <li>앞선 검사가 FAIL 또는 UNKNOWN이면 같은 신호의 후속 검사는 차단 사유(<code>U_BLOCKED</code>)와 함께 UNKNOWN으로 남깁니다</li></ul></div>
   <div class="box"><h3>근거 출력</h3><ul>
-   <li>검사 ID, 코드, 관측값, 입력 SHA-256을 보고서에 기록</li>
-   <li>같은 입력은 같은 보고서(결정적 출력)</li></ul></div>
+   <li>검사 ID, 사유 코드, 관측값, 입력 SHA-256을 보고서에 기록합니다</li>
+   <li>같은 입력은 바이트까지 같은 보고서를 만듭니다(결정적 출력)</li></ul></div>
+ </div>
+ <div class="cols">
+  <div class="box unk"><h3>USART1인데 <code>normal_usart1</code>은 PASS, <code>usart1_unreviewed</code>는 UNKNOWN인 이유</h3><ul>
+   <li>M02 검토 프로필(<code>stm32f401ret6-lqfp64-hal-reviewed-subset-v1</code>)에 등록된 USART1 매핑은 <b><code>PA9</code>(LQFP64 핀 42, <code>USART1_TX</code>, AF7)</b>과 <b><code>PA10</code>(핀 43, <code>USART1_RX</code>, AF7)</b>뿐입니다.</li>
+   <li><code>normal_usart1</code>은 검토 범위 안의 <code>PA9</code>/<code>PA10</code>(AF7)과 별도 USART1 배선 요구서를 사용해 <b>PASS</b>가 됩니다.</li>
+   <li><code>usart1_unreviewed</code>는 같은 <code>USART1</code>·<code>AF7</code>이라도 프로필에 없는 <b><code>PB6</code>/<code>PB7</code></b>을 사용했으므로, 미검토 핀을 추측하지 않고 <code>U_C_MAPPING</code> · <code>U_UNREVIEWED_GPIO</code> · <code>U_BLOCKED</code>로 <b>UNKNOWN</b>을 유지합니다.</li></ul></div>
+  <div class="box unk"><h3>둘 다 핀 선언이 빠졌는데 <code>U03</code>은 UNKNOWN, <code>missing_pin</code>은 FAIL인 이유</h3><ul>
+   <li>판정 기준은 펌웨어 선언의 <b>완전성(<code>complete</code>)</b>입니다.</li>
+   <li><code>U03</code>은 입력 JSON에 <code>"complete": false</code>가 명시된 불완전 선언이므로, <code>PA2</code>가 없는 상태를 확정된 누락으로 단정하지 않고 <b>UNKNOWN</b>(<code>U_FIRMWARE_INCOMPLETE</code>)으로 남깁니다.</li>
+   <li><code>missing_pin</code>은 <code>msp.c</code>와 <code>main.c</code>가 지원 문법으로 완전 추출(<code>complete: true</code>)된 상태에서 필수 신호 <code>PA3</code> 선언만 빠져 있으므로, 확인된 불일치인 <b>FAIL</b>(<code>E_FIRMWARE_SIGNAL_MISSING</code>)로 판정합니다.</li></ul></div>
  </div>
 </div></section>
 

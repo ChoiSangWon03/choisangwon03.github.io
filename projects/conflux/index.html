@@ -16,7 +16,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 </script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--mt:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]),:root:not([data-theme=light]) :is(.hero,.dark){--cobalt:var(--tone);--mt:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
@@ -78,10 +78,10 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <div id="achieve">
     <h3>구현 성과</h3>
     <ul class="ach">
-     <li><b class="num">3 종류</b><span>Claude Code · Codex · PowerShell을 한 그룹에서 병렬 실행하고, Pane 이동 때 프로세스를 다시 시작하지 않음 <i class="ev rec">실행 기록</i></span></li>
-     <li><b class="num">0 → 1.69 MB</b><span>한 Pane의 출력 처리가 늦어지는 동안 다른 Pane이 받은 출력입니다. 선로가 하나였을 때는 0바이트였습니다. <i class="ev rec">실행 기록</i> 합성 부하</span></li>
-     <li><b class="num">3,033 → 14.9 ms</b><span>같은 조건에서 세 번째 셸의 echo 왕복 시간 <i class="ev rec">실행 기록</i> 합성 부하</span></li>
-     <li><b class="num">17 / 25</b><span>ConPTY와 xterm.js 기본값의 글자 폭 불일치 샘플. 로컬 폭 규칙(78줄)으로 25개 모두 일치 <i class="ev rec">실행 기록</i></span></li>
+     <li><b class="num">3 종류</b><span>Claude Code · Codex · PowerShell을 한 그룹에서 병렬 실행하며, Pane 이동 때 프로세스를 다시 시작하지 않습니다. <i class="ev rec">실행 기록</i></span></li>
+     <li><b class="num">0 → 1.69 MB</b><span>한 Pane의 출력 처리가 늦어지는 동안 다른 Pane이 받은 출력입니다(합성 부하). 선로가 하나였을 때는 0바이트였습니다. <i class="ev rec">실행 기록</i></span></li>
+     <li><b class="num">3,033 → 14.9 ms</b><span>같은 조건(합성 부하)에서 세 번째 셸의 echo 왕복 시간입니다. <i class="ev rec">실행 기록</i></span></li>
+     <li><b class="num">17 / 25</b><span>ConPTY와 xterm.js 기본값의 글자 폭 불일치 샘플입니다. 로컬 폭 규칙(78줄)으로 25개 모두 일치시켰습니다. <i class="ev rec">실행 기록</i></span></li>
     </ul>
     <div class="scope" style="grid-template-columns:1fr;margin-top:18px">
      <div class="box no"><h3>구현하지 않은 것</h3><ul>
@@ -151,7 +151,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <section class="scene dim" id="s2" aria-labelledby="h2">
  <div class="wrap">
   <div class="head"><div class="eyebrow">장면 2 · 구조</div><h3 class="uh-h" id="h2">엔진은 UI와 다른 프로세스입니다</h3>
-  <p class="lead">구성 요소를 눌러 역할과 소스 위치를 확인하세요. 화면이 멈춰도 세션 수명·입출력·저장은 엔진이 계속 맡습니다.<i class="ev cr">설명용 그림</i></p></div>
+  <p class="lead">화면이 멈춰도 세션 수명·입출력·저장은 엔진이 계속 맡습니다. 각 구성 요소를 선택하면 역할과 소스 위치가 표시됩니다.<i class="ev cr">설명용 그림</i></p></div>
   <div class="arch">
    <div class="archsvg"><svg id="archsvg" viewBox="0 0 760 480" role="group" aria-label="시스템 구조도. 구성 요소 버튼을 선택하면 오른쪽에 설명이 나옵니다."></svg></div>
    <div class="detail" id="archdetail" aria-live="polite"></div>
@@ -175,7 +175,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <section class="scene dim" id="s4" aria-labelledby="h4">
  <div class="wrap">
   <div class="head"><div class="eyebrow">장면 4 · 프로세스 생명 주기</div><h3 class="uh-h" id="h4">프로세스 생성부터 정리까지</h3>
-  <p class="lead">세션 하나는 Job Object 하나, ConPTY 하나, 셸 프로세스 하나입니다. 세 가지 종료 경로를 눌러 보세요. 어느 경로든 자손 프로세스가 남지 않도록 같은 Job으로 정리합니다.<i class="ev sim">시뮬레이션</i> 코드 규칙</p></div>
+  <p class="lead">세션 하나는 Job Object 하나, ConPTY 하나, 셸 프로세스 하나입니다. 어느 종료 경로든 자손 프로세스가 남지 않도록 같은 Job으로 정리합니다.<i class="ev sim">시뮬레이션</i></p></div>
   <div class="chips" id="lifeBtns" role="group" aria-label="종료 경로 선택"><button type="button" data-p="stop" aria-pressed="false">① 사용자가 중지(STOP)</button><button type="button" data-p="self" aria-pressed="false">② 셸이 스스로 종료</button><button type="button" data-p="close" aria-pressed="false">③ 앱 창을 닫음</button><button type="button" data-p="reset" aria-pressed="false">처음 상태</button></div>
   <div class="life">
    <div class="ptree" id="ptree" aria-live="polite"></div>
@@ -188,7 +188,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <section class="scene" id="s5" aria-labelledby="h5">
  <div class="wrap">
   <div class="head"><div class="eyebrow">장면 5 · 흐름 제어</div><h3 class="uh-h" id="h5">느린 Pane 하나가 전체를 막지 않게</h3>
-  <p class="lead">Pane 2의 소비를 지연시켜 보세요. 오른쪽은 엔진 <code>output.rs</code>의 전송 허용량(credit) 규칙을 그대로 다시 계산한 것입니다. 왼쪽은 이전 단일 선로 방식을 설명하기 위한 단순 모델입니다.</p></div>
+  <p class="lead">오른쪽은 엔진 <code>output.rs</code>의 전송 허용량(credit) 규칙을 그대로 다시 계산한 모델이며, 왼쪽은 이전 단일 선로 방식을 설명하기 위한 단순 모델입니다.</p></div>
   <div class="flow">
    <div class="fl"><h3>전: 단일 선로 <i class="ev con">설명용 그림</i></h3>
     <div class="lane"><div class="nm"><span>Pane 1 (빠름)</span><span id="a1">0 KB</span></div><div class="bar"><i id="ab1" style="width:0"></i></div></div>
@@ -200,14 +200,14 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <div class="out">Pane 1이 받은 출력 <b id="bo">0</b> KB</div></div>
   </div>
   <div class="ctl"><button class="btn pri" type="button" id="slowBtn" aria-pressed="false">Pane 2 소비 지연 시작</button><button class="btn" type="button" id="flowReset">처음부터</button><span class="small mute">8 KiB 조각 단위 · 한 세션 대기열 16개 + 보류 1개</span></div>
-  <p class="cap">실제 부하 시험 기록(ACK를 5초 보류한 CMD 3개): 보류 중 빠른 Pane 출력 0 → 1,691,354바이트, 세 번째 셸 echo 왕복 3,033 ms → 14.9 ms.<i class="ev rec">실행 기록</i> 합성 부하 위 막대는 규칙을 보이는 시뮬레이션이며 이 측정값이 아닙니다.</p>
+  <p class="cap"><i class="ev rec">실행 기록</i> 실제 합성 부하 시험(ACK를 5초 보류한 CMD 3개): 보류 중 빠른 Pane 출력 0 → 1,691,354바이트, 세 번째 셸 echo 왕복 3,033 ms → 14.9 ms. 위 막대는 규칙을 보이는 시뮬레이션이며 이 측정값이 아닙니다.</p>
  </div>
 </section>
 
 <section class="scene dim dark" id="s6" aria-labelledby="h6">
  <div class="wrap">
   <div class="head"><div class="eyebrow">장면 6 · 최소 수집</div><h3 class="uh-h" id="h6">대화는 저장하지 않고, 네 값과 기록 시각만 남깁니다</h3>
-  <p class="lead">Claude Hook의 입력에는 프롬프트와 응답이 들어 있습니다. 엔진의 <code>hook</code> 서브커맨드는 최상위 문자열 네 개만 골라 한 줄로 저장합니다.<i class="ev cr">시뮬레이션</i> 시험 입력</p></div>
+  <p class="lead">Claude Hook의 입력에는 프롬프트와 응답이 들어 있습니다. 엔진의 <code>hook</code> 서브커맨드는 최상위 문자열 네 개만 골라 한 줄로 저장합니다.<i class="ev cr">시뮬레이션</i></p></div>
   <div class="hk" id="hk">
    <div><h4>Hook이 받는 JSON (엔진 단위 시험의 입력을 줄인 예)</h4>
 <div class="code" id="hkin" tabindex="0"></div>
@@ -222,7 +222,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <section class="scene" id="s7" aria-labelledby="h7">
  <div class="wrap">
   <div class="head"><div class="eyebrow">장면 7 · 글자 폭</div><h3 class="uh-h" id="h7">같은 글자, 다른 칸 수</h3>
-  <p class="lead">ConPTY가 실제로 보고한 커서 이동 칸 수와 xterm.js 기본값을 비교했습니다. 불일치한 17개 줄을 켜 보세요. 로컬 폭 규칙을 적용하면 25개가 모두 ConPTY와 같습니다.<i class="ev rec">실행 기록</i></p></div>
+  <p class="lead">ConPTY가 실제로 보고한 커서 이동 칸 수와 xterm.js 기본값을 비교했습니다. 25개 중 17개가 불일치했으며, 로컬 폭 규칙을 적용하면 25개 모두 ConPTY와 같습니다.<i class="ev rec">실행 기록</i></p></div>
   <div class="chips"><button type="button" id="wOnly" aria-pressed="false">불일치만 보기</button></div>
   <div class="scroll"><table class="wtab" id="wtab"><thead><tr><th>샘플</th><th>이름</th><th class="r">ConPTY</th><th class="r">xterm.js 기본</th><th class="r">로컬 규칙</th><th></th></tr></thead><tbody></tbody></table></div>
   <p class="cap">한글·CJK는 처음부터 일치했고, 이모지·ZWJ·국기·VS16·결합 문자에서 어긋났습니다. 측정 도구는 <code>scripts/terminal-unicode-check.mjs</code>이고 이 PC의 Windows 11 conhost 기준입니다.</p>
@@ -293,7 +293,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <li>설치돼 있다는 것과 실제로 쓰인다는 것은 다릅니다. 화면에서도 둘을 구분했습니다.</li>
    <li>되는 기능을 다 넣을 필요는 없어서 범위를 줄였습니다.</li></ul>
    
-   <h4>소스 규모 <i class="ev rec">빈 줄 제외</i></h4>
+   <h4>소스 규모 (빈 줄 제외)</h4>
    <p class="mute" style="font-size:15px">Rust 엔진 3,774줄 · C#(WPF) 12,481줄 + XAML 1,108줄 · 터미널 페이지 JS/HTML/CSS 1,346줄</p>
   </div></details>
 </div>

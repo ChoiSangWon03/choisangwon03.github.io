@@ -43,7 +43,7 @@
   </div>
   <figure>
    <div class="plate"><a class="zoom" href="media/cleanroom-overview.jpg" data-cap="Unity 플레이어 캡처(교육용 모델). 왼쪽 Lot/Wafer 상태, 가운데 3D 클린룸, 아래 층 단면과 공정 타임라인."><img src="media/cleanroom-overview.jpg" width="1280" height="720" alt="3D 클린룸 전체 뷰와 왼쪽 Lot·Wafer 상태, 아래 층 단면과 공정 타임라인이 보이는 Unity 플레이어 화면"></a></div>
-   <figcaption><b>플레이어 캡처.</b> <b>Unity 플레이어 캡처 <span class="ev sim">시뮬레이션</span></b> 화면의 “NOT TCAD / NOT TO SCALE”은 교육용 단순화 모델이라는 표시입니다. 실물 장비 사진이 아닙니다.</figcaption>
+   <figcaption><span class="ev sim">시뮬레이션</span> <b>Unity 플레이어 캡처.</b> 화면의 “NOT TCAD / NOT TO SCALE”은 교육용 단순화 모델이라는 표시이며 실물 장비 사진이 아닙니다.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>공정 단계 · 층 모델</dt><dd>10단계 · 8영역</dd><small>소스 · 8개 영역(지름 방향 띠)</small></div><div><dt>EditMode 시험</dt><dd>28/28</dd><small>기록 · M01과 VisualUpgrade 시점 모두</small></div><div><dt>GPU PlayMode 시험</dt><dd>4/4 → 6/6</dd><small>기록 · M01 → VisualUpgrade</small></div><div><dt>빌드 실행 Runtime 검사</dt><dd>18/18 → 43/43</dd><small>기록 · M01 → VisualUpgrade</small></div></dl>
@@ -55,7 +55,7 @@
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">공정 규칙은 Unity와 분리한 C# 모델이 관리하고, 화면은 그 상태를 읽어서 그리기만 합니다.</p>
   <p class="lead">반도체 공정은 눈에 보이지 않아서 화면이 그럴듯해도 규칙이 맞는지 알기 어렵습니다. 그래서 공정 상태는 화면이 아니라 모델이 관리하게 했고, 모델은 미리 정해 둔 기대값으로 검증했습니다.</p>
-  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>반도체 공정 10단계를 Unity에서 재생하는 교육용 시뮬레이터입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>정상 웨이퍼는 PASS, 정렬 오류 웨이퍼는 REJECT (소프트웨어 시뮬레이션)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실리콘 소모, 온도·막 두께, 광학, 수율을 모델에 넣기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>URP</li></ul></div></div>
+  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>반도체 공정 10단계를 Unity에서 재생하는 교육용 시뮬레이터입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>정상 웨이퍼는 PASS, 정렬 오류 웨이퍼는 REJECT로 판정됩니다(소프트웨어 시뮬레이션).</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실리콘 소모, 온도·막 두께, 광학, 수율을 모델에 반영할 예정입니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>URP</li></ul></div></div>
  <h3 style="margin:24px 0 8px">해결하려던 문제</h3><p>장비 애니메이션이 규칙과 따로 움직이면 설명 자료로 믿기 어렵고, 규칙을 화면 코드에 섞으면 시험하기 어렵습니다. 그래서 모델과 이송, 화면의 역할을 나누고 단면은 모델 값을 그대로 읽게 했습니다.</p>
  <h3 style="margin:24px 0 8px">결과의 범위</h3><p>정상 웨이퍼는 산화막 <code>11001010</code>으로 PASS, 정렬 오류 웨이퍼는 <code>01100101</code>로 6개 영역이 달라 REJECT입니다. 시험, 빌드 실행, 화면 캡처에서 모두 같은 값이 나왔습니다. 실제 박막 물리와 수율은 모델링하지 않았습니다.</p>
   <div class="callout">이 프로젝트에는 <b>실물 장비·실제 팹 데이터가 없습니다.</b> 전부 소프트웨어 시뮬레이션이며, 공정 규칙은 일반 원리를 단순하게 만든 교육용입니다. 웨이퍼와 박막 두께는 실제 비율이 아닙니다.</div>
@@ -96,18 +96,26 @@
  <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   
   <h3 class="uh-h" id="h1s">10단계를 직접 눌러 보는 공정 시뮬레이터</h3>
-  <p class="lead">웨이퍼는 8개 영역의 on/off 상태로 표현됩니다. 아래는 소스(<code>FabSimulation.cs</code>)의 규칙과 마스크 값을 그대로 옮긴 계산기입니다. 단계를 순서대로 누르면 층이 바뀌고, 순서를 어기면 모델이 거부합니다. <span class="ev code">시뮬레이션</span></p>
+  <p class="lead">웨이퍼는 8개 영역의 on/off 상태로 표현됩니다. 아래는 소스(<code>FabSimulation.cs</code>)의 규칙, 소유권(<code>Owner</code>), 10 mm(0.01 m) 인계 게이트와 마스크 값을 옮긴 계산기입니다. 단계를 순서대로 누르면 소유권과 층이 바뀌고, 순서를 어기거나 인계 거리가 10 mm를 넘으면 모델이 거부합니다.</p>
   <div class="demo needjs" id="waferDemo">
-   <div class="ph"><h3>웨이퍼 선택</h3><span class="ev code">시뮬레이션</span> 실제 화면이 아닌 웹 재현</div>
-   <div class="seg" id="wSel" role="group" aria-label="웨이퍼 종류">
-    <button type="button" data-err="0" aria-pressed="true">정상 웨이퍼 (WF-001)</button>
-    <button type="button" data-err="1" aria-pressed="false">마스크 정렬 오류 (WF-002)</button>
+   <div class="ph"><h3>웨이퍼 · 10 mm 인계 게이트 선택</h3><span class="ev code">시뮬레이션</span> 실제 화면이 아닌 웹 재현</div>
+   <div class="gate-bar">
+    <div class="seg" id="wSel" role="group" aria-label="웨이퍼 종류">
+     <button type="button" data-err="0" aria-pressed="true">정상 웨이퍼 (WF-001)</button>
+     <button type="button" data-err="1" aria-pressed="false">마스크 정렬 오류 (WF-002)</button>
+    </div>
+    <div class="seg" id="wGate" role="group" aria-label="10 mm 인계 게이트">
+     <button type="button" data-far="0" aria-pressed="true">인계 거리 ≤ 10 mm (정상)</button>
+     <button type="button" data-far="1" aria-pressed="false">인계 거리 &gt; 10 mm (거부 시험)</button>
+    </div>
    </div>
    <div class="steps" id="wSteps" role="group" aria-label="공정 단계"></div>
    <div class="btnrow"><button class="btn pri" type="button" id="wNext">다음 단계 진행</button><button class="btn" type="button" id="wAll">끝까지 진행</button><button class="btn" type="button" id="wReset">처음으로</button></div>
    <div class="layers" id="wLayers"></div>
    <div class="readout" aria-live="polite">
     <div><small>완료 단계</small><span id="rDone">0 / 10</span></div>
+    <div><small>현재 소유권 (Owner)</small><span id="rOwner">FOUP_IN</span></div>
+    <div><small>다음 대상 장비</small><span id="rTool">LOAD PORT</span></div>
     <div><small>마지막 요청 결과</small><span id="rMsg">-</span></div>
     <div><small>불일치 영역</small><span id="rMm">-</span></div>
     <div><small>검사 판정</small><span id="rVd">대기</span></div>
@@ -135,7 +143,7 @@
     <li><b>식각</b> — PR이 없는 영역의 산화막만 제거</li>
     <li><b>PR 제거</b> — 남은 PR 제거. <b>검사</b> — 목표 산화막과 대조</li>
    </ul></div>
-   <div class="box"><h3>이렇게 단순화했습니다 <span class="ev con">설명용 그림</span></h3><ul>
+   <div class="box"><h3>이렇게 단순화했습니다</h3><p class="small" style="margin:0 0 8px"><span class="ev con">설명용 그림</span></p><ul>
     <li>층은 영역별 on/off(bool)이고 두께는 도식값입니다.</li>
     <li>8개 영역은 웨이퍼 지름 방향의 띠이며 실제 소자 피치가 아닙니다.</li>
     <li>공정 시간은 데모 초이며 실제 온도·식각률·노광량이 아닙니다.</li>
@@ -149,7 +157,8 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h2s">한 칸 이동에서 생긴 6칸 불일치</h3>
-  <p class="lead">정렬 오류 웨이퍼는 마스크 개구가 오른쪽으로 한 영역 순환 이동한 채 노광됩니다(<code>00110101</code> → <code>10011010</code>). 목표는 바꾸지 않으므로, 식각 뒤 산화막이 목표와 여섯 영역에서 달라집니다. <span class="ev rec">실행 기록</span> 독립 기대값</p>
+  <p class="lead">정렬 오류 웨이퍼는 마스크 개구가 오른쪽으로 한 영역 순환 이동한 채 노광됩니다(<code>00110101</code> → <code>10011010</code>). 목표는 바꾸지 않으므로, 식각 뒤 산화막이 목표와 여섯 영역에서 달라집니다.</p>
+  <p class="small"><span class="ev rec">실행 기록</span> 독립 기대값 기준</p>
   <div class="layers cmp" role="group" aria-label="목표와 결과 비교">
    <div class="wrow tg"><b>목표 SiO₂<span>고정, 변경 안 함</span></b><i class="on">1</i><i class="on">1</i><i>0</i><i>0</i><i class="on">1</i><i>0</i><i class="on">1</i><i>0</i></div>
    <div class="wrow ox"><b>정상 결과<span>11001010 · 불일치 0</span></b><i class="on">1</i><i class="on">1</i><i>0</i><i>0</i><i class="on">1</i><i>0</i><i class="on">1</i><i>0</i></div>
@@ -167,11 +176,11 @@
   <p class="lead">장비 문과 상태등, 층 단면은 모델 상태를 보고 그립니다. 모델이 공정이 끝났다고 해야 웨이퍼 모양과 단면이 바뀝니다.</p>
   <ol class="chain">
    <li><h3>FabSimulation (도메인)</h3><p>웨이퍼·Lot ID, 8영역 산화막/PR/노광, 고정 레시피, 장비 예약·점유, 이력, 판정, 일시정지·단일 단계.</p><details class="dd"><summary>왜 Unity와 분리했나</summary><p>Unity를 참조하지 않는 C#이라 화면의 시간이나 애니메이션이 섞이지 않습니다. 같은 입력이면 같은 결과가 나오며, 시험은 EditMode에서 돌립니다.</p></details></li>
-   <li><h3>FabController (브리지)</h3><p>도메인 시계를 구동하고 웨이퍼 전용 핸들러를 움직입니다. 집기·내려놓기 위치가 10mm 안일 때만 도메인에 인계를 알립니다.</p><details class="dd"><summary>소유권은 한 곳에만</summary><p>웨이퍼가 FOUP, 이송 중, 장비 안 중 어디에 있는지는 한 번에 하나의 소유자만 갖습니다. 중복 인계와 순서 오류는 거부됩니다.</p></details></li>
+   <li><h3>FabController (브리지)</h3><p>도메인 시계(<code>Tick(dt)</code>)를 구동하고 웨이퍼 전용 핸들러를 움직입니다. 집기(<code>Pick</code>)·내려놓기(<code>Deliver</code>) 시 실제 거리가 10 mm(0.01 m) 이내이고 소유자가 일치할 때만 도메인에 인계를 확정합니다.</p><details class="dd"><summary>소유권은 한 곳에만</summary><p>웨이퍼 소유권(<code>Owner</code>)은 <code>FOUP_IN</code> → <code>TRANSPORT</code> → 점유 장비명 → <code>FOUP_OUT</code> 순으로 한 번에 하나의 소유자만 갖습니다. 10 mm(0.01 m) 초과 거리나 중복 인계·순서 오류는 <code>PICK_OWNERSHIP_OR_POSITION</code>, <code>DELIVERY_OWNERSHIP_OR_POSITION</code>, <code>RECIPE_ORDER</code>로 거부됩니다.</p></details></li>
    <li><h3>EquipmentView / FabPresentation</h3><p>장비 문·기구·상태등, 한국어 UI, 층 단면, 공정 타임라인을 도메인의 Job과 웨이퍼 상태에서 파생해 그립니다.</p><details class="dd"><summary>카메라와 시뮬레이션</summary><p>세 가지 카메라 프리셋(전체·현재 장비·FOUP)은 공정 진행과 독립입니다. 카메라를 바꿔도 모델 시간은 흐르지 않습니다.</p></details></li>
    <li><h3>FabRuntimeEvidence</h3><p><code>--fab-verify</code>로 실행했을 때만 동작해 이력·PNG·프레임 시간을 기록합니다. 일반 실행은 대화형입니다.</p><details class="dd"><summary>왜 따로 두었나</summary><p>시험 기록 코드는 평소 실행에 끼어들지 않도록 실행 옵션을 줬을 때만 동작합니다.</p></details></li>
    <li><h3>Editor 도구</h3><p>Scene 생성과 시각 보강을 코드로 남겼습니다. 이미 적용된 Scene에서 <code>Apply</code>를 다시 실행하면 안 된다는 점을 따로 적어 두었습니다.</p></li>
-   <li><h3>한 대의 로봇, 두 장의 웨이퍼</h3><p>단일 웨이퍼 전용 로봇이 두 웨이퍼를 순차 처리합니다. 도포·현상은 같은 Track, 세정·PR 제거는 같은 Wet Bench를 재사용합니다.</p><details class="dd"><summary>이 모델이 아닌 것</summary><p>팹 스케줄러가 아닙니다. 동시 처리·레시피 편집·유지보수는 구현하지 않았습니다.</p></details><span class="ev con">설명용 그림</span></li>
+   <li><h3>한 대의 로봇, 두 장의 웨이퍼</h3><p>단일 웨이퍼 전용 로봇이 두 웨이퍼를 순차 처리합니다. 도포·현상은 같은 Track, 세정·PR 제거는 같은 Wet Bench를 재사용합니다.</p><details class="dd"><summary>이 모델이 아닌 것</summary><p>팹 스케줄러가 아닙니다. 동시 처리·레시피 편집·유지보수는 구현하지 않았습니다.</p></details><p class="small" style="margin:8px 0 0"><span class="ev con">설명용 그림</span></p></li>
   </ol>
  </div>
 </section>
@@ -180,7 +189,8 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h4s">실제 Unity GPU 플레이어가 저장한 화면</h3>
-  <p class="lead">아래 이미지는 빌드된 플레이어가 1920×1080으로 저장한 캡처를 줄여 실은 것입니다. 장비 형상은 이 프로젝트에서 새로 만든 절차적(procedural) 컷어웨이이고, 실물 사진이 아닙니다. <span class="ev sim">시뮬레이션</span></p>
+  <p class="lead">아래 이미지는 빌드된 플레이어가 1920×1080으로 저장한 캡처를 줄여 실은 것입니다. 장비 형상은 이 프로젝트에서 새로 만든 절차적(procedural) 컷어웨이이며 실물 사진이 아닙니다.</p>
+  <p class="small"><span class="ev sim">시뮬레이션</span></p>
   <div class="shots">
    <figure><div class="plate"><a class="zoom" href="media/foup-closeup.jpg" data-cap="FOUP 근접. 폴리머 shell·rib·base 디테일."><img src="media/foup-closeup.jpg" width="1280" height="720" alt="FOUP 근접 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>FOUP 근접.</b> 폴리머 shell·rib·base 디테일. FOUP은 고정되고 웨이퍼만 이송됩니다.</figcaption></figure>
    <figure><div class="plate"><a class="zoom" href="media/layer-exposed.jpg" data-cap="노광까지 끝난 시점의 단면. 타임라인 5/10 완료. 노광 기록(주황)과 Positive PR(자홍)."><img src="media/layer-exposed.jpg" width="1280" height="720" alt="노광까지 끝난 시점의 웨이퍼 층 단면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>노광 직후 단면.</b> 타임라인 5/10 완료. 노광 기록(주황)이 마스크 개구와 같고 PR(자홍)은 아직 전체에 남아 있습니다.</figcaption></figure>
@@ -203,7 +213,7 @@
     <li>FOUP·이송: 폴리머 shell/rib/base, 가이드, 케이블 체인</li>
     <li>재질·조명: URP Lit 기반 도장·스테인리스·고무·훈연 유리·폴리머 구분, 채도 하향, 노출·반사·SMAA 조정</li>
    </ul></div>
-   <div class="box"><h3>그대로 둔 것 <span class="ev rec">실행 기록</span> 원본과 바이트 동일</h3><ul>
+   <div class="box"><h3>그대로 둔 것</h3><p class="small" style="margin:0 0 8px"><span class="ev rec">실행 기록</span> 원본과 바이트 동일</p><ul>
     <li><code>FabSimulation.cs</code>(도메인), <code>FabController.cs</code>, <code>EquipmentView.cs</code></li>
     <li>기존 EditMode·PlayMode 시험 파일 2개, 패키지 manifest·lock 7개</li>
     <li>제어 좌표, 10단계 공정, 판정, 웨이퍼 2장, 레시피</li>
@@ -216,7 +226,8 @@
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<h3 id="d1">소스 구조 <span class="ev rec">실행 기록</span></h3>
+<h3 id="d1">소스 구조</h3>
+  <p class="small"><span class="ev rec">실행 기록</span></p>
   <div class="scroll"><table>
    <thead><tr><th>위치</th><th>내용</th></tr></thead>
    <tbody>
@@ -251,7 +262,7 @@
     <tr><td><code>RECIPE_ORDER</code></td><td>요청한 단계가 “완료 단계 수”와 다를 때(순서 위반, 중복 완료 포함)</td></tr>
     <tr><td><code>MATERIAL_PRECONDITION</code></td><td>층 상태가 단계의 시작 조건을 만족하지 않을 때</td></tr>
     <tr><td><code>TOOL_OCCUPIED</code></td><td>장비가 예약됐거나 다른 웨이퍼가 점유 중일 때</td></tr>
-    <tr><td><code>PICK_…</code> · <code>DELIVERY_OWNERSHIP_OR_POSITION</code></td><td>소유자가 다르거나 위치 차이가 10mm를 넘을 때, 또는 NaN·무한대일 때</td></tr>
+    <tr><td><code>PICK_OWNERSHIP_OR_POSITION</code> · <code>DELIVERY_OWNERSHIP_OR_POSITION</code></td><td>소유자가 다르거나 집기·내려놓기 위치 차이가 10 mm(0.01 m)를 넘을 때, 또는 NaN·무한대일 때</td></tr>
     <tr><td><code>Tick(dt)</code></td><td>dt가 NaN·무한대·음수이면 예외. 모델은 실제 시계를 읽지 않습니다.</td></tr>
    </tbody></table></div>
 </div>
@@ -265,7 +276,8 @@
    <div><h3>검증 층을 섞지 않기</h3><p>자동 명령 호출과 OS 포인터 자동 입력, 사람의 직접 조작은 서로 대신하지 않는 것으로 봤습니다.</p></div>
    <div><h3>이전 기록은 덮어쓰지 않기</h3><p>실패한 실행 기록은 지우지 않았고 다음 시도는 새 경로에 남겼습니다. 시험 개수를 부풀리지 않도록 숫자를 합치지 않았습니다.</p></div>
   </div>
-<h3 id="d5">문제 해결 <span class="ev rec">실행 기록</span> 결과 문서</h3>
+<h3 id="d5">문제 해결</h3>
+  <p class="small"><span class="ev rec">실행 기록</span> 결과 문서 기준</p>
   <details class="prob"><summary>1. 화면 검사는 PASS인데 이력 파일이 비어 있던 문제 (M01)</summary><p>초기 실행은 화면·메모리 검사를 통과했지만 이력 JSON이 <code>{}</code>로 비어 있었습니다. 이를 전체 성공으로 보지 않았습니다. <code>ProcessRecord</code>를 직렬화 가능하게 고치고, 직렬화 중 네이티브 <code>MaterialPropertyBlock</code> 생성을 없애고, 이력 20개의 JSON round-trip 비교 시험을 추가했습니다(EditMode 27 → 28개). 수정 뒤에는 실제 저장된 파일에 이력 20개가 있음을 외부에서 대조했습니다.</p></details>
   <details class="prob"><summary>2. 첫 PlayMode 실패: 장비 스크립트 참조 (M01)</summary><p>초기 GPU PlayMode 실행이 실패했습니다. <code>EquipmentView</code>를 독립 스크립트로 두고 Scene의 참조 7개를 교정한 뒤 4/4가 되었습니다. 실패한 원본 결과는 보존했습니다.</p></details>
   <details class="prob"><summary>3. 캡처 실패와 PNG 저장 검사 실패 (VisualUpgrade)</summary><p>숨김 창으로 실행했을 때는 공정 검사는 진행됐지만 캡처가 실패했고, 표시 창 실행에서는 마지막 PNG가 비동기로 저장되기 전에 검사해 실패했습니다. 판정 기준을 낮추지 않고, 각 PNG의 파일 시그니처(IEND)를 최대 5초 기다려 확인하도록 검사를 고쳤습니다. 최종 실행에서 43/43과 24개 파일 저장이 확인됐습니다.</p></details>
@@ -274,8 +286,8 @@
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">같은 레시피, 다른 결과: PASS 1 · REJECT 1 (기록 · 정상 웨이퍼 / 정렬 오류 웨이퍼)</p>
-<h3 id="d3">버전별 검증 기록 <span class="ev rec">실행 기록</span></h3>
-  <p class="small mute"> 측정 시점이 서로 달라 합치지 않았습니다. </p>
+<h3 id="d3">버전별 검증 기록</h3>
+  <p class="small mute"><span class="ev rec">실행 기록</span> 측정 시점이 서로 달라 합치지 않았습니다.</p>
   <div class="scroll"><table>
    <thead><tr><th>시점</th><th>EditMode</th><th>GPU PlayMode</th><th>빌드</th><th>빌드 실행 Runtime</th></tr></thead>
    <tbody>
@@ -287,7 +299,7 @@
    <tbody>
     <tr><td>43/43의 구성</td><td>공정 검사 18 + 실제 PNG 저장 24 + 전체 파일 수 1. 43개의 서로 다른 공정 동작이 아닙니다.</td></tr>
     <tr><td>M01의 EditMode</td><td>처음 27/27이었고, 이력 JSON round-trip 비교를 추가한 뒤 최종 28/28입니다.</td></tr>
-    <tr><td>공정 결과</td><td>완료 2 / PASS 1 / REJECT 1. 정상 산화막 11001010, 오류 01100101, PR은 둘 다 00000000. 웨이퍼별 이력 10개(총 20개)를 기존 기대값과 JSON으로 대조.</td></tr>
+    <tr><td>공정 결과</td><td>완료 2 / PASS 1 / REJECT 1입니다. 정상 산화막 11001010, 오류 01100101, PR은 둘 다 00000000입니다. 웨이퍼별 이력 10개(총 20개)를 기존 기대값과 JSON으로 대조했습니다.</td></tr>
     <tr><td>화면 캡처</td><td>실제 PNG 24장, 모두 1920×1080 (VisualUpgrade 실행).</td></tr>
     <tr><td>OS 포인터 자동 입력</td><td>Start / Pause / Step / Camera / Inspect / Resume / Reset을 1774×800 창에서 실행. 사람의 직접 조작이 아니며 Unity 함수 호출과도 구분됩니다.</td></tr>
     <tr><td>성능 (한 환경의 한정 표본)</td><td>RTX 4060 Laptop, D3D12, 1920×1080에서 1,800프레임 평균 16.674 ms(약 59.97 FPS)였습니다. 프레임을 60으로 제한했으므로 성능 여유는 이 값으로 알 수 없습니다.</td></tr>
@@ -296,7 +308,7 @@
   <div class="scroll"><table>
    <thead><tr><th>구분</th><th>내용</th></tr></thead>
    <tbody>
-    <tr><td>모델 범위</td><td>선언한 규칙(노광 영역 제거, 보호되지 않은 산화막 식각, PR 제거, 목표 패턴 비교)만 검증했습니다. 실리콘 소모, 온도·막 두께·광학·식각률·수율·계측 불확도는 다음에 모델에 넣을 것입니다.</td></tr>
+    <tr><td>모델 범위</td><td>선언한 규칙(노광 영역 제거, 보호되지 않은 산화막 식각, PR 제거, 목표 패턴 비교)만 검증했습니다. 실리콘 소모, 온도·막 두께·광학·식각률·수율·계측 불확도는 다음 단계에서 모델에 반영할 예정입니다.</td></tr>
     <tr><td>외관</td><td>자체 제작 절차적 컷어웨이입니다. 실물 장비 기구·배관·공정 정밀도를 보증하지 않으며, 장비 내부가 보이도록 외장과 FOUP 일부를 잘랐습니다. 구동은 키네마틱이고 충돌 안전은 아직 확인하지 않았습니다.</td></tr>
     <tr><td>사람의 직접 조작</td><td>AI가 만든 결과물을 제가 직접 실행해 동작하는 것을 확인했습니다.</td></tr>
     <tr><td>환경</td><td>다른 PC에서의 글꼴 호환(Malgun Gothic 조회), 장시간 성능, 다른 GPU는 미검증입니다.</td></tr>

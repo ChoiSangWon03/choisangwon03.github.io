@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px 28px}.flow li{flex:1 1 180px;max-width:none;margin:0!important;display:flex;align-items:center}.flow li::before{top:50%;transform:translateY(-50%)}.flow li:not(:last-child)::after{content:"→";left:auto;right:-22px;top:50%;transform:translateY(-50%);width:auto;height:auto;background:none;color:var(--tone,#6ea0dc);font-weight:700;font-size:16px;line-height:1}@media(max-width:700px){.flow{flex-direction:column;gap:22px}.flow li{flex:none}.flow li:not(:last-child)::after{content:"↓";right:auto;left:16px;top:calc(100% + 2px);transform:none}}</style>
 <style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
@@ -25,7 +25,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나요</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나요</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -46,15 +46,15 @@
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>원통형 기구물 안에 렌즈, 정해진 길이의 원기둥 자재, 렌즈를 차례로 넣어 레이저 스팟을 맞추는 조립 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>높이만 대충 맞는 받침 위에 기구물을 올려 두고, 렌즈와 자재를 손으로 하나씩 넣었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>기구물 모양에 맞는 지그를 뽑아서, 원기둥 자재와 렌즈를 지그 위에 올려 두고 한 번에 밀어 넣게 했습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
+ <h2>무엇을, 왜 만들었나요</h2>
+ <div class="grid4"><div class="card"><div class="kv">어떤 작업인가요</div><p>원통형 기구물 안에 렌즈, 정해진 길이의 원기둥 자재, 렌즈를 차례로 넣어 레이저 스팟을 맞추는 조립 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나요</div><p>높이만 대충 맞는 받침 위에 기구물을 올려 두고, 렌즈와 자재를 손으로 하나씩 넣었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나요</div><p>기구물 모양에 맞는 지그를 뽑아서, 원기둥 자재와 렌즈를 지그 위에 올려 두고 한 번에 밀어 넣게 했습니다.</p></div><div class="card"><div class="kv">사용한 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>작업 지그</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나요</h2>
  
- <h3 class="uh-h">어떻게 바뀌었나</h3>
+ <h3 class="uh-h">어떻게 바뀌었나요</h3>
 <div class="blk" id="s1"><h3>Before · After</h3><div class="duo even just" style="--sum:4.2747"><figure style="--r:1.9023"><img src="media/before.jpg" alt="높이가 대충 맞는 받침 위에 기구물을 올리고 손으로 흰색 자재를 넣는 모습" loading="lazy"><figcaption><i class="ev">실물</i> <b>Before.</b> 높이만 대충 맞는 받침 위에서 손으로 하나씩 넣었습니다.</figcaption></figure><figure style="--r:2.3724"><img src="media/after.jpg" alt="기구물과 흰색 원기둥 자재가 한 줄로 올라간 회색 3D 프린팅 지그" loading="lazy"><figcaption><i class="ev">실물</i> <b>After.</b> 기구물에 맞춘 지그에 자재를 올려 두고 한 번에 밀어 넣습니다.</figcaption></figure></div></div>
-<div class="blk" id="s2"><h3>작업 순서</h3><ol class="flow"><li>기구물을 지그에 올림</li><li>흰색 원기둥 자재와 렌즈를 지그 위에 올림</li><li class="ok">기구물 쪽으로 한 번에 밀어 넣음</li></ol></div>
+<div class="blk" id="s2"><h3>작업 순서</h3><ol class="flow"><li>기구물을 지그에 올립니다</li><li>흰색 원기둥 자재와 렌즈를 지그 위에 올립니다</li><li class="ok">기구물 쪽으로 한 번에 밀어 넣습니다</li></ol></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>

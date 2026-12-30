@@ -12,7 +12,28 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
+<style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--label:var(--tone);}
+.wf-wrap{margin-top:20px;max-width:560px}
+.wf-wrap svg.dia{margin-top:0}
+.wf-node{cursor:pointer;outline:none}
+.wf-node rect{transition:fill .2s ease,stroke .2s ease,stroke-width .2s ease}
+.wf-node:hover rect,.wf-node:focus-visible rect{stroke:var(--tone,#6ea0dc);stroke-width:2}
+.wf-node.is-on rect{stroke:var(--tone,#6ea0dc);stroke-width:2.4;fill:color-mix(in srgb,var(--tone,#6ea0dc) 22%,transparent)}
+.wf-node.is-on rect.hw{stroke:var(--copper,#d49a52);fill:color-mix(in srgb,var(--copper,#d49a52) 22%,transparent)}
+.wf-edge .ln{transition:stroke .2s ease,stroke-width .2s ease}
+.wf-edge .tip{transition:fill .2s ease}
+.wf-edge.is-on .ln{stroke:var(--tone,#6ea0dc);stroke-width:2.2}
+.wf-edge.is-on .tip{fill:var(--tone,#6ea0dc)}
+.wf-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.wf-ctl .btn{padding:6px 12px;font-size:12.5px}
+.wf-step-num{margin-left:auto;font:600 12px var(--mono);color:var(--tone,#6ea0dc)}
+.wf-panel{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--tone,#6ea0dc);border-radius:10px;padding:12px 14px;box-sizing:border-box;max-width:100%}
+.wf-panel-k{font:600 11.5px var(--mono);color:var(--tone,#6ea0dc);letter-spacing:.04em;margin-bottom:4px}
+.wf-panel-t{font-size:14.5px;line-height:1.65;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:break-word}
+html[data-wf-static="1"] .wf-ctl{display:none}
+html[data-wf-static="1"] .wf-node rect,html[data-wf-static="1"] .wf-edge .ln,html[data-wf-static="1"] .wf-edge .tip{transition:none}
+@media (prefers-reduced-motion:reduce){.wf-node rect,.wf-edge .ln,.wf-edge .tip{transition:none!important}}
+</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
 </head>
 <body>
@@ -52,8 +73,19 @@
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
-<div class="blk" id="s1"><h3>버튼에서 LED까지</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="브라우저 버튼이 Flask POST 요청, gpiozero의 GPIO 17 출력, 저항과 직렬인 LED로 이어지는 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">브라우저 ON / OFF 버튼</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">같은 로컬 네트워크의 PC·휴대전화</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Flask</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">/led/on · /led/off POST만 받음</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">gpiozero</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">BCM GPIO 17 출력 변경</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">LED</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">220~330 Ω 저항과 직렬</text></svg><figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 동작 순서를 그린 것입니다.</figcaption></figure><p>POST만 받는 이유는 새로고침이나 링크 미리보기로 LED가 바뀌지 않게 하려는 것입니다.</p></div>
-<div class="blk" id="s2"><h3>하드웨어</h3><p>BCM GPIO 17은 헤더의 물리 11번 핀이고, GND는 6번 핀을 씁니다(물리 17번 핀은 3.3 V라 쓰지 않음).</p></div>
+<div class="blk" id="s1"><h3>버튼에서 LED까지</h3><figure class="wide wf-wrap" id="wf-rpi"><svg class="dia" viewBox="0 0 360 242" role="img" aria-label="브라우저 버튼이 Flask POST 요청, gpiozero의 GPIO 17 출력, 저항과 직렬인 LED로 이어지는 흐름"><g class="wf-node is-on" data-step="0" role="button" tabindex="0" aria-pressed="true" aria-label="1단계: 브라우저 ON / OFF 버튼"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">브라우저 ON / OFF 버튼</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">같은 로컬 네트워크의 PC·휴대전화</text></g><g class="wf-edge" data-edge="1"><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/></g><g class="wf-node" data-step="1" role="button" tabindex="0" aria-pressed="false" aria-label="2단계: Flask POST 처리"><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">Flask</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">/led/on · /led/off POST만 받음</text></g><g class="wf-edge" data-edge="2"><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/></g><g class="wf-node" data-step="2" role="button" tabindex="0" aria-pressed="false" aria-label="3단계: gpiozero GPIO 17 출력 변경"><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">gpiozero</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">BCM GPIO 17 출력 변경</text></g><g class="wf-edge" data-edge="3"><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/></g><g class="wf-node" data-step="3" role="button" tabindex="0" aria-pressed="false" aria-label="4단계: LED 출력"><rect class="hw" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="214.0" text-anchor="middle">LED</text><text class="sub" x="180.0" y="230.0" text-anchor="middle">220~330 Ω 저항과 직렬</text></g></svg>
+<div class="wf-ctl cta" role="group" aria-label="동작 흐름 단계 제어">
+ <button type="button" class="btn" data-act="prev" aria-label="이전 단계">이전</button>
+ <button type="button" class="btn" data-act="play" aria-pressed="false">자동 재생</button>
+ <button type="button" class="btn" data-act="next" aria-label="다음 단계">다음</button>
+ <span class="wf-step-num" aria-live="off">1 / 4</span>
+</div>
+<div class="wf-panel" aria-live="polite">
+ <div class="wf-panel-k">STEP 1 · 브라우저 ON / OFF 버튼</div>
+ <p class="wf-panel-t">같은 로컬 네트워크의 PC나 휴대전화 브라우저에서 ON 또는 OFF 버튼을 눌러 제어 요청을 보냅니다.</p>
+</div>
+<figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 각 단계를 누르거나 버튼으로 동작 순서를 따라가며 볼 수 있습니다.</figcaption></figure><p>POST만 받는 이유는 새로고침이나 링크 미리보기로 LED가 바뀌지 않게 하려는 것입니다.</p></div>
+<div class="blk" id="s2"><h3>하드웨어</h3><p>BCM GPIO 17은 헤더의 물리 11번 핀이고, GND는 6번 핀을 씁니다(물리 17번 핀은 3.3 V라 쓰지 않습니다).</p></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
@@ -74,5 +106,66 @@
 
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<script>
+(function(){
+  var root=document.getElementById('wf-rpi');
+  if(!root)return;
+  var isStatic=/[?&](static|reduced)\b/.test(location.search);
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(isStatic)document.documentElement.dataset.wfStatic='1';
+  var steps=[
+    {k:'STEP 1 · 브라우저 ON / OFF 버튼',t:'같은 로컬 네트워크의 PC나 휴대전화 브라우저에서 ON 또는 OFF 버튼을 눌러 제어 요청을 보냅니다.'},
+    {k:'STEP 2 · Flask (/led/on · /led/off)',t:'Flask 서버가 POST 요청만 받아 처리합니다. 새로고침이나 링크 미리보기로 LED 상태가 바뀌지 않게 하기 위한 구성입니다.'},
+    {k:'STEP 3 · gpiozero (BCM GPIO 17)',t:'gpiozero가 헤더 물리 11번 핀에 해당하는 BCM GPIO 17 출력을 변경합니다. GPIO를 사용할 수 없으면 503, 제어 중 오류가 나면 500으로 알립니다.'},
+    {k:'STEP 4 · LED (220~330 Ω 저항 직렬)',t:'BCM GPIO 17 출력과 GND(물리 6번 핀) 사이에 220~330 Ω 저항과 직렬로 연결된 LED를 켜거나 끕니다. 화면의 ON/OFF는 빛을 측정한 값이 아니라 GPIO 출력 상태입니다.'}
+  ];
+  var nodes=[].slice.call(root.querySelectorAll('.wf-node'));
+  var edges=[].slice.call(root.querySelectorAll('.wf-edge'));
+  var numEl=root.querySelector('.wf-step-num');
+  var kEl=root.querySelector('.wf-panel-k');
+  var tEl=root.querySelector('.wf-panel-t');
+  var playBtn=root.querySelector('[data-act="play"]');
+  var idx=0,timer=null;
+  function show(n){
+    idx=(n+steps.length)%steps.length;
+    nodes.forEach(function(el,i){
+      var on=i===idx;
+      el.classList.toggle('is-on',on);
+      el.setAttribute('aria-pressed',on?'true':'false');
+    });
+    edges.forEach(function(el,i){
+      el.classList.toggle('is-on',i<idx);
+    });
+    if(numEl)numEl.textContent=(idx+1)+' / '+steps.length;
+    if(kEl)kEl.textContent=steps[idx].k;
+    if(tEl)tEl.textContent=steps[idx].t;
+  }
+  function stop(){
+    if(timer){clearInterval(timer);timer=null;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','false');playBtn.textContent='자동 재생';}
+  }
+  function togglePlay(){
+    if(isStatic||reduced)return;
+    if(timer){stop();return;}
+    if(playBtn){playBtn.setAttribute('aria-pressed','true');playBtn.textContent='일시정지';}
+    timer=setInterval(function(){show(idx+1);},2200);
+  }
+  if(reduced&&playBtn){playBtn.disabled=true;playBtn.title='움직임 줄이기 설정이 켜져 있습니다';}
+  nodes.forEach(function(el,i){
+    el.addEventListener('click',function(){stop();show(i);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(i);}
+      else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stop();show(idx+1);nodes[idx].focus();}
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stop();show(idx-1);nodes[idx].focus();}
+    });
+  });
+  var prevBtn=root.querySelector('[data-act="prev"]');
+  var nextBtn=root.querySelector('[data-act="next"]');
+  if(prevBtn)prevBtn.addEventListener('click',function(){stop();show(idx-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){stop();show(idx+1);});
+  if(playBtn)playBtn.addEventListener('click',togglePlay);
+  show(0);
+})();
+</script>
 </body>
 </html>

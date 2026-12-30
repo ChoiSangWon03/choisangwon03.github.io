@@ -44,7 +44,7 @@
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">이름을 붙인 24개 시험 입력의 실행 결과입니다. 아래에서 하나씩 눌러 근거를 볼 수 있습니다.</p>
   </div>
  </div>
- <dl class="uh-stats"><div><dt>시험용 입력의 판정</dt><dd>24</dd></div><div><dt>틀린 결과 거부 시험(모두 거부)</dt><dd>3</dd></div><div><dt>단위 테스트</dt><dd>49/49</dd></div><div><dt>CLI 별도 실행, 결정적 출력</dt><dd>73</dd></div></dl>
+ <dl class="uh-stats"><div><dt>합성 시험 입력</dt><dd>24건</dd></div><div><dt>오류 주입 검출 시험(모두 검출)</dt><dd>3건</dd></div><div><dt>단위 테스트</dt><dd>49/49</dd></div><div><dt>CLI 별도 실행(결정적 출력)</dt><dd>73회</dd><small>합성 24건 × 3회 + 예제 1회</small></div></dl>
 </div>
 </section>
 
@@ -54,17 +54,27 @@
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>기록해 둔 계측기 응답을 Limit과 비교해 PASS / FAIL / UNKNOWN으로 판정하는 명령줄 도구입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 입력 24개가 정답표와 일치, 단위 테스트 49/49</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 계측기, 제조사 호환성, 현장 사용</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>SCPI</li><li>JSON</li><li>CLI</li></ul></div></div>
  <p>먼저 transcript JSON의 형식을 검사하고 허용 목록에 있는 질의만 받습니다. 값은 Decimal로 읽어 Limit과 비교합니다. 보고서에는 판정 이유(reason code)와 입력 해시가 남습니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
-  <div class="st"><small>입력</small><b>Transcript JSON</b><p>질의와 응답, 단위를 담은 기록 파일입니다. 크기와 깊이, 중복 key를 먼저 검사합니다.</p></div>
+  <div class="st"><small>입력 · 형식 검사</small><b>Transcript JSON</b><p>질의와 응답, 단위를 담은 기록 파일입니다. 크기와 깊이, 중복 key를 먼저 검사합니다.</p><div class="branch">입력 오류는 판정하지 않고 <code>INPUT_ERROR</code>(판정 null, 종료 코드 3)로 즉시 분기합니다.<div><span class="vb" data-v="INPUT_ERROR">INPUT_ERROR</span></div></div></div>
   <div class="st"><small>기준</small><b>allowlist · Limit</b><p>허용 명령은 <code>*IDN?</code>와 <code>MEAS:VOLT:DC?</code> 둘뿐입니다. 예시 Limit은 3.0 V ≤ vdd ≤ 3.6 V이며 경계를 포함합니다.</p></div>
-  <div class="st hl"><small>판정</small><b>Decimal 비교</b><p>항목별 결과는 FAIL, UNKNOWN, PASS 순으로 우선해 합칩니다. 입력 오류는 판정하지 않고 INPUT_ERROR(판정 null)로 남깁니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span><span class="vb" data-v="INPUT_ERROR">INPUT_ERROR</span></div></div>
+  <div class="st hl"><small>판정</small><b>Decimal 비교</b><p>항목별 결과는 FAIL, UNKNOWN, PASS 순으로 우선해 합칩니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span></div></div>
   <div class="st"><small>근거 출력</small><b>report.json · .md</b><p>항목마다 원문 응답과 해석값, 사유 코드를 남기고 입력과 검증기 소스의 SHA를 적습니다.</p></div>
  </div>
- <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 저장소 구조를 풀어 쓴 <span class="explain">설명용 그림</span>입니다.</p>
+ <p class="cap-line"><span class="explain">설명용 그림</span><span>저장소 구조를 풀어 쓴 흐름도입니다. 실제 실행 결과가 아닙니다.</span></p>
+ <div class="walk" aria-label="판정 엔진 동작 예시">
+  <h3>판정 엔진 처리 예시 — <code>millivolts</code> 케이스 (<code>vdd</code> 항목)</h3>
+  <ol class="walk-steps">
+   <li><small>01 · 원문 응답</small><b><code>+3.300E3 mV</code></b><span>질의 <code>MEAS:VOLT:DC?</code>, 선언 단위 <code>mV</code></span></li>
+   <li><small>02 · 단위 환산</small><b><code>3.3 V</code></b><span><code>Decimal</code>로 지수 표기를 읽고 mV→V 환산</span></li>
+   <li><small>03 · 한계값 비교</small><b><code>[3.0, 3.6] V</code></b><span>경계 포함(inclusive) 범위 안에 들어옴</span></li>
+   <li><small>04 · 사유 코드</small><b><code>WITHIN_LIMIT</code></b><span><code>*IDN?</code>은 <code>IDENTIFICATION_RECORDED</code></span></li>
+   <li><small>05 · 최종 판정</small><b><span class="vb" data-v="PASS">PASS</span></b><span>종료 코드 0 · 입력 SHA-256과 함께 기록</span></li>
+  </ol>
+ </div>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul>
    <li>입력 읽기(<code>inputs.py</code>), Decimal 해석·mV→V 환산(<code>numbers.py</code>), 판정(<code>engine.py</code>)</li>
    <li>같은 입력이면 바이트까지 같은 출력을 만드는 CLI입니다. 기존 출력 파일은 덮어쓰지 않습니다</li>
-   <li>합성 transcript 24개와 따로 작성한 정답, 틀린 결과 거부 시험 3건</li></ul></div>
+   <li>합성 시험 입력 24건과 따로 작성한 정답, 오류 주입 검출 시험 3건</li></ul></div>
   <div class="box no"><h3>하지 않은 것</h3><ul>
    <li>실제 계측기 연결(PyVISA·serial·socket 없음), 범용 SCPI 파서, GUI</li>
    <li>반복 측정 통계, 교정·불확도, 제조사 호환성</li></ul></div>
@@ -83,9 +93,9 @@
 <section class="scene" id="negsec"><div class="wrap">
  
  <div class="head"><h3 class="uh-h">판정기를 일부러 고장 내도 정답표가 잡아내는가</h3>
- <p>검증기를 일부러 틀리게 고친 변이 3건을 만들고, 따로 작성한 정답이 모두 잡아내는지 확인했습니다. 시험이 실제로 오류를 걸러 내는지 보려는 것입니다.</p></div>
- <div id="neg" aria-label="틀린 결과 거부 시험 결과"></div>
- <div class="static fold"><div class="scroll"><table class="stack"><thead><tr><th>변이</th><th>변이의 판정</th><th>정답표</th></tr></thead><tbody>
+ <p>두 종류의 오류를 주입한 세 가지 비교 시험에서 모두 잘못된 결과를 검출했습니다. 시험이 실제로 오류를 걸러 내는지 확인하기 위한 검증입니다.</p></div>
+ <div id="neg" aria-label="오류 주입 검출 시험 결과"></div>
+ <div class="static fold"><div class="scroll"><table class="stack"><thead><tr><th>오류 주입 구현</th><th>주입 구현의 판정</th><th>정답표</th></tr></thead><tbody>
   <tr><td>blind numeric parser → above</td><td>PASS</td><td>거부</td></tr><tr><td>blind numeric parser → invalid_number</td><td>PASS</td><td>거부</td></tr><tr><td>allowlist 통과 후 chained command → chained_command</td><td>PASS</td><td>거부</td></tr></tbody></table></div></div>
 </div></section>
 
@@ -110,12 +120,12 @@
   <li>eval이나 shell, network를 호출하지 않고, UNC 경로와 symlink 경로는 거부합니다</li>
   <li>출력 파일이 이미 있으면 덮어쓰지 않고 종료 코드 4</li></ul></div></details>
 <details class="dd" id="d2"><summary><b>재현성</b><span>같은 입력은 같은 바이트</span></summary><div><ul>
-  <li>시험 입력마다 세 번 실행해 출력이 바이트까지 같은지 확인했습니다</li>
-  <li>보고서에 입력 SHA-256과 검증기 소스 SHA를 함께 기록</li></ul></div></details>
+  <li>합성 시험 입력 24건마다 3회씩 실행해 출력이 바이트까지 같은지 확인했습니다</li>
+  <li>보고서에 입력 SHA-256과 검증기 소스 SHA를 함께 기록합니다</li></ul></div></details>
 <details class="dd" id="d3"><summary><b>검증 기록</b><span>개발할 때 확인한 결과</span></summary><div><ul>
   <li>단위 테스트 49/49 (2026-11-02, Python 3.12)</li>
-  <li>시험용 입력 24개가 미리 적은 정답과 일치, CLI 별도 실행 73회의 결정적 출력</li>
-  <li>변이 두 종류를 세 비교 시험에서 모두 거부</li></ul></div></details>
+  <li>합성 시험 입력 24건이 미리 적은 정답과 일치했으며, CLI 별도 실행 73회(합성 입력 24건 × 3회 반복 72회 + README 예제 <code>outputs/example-01</code> 생성 1회)에서 결정적 출력을 확인했습니다</li>
+  <li>두 종류의 오류를 주입한 세 가지 비교 시험에서 모두 잘못된 결과를 검출했습니다</li></ul></div></details>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div id="d4"><ul>

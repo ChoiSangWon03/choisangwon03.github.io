@@ -153,7 +153,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
  <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">결과가 비었거나 실패하면 그럴듯한 도형을 대신 보여 주지 않고 오류를 알리도록 설계했습니다.</p>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>사진 한 장을 3D 모델로 바꾸는 로컬 앱입니다. 결과가 비었거나 실패하면 오류로 알립니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>단독 실행 1회: 약 11.7초에 GLB 생성, GPU 메모리 최대 3,359 MiB</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>NVIDIA 외 GPU와 CPU 전용 추론</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>TripoSR</li><li>Ollama</li><li>Three.js·WebGL</li><li>React</li><li>TypeScript</li><li>Node.js</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>사진 한 장을 3D 모델로 바꾸는 로컬 앱입니다. 결과가 비었거나 실패하면 오류로 알립니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>단독 실행 1회 기준 약 11.7초에 GLB를 생성했고, GPU 메모리는 최대 3,359 MiB였습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>NVIDIA 외 GPU와 CPU 전용 추론 환경은 아직 확인하지 않았습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>TripoSR</li><li>Ollama</li><li>Three.js·WebGL</li><li>React</li><li>TypeScript</li><li>Node.js</li></ul></div></div>
  <p>이미지를 3D로 바꾸는 데모 중에는 처리를 외부 API에 맡기고, 실패해도 그럴듯한 기본 도형을 보여 주는 경우가 있습니다. ModelForge에서는 이미지가 어디에 저장되는지, 지금 어느 단계인지, 화면의 메시가 정말 모델이 만든 것인지 사용자가 확인할 수 있게 하려 했습니다.</p>
  <div class="cols4">
   <div class="box yes"><span class="m">TRIPOSR</span><h3>메시 생성</h3><p>신경망이 CUDA에서 3D 형상을 추론해 GLB를 만듭니다. 화면에 보이는 결과는 모두 여기서 나옵니다.</p></div>
@@ -180,22 +180,23 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <p class="note">상태 이름(<code>validating-image</code> → <code>understanding-image</code> → … → <code>complete</code>)은 서버 코드의 값입니다. 브라우저는 작업 상태를 조회하며, 조회가 잠깐 실패하면 자동으로 다시 시도합니다.</p>
 
  <h3 style="margin-top:36px">산출물은 두 갈래, 화면에 뜨는 것은 하나</h3>
- <p class="mute" style="max-width:66ch">한 번의 작업은 서로 다른 두 가지를 만듭니다. 사용자가 보는 결과 메시는 TripoSR의 GLB뿐이고, 절차형 명세와 리뷰는 보조·검토 산출물입니다.</p>
- <div class="tool"><div class="hd"><span></span><span class="explain">설명용 그림</span></div>
- <div class="dgm"><svg viewBox="0 0 760 250" role="img" aria-label="참조 이미지에서 TripoSR GLB 경로와 Ollama 및 img2threejs 절차형 명세 경로로 갈라지고, 뷰어에는 GLB만 표시되며 리뷰는 GLB를 수정하지 않는다는 도식">
-  <g class="b"><rect x="10" y="95" width="120" height="60" rx="8"/><text x="70" y="122" text-anchor="middle">참조 이미지</text><text class="m" x="70" y="140" text-anchor="middle">data/jobs/&lt;id&gt;/</text></g>
-  <path class="w" d="M130 115L190 60"/><path class="w" d="M130 135L190 190"/>
-  <g class="b k"><rect x="190" y="30" width="170" height="60" rx="8"/><text x="275" y="57" text-anchor="middle">TripoSR (CUDA)</text><text class="m" x="275" y="75" text-anchor="middle">신경망 메시 → mesh.glb</text></g>
-  <g class="b"><rect x="190" y="160" width="170" height="60" rx="8"/><text x="275" y="187" text-anchor="middle">Ollama → img2threejs</text><text class="m" x="275" y="205" text-anchor="middle">부품 명세 · 절차형 소스</text></g>
-  <path class="w" d="M360 60H470"/>
-  <path class="w" d="M360 190H470"/>
-  <g class="b k"><rect x="470" y="30" width="150" height="60" rx="8"/><text x="545" y="57" text-anchor="middle">GLB 검증</text><text class="m" x="545" y="75" text-anchor="middle">빈 메시는 거부</text></g>
-  <g class="b"><rect x="470" y="160" width="150" height="60" rx="8"/><text x="545" y="187" text-anchor="middle">3방향 리뷰</text><text class="m" x="545" y="205" text-anchor="middle">최대 3회 보정</text></g>
-  <path class="w" d="M620 60H650"/>
-  <g class="b v"><rect x="650" y="30" width="100" height="60" rx="8"/><text x="700" y="57" text-anchor="middle">뷰어</text><text class="m" x="700" y="75" text-anchor="middle">GLB 표시</text></g>
-  <path class="w d" d="M620 190H700V92"/>
-  <text class="m" x="640" y="232" text-anchor="middle" style="text-anchor:start">리뷰 결과·경고만 전달, GLB는 수정하지 않음</text>
- </svg></div></div>
+ <p class="mute" style="max-width:66ch">한 번의 작업은 <code>data/jobs/&lt;id&gt;/</code> 안에 서로 다른 두 산출물 경로를 만듭니다. 사용자가 뷰어에서 보는 결과 메시는 TripoSR의 <code>mesh.glb</code>뿐이고, Ollama·img2threejs 절차형 명세와 리뷰는 보조·검토 산출물입니다. 경로를 눌러 각 산출물과 분리 규칙을 확인할 수 있습니다.</p>
+ <div class="tool"><div class="hd"><div class="seg" id="dualSeg" role="group" aria-label="이중 산출물 경로 선택"></div><span class="explain">설명용 그림</span></div>
+ <div class="dgm"><svg id="dualSvg" viewBox="0 0 760 250" role="img" aria-label="참조 이미지에서 TripoSR GLB 경로와 Ollama 및 img2threejs 절차형 명세 경로로 갈라지고, 뷰어에는 GLB만 표시되며 리뷰는 GLB를 수정하지 않는다는 도식">
+  <g class="b" data-p="all"><rect x="10" y="95" width="120" height="60" rx="8"/><text x="70" y="122" text-anchor="middle">참조 이미지</text><text class="m" x="70" y="140" text-anchor="middle">data/jobs/&lt;id&gt;/</text></g>
+  <path class="w" data-p="primary" d="M130 115L190 60"/><path class="w" data-p="aux" d="M130 135L190 190"/>
+  <g class="b k" data-p="primary"><rect x="190" y="30" width="170" height="60" rx="8"/><text x="275" y="57" text-anchor="middle">TripoSR (CUDA)</text><text class="m" x="275" y="75" text-anchor="middle">신경망 메시 → mesh.glb</text></g>
+  <g class="b" data-p="aux"><rect x="190" y="160" width="170" height="60" rx="8"/><text x="275" y="187" text-anchor="middle">Ollama → img2threejs</text><text class="m" x="275" y="205" text-anchor="middle">부품 명세 · 절차형 소스</text></g>
+  <path class="w" data-p="primary" d="M360 60H470"/>
+  <path class="w" data-p="aux" d="M360 190H470"/>
+  <g class="b k" data-p="primary"><rect x="470" y="30" width="150" height="60" rx="8"/><text x="545" y="57" text-anchor="middle">GLB 검증</text><text class="m" x="545" y="75" text-anchor="middle">빈 메시는 거부</text></g>
+  <g class="b" data-p="aux"><rect x="470" y="160" width="150" height="60" rx="8"/><text x="545" y="187" text-anchor="middle">3방향 리뷰</text><text class="m" x="545" y="205" text-anchor="middle">최대 3회 보정</text></g>
+  <path class="w" data-p="primary" d="M620 60H650"/>
+  <g class="b v" data-p="primary"><rect x="650" y="30" width="100" height="60" rx="8"/><text x="700" y="57" text-anchor="middle">뷰어</text><text class="m" x="700" y="75" text-anchor="middle">GLB 표시</text></g>
+  <path class="w d" data-p="fail" d="M620 190H700V92"/>
+  <text class="m" x="750" y="236" text-anchor="end">리뷰 결과·경고만 전달, GLB는 수정하지 않음</text>
+ </svg></div>
+ <div class="stg" id="dualInfo" aria-live="polite"></div></div>
 </div></section>
 
 <section class="scene" id="ui" data-t="화면과 기능"><div class="wrap">
@@ -229,9 +230,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="f"><b>14</b><span>failed (&ldquo;Local reconstruction failed&rdquo;, 원인은 분류하지 않음)</span></div>
  </div>
  <div class="stbar" role="img" aria-label="56건 중 완료 34, 리뷰 중단 7, 실패 14, 대기 1"><i class="ok" style="flex:34">34</i><i class="rv" style="flex:7">7</i><i class="fl" style="flex:14">14</i><i class="wt" style="flex:1"></i></div>
- <div class="leg"><span>■ complete</span><span>■ complete-with-review-failure</span><span>■ failed</span><span>▨ 수동 단계 대기 1건(수동 단계 대기)</span></div>
+ <div class="leg"><span>■ complete</span><span>■ complete-with-review-failure</span><span>■ failed</span><span>▨ 수동 단계 대기 1건</span></div>
  <div class="tool">
-  <div class="hd"><b>메시 생성 단계 시간 · 28건</b><span class="explain">job.log의 mesh generation ms · 제곱근 축</span></div>
+  <div class="hd"><b>메시 생성 단계 시간 · 28건</b><span class="explain">실행 기록 · job.log (제곱근 축)</span></div>
   <div class="dot"><svg id="dotSvg" class="dot" viewBox="0 0 760 150" role="group" aria-label="28건의 메시 생성 시간 분포. 각 점에 초점을 두면 값이 표시됩니다"></svg></div>
   <div class="dotout" id="dotOut" aria-live="polite">점을 눌러 값을 확인하세요.</div>
   <noscript><p class="note">JavaScript가 꺼져 있어 차트를 그리지 못했습니다. 값 요약: 최소 10.5 s, 중앙값 약 17.4 s, 최대 111.8 s (28건).</p></noscript>
@@ -326,14 +327,14 @@ const ST=[
  {k:'입력·큐',s:'queued',t:'입력과 직렬 큐',a:'업로드(PNG·JPEG·WebP, 12 MB 이하)를 받아 UUID 작업 폴더에 저장하고, 직렬 큐에 넣습니다. 대기 순서가 화면에 표시됩니다.',tool:'Express · multer',fail:'형식·크기가 맞지 않으면 접수하지 않습니다. 서버가 재시작되면 중단된 작업을 다시 큐에 넣습니다.'},
  {k:'이미지 검증',s:'validating-image',t:'이미지 기술 검사',a:'img2threejs의 이미지 프로브를 실행하고, 참조 이미지를 리뷰용 PNG로 정규화합니다(WebP 포함).',tool:'probe_image.py · Pillow',fail:'검사가 실패하면 작업이 failed로 끝나고 오류 메시지가 남습니다.'},
  {k:'의미 분석',s:'understanding-image',t:'Ollama 비전 분석',a:'로컬 Ollama의 qwen3-vl 모델이 중앙 물체를 4–14개의 부품(위치·회전·크기·재질)으로 분해한 계획을 JSON으로 돌려줍니다. 출력은 JSON 스키마로 제한합니다.',tool:'qwen3-vl:4b-instruct-q4_K_M · 127.0.0.1:11434',fail:'JSON이 잘리거나 잘못되면 더 낮은 온도로 한 번 재시도하고, 그래도 실패하면 오류로 끝납니다. 요청 제한 시간은 기본 180초입니다.'},
- {k:'명세·검증',s:'generating-specification',t:'명세 생성과 스키마 검증',a:'분석 결과를 img2threejs 평가·ObjectSculptSpec에 채우고, 업스트림 검증기로 확인한 뒤 절차형 Three.js 소스를 생성합니다.',tool:'validate_sculpt_spec.py · generate_threejs_factory.py',fail:'검증기를 통과하지 못하면 이후 단계로 가지 않습니다.'},
+ {k:'명세·검증',s:'generating-specification → building-threejs-model',t:'명세 생성과 스키마 검증',a:'분석 결과를 img2threejs 평가·ObjectSculptSpec에 채우고, 업스트림 검증기로 확인한 뒤 절차형 Three.js 소스(src/createObjectModel.ts)를 생성합니다.',tool:'validate_sculpt_spec.py · generate_threejs_factory.py',fail:'검증기를 통과하지 못하면 이후 단계로 가지 않습니다.'},
  {k:'TripoSR',s:'generating-primary-mesh',t:'신경망 메시 생성',a:'입력을 중립 회색 배경으로 정리해 가운데 맞춘 뒤, TripoSR을 CUDA로 실행해 GLB를 만들고 메시를 검증합니다. 해상도 256, chunk 4096.',tool:'TripoSR run.py · trimesh',fail:'정점·삼각형이 없는 결과는 거부합니다. 기본 도형으로 대체하지 않습니다.'},
  {k:'리뷰',s:'awaiting-review-render → reviewing',t:'절차형 모델 3방향 리뷰',a:'브라우저가 절차형 모델을 정면·두께축·장축 3방향으로 렌더해 올리면, 결정론적 게이트를 먼저 돌리고 통과했을 때만 Ollama가 3개 표본으로 시각 검토를 보조합니다. 보정은 최대 3회입니다.',tool:'diagnose_render · divine_eye · vlm_gate',fail:'리뷰가 실패해도 TripoSR GLB는 보존되고 경고가 표시됩니다(complete-with-review-failure).'},
  {k:'뷰어·내보내기',s:'complete',t:'Three.js에서 확인하고 내려받기',a:'생성된 GLB를 GLTFLoader로 불러와 회전·와이어프레임·축으로 살펴보고, GLB·GLTF·OBJ·STL로 내보냅니다.',tool:'Three.js · React Three Fiber',fail:'서버는 127.0.0.1에만 바인딩되며 결과는 같은 브라우저에만 제공됩니다.'}];
 const NX=[8,113,218,323,428,533,638],W=100;const SUB=['Express','probe_image','Ollama','스키마 검증','TripoSR','게이트·VLM','Three.js'];
 let svg='';
 for(let i=0;i<6;i++)svg+=`<path class="w" id="fw${i}" d="M${NX[i]+W} 45H${NX[i+1]}"/>`;
-ST.forEach((s,i)=>{svg+=`<g class="n" id="fn${i}" data-i="${i}"><rect x="${NX[i]}" y="15" width="${W}" height="60" rx="8"/><text x="${NX[i]+W/2}" y="40" text-anchor="middle">${String(i+1).padStart(2,'0')} ${s.k}</text><text class="m" x="${NX[i]+W/2}" y="58" text-anchor="middle">${SUB[i]}</text></g>`});
+ST.forEach((s,i)=>{svg+=`<g class="n" id="fn${i}" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}단계 ${s.k}"><rect x="${NX[i]}" y="15" width="${W}" height="60" rx="8"/><text x="${NX[i]+W/2}" y="40" text-anchor="middle">${String(i+1).padStart(2,'0')} ${s.k}</text><text class="m" x="${NX[i]+W/2}" y="58" text-anchor="middle">${SUB[i]}</text></g>`});
 svg+=`<text class="lane" x="10" y="108">상태값은 서버 코드 기준 · 세부는 아래 패널</text>`;
 $('#flowSvg').innerHTML=svg;
 const sg=$('#stSeg');ST.forEach((s,i)=>sg.insertAdjacentHTML('beforeend',`<button type="button" aria-pressed="${i===0}" data-i="${i}">${i+1}. ${s.k}</button>`));
@@ -341,7 +342,33 @@ function showSt(i){const s=ST[i];$$('#stSeg button').forEach(b=>b.setAttribute('
  ST.forEach((_,k)=>{$('#fn'+k).classList.toggle('on',k===i);$('#fn'+k).classList.toggle('done',k<i);if(k<6)$('#fw'+k).classList.toggle('on',k<i)});
  $('#stInfo').innerHTML=`<div><h4>${s.t}</h4>${s.a}</div><div><h4>도구 · 상태값</h4>${s.tool}<br><span class="st">${s.s}</span></div><div><h4>실패했을 때</h4>${s.fail}</div>`}
 sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showSt(+b.dataset.i)});
-$('#flowSvg').addEventListener('click',e=>{const g=e.target.closest('.n');if(g)showSt(+g.dataset.i)});showSt(0);
+$('#flowSvg').addEventListener('click',e=>{const g=e.target.closest('.n');if(g)showSt(+g.dataset.i)});
+$('#flowSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.n');if(g){e.preventDefault();showSt(+g.dataset.i)}}});
+showSt(0);
+
+/* dual artifact path stepper */
+const DP=[
+ {k:'all',l:'전체 흐름',a:'한 작업(data/jobs/&lt;id&gt;/)이 신경망 메시 경로와 절차형 명세·리뷰 경로를 모두 실행하지만, 절차형 형상을 TripoSR 입력으로 보내지 않습니다.',f:'<code>mesh.glb</code> + <code>validation.json</code> (주 경로)<br><code>vision-plan.json</code> · <code>object-sculpt-spec.json</code> · <code>src/createObjectModel.ts</code> (보조 경로)',r:'Three.js 뷰어에는 TripoSR의 <code>mesh.glb</code>만 표시됩니다. 두 경로의 역할이 섞이지 않도록 분리했습니다.'},
+ {k:'primary',l:'주 경로: TripoSR GLB',a:'<code>prepare_neutral_input.py</code>로 배경을 정리해 <code>triposr-input.png</code>를 만든 뒤, TripoSR(CUDA, 해상도 256, chunk 4096)로 <code>mesh.glb</code>를 생성하고 <code>validate_mesh.py</code>로 검증합니다.',f:'<code>triposr-input.png</code> → <code>triposr-output/0/mesh.glb</code> → <code>mesh.glb</code> → <code>validation.json</code>',r:'정점·삼각형이 비어 있으면 오류로 거부하며 기본 도형으로 대체하지 않습니다. 뷰어와 내보내기(GLB·GLTF·OBJ·STL)의 유일한 원본입니다.'},
+ {k:'aux',l:'보조 경로: Ollama·img2threejs',a:'정규화한 <code>reference-review.png</code>를 Ollama(<code>qwen3-vl:4b-instruct-q4_K_M</code>)로 분석해 부품 계획을 만들고, <code>img2threejs</code>가 스키마 검증과 절차형 Three.js 소스를 생성합니다.',f:'<code>reference-review.png</code> → <code>vision-plan.json</code> → <code>assessment.json</code> → <code>object-sculpt-spec.json</code> → <code>src/createObjectModel.ts</code>',r:'3방향 렌더 리뷰와 최대 3회 보정은 이 절차형 명세와 소스에만 적용되며, 신경망 <code>mesh.glb</code>를 수정하지 않습니다.'},
+ {k:'fail',l:'리뷰 실패 시: GLB 보존',a:'절차형 리뷰가 보정안을 만들지 못하거나 개선이 정체돼 중단되어도, 이미 검증을 통과한 TripoSR <code>mesh.glb</code>는 삭제하지 않고 그대로 유지합니다.',f:'상태값: <span class="st">complete-with-review-failure</span><br>보존 파일: <code>mesh.glb</code> · <code>job.json</code>(<code>reviewError</code>)',r:'로컬 작업 56건 기록 중 7건이 이 상태로 종료됐으며, 뷰어에는 <code>mesh.glb</code>와 함께 리뷰 중단 경고만 표시됩니다.'}
+];
+const dSeg=$('#dualSeg'),dSvg=$('#dualSvg'),dInfo=$('#dualInfo');
+if(dSeg&&dSvg&&dInfo){
+ DP.forEach((p,i)=>dSeg.insertAdjacentHTML('beforeend',`<button type="button" aria-pressed="${i===0}" data-k="${p.k}">${p.l}</button>`));
+ function showDual(k){
+  const p=DP.find(x=>x.k===k)||DP[0];
+  $$('#dualSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===p.k));
+  $$('#dualSvg [data-p]').forEach(el=>{
+   const t=el.dataset.p;
+   const active=p.k==='all'||t==='all'||t===p.k||(p.k==='fail'&&(t==='primary'||t==='fail'));
+   el.classList.toggle('dim',!active);
+  });
+  dInfo.innerHTML=`<div><h4>경로 동작</h4>${p.a}</div><div><h4>생성 · 검증 파일</h4>${p.f}</div><div><h4>분리 규칙</h4>${p.r}</div>`;
+ }
+ dSeg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDual(b.dataset.k)});
+ showDual('all');
+}
 
 /* export formats */
 const F={GLB:['GLB','TripoSR가 만든 결과를 바이너리 glTF로 패키징한 권장 형식입니다.',[['내용','생성된 메시 장면'],['재질·조명','장면에 포함된 것만'],['보장','로드 가능. 밀폐 보장 없음']]],
@@ -354,12 +381,12 @@ fs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showF(b.
 
 /* problems */
 const P=[
-['Windows에서 공식 메시 추출기를 컴파일할 수 없었다','CPU marching cubes로 교체','공식 요구사항의 torchmcubes가 이 Windows 장비에서 빌드되지 않았습니다. nmake, MSVC Build Tools, CUDA 컴파일러가 없었기 때문입니다.','마지막 iso-surface 추출 한 곳만 scikit-image의 CPU marching cubes로 바꾸는 버전 고정 패치를 만들었습니다. 신경망 추론과 밀도장 계산은 그대로 CUDA에서 돌고, 패치는 <code>git apply --check</code>가 통과할 때만 적용하며 다른 불일치가 있으면 설치를 멈춥니다.','메시 추출이 CPU로 약 3.5초 걸립니다(문서 기록). 컴파일러를 갖춘 환경에서의 비교는 하지 않았습니다.'],
-['배경 제거 도구가 보안 정책에 막혔다','--no-remove-bg + 직접 전처리','TripoSR의 배경 제거(rembg)가 쓰는 numba 확장이 Windows 애플리케이션 제어 정책에 막혔습니다.','공식 <code>--no-remove-bg</code> 경로를 쓰고, 입력을 작업 폴더 안에서 직접 정리합니다. 가장자리와 이어진 거의 흰 배경(RGB 248 이상)을 중립 회색으로 바꾸고, 전경이 85%가 되도록 가운데 정렬한 정사각 캔버스에 놓습니다.','배경이 복잡한 사진에서는 이 전처리가 배경을 지우지 못합니다. 보안 기능을 끄거나 우회하는 방법은 쓰지 않았습니다.'],
-['실패하면 대체 도형 대신 오류 표시','빈 메시 거부 · GLB 보존','이미지→3D 데모는 실패 시 기본 도형을 보여 주기 쉬워, 사용자가 실제 결과와 대체물을 구분할 수 없게 됩니다.','메시 검증기가 정점·삼각형이 없는 결과를 오류로 처리하고, 어떤 경로에서도 도형으로 대체하지 않습니다. 반대로 절차형 리뷰가 실패해도 이미 만든 TripoSR GLB는 지우지 않고 경고와 함께 보여 줍니다.','리뷰 점수 기준이 결과 품질을 대표하는지 확인하는 것이 다음 과제입니다.'],
-['GPU 하나를 여러 작업이 나눠 쓴다','직렬 큐 · 재시작 복구','8 GB VRAM에서 추론 작업을 동시에 돌리면 메모리가 부족해질 수 있습니다.','작업을 직렬 큐로 처리하고 대기 순서를 보여 줍니다. 워커는 필요할 때 시작해 끝나면 종료하며, 문서 기록상 종료 후 추가 GPU 점유는 0 MiB였습니다. 서버가 재시작되면 중단된 작업을 다시 큐에 넣습니다.','이미 접수된 작업은 취소할 수 없습니다. 단계별 재개는 미구현입니다.'],
-['작은 비전 모델의 출력을 믿지 않는다','스키마 제한 · 한 번 재시도 · 안전한 보정만','4B급 로컬 모델은 JSON을 잘라 먹거나 부품 위치를 흔들리게 낼 수 있습니다.','출력을 JSON 스키마(부품 2–16개, 재질 1–5개, 값 범위)로 제한하고, 실패 시 낮은 온도로 한 번만 재시도합니다. 리뷰 보정은 위치 ±1, 회전 ±0.8 rad, 크기 0.7–1.3배 안에서만 적용하고 최대 3회로 끝냅니다. 결정론적 게이트를 먼저 통과해야 모델 검토를 돌립니다.','보정은 절차형 모델의 부품에만 적용되며 TripoSR GLB 자체를 고치지 않습니다.'],
-['로컬 서버가 파일 시스템에 닿는 경로를 좁힌다','127.0.0.1 · 작업 ID 검증','업로드 파일을 디스크에 저장하고 결과를 내려주는 서버는 경로 조작에 취약해지기 쉽습니다.','서버는 루프백 주소에만 바인딩하고, 작업 ID를 UUIDv4 형식으로 검사한 뒤 계산된 경로가 작업 루트 안에 있는지 한 번 더 확인합니다. 업로드는 형식과 12 MB로 제한하고, 모델 가중치·작업 폴더·생성 메시·토큰은 Git에서 제외합니다.','인증이 없는 로컬 단일 사용자 앱입니다. 같은 PC의 다른 프로세스는 신뢰한다고 가정합니다.']];
+['Windows에서 공식 메시 추출기를 컴파일할 수 없었습니다','CPU marching cubes로 교체','공식 요구사항의 torchmcubes가 이 Windows 장비에서 빌드되지 않았습니다. nmake, MSVC Build Tools, CUDA 컴파일러가 없었기 때문입니다.','마지막 iso-surface 추출 한 곳만 scikit-image의 CPU marching cubes로 바꾸는 버전 고정 패치를 만들었습니다. 신경망 추론과 밀도장 계산은 그대로 CUDA에서 돌고, 패치는 <code>git apply --check</code>가 통과할 때만 적용하며 다른 불일치가 있으면 설치를 멈춥니다.','메시 추출이 CPU로 약 3.5초 걸립니다(문서 기록). 컴파일러를 갖춘 환경에서의 비교는 하지 않았습니다.'],
+['배경 제거 도구가 보안 정책에 막혔습니다','--no-remove-bg + 직접 전처리','TripoSR의 배경 제거(rembg)가 쓰는 numba 확장이 Windows 애플리케이션 제어 정책에 막혔습니다.','공식 <code>--no-remove-bg</code> 경로를 쓰고, 입력을 작업 폴더 안에서 직접 정리합니다. 가장자리와 이어진 거의 흰 배경(RGB 248 이상)을 중립 회색으로 바꾸고, 전경이 85%가 되도록 가운데 정렬한 정사각 캔버스에 놓습니다.','배경이 복잡한 사진에서는 이 전처리가 배경을 지우지 못합니다. 보안 기능을 끄거나 우회하는 방법은 쓰지 않았습니다.'],
+['실패하면 대체 도형 대신 오류를 표시합니다','빈 메시 거부 · GLB 보존','이미지→3D 데모는 실패 시 기본 도형을 보여 주기 쉬워, 사용자가 실제 결과와 대체물을 구분할 수 없게 됩니다.','메시 검증기가 정점·삼각형이 없는 결과를 오류로 처리하고, 어떤 경로에서도 도형으로 대체하지 않습니다. 반대로 절차형 리뷰가 실패해도 이미 만든 TripoSR GLB는 지우지 않고 경고와 함께 보여 줍니다.','리뷰 점수 기준이 결과 품질을 대표하는지 확인하는 것이 다음 과제입니다.'],
+['GPU 하나를 여러 작업이 나눠 씁니다','직렬 큐 · 재시작 복구','8 GB VRAM에서 추론 작업을 동시에 돌리면 메모리가 부족해질 수 있습니다.','작업을 직렬 큐로 처리하고 대기 순서를 보여 줍니다. 워커는 필요할 때 시작해 끝나면 종료하며, 문서 기록상 종료 후 추가 GPU 점유는 0 MiB였습니다. 서버가 재시작되면 중단된 작업을 다시 큐에 넣습니다.','이미 접수된 작업은 취소할 수 없습니다. 단계별 재개는 미구현입니다.'],
+['작은 비전 모델의 출력을 그대로 믿지 않습니다','스키마 제한 · 한 번 재시도 · 안전한 보정만','4B급 로컬 모델은 JSON을 잘라 먹거나 부품 위치를 흔들리게 낼 수 있습니다.','출력을 JSON 스키마(부품 2–16개, 재질 1–5개, 값 범위)로 제한하고, 실패 시 낮은 온도로 한 번만 재시도합니다. 리뷰 보정은 위치 ±1, 회전 ±0.8 rad, 크기 0.7–1.3배 안에서만 적용하고 최대 3회로 끝냅니다. 결정론적 게이트를 먼저 통과해야 모델 검토를 돌립니다.','보정은 절차형 모델의 부품에만 적용되며 TripoSR GLB 자체를 고치지 않습니다.'],
+['로컬 서버가 파일 시스템에 닿는 경로를 좁혔습니다','127.0.0.1 · 작업 ID 검증','업로드 파일을 디스크에 저장하고 결과를 내려주는 서버는 경로 조작에 취약해지기 쉽습니다.','서버는 루프백 주소에만 바인딩하고, 작업 ID를 UUIDv4 형식으로 검사한 뒤 계산된 경로가 작업 루트 안에 있는지 한 번 더 확인합니다. 업로드는 형식과 12 MB로 제한하고, 모델 가중치·작업 폴더·생성 메시·토큰은 Git에서 제외합니다.','인증이 없는 로컬 단일 사용자 앱입니다. 같은 PC의 다른 프로세스는 신뢰한다고 가정합니다.']];
 $('#probs').innerHTML=P.map((p,i)=>`<details class="prob"><summary><span class="n">${String(i+1).padStart(2,'0')}</span><b>${p[0]}</b><span>${p[1]}</span></summary><div class="in"><div><h4>상황</h4>${p[2]}</div><div><h4>판단과 해결</h4>${p[3]}</div><div><h4>다음에 개선할 점</h4>${p[4]}</div></div></details>`).join('');
 
 /* evidence */

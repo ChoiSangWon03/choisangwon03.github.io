@@ -16,6 +16,7 @@
 <style>.duo.even{grid-template-columns:1fr 1fr}@media(max-width:700px){.duo.even{grid-template-columns:1fr}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.trio figure{margin:0}@media(max-width:700px){.trio{grid-template-columns:1fr}}.kname{font-size:20px;font-weight:700;margin:4px 0 14px}.shot img{max-height:520px;width:auto;max-width:100%;margin:0 auto;display:block}video{width:100%;max-width:520px;border-radius:12px;display:block}@media print{#showcase{break-before:page}#showcase h2{margin-top:0}#showcase .blk,#deep{break-inside:avoid}}</style>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<style>.uh-sum .kv{margin-bottom:6px}.flow{margin-top:16px!important;max-width:640px}.flow li{width:100%;box-sizing:border-box;margin:0 0 26px!important}.flow li:last-child{margin-bottom:0!important}.flow li:not(:last-child)::after{content:"↓";left:14px;top:calc(100% + 2px);width:16px;height:20px;background:none;color:var(--c);font:700 15px/20px var(--mono);text-align:center}</style>
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -47,13 +48,13 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">어떤 작업인가</div><p>피팅에 호스를 끼우는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>덜 끼워지면 물이 새는 문제가 생겼습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>다 들어가는 길이를 재서 호스에 표시하는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>마킹 지그</li></ul></div></div>
+ <div class="uh-sum"><div class="card"><div class="kv">어떤 작업인가</div><p>피팅에 호스를 끼우는 작업입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>덜 끼워지면 물이 새는 문제가 생겼습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>다 들어가는 길이를 재서 호스에 표시하는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>3D 프린팅</li><li>Tinkercad</li><li>마킹 지그</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">어떻게 쓰나</h3>
-<div class="blk" id="s1"><h3>표시하고 끼우기</h3><div class="duo even shot just" style="--sum:4.3160"><figure style="--r:1.8548"><img src="media/after-1.jpg" alt="홈이 있는 회색 마킹 지그와 빨간 표시를 한 투명 호스" loading="lazy"><figcaption><i class="ev">실물</i> <b>표시.</b> 지그의 홈에 맞춰 표시합니다.</figcaption></figure><figure style="--r:2.4612"><img src="media/after-2.jpg" alt="빨간 표시까지 피팅에 들어간 투명 호스" loading="lazy"><figcaption><i class="ev">실물</i> <b>확인.</b> 표시한 곳까지 끼워졌는지 확인합니다.</figcaption></figure></div><ol class="flow"><li>지그로 호스에 길이를 표시</li><li class="ok">표시한 곳까지 끼워졌는지 확인</li></ol></div>
+<div class="blk" id="s1"><h3>표시하고 끼우기</h3><div class="duo even shot just" style="--sum:4.3160"><figure style="--r:1.8548"><img src="media/after-1.jpg" alt="홈이 있는 회색 마킹 지그와 빨간 표시를 한 투명 호스" loading="lazy"><figcaption><i class="ev">실물</i> <b>표시.</b> 지그의 홈에 맞춰 표시합니다.</figcaption></figure><figure style="--r:2.4612"><img src="media/after-2.jpg" alt="빨간 표시까지 피팅에 들어간 투명 호스" loading="lazy"><figcaption><i class="ev">실물</i> <b>확인.</b> 표시한 곳까지 끼워졌는지 확인합니다.</figcaption></figure></div><ol class="flow"><li>지그의 홈에 맞춰 호스에 삽입 길이를 표시합니다.</li><li class="ok">표시한 곳까지 피팅에 끼워졌는지 확인합니다.</li></ol></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>

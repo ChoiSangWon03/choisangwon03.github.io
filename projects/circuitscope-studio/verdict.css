@@ -75,10 +75,9 @@ code,.mono{font-family:var(--mono);font-size:.9em}
 .note.warn{border-color:var(--unk)}
 
 /* ---------- 5 파이프라인: 입력 → 계약 → 판정 → 근거 ---------- */
-.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 6px;counter-reset:st}
-.pipe .st{position:relative;background:var(--panel);border:1px solid var(--rule);padding:16px 16px 14px;margin-right:22px;border-radius:var(--r)}
-.pipe .st:last-child{margin-right:0}
-.pipe .st:not(:last-child)::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:2px;background:var(--ac);transform:translateY(-50%)}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:8px 0 6px;counter-reset:st}
+.pipe .st{position:relative;background:var(--panel);border:1px solid var(--rule);padding:16px 16px 14px;border-radius:var(--r)}
+.pipe .st:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:19px;height:2px;background:var(--ac);transform:translateY(-50%)}
 .pipe .st:not(:last-child)::before{content:"";position:absolute;right:-24px;top:50%;border:5px solid transparent;border-left:7px solid var(--ac);border-right:0;transform:translateY(-50%)}
 .pipe .st small{display:block;font:600 11.5px var(--mono);color:var(--ac);letter-spacing:.06em;margin-bottom:6px}
 .pipe .st small::before{counter-increment:st;content:"0" counter(st) " · "}
@@ -86,7 +85,7 @@ code,.mono{font-family:var(--mono);font-size:.9em}
 .pipe .st p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5}
 .pipe .st .vs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .pipe .st.hl{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
-@media(max-width:900px){.pipe{grid-template-columns:1fr;gap:22px}.pipe .st{margin-right:0}.pipe .st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-23px;width:2px;height:22px;transform:translateX(-50%)}.pipe .st:not(:last-child)::before{right:auto;left:50%;top:auto;bottom:-24px;border:5px solid transparent;border-top:7px solid var(--ac);border-bottom:0;transform:translateX(-50%)}}
+@media(max-width:900px){.pipe{grid-template-columns:1fr;gap:24px}.pipe .st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;width:2px;height:19px;transform:translateX(-50%)}.pipe .st:not(:last-child)::before{right:auto;left:50%;top:auto;bottom:-24px;border:5px solid transparent;border-top:7px solid var(--ac);border-bottom:0;transform:translateX(-50%)}}
 
 /* ---------- 6 판정 배지·타일·카드 ---------- */
 .vb{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--mono);letter-spacing:.04em;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
@@ -167,6 +166,7 @@ pre{margin:0;overflow-x:auto;background:var(--bg2);border:1px solid var(--rule);
 .plate.white{background:#fff}.plate.dark{background:#0c0d0f}
 .fig figcaption{font-size:13px;color:var(--ink2);padding-top:8px;line-height:1.5}
 .fig figcaption b{color:var(--ink)}
+.fig figcaption .ev,.head .ev,.small .ev{margin-bottom:5px}
 .explain{display:inline-flex;font:500 11.5px var(--mono);color:var(--ac);background:var(--ac2);border-radius:4px;padding:2px 7px;margin-left:4px;vertical-align:1px}
 .zoomable{cursor:zoom-in}
 .dg text{font:12px var(--mono);fill:var(--ink)}

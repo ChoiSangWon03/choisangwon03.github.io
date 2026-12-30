@@ -158,3 +158,20 @@ html:not(.js) .tl-bar button{cursor:default}
 
 /* 비교 이미지는 원래 비율(1280×397) 그대로 보여 줍니다 */
 .gal.two img{aspect-ratio:auto}
+
+/* 영상 타임라인·감정 트랙·컷 카드 연동 (화면 전용) */
+@media screen{
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.tl-touch-btn{border:1px solid var(--g);background:color-mix(in srgb,var(--g) 14%,var(--panel));color:var(--ink);padding:5px 12px;border-radius:99px;font:600 12px var(--mono);cursor:pointer;min-height:34px;transition:background .15s ease,border-color .15s ease}
+.tl-touch-btn:hover,.tl-touch-btn.on{background:var(--g);color:var(--on)}
+.tl-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:13px;color:var(--ink)}
+.tl-badge{font:700 12px var(--mono);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);border:1px solid color-mix(in srgb,var(--g) 55%,transparent)}
+.tl-desc{color:var(--ink2);flex:1 1 180px}
+.tl-r{color:var(--g);font-weight:600}
+#cutGal figure{padding:6px;border-radius:12px;border:1px solid transparent;transition:border-color .18s ease,background-color .18s ease}
+#cutGal figure.active-cut{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--panel))}
+.chart .playhead line{stroke:#f5f5f7;stroke-width:1.8;stroke-dasharray:none}
+.chart .playhead circle{fill:var(--g);stroke:#f5f5f7;stroke-width:1.2}
+#emoLive{display:inline-block;margin-left:8px;color:var(--g);font-weight:600}
+.wf-preset{min-height:34px;padding:4px 12px;font-size:12px}
+}

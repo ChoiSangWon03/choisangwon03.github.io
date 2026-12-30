@@ -157,4 +157,13 @@ kbd{font:600 .82em var(--mono);border:1px solid var(--rule);border-bottom-width:
 .ring button:hover,.ring.done button{background:var(--g2)}
 .mini{margin:0}.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--rule);cursor:zoom-in}
 .mini figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
+@media screen{
+.biome-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center}
+@media(max-width:780px){.biome-grid{grid-template-columns:1fr}}
+.biome-shot{margin:0}
+.biome-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--rule);display:block;cursor:zoom-in}
+.biome-shot figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
+#scanResultPanel.revealed{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.js #creTable tbody tr.off{display:none}
+}
 @media print{:root,.hero{--hi:#575b61;--lo:#5b5f65}.biome{display:block!important}.ring{display:none}.stage img{max-height:90mm;width:auto;aspect-ratio:auto}}

@@ -27,7 +27,7 @@
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#summary">요약</a> <a class="hide-s" href="#compare">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#compare">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#compare">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -41,12 +41,22 @@
    <h1>Franka 팔이 목표점에 닿도록 강화학습시킨 실험</h1>
    <p class="uh-sub">MuJoCo 3.14 · Gymnasium · Stable-Baselines3 PPO. 환경, 보상, 학습, 평가를 직접 구성했습니다. 평가 규칙은 학습 전에 문서로 적고 파일 해시로 바뀌지 않게 했습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">MuJoCo 시뮬레이션 결과입니다.</p>
+   <p class="uh-note">MuJoCo 3.14.0 시뮬레이션 전용 결과입니다. 실제 Franka 로봇 팔·센서·TCP·안전 제어는 검증하지 않았습니다.</p>
   </div>
-  <div class="hfig hpair"><div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>PPO 학습 정책.</b> 목표 seed 1000의 결과입니다.</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>무작위 제어.</b> 같은 목표 seed 1000의 결과입니다.</figcaption></figure></div></div>
+  <div class="hfig hpair">
+   <div class="pair">
+    <figure><div class="plate dark"><video class="hero-vid" src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><span class="cap-eb"><span class="eb sim">시뮬레이션</span></span><b>PPO 학습 정책.</b> 목표 seed 1000 한 건의 시뮬레이션입니다.</figcaption></figure>
+    <figure><div class="plate dark"><video class="hero-vid" src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><span class="cap-eb"><span class="eb sim">시뮬레이션</span></span><b>무작위 제어.</b> 같은 목표 seed 1000 한 건의 시뮬레이션입니다.</figcaption></figure>
+   </div>
+   <div class="vctl noprint" role="group" aria-label="상단 비교 영상 제어">
+    <button type="button" class="btn sm" id="heroPlay" aria-pressed="true">동시 일시정지</button>
+    <button type="button" class="btn sm" id="heroRestart">처음부터 비교</button>
+    <span class="small mute">동일 목표 seed 1000 동시 제어</span>
+   </div>
+  </div>
  </div>
  <dl class="uh-stats"><div><dt>PPO 성공 (목표 20개)</dt><dd>20/20</dd></div><div><dt>무작위 제어 성공</dt><dd>0/20</dd></div><div><dt>PPO 평균 최종 거리</dt><dd>1.20 mm</dd></div><div><dt>무작위 평균 최종 거리</dt><dd>461.6 mm</dd></div></dl>
- <p class="uh-cap">수치는 평가 결과 파일의 값입니다. 상단 영상은 목표 seed 1000 한 건의 시뮬레이션 렌더이고, 정량 평가는 목표 20개 전체로 했습니다.</p>
+ <p class="uh-cap">실행 기록(<code>evaluation_r2.json</code> · <code>baseline_random.json</code>): 학습 seed 0 단일 run (512,000 스텝, CPU), 고정 평가 목표 20개 (seed 1000–1019, 에피소드당 최대 250 스텝, 50 Hz), 성공 기준은 손–목표 거리 ≤ 30 mm를 10 제어 스텝 연속 유지입니다. 상단 영상은 seed 1000 한 건의 시뮬레이션입니다.</p>
 </div>
 </section>
 
@@ -56,7 +66,7 @@
 <section class="scene" id="summary" data-t="요약" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
 
 <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>Franka Panda 로봇팔의 손을 3D 목표점으로 보내는 과제를 시뮬레이션으로 만들고, PPO 정책을 무작위 제어와 비교했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>목표 20개에서 PPO 20/20 성공, 무작위 제어 0/20 (MuJoCo 시뮬레이션)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실물 로봇, 여러 학습 seed에서의 일반화</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>강화학습</li><li>MuJoCo</li><li>Gymnasium</li><li>Stable-Baselines3</li><li>PPO</li><li>Python</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>Franka Panda 로봇팔의 손을 3D 목표점으로 보내는 과제를 시뮬레이션으로 만들고, PPO 정책을 무작위 제어와 비교했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>MuJoCo 시뮬레이션 목표 20개(seed 1000–1019)에서 PPO 20/20 성공, 무작위 제어 0/20을 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실물 로봇 검증, 여러 학습 seed에서의 일반화를 추가로 확인해야 합니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>강화학습</li><li>MuJoCo</li><li>Gymnasium</li><li>Stable-Baselines3</li><li>PPO</li><li>Python</li></ul></div></div>
 <p>Franka Panda 7관절 로봇팔의 손(hand-body) 원점을 3D 목표점으로 보내는 reaching 과제를 Gymnasium 환경으로 구현하고, PPO로 학습한 정책을 같은 목표의 무작위 제어와 비교했습니다. 로봇 모델은 MuJoCo Menagerie의 <code>franka_emika_panda</code>를 읽기 전용으로만 쓰고, 환경·제어·보상·평가 파이프라인은 별도로 작성했습니다. 같은 방식을 접촉 과제로 넓힌 <a href="../franka-push-rl-benchmark/index.html">Franka Push RL Benchmark</a>도 함께 볼 수 있습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="설정 고정에서 비교까지">
  <li class="fz"><b>환경 설정</b>목표·관측·보상·성공 판정 고정</li>
@@ -87,9 +97,16 @@
 
 <h3 class="uh-h">20개 목표 모두에서 PPO가 더 가까웠습니다</h3>
 <div class="ebrow"><span class="eb rec">실행 기록</span><span class="mute small">evaluation_r2.json의 목표별 값</span><span class="eb sim">시뮬레이션</span></div>
-<p>목표 seed 1000–1019마다 PPO 정책과 무작위 제어의 최종 손–목표 거리를 짝지어 그렸습니다(세로축은 로그 눈금). PPO는 0.55–2.5 mm, 무작위는 138–878 mm였고, 20개 쌍 모두에서 PPO의 최종 거리가 더 짧았습니다. 짝을 누르면(키보드는 Tab·Enter) 값이 표시됩니다.</p>
+<p>목표 seed 1000–1019마다 PPO 정책과 무작위 제어의 최종 손–목표 거리를 짝지어 그렸습니다(세로축은 로그 눈금). PPO는 0.55–2.51 mm, 무작위는 138.4–878.0 mm였고, 20개 쌍 모두에서 PPO의 최종 거리가 더 짧았습니다. 짝을 누르거나 좌우 화살표·버튼으로 목표별 실행 기록을 확인할 수 있습니다.</p>
 <div class="demo">
- <div class="hd"><b>목표별 최종 거리: PPO 대 무작위</b><span class="simtag">시뮬레이션</span></div>
+ <div class="hd">
+  <div><b>목표별 최종 거리: PPO 대 무작위</b> <span class="eb sim">시뮬레이션</span></div>
+  <div class="btnrow noprint" role="group" aria-label="목표 seed 탐색">
+   <button type="button" class="btn sm" id="prPrev" aria-label="이전 목표 seed">이전</button>
+   <button type="button" class="btn sm" id="prNext" aria-label="다음 목표 seed">다음</button>
+   <button type="button" class="btn sm" id="prPlay" aria-pressed="false">순회 재생</button>
+  </div>
+ </div>
  <div class="scroll"><svg class="chart dots pair" viewBox="0 0 900 420" role="img" aria-label="목표 seed 1000부터 1019까지 20개 목표에서 PPO와 무작위 제어의 최종 거리(mm, 로그 눈금)를 짝지어 비교한 그래프. 모든 목표에서 PPO가 더 가깝습니다."><line class="gl" x1="70" x2="880" y1="315.4" y2="315.4"/><text x="62" y="319.4" text-anchor="end">1 mm</text><line class="gl" x1="70" x2="880" y1="222.4" y2="222.4"/><text x="62" y="226.4" text-anchor="end">10 mm</text><line class="gl" x1="70" x2="880" y1="129.4" y2="129.4"/><text x="62" y="133.4" text-anchor="end">100 mm</text><line class="gl" x1="70" x2="880" y1="36.4" y2="36.4"/><text x="62" y="40.4" text-anchor="end">1000 mm</text><line x1="70" x2="880" y1="178.0" y2="178.0" stroke="var(--verm)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="880" y="172.0" text-anchor="end" style="fill:var(--verm)">성공 기준 30 mm</text><g class="pr" tabindex="0" role="button" data-seed="1000" data-a="0.60" data-b="138.4" aria-label="목표 seed 1000: PPO 최종 거리 0.60 mm, 무작위 138.4 mm"><line x1="90.2" x2="90.2" y1="335.8" y2="116.3" stroke="var(--rule)" stroke-width="2"/><circle cx="90.2" cy="116.3" r="7" class="c-RND2"/><circle cx="90.2" cy="335.8" r="7" class="c-SAC"/></g><text x="90.2" y="390" text-anchor="middle">1000</text><g class="pr" tabindex="0" role="button" data-seed="1001" data-a="2.51" data-b="586.5" aria-label="목표 seed 1001: PPO 최종 거리 2.51 mm, 무작위 586.5 mm"><line x1="130.8" x2="130.8" y1="278.2" y2="57.9" stroke="var(--rule)" stroke-width="2"/><circle cx="130.8" cy="57.9" r="7" class="c-RND2"/><circle cx="130.8" cy="278.2" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1002" data-a="0.60" data-b="498.6" aria-label="목표 seed 1002: PPO 최종 거리 0.60 mm, 무작위 498.6 mm"><line x1="171.2" x2="171.2" y1="336.2" y2="64.5" stroke="var(--rule)" stroke-width="2"/><circle cx="171.2" cy="64.5" r="7" class="c-RND2"/><circle cx="171.2" cy="336.2" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1003" data-a="0.65" data-b="540.9" aria-label="목표 seed 1003: PPO 최종 거리 0.65 mm, 무작위 540.9 mm"><line x1="211.8" x2="211.8" y1="332.6" y2="61.2" stroke="var(--rule)" stroke-width="2"/><circle cx="211.8" cy="61.2" r="7" class="c-RND2"/><circle cx="211.8" cy="332.6" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1004" data-a="2.51" data-b="576.3" aria-label="목표 seed 1004: PPO 최종 거리 2.51 mm, 무작위 576.3 mm"><line x1="252.2" x2="252.2" y1="278.3" y2="58.6" stroke="var(--rule)" stroke-width="2"/><circle cx="252.2" cy="58.6" r="7" class="c-RND2"/><circle cx="252.2" cy="278.3" r="7" class="c-SAC"/></g><text x="252.2" y="390" text-anchor="middle">1004</text><g class="pr" tabindex="0" role="button" data-seed="1005" data-a="1.00" data-b="488.5" aria-label="목표 seed 1005: PPO 최종 거리 1.00 mm, 무작위 488.5 mm"><line x1="292.8" x2="292.8" y1="315.5" y2="65.3" stroke="var(--rule)" stroke-width="2"/><circle cx="292.8" cy="65.3" r="7" class="c-RND2"/><circle cx="292.8" cy="315.5" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1006" data-a="0.74" data-b="295.0" aria-label="목표 seed 1006: PPO 최종 거리 0.74 mm, 무작위 295.0 mm"><line x1="333.2" x2="333.2" y1="327.8" y2="85.7" stroke="var(--rule)" stroke-width="2"/><circle cx="333.2" cy="85.7" r="7" class="c-RND2"/><circle cx="333.2" cy="327.8" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1007" data-a="1.23" data-b="878.0" aria-label="목표 seed 1007: PPO 최종 거리 1.23 mm, 무작위 878.0 mm"><line x1="373.8" x2="373.8" y1="306.9" y2="41.6" stroke="var(--rule)" stroke-width="2"/><circle cx="373.8" cy="41.6" r="7" class="c-RND2"/><circle cx="373.8" cy="306.9" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1008" data-a="0.75" data-b="377.0" aria-label="목표 seed 1008: PPO 최종 거리 0.75 mm, 무작위 377.0 mm"><line x1="414.2" x2="414.2" y1="326.8" y2="75.8" stroke="var(--rule)" stroke-width="2"/><circle cx="414.2" cy="75.8" r="7" class="c-RND2"/><circle cx="414.2" cy="326.8" r="7" class="c-SAC"/></g><text x="414.2" y="390" text-anchor="middle">1008</text><g class="pr" tabindex="0" role="button" data-seed="1009" data-a="1.54" data-b="180.5" aria-label="목표 seed 1009: PPO 최종 거리 1.54 mm, 무작위 180.5 mm"><line x1="454.8" x2="454.8" y1="298.0" y2="105.5" stroke="var(--rule)" stroke-width="2"/><circle cx="454.8" cy="105.5" r="7" class="c-RND2"/><circle cx="454.8" cy="298.0" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1010" data-a="1.60" data-b="347.6" aria-label="목표 seed 1010: PPO 최종 거리 1.60 mm, 무작위 347.6 mm"><line x1="495.2" x2="495.2" y1="296.3" y2="79.1" stroke="var(--rule)" stroke-width="2"/><circle cx="495.2" cy="79.1" r="7" class="c-RND2"/><circle cx="495.2" cy="296.3" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1011" data-a="0.61" data-b="327.1" aria-label="목표 seed 1011: PPO 최종 거리 0.61 mm, 무작위 327.1 mm"><line x1="535.8" x2="535.8" y1="335.4" y2="81.5" stroke="var(--rule)" stroke-width="2"/><circle cx="535.8" cy="81.5" r="7" class="c-RND2"/><circle cx="535.8" cy="335.4" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1012" data-a="0.71" data-b="678.3" aria-label="목표 seed 1012: PPO 최종 거리 0.71 mm, 무작위 678.3 mm"><line x1="576.2" x2="576.2" y1="329.3" y2="52.1" stroke="var(--rule)" stroke-width="2"/><circle cx="576.2" cy="52.1" r="7" class="c-RND2"/><circle cx="576.2" cy="329.3" r="7" class="c-SAC"/></g><text x="576.2" y="390" text-anchor="middle">1012</text><g class="pr" tabindex="0" role="button" data-seed="1013" data-a="2.25" data-b="577.9" aria-label="목표 seed 1013: PPO 최종 거리 2.25 mm, 무작위 577.9 mm"><line x1="616.8" x2="616.8" y1="282.6" y2="58.5" stroke="var(--rule)" stroke-width="2"/><circle cx="616.8" cy="58.5" r="7" class="c-RND2"/><circle cx="616.8" cy="282.6" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1014" data-a="0.93" data-b="411.5" aria-label="목표 seed 1014: PPO 최종 거리 0.93 mm, 무작위 411.5 mm"><line x1="657.2" x2="657.2" y1="318.2" y2="72.2" stroke="var(--rule)" stroke-width="2"/><circle cx="657.2" cy="72.2" r="7" class="c-RND2"/><circle cx="657.2" cy="318.2" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1015" data-a="2.01" data-b="471.6" aria-label="목표 seed 1015: PPO 최종 거리 2.01 mm, 무작위 471.6 mm"><line x1="697.8" x2="697.8" y1="287.2" y2="66.7" stroke="var(--rule)" stroke-width="2"/><circle cx="697.8" cy="66.7" r="7" class="c-RND2"/><circle cx="697.8" cy="287.2" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1016" data-a="0.55" data-b="556.3" aria-label="목표 seed 1016: PPO 최종 거리 0.55 mm, 무작위 556.3 mm"><line x1="738.2" x2="738.2" y1="339.4" y2="60.1" stroke="var(--rule)" stroke-width="2"/><circle cx="738.2" cy="60.1" r="7" class="c-RND2"/><circle cx="738.2" cy="339.4" r="7" class="c-SAC"/></g><text x="738.2" y="390" text-anchor="middle">1016</text><g class="pr" tabindex="0" role="button" data-seed="1017" data-a="1.80" data-b="453.9" aria-label="목표 seed 1017: PPO 최종 거리 1.80 mm, 무작위 453.9 mm"><line x1="778.8" x2="778.8" y1="291.6" y2="68.3" stroke="var(--rule)" stroke-width="2"/><circle cx="778.8" cy="68.3" r="7" class="c-RND2"/><circle cx="778.8" cy="291.6" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1018" data-a="0.61" data-b="409.8" aria-label="목표 seed 1018: PPO 최종 거리 0.61 mm, 무작위 409.8 mm"><line x1="819.2" x2="819.2" y1="335.2" y2="72.4" stroke="var(--rule)" stroke-width="2"/><circle cx="819.2" cy="72.4" r="7" class="c-RND2"/><circle cx="819.2" cy="335.2" r="7" class="c-SAC"/></g><g class="pr" tabindex="0" role="button" data-seed="1019" data-a="0.80" data-b="438.2" aria-label="목표 seed 1019: PPO 최종 거리 0.80 mm, 무작위 438.2 mm"><line x1="859.8" x2="859.8" y1="324.5" y2="69.7" stroke="var(--rule)" stroke-width="2"/><circle cx="859.8" cy="69.7" r="7" class="c-RND2"/><circle cx="859.8" cy="324.5" r="7" class="c-SAC"/></g><text x="475.0" y="412" text-anchor="middle">목표 seed (1000–1019)</text><circle cx="80" cy="28" r="6" class="c-SAC"/><text x="92" y="32">PPO 학습 정책</text><circle cx="220" cy="28" r="6" class="c-RND2"/><text x="232" y="32">무작위 제어</text></svg></div>
  <div class="readout" id="prInfo" aria-live="polite">짝을 선택하세요.</div>
 </div>
@@ -104,19 +121,36 @@
 <h3 class="uh-h">같은 목표를 학습 단계별로 다시 풀어 보기</h3>
 <div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span></div>
 <p>학습 후 저장한 체크포인트 7개로 같은 목표(seed 1000) 한 건을 렌더한 결과입니다. 영상의 7칸은 같은 장면을 동시에 재생한 것이고, 슬라이더는 그 기록(<code>checkpoint_summary.json</code>)을 보여 줄 뿐이며, 추가 학습은 하지 않았습니다.</p>
-<figure><div class="plate dark"><video src="media/reach-learning-progress.mp4" autoplay muted loop playsinline preload="metadata" width="1024" height="414" aria-label="체크포인트 7개가 같은 목표를 동시에 푸는 시뮬레이션 영상. 학습 초기에는 실패하고 이후 모두 성공합니다."></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>학습 단계별 동시 재생.</b> step 0은 시간 초과로 실패(250 스텝), step 32,768부터 성공. 노란 고리가 목표입니다.</figcaption></figure>
+<figure><div class="plate dark"><video id="learnVid" src="media/reach-learning-progress.mp4" autoplay muted loop playsinline preload="metadata" width="1024" height="414" aria-label="체크포인트 7개가 같은 목표를 동시에 푸는 시뮬레이션 영상. 학습 초기에는 실패하고 이후 모두 성공합니다."></video></div><figcaption><span class="cap-eb"><span class="eb sim">시뮬레이션</span></span><b>학습 단계별 동시 재생.</b> step 0은 시간 초과(250 스텝)로 실패했고, step 32,768부터 성공했습니다. 노란 고리가 목표입니다.</figcaption></figure>
+<div class="vctl noprint" role="group" aria-label="학습 단계 영상 제어">
+ <button type="button" class="btn sm" id="learnPlay" aria-pressed="true">영상 일시정지</button>
+ <button type="button" class="btn sm" id="learnRestart">처음부터 재생</button>
+ <span class="small mute">목표 seed 1000 · 7개 체크포인트 동시 렌더 (평가 미사용)</span>
+</div>
 <div class="demo">
- <div class="hd"><b>체크포인트별 결과 (목표 seed 1000, 단일 에피소드)</b><span class="simtag">시뮬레이션</span></div>
- <label for="ck" class="small mute">학습 단계 선택</label>
+ <div class="hd">
+  <div><b>체크포인트별 결과 (목표 seed 1000, 단일 에피소드)</b> <span class="eb sim">시뮬레이션</span></div>
+  <div class="btnrow noprint" role="group" aria-label="체크포인트 단계 탐색">
+   <button type="button" class="btn sm" id="ckPrev" aria-label="이전 체크포인트">이전</button>
+   <button type="button" class="btn sm" id="ckNext" aria-label="다음 체크포인트">다음</button>
+   <button type="button" class="btn sm" id="ckPlay" aria-pressed="false">단계 재생</button>
+  </div>
+ </div>
+ <label for="ck" class="small mute">학습 단계 선택 (<code>checkpoint_summary.json</code> 기록)</label>
  <input class="rng" id="ck" type="range" min="0" max="6" step="1" value="6" aria-label="체크포인트 선택">
+ <div class="ck-pills noprint" id="ckPills" role="group" aria-label="체크포인트 바로가기"></div>
  <div class="kv" aria-live="polite">
   <div><b id="ckS">512,000</b><span>학습 스텝</span></div>
   <div><b id="ckR">SUCCESS</b><span>결과</span></div>
   <div><b id="ckD">0.6 mm</b><span>최종 거리</span></div>
   <div><b id="ckN">14</b><span>성공까지 제어 스텝</span></div>
  </div>
+ <div class="mbar-wrap" aria-live="polite">
+  <div class="mbar-head"><span class="small mute">최종 손–목표 거리 (성공 기준 30 mm 대비)</span><span class="small mono" id="ckBarTxt">0.6 mm / 30 mm 기준</span></div>
+  <div class="mbar-track"><div class="mbar-thresh" style="left:42.86%" title="성공 기준 30 mm"></div><div class="mbar-fill" id="ckBar" style="width:0.86%"></div></div>
+ </div>
 </div>
-<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><span class="eb sim">시뮬레이션</span> <b>체크포인트별 최종 장면.</b> 학습 뒤 저장한 모델로 그린 장면입니다. 성능 평가나 모델 선택에는 쓰지 않았습니다.</figcaption></figure>
+<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><span class="cap-eb"><span class="eb sim">시뮬레이션</span></span><b>체크포인트별 최종 장면.</b> 학습 뒤 저장한 모델로 그린 장면입니다. 성능 평가나 모델 선택에는 쓰지 않았습니다.</figcaption></figure>
 </div></section>
 
 <section class="scene dim" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
@@ -167,7 +201,7 @@
 </div>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<div id="design"><h3>설계 판단</h3>
+<div id="decisions"><h3>설계 판단</h3>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
  <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
  <tr><td>학습 로그만으로는 성능을 확인하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>

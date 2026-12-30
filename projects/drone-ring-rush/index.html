@@ -24,7 +24,7 @@
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나요</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나요</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -52,7 +52,7 @@
 <section class="scene" id="overview" aria-labelledby="h1o">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
-  <h2 id="h1o">무엇을, 왜 만들었나</h2>
+  <h2 id="h1o">무엇을, 왜 만들었나요</h2>
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>방향이 지정된 링 10개를 순서대로 통과하는 3D 타임어택 게임입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>EditMode 124/124, 직접 플레이 확인</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>V3.1 PlayMode 시험, Draw Call 측정</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>Blender</li><li>HLSL</li></ul></div></div>
   <p class="lead">작은 게임 한 편을 끝까지 만들고, <b>확인한 것과 못 한 것</b>을 나눠 적었습니다.</p>
   <dl class="stats">
@@ -75,10 +75,10 @@
    <div class="panel">
     <h3>이 사례의 범위</h3>
     <ul class="tick">
-     <li>링 판정·점수·입력·물리는 V3와 같은 코드를 유지하고, 같다는 사실을 테스트로 확인</li>
-     <li>Ghost는 판정과 분리된 시각 재생(콜라이더 0)</li>
-     <li>저장 데이터 사고 이후 저장 위치 분리와 3겹 가드 설계</li>
-     <li>성능은 V3보다 낮다는 점까지 수치와 한계를 함께 기록</li>
+     <li>링 판정·점수·입력·물리는 V3와 같은 코드를 유지했고, 같다는 사실을 테스트로 확인했습니다.</li>
+     <li>Ghost는 판정과 분리된 시각 재생으로 구성했습니다(콜라이더 0).</li>
+     <li>저장 데이터 사고 이후 저장 위치 분리와 3겹 가드를 설계했습니다.</li>
+     <li>성능이 V3보다 낮다는 점까지 수치와 한계를 함께 기록했습니다.</li>
     </ul>
     <p class="small mute">Windows 빌드(EXE)와 플레이 영상은 포트폴리오에 포함하지 않았습니다. 화면은 모두 정지 이미지입니다.</p>
    </div>
@@ -99,9 +99,7 @@
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
-  
-  
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2 id="h2s">어떻게 동작하나요</h2>
   <p class="lead">실제 게임 화면, Blender 렌더, 이전 버전 화면을 구분해 표시했습니다. 게임 화면은 모두 격리 빌드의 <b>자동 조종 확인 주행</b>에서 가져온 것이며, 직접 조종한 장면은 아닙니다.</p>
  </div>
 </section>
@@ -114,22 +112,22 @@
   <div class="grid2">
    <div class="panel"><h4>게임플레이 규칙</h4>
     <ul class="tick">
-     <li>방향이 있는 링 10개를 <b>순서대로, 화살표 방향</b>으로 통과해야 유효</li>
-     <li>최종 시간 = 비행 시간 + 벌점, 목표(Gold) 시간과 메달 표시</li>
-     <li>W/A/S/D 이동, Space 상승, Ctrl/C 하강, Q/E 회전, 추적 카메라</li>
-     <li>R 재시작, Esc 일시정지, G로 Ghost 켜기/끄기</li>
+     <li>방향이 있는 링 10개를 <b>순서대로, 화살표 방향</b>으로 통과해야 유효합니다.</li>
+     <li>최종 시간은 비행 시간과 벌점을 더해 계산하며, 목표(Gold) 시간과 메달을 표시합니다.</li>
+     <li>W/A/S/D 이동, Space 상승, Ctrl/C 하강, Q/E 회전과 추적 카메라를 지원합니다.</li>
+     <li>R 재시작, Esc 일시정지, G 키로 Ghost 켜기/끄기를 조작할 수 있습니다.</li>
     </ul></div>
    <div class="panel"><h4>코드 구조</h4>
     <ul class="tick">
-     <li><code>Gameplay</code> · <code>Player</code> · <code>Ghost</code> · <code>UI</code> · <code>V31</code> 모듈로 분리된 Runtime 어셈블리</li>
-     <li>V3.1은 판정·점수·입력·물리 코드를 바꾸지 않았고, 원본과 같다는 것을 비교 테스트로 확인</li>
-     <li>V3.1 시각 적용은 <code>V31Polish</code>, <code>V31VisualApply</code> 등 편집기 스크립트로 재현 가능하게 작성</li>
+     <li><code>Gameplay</code> · <code>Player</code> · <code>Ghost</code> · <code>UI</code> · <code>V31</code> 모듈로 Runtime 어셈블리를 분리했습니다.</li>
+     <li>V3.1은 판정·점수·입력·물리 코드를 바꾸지 않았고, 원본과 같다는 점을 비교 테스트로 확인했습니다.</li>
+     <li>V3.1 시각 적용은 <code>V31Polish</code>, <code>V31VisualApply</code> 등 편집기 스크립트로 재현 가능하게 작성했습니다.</li>
     </ul></div>
   </div>
   <div class="gallery">
-   <figure><img src="media/V31_01-start.jpg" width="1280" height="720" loading="lazy" alt="시작 화면. 시작 패드 위의 드론과 첫 링, 조작 안내 문구."><figcaption><b>시작.</b> 시작 패드와 조작 안내.<i class="ev shot">실행 기록</i></figcaption></figure>
-   <figure><img src="media/V31_04-racing.jpg" width="1280" height="720" loading="lazy" alt="링 사이를 비행 중인 레이스 화면."><figcaption><b>레이스.</b> 링 3/10 통과 중.<i class="ev shot">실행 기록</i></figcaption></figure>
-   <figure><img src="media/V31_06-finish.jpg" width="1280" height="720" loading="lazy" alt="완주 후 결과 화면. 시간 10.97초, 벌점 0, Gold 메달, New Personal Best 표시."><figcaption><b>결과.</b> 완주 10.97초, 벌점 0, Gold. 자동 조종 확인 주행의 결과입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_01-start.jpg" width="1280" height="720" loading="lazy" alt="시작 화면. 시작 패드 위의 드론과 첫 링, 조작 안내 문구가 보입니다."><figcaption><b>시작.</b> 시작 패드와 조작 안내 화면입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_04-racing.jpg" width="1280" height="720" loading="lazy" alt="링 사이를 비행 중인 레이스 화면입니다."><figcaption><b>레이스.</b> 링 3/10을 통과하는 장면입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_06-finish.jpg" width="1280" height="720" loading="lazy" alt="완주 후 결과 화면입니다. 시간 10.97초, 벌점 0, Gold 메달, New Personal Best가 표시되어 있습니다."><figcaption><b>결과.</b> 완주 10.97초, 벌점 0, Gold. 자동 조종 확인 주행의 결과입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
   </div>
  </div>
 </section>
@@ -143,21 +141,28 @@
    <div class="sc">
    <svg viewBox="0 0 760 210" role="img" aria-labelledby="gT gD">
     <title id="gT">Ghost 기록과 재생 흐름</title>
-    <desc id="gD">플레이어 주행에서 링 판정과 시간 기록이 만들어지고, 최고 기록일 때 위치 샘플이 저장되며, 다음 판에서 Ghost 드론이 샘플을 재생한다. Ghost는 판정과 연결되지 않는다.</desc>
-    <g class="bx"><rect x="10" y="30" width="150" height="56" rx="8"/><text x="85" y="55" text-anchor="middle">플레이어 주행</text><text class="m" x="85" y="73" text-anchor="middle">입력 · 물리</text></g>
-    <g class="bx k"><rect x="205" y="30" width="150" height="56" rx="8"/><text x="280" y="55" text-anchor="middle">링 판정 · 시간</text><text class="m" x="280" y="73" text-anchor="middle">최종 = 비행 + 벌점</text></g>
-    <g class="bx"><rect x="400" y="30" width="150" height="56" rx="8"/><text x="475" y="55" text-anchor="middle">최고 기록 샘플 저장</text><text class="m" x="475" y="73" text-anchor="middle">약 0.05초 간격</text></g>
-    <g class="bx p"><rect x="595" y="30" width="150" height="56" rx="8"/><text x="670" y="55" text-anchor="middle">다음 판 Ghost 재생</text><text class="m" x="670" y="73" text-anchor="middle">알파 + 림 셰이더</text></g>
-    <path class="w" d="M160 58H205M355 58H400M550 58H595"/>
-    <g class="bx"><rect x="205" y="130" width="345" height="48" rx="8"/><text x="377" y="159" text-anchor="middle">저장 위치 분리 + PersistenceGuard</text></g>
-    <path class="w d" d="M475 86V130"/>
-    <text class="m" x="565" y="146">Ghost에는 콜라이더가 없고<tspan x="565" dy="17">판정과 연결되지 않음</tspan></text>
+    <desc id="gD">플레이어 주행에서 링 판정과 시간 기록이 만들어지고, 최고 기록일 때 위치 샘플이 저장되며, 다음 판에서 Ghost 드론이 샘플을 재생합니다. Ghost는 판정과 연결되지 않습니다.</desc>
+    <defs>
+     <marker id="arr-drr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ah" d="M1 1.5L9 5L1 8.5Z"/>
+     </marker>
+    </defs>
+    <g class="bx"><rect x="10" y="30" width="150" height="56" rx="8"/><text x="85" y="54" text-anchor="middle">플레이어 주행</text><text class="m" x="85" y="72" text-anchor="middle">입력 · 물리</text></g>
+    <g class="bx k"><rect x="205" y="30" width="150" height="56" rx="8"/><text x="280" y="54" text-anchor="middle">링 판정 · 시간</text><text class="m" x="280" y="72" text-anchor="middle">최종 = 비행 + 벌점</text></g>
+    <g class="bx"><rect x="400" y="30" width="150" height="56" rx="8"/><text x="475" y="54" text-anchor="middle">최고 기록 샘플 저장</text><text class="m" x="475" y="72" text-anchor="middle">약 0.05초 간격</text></g>
+    <g class="bx p"><rect x="595" y="30" width="150" height="56" rx="8"/><text x="670" y="54" text-anchor="middle">다음 판 Ghost 재생</text><text class="m" x="670" y="72" text-anchor="middle">알파 + 림 셰이더</text></g>
+    <path class="w" d="M160 58H201" marker-end="url(#arr-drr)"/>
+    <path class="w" d="M355 58H396" marker-end="url(#arr-drr)"/>
+    <path class="w" d="M550 58H591" marker-end="url(#arr-drr)"/>
+    <g class="bx"><rect x="205" y="130" width="345" height="50" rx="8"/><text x="377" y="160" text-anchor="middle">저장 위치 분리 + PersistenceGuard</text></g>
+    <path class="w d" d="M475 86V126" marker-end="url(#arr-drr)"/>
+    <text class="m" x="565" y="148">Ghost에는 콜라이더가 없으며<tspan x="565" dy="17">판정과 연결되지 않습니다</tspan></text>
    </svg></div>
    <figcaption><b>구현 흐름.</b> 구현 흐름을 그린 그림입니다.<i class="ev con">설명용 그림</i></figcaption>
   </figure>
   <div class="gallery two">
-   <figure><img src="media/V31_ghost_07-countdown.jpg" width="1280" height="720" loading="lazy" alt="두 번째 바퀴의 카운트다운 화면. 시작 패드 위에 보라색 Ghost 드론이 보입니다."><figcaption><b>Ghost 대기</b> 2바퀴째 카운트다운. 보라색 윤곽의 Ghost 드론이 시작 패드에 있습니다.<i class="ev shot">실행 기록</i></figcaption></figure>
-   <figure><img src="media/V31_ghost_08-chase.jpg" width="1280" height="720" loading="lazy" alt="링을 향해 달리며 이전 기록 드론을 추적하는 화면."><figcaption><b>Ghost 추적.</b> 주행 중 이전 기록 드론을 쫓는 장면.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_ghost_07-countdown.jpg" width="1280" height="720" loading="lazy" alt="두 번째 바퀴의 카운트다운 화면입니다. 시작 패드 위에 보라색 Ghost 드론이 보입니다."><figcaption><b>Ghost 대기.</b> 2바퀴째 카운트다운 화면입니다. 보라색 윤곽의 Ghost 드론이 시작 패드에 있습니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_ghost_08-chase.jpg" width="1280" height="720" loading="lazy" alt="링을 향해 달리며 이전 기록 드론을 추적하는 화면입니다."><figcaption><b>Ghost 추적.</b> 주행 중 이전 기록 드론을 쫓는 장면입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
   </div>
   <div class="grid2">
    <div class="panel"><h4>V3의 문제</h4><p>가산(additive) 청록 표현이 밝은 배경에서 흰색으로 뭉개져 윤곽이 보이지 않았습니다.</p></div>
@@ -172,11 +177,11 @@
   <h3 class="uh-h" id="h-s3">새로 만든 3D 에셋</h3>
   <p class="lead">Blender 원본과 생성 스크립트(<code>make_drone.py</code>, <code>make_ring_env.py</code> 등)가 프로젝트에 포함되어 있습니다. 아래 이미지는 <b>Blender 렌더</b>이며 게임 실행 화면이 아닙니다.</p>
   <div class="gallery">
-   <figure><img src="media/blender_drone_r2_drone_front34.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 주황색 쿼드콥터 드론 모델의 앞쪽 3/4 시점."><figcaption><b>드론</b> 11메시 · 9,478 삼각형. 프레임, 금속 부품, 배터리, 렌즈, LED, 프로펠러 4개.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
-   <figure><img src="media/blender_drone_r2_drone_rear_chase.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 드론 모델의 뒤쪽 추적 시점."><figcaption><b>드론 후방.</b> 추적 카메라에서 보이는 뒷모습.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
-   <figure><img src="media/blender_kits_ring_axis34.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 링 모델."><figcaption><b>링 키트.</b> 링 몸체 1,536 · 브래킷 1,152 삼각형, 방향 핀 4개, 상태별 재질.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
-   <figure><img src="media/blender_kits_env_overview.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 게이트와 환경 키트 전경."><figcaption><b>환경 키트.</b> 시작 문, 기둥, 패드 마킹.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
-   <figure><img src="media/blender_context2_context_overview.jpg" width="1000" height="562" loading="lazy" alt="환경 키트를 배치한 코스 전경 렌더."><figcaption><b>코스 배치 확인.</b> 키트를 배치해 본 전경.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
+   <figure><img src="media/blender_drone_r2_drone_front34.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 주황색 쿼드콥터 드론 모델의 앞쪽 3/4 시점입니다."><figcaption><b>드론.</b> 11메시 · 9,478 삼각형으로 프레임, 금속 부품, 배터리, 렌즈, LED, 프로펠러 4개를 구성했습니다.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
+   <figure><img src="media/blender_drone_r2_drone_rear_chase.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 드론 모델의 뒤쪽 추적 시점입니다."><figcaption><b>드론 후방.</b> 추적 카메라에서 보이는 뒷모습입니다.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
+   <figure><img src="media/blender_kits_ring_axis34.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 링 모델입니다."><figcaption><b>링 키트.</b> 링 몸체 1,536 · 브래킷 1,152 삼각형, 방향 핀 4개, 상태별 재질로 구성했습니다.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
+   <figure><img src="media/blender_kits_env_overview.jpg" width="1000" height="600" loading="lazy" alt="Blender로 만든 게이트와 환경 키트 전경입니다."><figcaption><b>환경 키트.</b> 시작 문, 기둥, 패드 마킹입니다.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
+   <figure><img src="media/blender_context2_context_overview.jpg" width="1000" height="562" loading="lazy" alt="환경 키트를 배치한 코스 전경 렌더입니다."><figcaption><b>코스 배치 확인.</b> 키트를 배치해 본 전경입니다.<i class="ev blr">렌더·생성 이미지</i></figcaption></figure>
   </div>
  </div>
 </section>
@@ -187,8 +192,8 @@
   <h3 class="uh-h" id="h-s4">V3 대비 V3.1</h3>
   <p class="lead">비교 이미지입니다. 왼쪽은 이전 V3의 저장 이미지입니다.</p>
   <div class="cmp">
-   <figure><img src="media/V3_04-racing.jpg" width="1280" height="720" loading="lazy" alt="이전 V3 레이스 화면. 평평한 초록 바닥과 단순한 도형."><figcaption><i class="ev shot">실행 기록</i> <b>V3.</b> 단순 형태, 평평한 바닥.</figcaption></figure>
-   <figure><img src="media/V31_04-racing.jpg" width="1280" height="720" loading="lazy" alt="V3.1 레이스 화면. Blender로 만든 드론·링과 그리드 바닥."><figcaption><b>V3.1.</b> Blender 드론·링, 그리드 바닥, 하늘과 먼 산.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V3_04-racing.jpg" width="1280" height="720" loading="lazy" alt="이전 V3 레이스 화면입니다. 평평한 초록 바닥과 단순한 도형으로 구성되어 있습니다."><figcaption><b>V3.</b> 단순 형태와 평평한 바닥 화면입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
+   <figure><img src="media/V31_04-racing.jpg" width="1280" height="720" loading="lazy" alt="V3.1 레이스 화면입니다. Blender로 만든 드론·링과 그리드 바닥이 보입니다."><figcaption><b>V3.1.</b> Blender 드론·링, 그리드 바닥, 하늘과 먼 산을 적용한 화면입니다.<i class="ev shot">실행 기록</i></figcaption></figure>
   </div>
   <div class="scroll"><table class="stack"><thead><tr><th>영역</th><th>V3</th><th>V3.1</th></tr></thead><tbody>
    <tr><td data-l="영역">드론</td><td data-l="V3">단순 형태, 흰 원판 프로펠러</td><td data-l="V3.1">Blender 제작 11메시(9,478 삼각형)</td></tr>
@@ -207,11 +212,11 @@
 <div class="dsec" id="d1">
    <h3>문제 해결 기록</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>조사·설계</th><th>검증 / 다음에 할 일</th></tr></thead><tbody>
-    <tr><td data-l="문제">개발 확인 주행이 실제 Ghost 저장 파일을 덮어쓴 사고</td><td data-l="조사·설계">저장 ID 분리, <code>PersistenceGuard</code>, 실저장 경로 차단, 확인 실행은 메모리 저장</td><td data-l="검증 / 다음에 할 일">격리 테스트 통과(음성 대조 포함). 사고 전 Ghost(24.45초)는 복구되지 않았고 OS 수준 차단은 없음</td></tr>
-    <tr><td data-l="문제">밝은 배경에서 Ghost 윤곽이 흰색으로 뭉개짐</td><td data-l="조사·설계">가산 표현 대신 알파 블렌딩·림 셰이더·거리 보정</td><td data-l="검증 / 다음에 할 일">V3.1 렌더로 확인(<code>V31_GhostRim</code>)</td></tr>
-    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용 증가</td><td data-l="조사·설계">그림자 캐스터 122 → 51, Ultra 캐스케이드 4 → 2, 그림자 거리 150 → 90</td><td data-l="검증 / 다음에 할 일">그림자 정리 전 빌드(GhostProof)와 번갈아 3쌍 비교해 평균 프레임 시간 약 9.2% 감소. V3보다는 느림</td></tr>
-    <tr><td data-l="문제">재현 가능한 확인 주행 필요</td><td data-l="조사·설계">격리 EXE에서 2바퀴·10링·Ghost 로드 결과 기록</td><td data-l="검증 / 다음에 할 일">링 10/10 × 2바퀴, 벌점 0 (10.970초 / 11.477초)</td></tr>
-    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외 처리</td><td data-l="검증 / 다음에 할 일">최종 폴더에서 확인: 옛 생성 메뉴를 배치 모드로 불러도 모두 예외로 멈추고 파일은 바뀌지 않음</td></tr>
+    <tr><td data-l="문제">개발 확인 주행이 실제 Ghost 저장 파일을 덮어쓴 사고</td><td data-l="조사·설계">저장 ID를 분리하고 <code>PersistenceGuard</code>와 실저장 경로 차단을 적용했으며, 확인 실행은 메모리 저장으로 바꿨습니다.</td><td data-l="검증 / 다음에 할 일">격리 테스트를 통과했습니다(음성 대조 포함). 사고 전 Ghost(24.45초)는 복구되지 않았고 OS 수준 차단은 없습니다.</td></tr>
+    <tr><td data-l="문제">밝은 배경에서 Ghost 윤곽이 흰색으로 뭉개진 문제</td><td data-l="조사·설계">가산 표현 대신 알파 블렌딩·림 셰이더·거리 보정을 적용했습니다.</td><td data-l="검증 / 다음에 할 일">V3.1 렌더(<code>V31_GhostRim</code>)로 확인했습니다.</td></tr>
+    <tr><td data-l="문제">모델링 개선으로 렌더러·그림자 비용이 증가한 문제</td><td data-l="조사·설계">그림자 캐스터를 122 → 51, Ultra 캐스케이드를 4 → 2, 그림자 거리를 150 → 90으로 조정했습니다.</td><td data-l="검증 / 다음에 할 일">그림자 정리 전 빌드(GhostProof)와 번갈아 3쌍 비교해 평균 프레임 시간이 약 9.2% 감소했습니다. V3보다는 느립니다.</td></tr>
+    <tr><td data-l="문제">재현 가능한 확인 주행 필요</td><td data-l="조사·설계">격리 EXE에서 2바퀴·10링·Ghost 로드 결과를 기록하도록 구성했습니다.</td><td data-l="검증 / 다음에 할 일">링 10/10 × 2바퀴, 벌점 0(10.970초 / 11.477초)을 확인했습니다.</td></tr>
+    <tr><td data-l="문제">옛 V1~V3 생성 메뉴가 V3.1 장면을 덮어쓸 위험</td><td data-l="조사·설계">레거시 진입점을 비활성화하고 호출 시 예외를 처리하도록 바꿨습니다.</td><td data-l="검증 / 다음에 할 일">최종 폴더에서 옛 생성 메뉴를 배치 모드로 불러도 모두 예외로 멈추고 파일이 바뀌지 않음을 확인했습니다.</td></tr>
    </tbody></table></div>
   </div>
 </div>
@@ -222,16 +227,16 @@
    <div class="grid2">
     <div class="panel"><h4>확인된 기록<i class="ev rec">실행 기록</i></h4>
      <ul class="tick">
-      <li>Unity 프로젝트 컴파일 오류 0, EditMode <b>124/124</b>(최종 프로젝트 폴더에서 다시 실행)</li>
-      <li>V3 원본과 게임플레이 코드가 같다는 비교 테스트 통과</li>
-      <li>격리 EXE 확인 주행: 링 10/10 × 2바퀴, 벌점 0, Ghost 11메시·콜라이더 0</li>
-      <li>정적 분석: 그림자 캐스터 122 → 51</li>
+      <li>Unity 프로젝트 컴파일 오류 0건, EditMode <b>124/124</b>를 최종 프로젝트 폴더에서 다시 실행해 확인했습니다.</li>
+      <li>V3 원본과 게임플레이 코드가 같다는 비교 테스트를 통과했습니다.</li>
+      <li>격리 EXE 확인 주행에서 링 10/10 × 2바퀴, 벌점 0, Ghost 11메시·콜라이더 0을 확인했습니다.</li>
+      <li>정적 분석에서 그림자 캐스터가 122 → 51로 줄어든 것을 확인했습니다.</li>
      </ul></div>
     <div class="panel"><h4>실행하지 않은 것</h4>
      <ul class="tick no">
-      <li>V3.1 PlayMode 테스트(V3 원본은 PlayMode 43/45, 2건 inconclusive)</li>
-      <li>Unity 프로파일러 Draw Call 측정</li>
-      <li>최종 프로젝트 폴더에서의 Windows 재빌드·EXE 재실행</li>
+      <li>V3.1 PlayMode 테스트는 실행하지 않았습니다(V3 원본은 PlayMode 43/45, 2건 inconclusive).</li>
+      <li>Unity 프로파일러 Draw Call 측정은 진행하지 않았습니다.</li>
+      <li>최종 프로젝트 폴더에서의 Windows 재빌드·EXE 재실행은 수행하지 않았습니다.</li>
      </ul></div>
    </div>
    <h3 class="sub">프레임 시간(1280×720, Ultra, VSync 0, 한 대의 노트북 PC)</h3>
@@ -248,11 +253,11 @@
    <div class="accept">
     <h4>직접 플레이 확인(본인 1인)</h4>
     <dl>
-     <dt>대상 빌드</dt><dd>V3.1 최종 후보 빌드(V31-Polish-01). 실제 저장 데이터와 섞이지 않도록 따로 정한 앱 이름으로 빌드</dd>
-     <dt>기록된 날짜</dt><dd>2026-10-25. 격리 저장 폴더의 Ghost 파일·<code>Player.log</code>도 같은 날 19:12에 기록</dd>
-     <dt>플레이하며 확인한 항목</dt><dd>드론 모델링 품질 향상 · 링과 환경 그래픽 · 조작감과 카메라 · Ghost 표시와 가독성 · 체감 프레임 문제 없음 (모두 만족)</dd>
-     <dt>기록 형태</dt><dd>본인 확인. 영상·체크리스트는 없음. 프레임은 체감이며 측정값이 아님</dd>
-     <dt>플레이 흔적</dt><dd>최종 Ghost 23.531초(422샘플), <code>Player.log</code> 43줄에 예외·오류 없음(이전 빌드에도 있던 엔진 경고 1줄만 있음)</dd>
+     <dt>대상 빌드</dt><dd>V3.1 최종 후보 빌드(V31-Polish-01)입니다. 실제 저장 데이터와 섞이지 않도록 따로 정한 앱 이름으로 빌드했습니다.</dd>
+     <dt>기록된 날짜</dt><dd>2026-10-25입니다. 격리 저장 폴더의 Ghost 파일과 <code>Player.log</code>도 같은 날 19:12에 기록되었습니다.</dd>
+     <dt>플레이하며 확인한 항목</dt><dd>드론 모델링 품질 향상 · 링과 환경 그래픽 · 조작감과 카메라 · Ghost 표시와 가독성 · 체감 프레임 문제 없음(모두 만족)을 확인했습니다.</dd>
+     <dt>기록 형태</dt><dd>본인 확인 기록이며 영상·체크리스트는 없습니다. 프레임은 체감 기준이며 측정값이 아닙니다.</dd>
+     <dt>플레이 흔적</dt><dd>최종 Ghost 23.531초(422샘플)와 <code>Player.log</code> 43줄을 확인했으며, 예외·오류는 없었습니다(이전 빌드에도 있던 엔진 경고 1줄만 있습니다).</dd>
     </dl>
    </div>
    <p class="note">다른 사람을 모아 한 플레이 평가는 아닙니다.</p>
@@ -266,28 +271,12 @@
 <p>AI를 적극 활용했고, 방향과 플레이 시험은 제가 맡았습니다.</p>
 <div class="dsec" id="d4">
    <h3>자료 출처</h3>
-   <div class="grid2">
-    
-    <div class="panel">
-     <p>프로젝트 README와 저장소의 검증 기록·이미지. 게임 화면은 격리 빌드 확인 주행(자동 조종) 캡처입니다.</p></div>
+   <div class="panel">
+    <p>프로젝트 README와 저장소의 검증 기록·이미지를 정리했습니다. 게임 화면은 격리 빌드 확인 주행(자동 조종) 캡처입니다.</p>
    </div>
   </div>
 </div>
 </div></section>
-
-<!-- ================= LEVEL 02 ================= -->
-
-
-
-
-
-
-
-
-
-
-<!-- ================= LEVEL 03 ================= -->
-
 </main>
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <script src="app.js"></script>

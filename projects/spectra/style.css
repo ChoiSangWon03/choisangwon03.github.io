@@ -23,8 +23,10 @@ pre code{font-size:inherit}
 .menu .list a{color:var(--ink)}
 .menu .list a b{font:600 12px var(--mono);color:var(--g);min-width:1.8em}
 /* 자료 종류 표시 */
-.ev{font:500 11px var(--mono);color:var(--ink2);margin-left:6px;font-style:normal;white-space:nowrap}
-.ev::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--g)}
+.ev-line{display:block;margin:0 0 6px;line-height:1.4}
+p.ev-line{margin:10px 0 0}
+.ev{font:500 11px var(--mono);color:var(--ink2);margin-left:0;font-style:normal;white-space:nowrap;display:inline-flex;align-items:center}
+.ev::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--g)}
 .ev.rec::before{background:var(--ok)}.ev.sim::before{background:var(--am)}.ev.con::before{background:transparent;border:1px solid var(--ink2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
@@ -142,7 +144,7 @@ a{text-decoration:none}
 .chart .gr path{stroke:var(--rule);stroke-width:1;fill:none}
 .chart .ax text{font:500 11px var(--mono);fill:var(--ink2)}
 .chart polyline{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
-.c-in{stroke:var(--ink2);stroke-dasharray:4 4;stroke-width:1.6!important}.c-hi{stroke:var(--hi)}.c-lo{fill:var(--lo);stroke:none}
+.c-in{stroke:var(--ink2);stroke-dasharray:4 4;stroke-width:1.6!important}.c-hi{stroke:var(--hi)}.c-lo{fill:var(--lo);stroke:none}.c-play{stroke:var(--am);stroke-width:1.5;stroke-dasharray:3 3}
 .chart figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
 .k{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 6px 2px 12px;vertical-align:middle}
 .k-in{background:var(--ink2)}.k-hi{background:var(--hi)}.k-lo{background:var(--lo);height:8px;width:8px;border-radius:50%}
@@ -151,4 +153,20 @@ a{text-decoration:none}
 .calc-bars{display:grid;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2)}
 table.stack tr.b td:first-child{color:var(--g)}table.stack tr.m td:first-child{color:#b9bdc3}table.stack tr.h td:first-child{color:var(--hi)}
 td.num{font-family:var(--mono)}
+.panel,.chart,.scroll,.ctlbox{min-width:0;max-width:100%}
+.sm-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sm-ctl .btn{font-size:12.5px;padding:5px 12px;min-height:36px}
+.is-static *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media screen{
+:root:not([data-theme=light]) #overview p,
+:root:not([data-theme=light]) #overview li,
+:root:not([data-theme=light]) #overview td,
+:root:not([data-theme=light]) #overview th,
+:root:not([data-theme=light]) #overview dt,
+:root:not([data-theme=light]) #overview .stats dt small,
+:root:not([data-theme=light]) #overview .stats dd b small{color:#f5f5f7}
+:root:not([data-theme=light]) .eyebrow,
+:root:not([data-theme=light]) .lvl b,
+:root:not([data-theme=light]) .uh-sum .kv{color:#6ea0dc}
+}
 @media print{:root,.hero{--hi:#60646a;--lo:#575b61}}

@@ -55,7 +55,7 @@
 
 <section class="scene" id="idea" data-t="핵심 아이디어" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
 
-<h2>무엇을, 왜 만들었나</h2><p class="uh-intro">모든 판정은 기록에 남아 나중에 다시 계산할 수 있습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
+<h2>무엇을, 왜 만들었나</h2><p class="uh-intro">모든 판정은 기록에 남아 나중에 다시 계산할 수 있습니다.</p>
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>가상 에이전트가 낸 로봇 명령을 규칙 코드가 검사해, 통과한 것만 가상 로봇이 실행합니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Node 테스트 75/75, 독립 시나리오 15/15 (시뮬레이션)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 로봇·MCU 연결, 실제 LLM</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>JavaScript</li><li>Node.js</li><li>SVG</li><li>규칙 기반 안전 판정</li></ul></div></div>
 <p>AI가 “앞으로 500 mm/s로 1초 이동” 같은 명령을 JSON으로 제안하면, 규칙 코드가 형식과 순서, 센서 정보가 오래됐는지, 속도와 경로를 검사합니다. 통과한 명령만 가상 로봇이 실행하고 판정 전후의 상태를 기록합니다. AI가 얼마나 확신하든 실행 여부는 규칙이 정하게 했습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="구조">
@@ -146,7 +146,7 @@
 
 <section class="scene dim" id="mutation" data-t="결함 주입 검증" data-lv="LEVEL 02"><div class="wrap">
 <h3 class="uh-h">일부러 넣은 결함 4건을 테스트가 모두 잡았습니다</h3>
-<div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb code">소스 diff 확인</span></div>
+<div class="ebrow"><span class="eb rec">실행 기록</span></div>
 <p>테스트가 위험한 변경을 잡아내는지 보려고, 버려도 되는 복사본의 코드를 한 줄씩 일부러 틀리게 고치고 같은 테스트를 돌렸습니다. 4건 모두 테스트가 실패했고, 정상 시나리오를 잘못 잡은 경우는 없었습니다.</p>
 <div class="scroll"><table class="stack mut"><thead><tr><th>주입한 결함</th><th>의미</th><th>바꾼 코드</th><th class="r">실패한 테스트</th><th>결과</th></tr></thead><tbody>
  <tr><td>block-applies-motion</td><td>BLOCK 판정인데도 이동을 적용</td><td><pre><span class="del">if(verdict.decision==='BLOCK')return verdict</span>
@@ -187,10 +187,10 @@
 <h3 style="margin-top:28px">결함을 시험으로 재현하고 고친 기록</h3>
 <p class="sec-lead">별도 AI 검토에서 나온 결함 중 1~3번은 고치기 전 코드에서 먼저 재현한 뒤 고쳤습니다. 4번은 오프라인 세션 교체가 무엇인지 화면과 문서에 밝혔습니다. 판정 코드의 기준과 정답표는 느슨하게 바꾸지 않았습니다.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>문제</th><th>수정</th></tr></thead><tbody>
- <tr><td>1</td><td>이벤트마다 누적 id 배열을 반복 저장해 2000 이벤트 Export가 약 45.9 MB로 커지고 Replay가 입력 한도에서 거부됨</td><td>v2는 <code>idCount</code>와 원래 명령만 저장하고 Replay 때 id 집합을 재구성. 2000 이벤트 Export 1,368,605 bytes, Replay 동일</td></tr>
- <tr><td>2</td><td>같은 세션 Reset이 새 상태로 교체하며 관측·시간·id·seq를 지움</td><td>Reset은 가상 위치만 복구하고 시간·관측·anti-replay 기록 유지. 센서 누락·UNKNOWN·latch 상태에서는 차단</td></tr>
- <tr><td>3</td><td>fault 해제 뒤 정지 확인이 없는데도 화면이 ACTIVE로 표시</td><td>실행 상태(<code>execution.status</code>)를 명시 매핑해 UNKNOWN을 유지</td></tr>
- <tr><td>4</td><td>Scenario/Import가 이전 UNKNOWN을 해소하는 것처럼 보일 수 있음</td><td>별도 오프라인 세션 교체임을 UI와 규칙에 명시, E-STOP 중 교체 금지 유지</td></tr>
+ <tr><td>1</td><td>이벤트마다 누적 id 배열을 반복 저장해 2000 이벤트 Export가 약 45.9 MB로 커지고 Replay가 입력 한도에서 거부되었습니다.</td><td>v2는 <code>idCount</code>와 원래 명령만 저장하고 Replay 때 id 집합을 재구성했습니다. 2000 이벤트 Export는 1,368,605 bytes로 줄었고 Replay 결과도 동일했습니다.</td></tr>
+ <tr><td>2</td><td>같은 세션 Reset이 새 상태로 교체하며 관측·시간·id·seq를 지웠습니다.</td><td>Reset은 가상 위치만 복구하고 시간·관측·anti-replay 기록을 유지했습니다. 센서 누락·UNKNOWN·latch 상태에서는 차단했습니다.</td></tr>
+ <tr><td>3</td><td>fault 해제 뒤 정지 확인이 없는데도 화면이 ACTIVE로 표시되었습니다.</td><td>실행 상태(<code>execution.status</code>)를 명시 매핑해 UNKNOWN을 유지했습니다.</td></tr>
+ <tr><td>4</td><td>Scenario/Import가 이전 UNKNOWN을 해소하는 것처럼 보일 수 있었습니다.</td><td>별도 오프라인 세션 교체임을 UI와 규칙에 명시하고, E-STOP 중 교체 금지를 유지했습니다.</td></tr>
 </tbody></table></div>
 <div class="note">정답표가 독립적이라는 말은 코드 출력에서 베끼지 않고 규칙 문서를 보고 손으로 정했다는 뜻입니다. 다른 사람이나 조직의 검수는 받지 않았습니다.</div></div>
 </div>
@@ -232,7 +232,7 @@
 
 </article>
 </main>
-<footer class="foot"><div class="wrap"> “설명용 그림”으로 표시한 도구는 실제 실행 결과가 아닙니다. <a href="../../index.html#index">전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>“설명용 그림”으로 표시한 도구는 실제 실행 결과가 아닙니다.</p><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 </body>

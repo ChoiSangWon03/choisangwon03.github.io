@@ -99,10 +99,10 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 (function(){
  var box=$('#dbuf');if(!box)return;
  var S=[
-  {t:'① ISR이 활성 버퍼를 읽는다',d:'ISR은 100 µs마다 활성 버퍼 A의 pwm_table[slot]을 GPIO로 출력합니다. Main은 아직 새 테이블이 필요하지 않습니다.',a:0,r:0,wA:'read',wB:'idle',fillB:0,slot:'slot 30 / 99',isr:6},
-  {t:'② Main이 비활성 버퍼에 새 테이블을 쓴다',d:'효과가 한 걸음 진행되면 pwm_update_flag가 켜지고, buffer_ready가 0일 때 Main이 비활성 버퍼 B에 100개 slot을 계산해 씁니다. ISR이 읽는 A는 건드리지 않습니다.',a:0,r:0,wA:'read',wB:'write',fillB:60,slot:'slot 55 / 99',isr:11},
-  {t:'③ 작성이 끝나면 준비 표시만 올린다',d:'Main은 buffer_ready=1로 올리고 기다립니다. ISR은 아직 A를 읽는 중이므로 한 주기 안에서 두 패턴이 섞이지 않습니다.',a:0,r:1,wA:'read',wB:'ready',fillB:100,slot:'slot 90 / 99',isr:18},
-  {t:'④ slot 99 직후에만 교체한다',d:'ISR이 slot 99를 출력하고 pwm_counter가 0으로 돌아오는 순간 buffer_ready를 보고 active_buffer를 B로 바꿉니다. 다음 주기부터 새 패턴입니다.',a:1,r:0,wA:'idle',wB:'read',fillB:100,slot:'slot 0 / 99 (다음 주기)',isr:0}
+  {t:'① ISR이 활성 버퍼를 읽습니다',d:'ISR은 100 µs마다 활성 버퍼 A의 pwm_table[slot]을 GPIO로 출력합니다. Main은 아직 새 테이블이 필요하지 않습니다.',a:0,r:0,wA:'read',wB:'idle',fillB:0,slot:'slot 30 / 99',isr:6},
+  {t:'② Main이 비활성 버퍼에 새 테이블을 씁니다',d:'효과가 한 걸음 진행되면 pwm_update_flag가 켜지고, buffer_ready가 0일 때 Main이 비활성 버퍼 B에 100개 slot을 계산해 씁니다. ISR이 읽는 A는 건드리지 않습니다.',a:0,r:0,wA:'read',wB:'write',fillB:60,slot:'slot 55 / 99',isr:11},
+  {t:'③ 작성이 끝나면 준비 표시만 올립니다',d:'Main은 buffer_ready=1로 올리고 기다립니다. ISR은 아직 A를 읽는 중이므로 한 주기 안에서 두 패턴이 섞이지 않습니다.',a:0,r:1,wA:'read',wB:'ready',fillB:100,slot:'slot 90 / 99',isr:18},
+  {t:'④ slot 99 직후에만 교체합니다',d:'ISR이 slot 99를 출력하고 pwm_counter가 0으로 돌아오는 순간 buffer_ready를 보고 active_buffer를 B로 바꿉니다. 다음 주기부터 새 패턴입니다.',a:1,r:0,wA:'idle',wB:'read',fillB:100,slot:'slot 0 / 99 (다음 주기)',isr:0}
  ];
  var i=0,timer=0,names=['A','B'];
  var rl={read:'ISR 읽는 중',write:'Main 작성 중',ready:'작성 완료·대기',idle:'대기'};

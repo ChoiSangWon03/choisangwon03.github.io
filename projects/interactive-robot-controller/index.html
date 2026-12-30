@@ -44,6 +44,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    <div class="eyebrow">ATmega128A · AVR C · 레지스터 직접 제어</div>
    <h1 id="h0">화면 터치와 PC 명령으로 벽 스위치를 누르는 로봇 컨트롤러</h1>
    <p class="uh-sub">8비트 MCU 하나가 TFT 로봇 얼굴, 터치 키오스크, Wi-Fi 모듈(ESP-01S) 제어, 서보 PWM을 한 루프에서 처리합니다. 로봇 얼굴을 터치해도, 노트북 GUI에서 명령을 보내도 같은 서보가 같은 스위치를 누릅니다.</p>
+   <p class="uh-who">3인 팀 · 담당: 소프트웨어·하드웨어</p>
   </div>
   <figure class="stage" aria-labelledby="stageCap">
    <div class="sbox">
@@ -83,7 +84,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    </dl>
    <figure class="photo">
     <img class="zoomable" src="media/hardware-overview.jpg" width="1338" height="1175" alt="브레드보드 위의 ATmega128A 보드, TFT 터치 화면(KIOSK 화면), 왼쪽의 ESP-01S, 위쪽 강압 모듈과 18650 배터리 팩, 오른쪽의 서보." loading="lazy">
-    <figcaption><b>실물 사진.</b> 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실행 기록</em></figcaption>
+    <figcaption><b>실물 사진.</b> 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실물</em></figcaption>
    </figure>
   </div>
   <h3 class="sub">사용 기술과 선택 이유</h3>
@@ -99,12 +100,10 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="band" id="showcase">
  <div class="wrap">
-  
-  <p> 직접 눌러 보세요.</p>
+  <p>로봇 표정 렌더링부터 터치·Wi-Fi 두 입력 경로, 명령 파싱, 서보 PWM 출력, 메인 루프까지 펌웨어 동작을 단계별로 정리했습니다.</p>
   <ul class="legend" aria-label="자료 표기 안내">
    <li><em class="ev k-rec">실행 기록</em> 실측·기존 실험 기록</li>
-   <li><em class="ev k-code">시뮬레이션</em> 원본 코드의 규칙을 그대로 다시 계산</li>
-   <li><em class="ev k-sim">시뮬레이션</em> 입력을 가정해 돌린 모의 실행</li>
+   <li><em class="ev k-code">시뮬레이션</em> 원본 코드 규칙 재계산·모의 실행</li>
    <li><em class="ev k-con">설명용 그림</em> 이해를 돕는 도식</li>
   </ul>
  </div>
@@ -146,7 +145,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    <div class="wrap">
     <div class="head"><div class="eyebrow">02 · 터치 → 서보</div>
      <h3 class="uh-h" id="h2a">터치 한 번이 서보 펄스가 되기까지</h3>
-     <p class="lead" id="s2lead">스크롤하면 한 번의 터치가 단계별로 재생됩니다. 화면을 직접 눌러도 같은 경로로 계산됩니다.</p></div>
+     <p class="lead" id="s2lead">패널 터치 입력이 ADC 읽기, 중앙값 보정, 히트 테스트를 거쳐 서보 PWM 펄스로 바뀌는 단계입니다.</p></div>
     <div class="lab">
      <div class="lcdcol">
       <div class="lcdwrap"><div class="bezel"><canvas id="cvLab" width="480" height="640" aria-label="시뮬레이션 로봇 화면. 눌러서 FACE, KIOSK, SETTINGS 사이를 이동하고 ON/OFF로 서보를 움직입니다." tabindex="0"></canvas><i class="finger" id="finger" aria-hidden="true"></i></div></div>
@@ -257,7 +256,7 @@ window.__FX=fx;window.__REDUCED=r;})();
  <div class="wrap">
   <div class="head"><div class="eyebrow">06 · 터치 보정</div>
    <h3 class="uh-h" id="h6a">흔들리는 ADC 값을 화면 좌표로</h3>
-   <p class="lead">저항막 터치는 접점 노이즈가 큽니다. 펌웨어는 최대 15번 시도해 유효한 샘플 5개를 모으고, 축마다 중앙값을 취한 뒤 선형 보정으로 화면 좌표를 얻습니다. 값을 바꿔 평균과 비교해 보세요.</p></div>
+   <p class="lead">저항막 터치는 접점 노이즈가 큽니다. 펌웨어는 최대 15번 시도해 유효한 샘플 5개를 모으고, 축마다 중앙값을 취한 뒤 선형 보정으로 화면 좌표를 얻습니다.</p></div>
   <div class="cal">
    <div class="panel">
     <h3>RAW 샘플 5개 <span class="ev k-sim">시뮬레이션</span></h3>

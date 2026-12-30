@@ -25,5 +25,24 @@
 .logbox{font:12.5px/1.65 var(--mono);background:var(--panel);border-radius:var(--r);padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink2);margin-top:14px}
 .logbox b{color:var(--cobalt);font-weight:500}
 @media(max-width:700px){.runs-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.dot circle{transition:none}}
+@media(prefers-reduced-motion:reduce){.dot circle,.dgm [data-p]{transition:none}}
 @media print{.viewer canvas{height:220px}}
+
+/* 페이지 전용: 어두운 배경 #summary 흰 본문, 파란 라벨(#6ea0dc), 이중 경로 강조, 모바일 0 오버플로 */
+.dgm [data-p]{transition:opacity .2s ease}
+.dgm .dim{opacity:.24}
+.stg div,.stg code{min-width:0;overflow-wrap:anywhere}
+@media screen{
+ :root:not([data-theme=light]) #summary p,
+ :root:not([data-theme=light]) #summary li,
+ :root:not([data-theme=light]) #summary td,
+ :root:not([data-theme=light]) .uh-sum p,
+ :root:not([data-theme=light]) .uh-sum .tags li{color:#f5f5f7}
+ :root:not([data-theme=light]) .eyebrow,
+ :root:not([data-theme=light]) .lvl b,
+ :root:not([data-theme=light]) .uh-sum .kv,
+ :root:not([data-theme=light]) #summary .box .m,
+ :root:not([data-theme=light]) .lv,
+ :root:not([data-theme=light]) .stg .st,
+ :root:not([data-theme=light]) .logbox b{color:#6ea0dc}
+}

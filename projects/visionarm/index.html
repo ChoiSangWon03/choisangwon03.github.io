@@ -415,7 +415,7 @@ RX  OK: SERVO</pre>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<p class="lead">STM32 · ESP32-CAM · Python GUI 구현을 기준으로 정리했습니다. 근거 표시: <i class="ev">실행 기록</i> 실측·시연 기록 · <i class="ev">시뮬레이션</i> 원본 코드 규칙 · <i class="ev">시뮬레이션</i> 조작 계산 · <i class="ev c3">설명용 그림</i> 이해를 돕는 도식.</p><h3 class="dh" id="d1">1. 시스템 설계</h3>
+<p class="lead">STM32 · ESP32-CAM · Python GUI 구현을 기준으로 정리했습니다. 근거 표시: <i class="ev">실행 기록</i> 실측·시연 기록 · <i class="ev">시뮬레이션</i> 원본 코드 규칙·조작 계산 · <i class="ev c3">설명용 그림</i> 이해를 돕는 도식.</p><h3 class="dh" id="d1">1. 시스템 설계</h3>
   <figure class="diagram">
    <svg viewBox="0 0 960 330" role="img" aria-labelledby="archT archD" class="arch">
     <title id="archT">VisionArm 시스템 구조</title><desc id="archD">PC의 Python GUI가 Wi-Fi TCP 3333으로 ESP32-CAM에 명령을 보내고, ESP32-CAM은 UART 115200으로 STM32에 중계한다. STM32는 6채널 50Hz PWM으로 서보를 구동한다. 카메라 영상은 HTTP 81 MJPEG로 PC에 따로 간다.</desc>
@@ -546,27 +546,27 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
    <article><h4><span>01</span>제어와 영상을 다른 채널로 분리 <small>TCP 3333 제어 / HTTP 81 영상</small></h4>
     <dl><dt>상황</dt><dd>ESP32-CAM에서 영상과 명령이 한 연결에 섞이면 영상 지연이 명령 전송을 막을 수 있습니다.</dd>
     <dt>판단과 해결</dt><dd>제어는 TCP 3333, 영상은 예제 코드가 띄우는 포트 81의 MJPEG로 나눴습니다. GUI도 영상 수신을 별도 스레드로 두고 큐에는 최신 프레임만 남깁니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>영상 지연·프레임레이트 재기.</dd></dl></article>
+    <dt>다음에 개선할 점</dt><dd>영상 지연과 프레임레이트를 측정할 필요가 있습니다.</dd></dl></article>
    <article><h4><span>02</span>ESP32는 중계만, 해석은 STM32가 <small>브리지 구조</small></h4>
     <dl><dt>상황</dt><dd>ESP32가 명령을 해석하면 새 명령을 추가할 때마다 두 펌웨어를 고쳐야 합니다.</dd>
     <dt>판단과 해결</dt><dd>ESP32는 한 줄을 모아 UART로 전달만 하고, 명령 해석·범위 검사·서보 구동은 STM32가 맡습니다. 새 명령은 STM32만 고치면 됩니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>TCP 인증 붙이기(지금은 클라이언트 1개, 신뢰할 수 있는 로컬 Wi-Fi에서 사용).</dd></dl></article>
+    <dt>다음에 개선할 점</dt><dd>TCP 인증을 추가해야 합니다(지금은 클라이언트 1개, 신뢰할 수 있는 로컬 Wi-Fi에서 사용합니다).</dd></dl></article>
    <article><h4><span>03</span>인터럽트에서는 버퍼링만 <small>USART1 수신 처리</small></h4>
     <dl><dt>상황</dt><dd>수신 인터럽트 안에서 파싱과 PWM 설정까지 하면 인터럽트가 길어집니다.</dd>
     <dt>판단과 해결</dt><dd>인터럽트는 바이트를 줄 버퍼(32 B)에 쌓기만 하고, 완성된 줄은 PRIMASK로 잠깐 보호한 채 복사해 메인 루프의 <code>UART_Control_Task()</code>가 처리합니다. 31자를 넘기면 줄을 버리고 <code>ERR: TOO LONG</code>을 응답합니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>링 버퍼·DMA로 받기(지금은 아주 빠른 연속 전송에서 누락될 수 있음).</dd></dl></article>
-   <article><h4><span>04</span>어깨(S2)가 구조물과 부딪힌다 <small>범위 제한을 펌웨어에도</small></h4>
+    <dt>다음에 개선할 점</dt><dd>링 버퍼·DMA 수신으로 전환해야 합니다(지금은 아주 빠른 연속 전송에서 누락될 수 있습니다).</dd></dl></article>
+   <article><h4><span>04</span>어깨(S2)가 구조물과 부딪혔습니다 <small>범위 제한을 펌웨어에도</small></h4>
     <dl><dt>상황</dt><dd>S2를 큰 PWM 값으로 구동하면 골판지 구조물과 간섭이 생겼습니다.</dd>
     <dt>판단과 해결</dt><dd>최대 2200 µs로 제한하되 GUI에만 두지 않고 <code>Servo_SetPulse()</code>의 클램프와 명령 해석의 <code>ERR: RANGE</code>로 펌웨어에도 넣었습니다. 다른 클라이언트가 접속해도 범위 밖 명령은 거부됩니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>어깨의 중력 부하는 남아 있습니다. 시험 중인 고무줄 보상의 효과와 장시간 안정성 확인하기.</dd></dl></article>
-   <article><h4><span>05</span>부드럽게 움직이려다 떨림이 생겼다 <small>집게 단계 이동 → 직접 PWM</small></h4>
+    <dt>다음에 개선할 점</dt><dd>어깨의 중력 부하는 남아 있습니다. 시험 중인 고무줄 보상의 효과와 장시간 안정성을 확인해야 합니다.</dd></dl></article>
+   <article><h4><span>05</span>부드럽게 움직이려다 떨림이 생겼습니다 <small>집게 단계 이동 → 직접 PWM</small></h4>
     <dl><dt>상황</dt><dd>집게를 단계적으로 움직이는 함수를 시험했더니 서보가 심하게 떨렸습니다.</dd>
     <dt>판단과 해결</dt><dd>목표 PWM을 직접 설정하는 방식으로 바꾸고, 연속 이동이 필요한 관절은 GUI가 80 ms마다 20 µs씩 보내는 방식으로 풀었습니다. 버튼을 떼거나 창 포커스를 잃으면 즉시 멈춥니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>떨림 원인을 분석하고 프로파일 기반 이동 적용해 보기.</dd></dl></article>
+    <dt>다음에 개선할 점</dt><dd>떨림 원인을 분석하고 프로파일 기반 이동을 적용할 필요가 있습니다.</dd></dl></article>
    <article><h4><span>06</span>서보 전류가 보드를 지나지 않게 <small>전원 분리</small></h4>
     <dl><dt>상황</dt><dd>서보 6개의 전류가 STM32 보드를 거치면 보드와 USB 전원에 부담이 됩니다.</dd>
     <dt>판단과 해결</dt><dd>STM32는 USB, 서보는 외부 5 V, ESP32-CAM은 외부 5 V를 쓰고 신호 기준 GND만 공통으로 묶었습니다. UART는 3.3 V 논리이며, 업로드 때만 ESP32-CAM-MB를 쓰고 구동 시에는 분리합니다.</dd>
-    <dt>다음에 개선할 점</dt><dd>전원장치의 모델·정격 기록하기.</dd></dl></article>
+    <dt>다음에 개선할 점</dt><dd>전원장치의 모델과 정격을 기록해야 합니다.</dd></dl></article>
    <article><h4><span>07</span>USB 직접 연결에서 Wi-Fi 중계로 바꿨습니다</h4>
     <dl><dt>과정</dt><dd>처음에는 STM32의 USART2(USB 가상 COM)로 PC와 직접 통신해 UART부터 시험했고, 이후 USART1로 ESP32-CAM과 연결하고 PC와는 Wi-Fi TCP로 통신하는 지금 구조로 바꿨습니다.</dd>
     <dt>다음에 개선할 점</dt><dd>USART2 설정은 지금 코드에도 남아 있지만 명령 처리에는 쓰지 않습니다.</dd></dl></article>
@@ -598,12 +598,6 @@ if (sscanf(command, "S%u:%u%c", &amp;id, &amp;pulse, &amp;trailing) != 2) {
     <li>물건을 알아보거나 위치를 계산해 움직이는 기능은 아직 없습니다.</li></ul></div>
   </div>
   
-<h3 class="dh" id="d6">6. 웹 쇼케이스 구현과 검증</h3>
-  <p>위 화면은 Three.js로 만들었고, 시연 영상 프레임과 3D 개념 모델을 스크롤에 맞춰 보여 줍니다. 로봇팔 자체의 검증(5번)과는 별개입니다.</p>
-  <ul>
-   <li>이미지를 그래픽 카드로 올리는 단계에서 스크롤이 끊겨, 미리 변환해 두도록 바꿨습니다.</li>
-   <li>3D 그리기가 중간에 멈추게 만든 뒤에도 화면이 다시 그려지는 것을 확인했습니다.</li>
-  </ul>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="panel"><ul class="lim">

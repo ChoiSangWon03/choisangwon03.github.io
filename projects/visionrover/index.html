@@ -26,9 +26,22 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 .real .chain li+li::before{content:"→";left:-16px;color:#6ea0dc;font:700 15px/1 sans-serif;display:block}
 .prob .in div b,.prob .in div:last-child b{color:var(--lime)}
 .sysfig.wide{overflow-x:auto}.sysfig .mv{pointer-events:none}
+.sysfig .nd .s{fill:#b8bdc4}
+#xV .pth.r,#xC .pth.r{stroke:var(--red)}
+#xV .lbl,#xC .lbl{fill:var(--red)!important}
+.figcap{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--ink2)}.figcap .ev{margin-right:8px}
+.figcap b{color:var(--ink)}
+.ik .vid{background:var(--panel)}.ik .vid figcaption{position:static;background:var(--panel);padding:10px 14px;color:var(--ink2)}.ik .vid figcaption b{color:var(--ink)}
+.arm-axes{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.arm-axes li{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.arm-axes li b{display:block;color:var(--lime);font:600 12px var(--mono);margin-bottom:4px}
+.arm-axes li span{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.arm-axes li small{display:block;margin-top:3px;font:500 12px var(--mono);color:var(--ink2)}
+@media(max-width:860px){.arm-axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.sysfig.wide svg{min-width:760px}.real .chain{flex-wrap:wrap}.real .chain li{flex:1 1 40%}.real .chain li+li::before{display:none}}
+@media(max-width:520px){.arm-axes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sysfig .mv{display:none}}
-@media print{.sysfig .mv{display:none}.sysfig.wide svg{min-width:0}}
+@media print{.sysfig .mv{display:none}.sysfig.wide svg{min-width:0}.prob .in div b,.prob .in div:last-child b,.arm-axes li b{color:#1d4f91}.arm-axes{grid-template-columns:repeat(4,1fr);gap:6px}.arm-axes li{background:#fff;border-color:#bbb}}
 .flow li b{display:block;color:#6ea0dc;font-size:15px;margin-bottom:6px}.flow li span{display:block;color:#f5f5f7;font-size:14px;line-height:1.6;word-break:keep-all}
 .flow li+li::before{content:"";position:absolute;left:-34px;top:50%;width:34px;height:2px;background:#3a3a40}
 .flow li+li::after{content:"";position:absolute;left:-34px;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:#6ea0dc;animation:flowx 1.4s linear infinite}
@@ -60,9 +73,9 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="uh-grid">
   <div class="uh-txt">
    <div class="eyebrow">VisionRover · STM32F411RE · ESP32-CAM · FreeRTOS · PySide6</div>
-   <h1 id="h0">카메라를 보며 조종하고 팔로 물건을 집는 무선 로버</h1>
-   <p class="uh-sub">Wi-Fi로 몰고, 화면에서 점을 찍으면 로봇팔이 그 위치로 움직이는 로버를 직접 만들었습니다.</p>
-   <p class="uh-who">1인 · AI 활용</p>
+   <h1 id="h0">카메라를 보며 주행하고, 좌표로 물건을 집는 무선 로버</h1>
+   <p class="uh-sub">Wi-Fi 실시간 영상을 보며 4륜 주행하고, 화면에서 목표 좌표를 지정하면 2-Link 역기구학 4축 로봇팔이 물체를 집어 올립니다. 조종 명령과 카메라 영상 경로를 분리해 영상 지연이나 끊김이 제어를 막지 않도록 설계했습니다.</p>
+   <p class="uh-who">1인 · AI 활용 (하드웨어 제작 및 실물 구동·검증 기록 수행)</p>
   </div>
   <figure class="shot" aria-labelledby="shotCap">
    <div class="ph1">
@@ -73,10 +86,10 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <a class="pin a" style="left:36%;top:30%" href="#s5" aria-label="로봇팔, 역기구학으로 이동"><i>3</i><span>4축 로봇팔</span></a>
     <a class="pin a" style="left:43%;top:74%" href="#s4" aria-label="구동 바퀴, 모터 제어로 이동"><i>4</i><span>4륜 구동</span></a>
    </div>
-   <figcaption id="shotCap"><b>실물 사진.</b>  <span class="ev rec">실물</span></figcaption>
+   <figcaption id="shotCap"><span><span class="ev rec">실물</span> <b>완성된 로버 측면.</b> 4륜 섀시, STM32 보드, 4축 로봇팔과 팔 끝 카메라 구성입니다.</span></figcaption>
   </figure>
  </div>
- <dl class="uh-stats"><div><dt>주행</dt><dd>4륜 구동</dd></div><div><dt>작업</dt><dd>4축 로봇팔</dd><small>끝에 카메라</small></div><div><dt>연결이 끊기면</dt><dd>500 ms</dd><small>안에 모터 정지</small></div><div><dt>프로그램 시험</dt><dd>49개 통과</dd></div></dl>
+ <dl class="uh-stats"><div><dt>실물 시연</dt><dd>주행 · 팔 집기</dd><small>핫스팟 실시간 영상·4륜·4축</small></div><div><dt>4축 로봇팔</dt><dd>2-Link IK</dd><small>어깨·팔꿈치 각도 계산 + 집게</small></div><div><dt>통신 구조</dt><dd>제어·영상 분리</dd><small>TCP :9000 명령 · HTTP :81 영상</small></div><div><dt>단위 시험</dt><dd>49개 통과</dd><small>프로토콜·IK·범위·복구 (PC 시험)</small></div></dl>
 </div>
 </section>
 
@@ -86,9 +99,9 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
   <div class="grid4 uh-sum">
-   <div class="card"><div class="kv">무엇을</div><p>카메라 화면을 보며 Wi-Fi로 몰고, 로봇팔로 물건을 집는 로버입니다.</p></div>
-   <div class="card"><div class="kv">확인한 것</div><p>휴대전화 핫스팟에 연결해 실시간 영상을 보며 주행, 팔 움직임, 집게 여닫기를 했습니다.</p></div>
-   <div class="card"><div class="kv">다음에 확인할 것</div><p>영상이 늦는 정도, 들 수 있는 무게, 오래 켜 두었을 때의 동작</p></div>
+   <div class="card"><div class="kv">해결한 문제</div><p>영상 지연·끊김이 조종을 막지 않도록 통신 경로를 나누고, 4축 로봇팔을 좌표로 조작하게 만들었습니다.</p></div>
+   <div class="card"><div class="kv">확인한 것</div><p>핫스팟 연결로 실시간 영상을 보며 주행, 팔 이동, 집게 집기를 실물 시연했고 PC 단위 시험 49개를 통과했습니다.</p></div>
+   <div class="card"><div class="kv">확인하지 않은 것</div><p>영상 지연 시간, 로봇팔 최대 하중, 장시간 연속 구동 안정성은 아직 측정하지 않았습니다.</p></div>
    <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>STM32</li><li>FreeRTOS</li><li>ESP32-CAM</li><li>Python</li><li>PySide6</li></ul></div>
   </div>
  </div>
@@ -104,14 +117,14 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <img class="printimg" width="700" height="912" src="media/drive-demo-poster.jpg" alt="주행 시연의 한 장면">
     <button class="pp" type="button" data-for="vDrive">일시정지</button>
     <ol class="chain" data-for="vDrive" aria-label="한 번의 주행 조작이 지나는 단계"><li>키·마우스 입력</li><li>PC가 명령 전송</li><li>ESP32가 오류 검사</li><li>STM32가 속도 조절</li><li>바퀴 구동</li></ol>
-    <figcaption><b>원격 주행.</b> <span class="ev rec" style="margin-left:8px">실행 기록</span></figcaption>
+    <figcaption><span class="ev rec">실행 기록</span> <b>원격 주행.</b> PC 명령으로 방향을 바꾸며 바닥에서 주행합니다.</figcaption>
    </figure>
    <figure class="vid port" style="margin:0">
     <video id="vArm" src="media/arm-control-demo.mp4" poster="media/arm-control-poster.jpg" muted loop playsinline preload="metadata" aria-label="로봇팔이 바닥의 검은 원형 물체를 집어 들어 올리는 영상."></video>
     <img class="printimg" width="640" height="1138" src="media/arm-control-poster.jpg" alt="로봇팔 시연의 한 장면">
     <button class="pp" type="button" data-for="vArm">일시정지</button>
     <ol class="chain" data-for="vArm" aria-label="한 번의 팔 조작이 지나는 단계"><li>목표 점 지정</li><li>PC가 각도 계산</li><li>STM32로 전송</li><li>천천히 이동</li><li>서보 구동</li></ol>
-    <figcaption><b>로봇팔 조작.</b> <span class="ev rec" style="margin-left:8px">실행 기록</span></figcaption>
+    <figcaption><span class="ev rec">실행 기록</span> <b>로봇팔 물체 집기.</b> 목표 위치로 팔을 옮겨 물체를 집어 들어 올립니다.</figcaption>
    </figure>
   </div>
   <div class="photos">
@@ -153,51 +166,59 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
       <!-- 라벨 -->
       <text class="lbl l" x="322" y="68" text-anchor="middle">TCP :9000 명령</text>
       <text class="lbl l" x="718" y="68" text-anchor="middle">UART 115200</text>
-      <text class="lbl l" x="322" y="138" text-anchor="middle" style="opacity:.7">PING → · ← PONG</text>
+      <text class="lbl l" x="322" y="138" text-anchor="middle" style="opacity:.85">PING → · ← PONG</text>
       <text class="lbl v" x="530" y="240">JPEG</text>
       <text class="lbl v" x="300" y="228" text-anchor="middle">HTTP :81 /stream · MJPEG</text>
       <text class="lbl a" x="770" y="190">DIR + PWM</text><text class="lbl a" x="968" y="190">펄스 µs</text>
       <!-- 끊김 표시 -->
-      <g id="xV" style="opacity:0"><path class="pth r" d="M110 280l30 -30M110 250l30 30" transform="translate(190 -20)"/><text class="lbl" x="340" y="268" style="fill:#95999f!important">영상 끊김</text></g>
-      <g id="xC" style="opacity:0"><path class="pth r" d="M312 92l20 20M332 92l-20 20" transform="translate(-10 -58)"/><text class="lbl" x="322" y="170" text-anchor="middle" style="fill:#95999f!important">제어 끊김</text></g>
+      <g id="xV" style="opacity:0"><path class="pth r" d="M165 225l20 20M185 225l-20 20"/><text class="lbl" x="175" y="264" text-anchor="middle">영상 끊김</text></g>
+      <g id="xC" style="opacity:0"><path class="pth r" d="M313 76l18 18M331 76l-18 18"/><text class="lbl" x="322" y="110" text-anchor="middle">제어 끊김</text></g>
       <g id="pkts"></g>
      </svg>
     </div>
+  <p class="figcap"><span class="ev con">설명용 그림</span> <b>제어·영상 분리 구조도.</b> 설계된 통신 경로와 제어 주기(100 ms)를 나타냅니다.</p>
   <div class="cut interactive" role="group" aria-label="연결 끊어 보기">
    <div class="chips" style="margin:0"><button type="button" data-cut="ok" aria-pressed="true">정상</button><button type="button" data-cut="video" aria-pressed="false" class="dng">영상 끊기</button><button type="button" data-cut="ctrl" aria-pressed="false" class="dng">조종 끊기</button></div>
    <span class="ev code">시뮬레이션</span>
   </div>
-  <div class="cutout interactive" id="cutOut" aria-live="polite"><b>정상</b>: 조종 명령과 카메라 영상이 함께 흐릅니다.</div>
+  <div class="cutout interactive" id="cutOut" aria-live="polite"><b>정상</b>: 조종 명령과 카메라 영상이 함께 흐릅니다. (코드의 끊김 대응 규칙을 재현한 시뮬레이션입니다.)</div>
  </div>
 </section>
 
 <section class="scene dim" id="s4" aria-labelledby="h4s">
  <div class="wrap">
   <div class="head"><h3 class="uh-h" id="h4s">주행 명령이 바퀴까지 가는 길</h3><p class="lead">PC는 무엇을 할지만 보내고, 바퀴에 주는 힘은 보드가 계산해 PWM으로 만듭니다.</p></div>
-  <div class="sysfig wide"><svg viewBox="0 0 1040 372" role="img" aria-label="주행 명령이 PC에서 ESP32-CAM, STM32, 모터 드라이버를 거쳐 좌우 바퀴의 PWM 파형이 되는 과정"><g class="nd l"><rect x="20" y="30" width="170" height="112" rx="10"/><text class="t" x="34" y="60">PC · GUI</text><text class="s" x="34" y="82">키·마우스 입력</text><text class="s" x="34" y="100">100 ms마다 전송</text></g><g class="nd l"><rect x="250" y="30" width="170" height="112" rx="10"/><text class="t" x="264" y="60">ESP32-CAM</text><text class="s" x="264" y="82">CRC16 확인</text><text class="s" x="264" y="100">깨진 명령은 버림</text></g><g class="nd l"><rect x="480" y="30" width="300" height="112" rx="10"/><text class="t" x="494" y="60">STM32 · MotorTask</text><text class="s" x="494" y="82">① 기어 (P·R·N·D)</text><text class="s" x="494" y="100">② 가속·감속 (+8 / −15)</text><text class="s" x="494" y="118">③ 좌우 차동 조향</text></g><g class="nd a"><rect x="850" y="30" width="170" height="112" rx="10"/><text class="t" x="864" y="60">L298N</text><text class="s" x="864" y="82">좌·우 모터</text><text class="s" x="864" y="100">DC 모터 4개</text></g><path class="pth l" d="M190 86H250"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M190 86H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M190 86H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M190 86H250"/></circle><path class="pth l" d="M420 86H480"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M420 86H480"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M420 86H480"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M420 86H480"/></circle><path class="pth a" d="M780 86H850"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.00s" repeatCount="indefinite" path="M780 86H850"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.40s" repeatCount="indefinite" path="M780 86H850"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.80s" repeatCount="indefinite" path="M780 86H850"/></circle><text x="220" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">DRIVE 15 B · TCP</text><text x="450" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">UART 115200</text><text x="815" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">PWM 10 kHz</text><text x="20" y="212" text-anchor="start" style="fill:#d1d5db;font-size:14px">예: 가속 800, 조향 +40 → 안쪽 바퀴의 힘을 줄여 방향을 틉니다</text><text x="20" y="262" text-anchor="start" style="fill:#eef2ea;font-size:13px">왼쪽 80 %</text><path d="M150 272V238H236.4V272H258V238H344.4V272H366V238H452.4V272H474V238H560.4V272H582V238H668.4V272H690V238H776.4V272H798V238H884.4V272H906V238H992.4V272H1014" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="20" y="322" text-anchor="start" style="fill:#eef2ea;font-size:13px">오른쪽 64 %</text><path d="M150 332V298H219.6V332H258V298H327.6V332H366V298H435.6V332H474V298H543.6V332H582V298H651.6V332H690V298H759.6V332H798V298H867.6V332H906V298H975.6V332H1014" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="150" y="360" text-anchor="start" style="fill:#94989e;font-size:12px">한 주기 100 µs (10 kHz)</text></svg></div>
-  <span class="ev con">설명용 그림</span>
+  <div class="sysfig wide"><svg viewBox="0 0 1040 372" role="img" aria-label="주행 명령이 PC에서 ESP32-CAM, STM32, 모터 드라이버를 거쳐 좌우 바퀴의 PWM 파형이 되는 과정"><g class="nd l"><rect x="20" y="30" width="170" height="112" rx="10"/><text class="t" x="34" y="60">PC · GUI</text><text class="s" x="34" y="82">키·마우스 입력</text><text class="s" x="34" y="100">100 ms마다 전송</text></g><g class="nd l"><rect x="250" y="30" width="170" height="112" rx="10"/><text class="t" x="264" y="60">ESP32-CAM</text><text class="s" x="264" y="82">CRC16 확인</text><text class="s" x="264" y="100">깨진 명령은 버림</text></g><g class="nd l"><rect x="480" y="30" width="300" height="112" rx="10"/><text class="t" x="494" y="60">STM32 · MotorTask</text><text class="s" x="494" y="82">① 기어 (P·R·N·D)</text><text class="s" x="494" y="100">② 가속·감속 (+8 / −15)</text><text class="s" x="494" y="118">③ 좌우 차동 조향</text></g><g class="nd a"><rect x="850" y="30" width="170" height="112" rx="10"/><text class="t" x="864" y="60">L298N</text><text class="s" x="864" y="82">좌·우 모터</text><text class="s" x="864" y="100">DC 모터 4개</text></g><path class="pth l" d="M190 86H250"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M190 86H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M190 86H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M190 86H250"/></circle><path class="pth l" d="M420 86H480"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M420 86H480"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M420 86H480"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M420 86H480"/></circle><path class="pth a" d="M780 86H850"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.00s" repeatCount="indefinite" path="M780 86H850"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.40s" repeatCount="indefinite" path="M780 86H850"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.2s" begin="-0.80s" repeatCount="indefinite" path="M780 86H850"/></circle><text x="220" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">DRIVE 15 B · TCP</text><text x="450" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">UART 115200</text><text x="815" y="164" text-anchor="middle" style="fill:#d1d5db;font-size:12px">PWM 10 kHz</text><text x="20" y="212" text-anchor="start" style="fill:#d1d5db;font-size:14px">예: 가속 800, 조향 +40 → 안쪽 바퀴의 힘을 줄여 방향을 틉니다</text><text x="20" y="262" text-anchor="start" style="fill:#eef2ea;font-size:13px">왼쪽 80 %</text><path d="M150 272V238H236.4V272H258V238H344.4V272H366V238H452.4V272H474V238H560.4V272H582V238H668.4V272H690V238H776.4V272H798V238H884.4V272H906V238H992.4V272H1014" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="20" y="322" text-anchor="start" style="fill:#eef2ea;font-size:13px">오른쪽 64.4 %</text><path d="M150 332V298H219.6V332H258V298H327.6V332H366V298H435.6V332H474V298H543.6V332H582V298H651.6V332H690V298H759.6V332H798V298H867.6V332H906V298H975.6V332H1014" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="150" y="360" text-anchor="start" style="fill:#b8bdc4;font-size:13px">한 주기 100 µs (10 kHz)</text></svg></div>
+  <p class="figcap"><span class="ev con">설명용 그림</span> <b>주행 명령 흐름과 PWM 예시 파형.</b> 코드의 차동 조향·PWM 설계값을 나타낸 그림이며 실측 파형이 아닙니다.</p>
  </div>
 </section>
 
 <section class="scene" id="s3" aria-labelledby="h3s">
  <div class="wrap">
   <div class="head"><h3 class="uh-h" id="h3s">보드 안에서 명령이 처리되는 순서</h3><p class="lead">팔이 움직이는 동안에도 조종 명령을 계속 받도록 FreeRTOS 작업을 나눴습니다.</p></div>
-  <div class="sysfig wide"><svg viewBox="0 0 1040 412" role="img" aria-label="UART 수신에서 CommTask, 큐, MotorTask와 ServoTask를 거쳐 모터와 서보 PWM이 나가는 구조와 서보 신호 파형"><g class="nd l"><rect x="20" y="120" width="180" height="94" rx="10"/><text class="t" x="34" y="150">UART 수신</text><text class="s" x="34" y="172">DMA · 256 B 버퍼</text></g><g class="nd l"><rect x="250" y="120" width="180" height="94" rx="10"/><text class="t" x="264" y="150">CommTask</text><text class="s" x="264" y="172">1 ms · CRC 확인</text></g><g class="nd l"><rect x="490" y="30" width="170" height="94" rx="10"/><text class="t" x="504" y="60">주행 큐</text><text class="s" x="504" y="82">1칸 · 최신만</text></g><g class="nd a"><rect x="490" y="210" width="170" height="94" rx="10"/><text class="t" x="504" y="240">팔 큐</text><text class="s" x="504" y="262">8칸</text></g><g class="nd l"><rect x="720" y="30" width="170" height="94" rx="10"/><text class="t" x="734" y="60">MotorTask</text><text class="s" x="734" y="82">10 ms 주기</text></g><g class="nd a"><rect x="720" y="210" width="170" height="94" rx="10"/><text class="t" x="734" y="240">ServoTask</text><text class="s" x="734" y="262">10 ms 주기</text><text class="s" x="734" y="280">최대 1000 µs/s</text></g><g class="nd l"><rect x="930" y="30" width="100" height="94" rx="10"/><text class="t" x="944" y="60">TIM1</text><text class="s" x="944" y="82">모터 4</text></g><g class="nd a"><rect x="930" y="210" width="100" height="94" rx="10"/><text class="t" x="944" y="240">TIM3</text><text class="s" x="944" y="262">서보 4</text></g><path class="pth l" d="M200 167H250"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M200 167H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M200 167H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M200 167H250"/></circle><path class="pth l" d="M430 150H460V77H490"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><path class="pth a" d="M430 185H460V257H490"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><path class="pth l" d="M660 77H720"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M660 77H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M660 77H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M660 77H720"/></circle><path class="pth a" d="M660 257H720"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M660 257H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M660 257H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M660 257H720"/></circle><path class="pth l" d="M890 77H930"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M890 77H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M890 77H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M890 77H930"/></circle><path class="pth a" d="M890 257H930"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M890 257H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M890 257H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M890 257H930"/></circle><text x="340" y="240" text-anchor="middle" style="fill:#94989e;font-size:12px">PING이 오면 PONG 회신</text><text x="805" y="148" text-anchor="middle" style="fill:#94989e;font-size:12px">500 ms 동안 명령이 없으면 정지</text><text x="20" y="362" text-anchor="start" style="fill:#eef2ea;font-size:13px">서보 신호 (50 Hz)</text><path d="M170 372V338H206.0V372H590V338H626.0V372H1010" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="170" y="400" text-anchor="start" style="fill:#94989e;font-size:12px">한 주기 20 ms · 켜진 시간 500~2300 µs 가 팔의 각도를 정합니다 (그림은 1712 µs)</text></svg></div>
-  <span class="ev con">설명용 그림</span>
+  <div class="sysfig wide"><svg viewBox="0 0 1040 412" role="img" aria-label="UART 수신에서 CommTask, 큐, MotorTask와 ServoTask를 거쳐 모터와 서보 PWM이 나가는 구조와 서보 신호 파형"><g class="nd l"><rect x="20" y="120" width="180" height="94" rx="10"/><text class="t" x="34" y="150">UART 수신</text><text class="s" x="34" y="172">DMA · 256 B 버퍼</text></g><g class="nd l"><rect x="250" y="120" width="180" height="94" rx="10"/><text class="t" x="264" y="150">CommTask</text><text class="s" x="264" y="172">1 ms · CRC 확인</text></g><g class="nd l"><rect x="490" y="30" width="170" height="94" rx="10"/><text class="t" x="504" y="60">주행 큐</text><text class="s" x="504" y="82">1칸 · 최신만</text></g><g class="nd a"><rect x="490" y="210" width="170" height="94" rx="10"/><text class="t" x="504" y="240">팔 큐</text><text class="s" x="504" y="262">8칸</text></g><g class="nd l"><rect x="720" y="30" width="170" height="94" rx="10"/><text class="t" x="734" y="60">MotorTask</text><text class="s" x="734" y="82">10 ms 주기</text></g><g class="nd a"><rect x="720" y="210" width="170" height="94" rx="10"/><text class="t" x="734" y="240">ServoTask</text><text class="s" x="734" y="262">10 ms 주기</text><text class="s" x="734" y="280">최대 1000 µs/s</text></g><g class="nd l"><rect x="930" y="30" width="100" height="94" rx="10"/><text class="t" x="944" y="60">TIM1</text><text class="s" x="944" y="82">모터 4</text></g><g class="nd a"><rect x="930" y="210" width="100" height="94" rx="10"/><text class="t" x="944" y="240">TIM3</text><text class="s" x="944" y="262">서보 4</text></g><path class="pth l" d="M200 167H250"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M200 167H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M200 167H250"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M200 167H250"/></circle><path class="pth l" d="M430 150H460V77H490"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M430 150H460V77H490"/></circle><path class="pth a" d="M430 185H460V257H490"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M430 185H460V257H490"/></circle><path class="pth l" d="M660 77H720"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M660 77H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M660 77H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M660 77H720"/></circle><path class="pth a" d="M660 257H720"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M660 257H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M660 257H720"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M660 257H720"/></circle><path class="pth l" d="M890 77H930"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M890 77H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M890 77H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M890 77H930"/></circle><path class="pth a" d="M890 257H930"/><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.00s" repeatCount="indefinite" path="M890 257H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-0.60s" repeatCount="indefinite" path="M890 257H930"/></circle><circle class="mv" r="5" fill="#6ea0dc"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" path="M890 257H930"/></circle><text x="340" y="240" text-anchor="middle" style="fill:#b8bdc4;font-size:12.5px">PING이 오면 PONG 회신</text><text x="805" y="148" text-anchor="middle" style="fill:#b8bdc4;font-size:12.5px">500 ms 동안 명령이 없으면 정지</text><text x="20" y="362" text-anchor="start" style="fill:#eef2ea;font-size:13.5px">서보 신호 (50 Hz)</text><path d="M170 372V338H205.95V372H590V338H625.95V372H1010" fill="none" stroke="#6ea0dc" stroke-width="2"/><text x="170" y="400" text-anchor="start" style="fill:#b8bdc4;font-size:13px">한 주기 20 ms · 켜진 시간 500~2300 µs가 팔의 각도를 정합니다 (그림은 1712 µs 예시)</text></svg></div>
+  <p class="figcap"><span class="ev con">설명용 그림</span> <b>FreeRTOS 태스크·큐 구조와 서보 신호 예시.</b> 펌웨어 설계값 기준이며 오실로스코프 실측이 아닙니다.</p>
  </div>
 </section>
 
 <section class="scene dim" id="s5" aria-labelledby="h5s">
  <div class="wrap">
-  <div class="head"><h3 class="uh-h" id="h5s">점을 찍으면 팔이 따라갑니다</h3>
-  <p class="lead">화면에서 팔 끝이 갈 위치를 정하면 PC가 어깨와 팔꿈치 각도를 계산합니다. 닿지 않는 곳은 움직이지 않습니다.</p></div>
+  <div class="head"><h3 class="uh-h" id="h5s">4축 로봇팔과 2-Link 역기구학</h3>
+  <p class="lead">바닥 회전(S1)과 집게(S4)는 직접 조작하고, 어깨(S2, L₁=130 mm)와 팔꿈치(S3, L₂=120 mm)는 목표 좌표에서 2-Link 역기구학으로 각도와 펄스 폭을 계산합니다. 서보 허용 범위 밖의 좌표는 움직이지 않습니다.</p></div>
+  <ul class="arm-axes" aria-label="4축 로봇팔 서보 구성과 허용 펄스 범위">
+   <li><b>S1 BASE</b><span>바닥 회전 (직접 조작)</span><small>500 ~ 2500 µs</small></li>
+   <li><b>S2 SHOULDER</b><span>어깨 (2-Link IK)</span><small>500 ~ 2300 µs · L₁ 130 mm</small></li>
+   <li><b>S3 ELBOW</b><span>팔꿈치 (2-Link IK)</span><small>500 ~ 1500 µs · L₂ 120 mm</small></li>
+   <li><b>S4 GRIPPER</b><span>집게 여닫기 (직접 조작)</span><small>1250 ~ 2000 µs</small></li>
+  </ul>
   <div class="ik interactive">
    <div>
-    <div class="ph"><h3>점을 끌어 보세요</h3><span class="ev code">시뮬레이션</span></div>
+    <div class="ph"><h3>목표 좌표 계산</h3><span class="ev code">시뮬레이션</span></div>
     <div class="ikc" id="ikBox"><svg id="ik" viewBox="-160 -150 440 340" tabindex="0" role="application" aria-label="로봇팔 목표 지정. 방향키로 5 mm씩 움직입니다"></svg></div>
+    <p class="figcap"><span class="ev code">시뮬레이션</span> <code>arm_ik.py</code>의 2-Link 역기구학·보정점 규칙을 브라우저에서 계산한 결과입니다(실제 서보 각도 실측 아님).</p>
    </div>
    <div class="ctrl"><div class="panel"><dl class="kv" id="ikKv"></dl><div class="verdict" id="ikOut" aria-live="polite"></div></div>
-    <figure class="vid" style="margin:14px 0 0"><img src="media/arm-gui-ik-panel.jpg" width="1400" height="256" loading="lazy" alt="실제 PC 프로그램의 로봇팔 조작 화면" style="width:100%;height:auto"><figcaption><span class="ev rec">실행 기록</span> 실제 PC 프로그램의 팔 조작 화면.</figcaption></figure></div>
+    <figure class="vid" style="margin:14px 0 0"><img src="media/arm-gui-ik-panel.jpg" width="1400" height="256" loading="lazy" alt="실제 PC 프로그램의 로봇팔 조작 화면" style="width:100%;height:auto"><figcaption><span class="ev rec">실행 기록</span> <b>실제 PC GUI 팔 조작 패널.</b> 목표 좌표와 서보 펄스 상태를 표시합니다.</figcaption></figure></div>
   </div>
  </div>
 </section>
@@ -206,6 +227,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="wrap">
   <div class="head"><h3 class="uh-h" id="h6s">연결이 끊기면 멈춥니다</h3></div>
   <ol class="flow" aria-label="연결이 끊겼을 때"><li><b>신호 끊김</b><span>Wi-Fi가 불안정할 수 있습니다</span></li><li><b>0.5초 안에 정지</b><span>보드가 스스로 모터를 멈춥니다</span></li><li><b>팔은 그 자리에</b><span>힘을 유지해 떨어지지 않습니다</span></li><li><b>다시 연결</b><span>가속에서 손을 뗀 뒤에 출발합니다</span></li></ol>
+  <p class="figcap"><span class="ev con">설명용 그림</span> <b>연결 끊김 대응 순서.</b> 펌웨어·GUI 코드에 구현된 보호 흐름이며 장시간 실측 결과가 아닙니다.</p>
  </div>
 </section>
 
@@ -260,14 +282,14 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <div class="scroll"><table><thead><tr><th>이렇게 만들었습니다</th><th>이유</th><th>한계</th></tr></thead><tbody>
-<tr><td>조종과 영상을 따로 연결</td><td>영상이 밀려도 조종이 늦어지지 않습니다.</td><td>영상이 멈췄을 때 조작을 막는 일은 PC가 해야 합니다.</td></tr>
+<tr><td>조종과 영상을 따로 연결</td><td>영상이 밀려도 조종이 늦어지지 않습니다.</td><td>영상이 2초 넘게 멈추면 PC GUI가 조작을 차단하고 중립(P) 정지 명령을 보내도록 설계했습니다.</td></tr>
 <tr><td>팔이 갈 수 없는 위치는 거부</td><td>억지로 맞추면 팔이 엉뚱한 자세가 됩니다.</td><td>움직일 수 있는 범위 끝에서는 명령이 안 먹힐 수 있습니다.</td></tr>
 <tr><td>팔은 천천히 이동</td><td>목표가 크게 바뀌어도 팔이 튀지 않습니다.</td><td>빠른 동작은 할 수 없습니다.</td></tr>
 <tr><td>모터·보드·서보 전원 분리</td><td>서보가 전류를 많이 써도 보드에 영향이 덜 갑니다.</td><td>전원을 여러 개 챙겨야 합니다.</td></tr>
 </tbody></table></div>
 <details class="dd" id="d4"><summary><b>문제 해결 과정</b><span class="ev rec">실행 기록</span> 개발 중 관찰</summary><div class="ddb">
    <details class="prob" open><summary><span class="n">01</span><b>서보를 움직이면 카메라 영상이 끊겼습니다</b></summary><div class="in"><div><b>증상</b>서보가 움직이는 동안 영상이 끊기는 현상이 있었고, ESP32를 리셋하면 복구됐습니다.</div><div><b>확인한 것</b>최초 원인은 확정하지 못했습니다. 전원 노이즈로 단정하지 않았고, 시리얼 로그(<code>[BOOT] reset=</code>, <code>[STAT]</code>)가 있어야 규명할 수 있습니다.</div><div><b>대응</b>일시적인 영상 장애에 대비해 카메라를 다시 초기화하고, HTTP 서버를 재시작하고, GUI가 다시 접속하도록 만들었습니다. 서보 전원 분리와 공통 접지는 그대로 유지합니다.</div></div></details>
-   <details class="prob"><summary><span class="n">02</span><b>제어는 되는데 영상만 안 나옵니다</b></summary><div class="in"><div><b>증상</b>TCP 제어·PONG은 정상인데 영상이 없었습니다.</div><div><b>확인한 것</b>제어(TCP 9000)와 영상(HTTP 81)은 별개 연결입니다. 시리얼 <code>[STAT]</code>의 <code>cam=</code>, <code>http=</code>와 <code>curl -v</code>로 구분했습니다.</div><div><b>대응</b>카메라가 준비되지 않았을 때는 연결을 거부하지 않고 HTTP 503을 반환해 상태를 구분할 수 있게 했습니다.</div></div></details>
+   <details class="prob"><summary><span class="n">02</span><b>제어는 되는데 영상만 안 나옵니다</b></summary><div class="in"><div><b>증상</b>TCP 제어와 PING/PONG 응답은 정상인데 영상이 없었습니다.</div><div><b>확인한 것</b>제어(TCP 9000)와 영상(HTTP 81)은 별개 연결입니다. 시리얼 <code>[STAT]</code>의 <code>cam=</code>, <code>http=</code>와 <code>curl -v</code>로 구분했습니다.</div><div><b>대응</b>카메라가 준비되지 않았을 때는 연결을 거부하지 않고 HTTP 503을 반환해 상태를 구분할 수 있게 했습니다.</div></div></details>
    <details class="prob"><summary><span class="n">03</span><b>Wi-Fi가 불안정했습니다</b></summary><div class="in"><div><b>증상</b>공유기·스마트폰 핫스팟에서 연결이 끊기는 경우가 있었습니다.</div><div><b>확인한 것</b>핫스팟 RSSI는 약 −38 dBm으로 신호가 충분했습니다. 핫스팟은 2.4 GHz로 켜야 하고, IP가 바뀌면 GUI의 접속 주소를 고쳐야 합니다.</div><div><b>대응</b>Wi-Fi 이탈 시 ESP32가 제어 소켓을 닫고 중립 DRIVE를 보내며, 복구 후 TCP·HTTP 서버를 다시 만듭니다(WiFiMulti).</div></div></details>
    <details class="prob"><summary><span class="n">04</span><b>서보가 급하게 움직였습니다</b></summary><div class="in"><div><b>증상</b>목표가 크게 바뀔 때 팔이 튀었습니다.</div><div><b>확인한 것</b>서보는 펄스 폭이 곧 위치 명령이어서 목표가 크게 바뀌면 한 번에 따라가려고 합니다.</div><div><b>대응</b>GUI는 100 ms에 80 µs, STM32는 초당 1000 µs로 속도를 두 번 제한합니다. 서보별 MIN/MAX도 양쪽에서 검사합니다.</div></div></details>
    <details class="prob"><summary><span class="n">05</span><b>영상 처리 때문에 GUI가 느려졌습니다</b></summary><div class="in"><div><b>증상</b>영상 디코드 중 조작이 굼떴습니다.</div><div><b>확인한 것</b>JPEG 디코드와 크기 조정 같은 영상 처리가 100 ms 제어 틱(PING, DRIVE, ARM 송신)을 늦출 수 있는 구조였습니다.</div><div><b>대응</b>CameraWorker를 별도 QThread로 옮기고 최신 프레임만 넘겨 제어 틱에 영향을 주지 않게 했습니다.</div></div></details>
@@ -277,14 +299,15 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <div class="scroll"><table><thead><tr><th>구분</th><th>확인한 내용</th></tr></thead><tbody>
 <tr><td>실물</td><td>핫스팟으로 연결해 영상을 보며 주행하고, 팔과 집게를 움직였습니다.</td></tr>
-<tr><td>프로그램 시험</td><td>명령 형식, 팔 각도 계산, 움직임 범위, 영상 끊김 복구를 확인하는 시험 49개를 통과했습니다.</td></tr>
+<tr><td>프로그램 시험 (PC)</td><td>PC에서 49개 단위 시험을 통과했습니다(프로토콜·CRC16, 2-Link IK, 서보 범위 및 CubeMX·C 소스 정적 일치, 오프스크린 GUI 안전·가짜 MJPEG 영상 복구, STM32 서보·장애 정책의 Python 포팅 로직; 실제 MCU 실행 시험 아님).</td></tr>
 <tr><td>빌드</td><td>STM32와 ESP32 프로그램이 오류 없이 빌드됩니다.</td></tr>
+<tr><td>미확인·미측정</td><td>영상 지연 시간, 로봇팔 최대 하중, 장시간 연속 구동 안정성, 서보 구동 중 영상 끊김의 최초 원인은 아직 확인하지 않았습니다.</td></tr>
 </tbody></table></div></div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <ul><li>손으로 누르는 비상 정지 스위치 추가</li><li>팔의 실제 각도를 읽는 센서 추가</li><li>Wi-Fi 연결에 암호 적용</li></ul></div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
-<p>AI를 적극 활용했고, 로버 하드웨어 제작은 제가 했습니다.</p>
+<p>AI를 적극 활용했으며, 로버 하드웨어 제작과 실물 구동·검증 기록을 직접 수행했습니다.</p>
 </div>
 </div></section>
 

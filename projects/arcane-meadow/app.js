@@ -64,7 +64,9 @@
     };
     var draw = function () {
       var n = now(); cc.refill(n);
-      $$('i', pips).forEach(function (p, i) { p.className = i < cc.count ? 'on' : ''; });
+      $$('i', pips).forEach(function (p, i) {
+        p.className = i < cc.count ? 'on' : (i === cc.count && cc.count < cc.max ? 'refilling' : '');
+      });
       cnt.textContent = cc.count + ' / ' + cc.max;
       eta.textContent = cc.count === cc.max ? '가득 참' : Math.max(0, cc.refillAt - n).toFixed(1) + ' s';
       bar.style.width = (cc.progress(n) * 100).toFixed(1) + '%';

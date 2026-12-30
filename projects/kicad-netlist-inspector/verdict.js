@@ -2,9 +2,11 @@
    데이터는 각 페이지의 data.js(저장소 evidence 파일에서 추출한 값)에서만 가져옵니다. */
 (function(){
 'use strict';
-var D=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var D=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(location.search);
 D.documentElement.classList.add('js');
+if(rm)D.documentElement.classList.add('reduced');
 var VC=window.VC={};
+VC.reduced=rm;
 VC.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var esc=VC.esc;
 VC.LABEL={PASS:'PASS',FAIL:'FAIL',UNKNOWN:'UNKNOWN',INPUT_ERROR:'INPUT_ERROR'};
@@ -44,10 +46,11 @@ VC.explorer=function(cfg){
     tiles.innerHTML=h;
   }
   function show(c,user){
+    if(cfg.onCleanup)cfg.onCleanup(slot);
     cur=c;
     slot.innerHTML='<div class="vcard" data-v="'+esc(c.verdict)+'">'+cfg.card(c)+'</div>';
     tiles.querySelectorAll('.tile').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.id===c.id)});
-    if(cfg.onSelect)cfg.onSelect(c,slot);
+    if(cfg.onSelect)cfg.onSelect(c,slot,!!user);
     if(user)try{history.replaceState(null,'','#case='+encodeURIComponent((cfg.key||'')+c.id))}catch(e){}
   }
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;drawBar();drawTiles()});

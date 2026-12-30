@@ -59,9 +59,9 @@ document.querySelectorAll('.chain li').forEach(x => x.classList.add('on'));
     dots.forEach(d => d.c.style.opacity = (d.cls === 'v' ? s.vid : s.ctrl) ? 1 : 0);
   }
   const OUT = {
-    ok: '<b>정상</b>: 조종 명령과 카메라 영상이 함께 흐릅니다.',
-    video: '<b>영상이 끊김</b>: 조종 연결은 살아 있습니다. 화면이 2초 넘게 멈추면 PC가 스스로 정지 명령을 보냅니다.',
-    ctrl: '<b>조종이 끊김</b>: 0.5초 안에 모터가 멈춥니다. 영상은 계속 들어옵니다.'
+    ok: '<b>정상</b>: 조종 명령과 카메라 영상이 함께 흐릅니다. (코드의 끊김 대응 규칙을 재현한 시뮬레이션입니다.)',
+    video: '<b>영상이 끊김</b>: 조종 연결은 살아 있습니다. 화면이 2초 넘게 멈추면 PC GUI가 조작을 차단하고 중립(P) 정지 명령을 보내도록 설계한 규칙을 재현한 시뮬레이션입니다.',
+    ctrl: '<b>조종이 끊김</b>: 0.5초 무응답 시 보드가 모터를 멈추고 팔은 현재 위치를 유지하도록 설계한 규칙을 재현한 시뮬레이션입니다. 영상 경로는 별도로 유지됩니다.'
   };
   document.querySelectorAll('[data-cut]').forEach(b => b.addEventListener('click', () => {
     cut = b.dataset.cut; document.querySelectorAll('[data-cut]').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -111,10 +111,10 @@ document.querySelectorAll('.chain li').forEach(x => x.classList.add('on'));
     g += `<text x="${bx0 + 6}" y="${-by0 - 6}">원점 = 어깨 · 단위 mm · 격자 50 mm</text><text x="8" y="14">S2 어깨</text>`;
     svg.innerHTML = g;
     const [A, B] = valid ? [pose[2], pose[3]] : (a => [a[0], -a[1]])(VR.angles(pose[0], pose[1]));
-    $('ikKv').innerHTML = `<dt>목표 위치</dt><dd>${S(tgt[0])}, ${S(tgt[1])} mm</dd><dt>어깨 각도</dt><dd>${A.toFixed(1)}°</dd><dt>팔꿈치 각도</dt><dd>${B.toFixed(1)}°</dd>`;
+    $('ikKv').innerHTML = `<dt>목표 위치</dt><dd>${S(tgt[0])}, ${S(tgt[1])} mm</dd><dt>어깨 (S2)</dt><dd>${A.toFixed(1)}° · ${pose[0]} µs</dd><dt>팔꿈치 (S3)</dt><dd>${B.toFixed(1)}° · ${pose[1]} µs</dd>`;
     const o = $('ikOut');
     o.className = 'verdict' + (valid ? '' : ' no');
-    o.innerHTML = valid ? '<b>갈 수 있음</b>: 팔이 이 위치로 움직입니다.' : '<b>갈 수 없음</b>: 팔을 움직이지 않습니다.';
+    o.innerHTML = valid ? '<b>도달 가능</b>: 계산된 펄스 폭으로 어깨·팔꿈치를 이동합니다.' : '<b>도달 불가</b>: 허용 범위 밖 좌표이므로 팔을 움직이지 않습니다.';
     }
   function setTarget(x, y) { tgt = [Math.round(x), Math.round(y)]; const r = VR.inverse(tgt[0], tgt[1]); valid = !!r; if (r) pose = r; render(); }
   function pt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, -q.y]; }

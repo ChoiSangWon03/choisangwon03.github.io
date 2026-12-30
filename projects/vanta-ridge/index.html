@@ -14,19 +14,11 @@
 <style>
 .blank{font-size:var(--fs);color:var(--verm);border:1px dashed var(--verm);border-radius:4px;padding:1px 8px}
 
-
-
-
-
-
-
-
-
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
 .box{background:var(--panel);border-radius:var(--r);padding:18px 20px}
-.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:1.1em;font-size:15px}.box li{margin:3px 0}
-.box p{font-size:14px;margin:0;color:var(--ink2)}
+.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:1.1em;font-size:15px}.box li{margin:4px 0}
+.box p{font-size:14.5px;margin:0;color:var(--ink2);line-height:1.7}
 .box .m{font:500 12px var(--mono);color:var(--cobalt);display:block;margin-bottom:6px}
 .box.no{border-top:3px solid var(--verm)}.box.yes{border-top:3px solid var(--cobalt)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
@@ -41,7 +33,33 @@
 .dgm .b rect{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.dgm .b.k rect{fill:var(--cobalt-bg);stroke:var(--cobalt)}
 .dgm text{font:12.5px var(--sans);fill:var(--ink)}.dgm text.m{font:11px var(--mono);fill:var(--ink2)}.dgm .w{stroke:var(--ink2);stroke-width:1.8;fill:none}
 .ev-t td:first-child{width:34%}
-@media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}}
+/* 페이지 전용: 검증 조건 요약, 캡처 분류 필터, 빌드 이력 스텝 */
+.ver-strip{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.ver-strip button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:7px 13px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;min-height:38px;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.ver-strip button:hover{border-color:var(--cobalt)}
+.ver-strip button[aria-pressed=true]{background:var(--cobalt);color:#0b1016;border-color:var(--cobalt)}
+.ver-note{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--cobalt);border-radius:10px;padding:12px 15px;font-size:14px;line-height:1.65;margin-bottom:16px}
+.ver-note b{color:var(--cobalt)}
+.cap-card{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cap-card[hidden]{display:none}
+.cap-card .cap-tag{display:inline-block;align-self:flex-start;font:600 11px var(--mono);color:var(--cobalt);border:1px solid rgba(110,160,220,.45);border-radius:99px;padding:2px 9px}
+.cap-card .cap-tag.warn{color:var(--verm);border-color:rgba(255,122,107,.5)}
+.cap-card figcaption{margin:0;font-size:12.5px;line-height:1.55}
+.hist-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 18px;list-style:none;padding:0!important}
+.hist-row li{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;min-width:0}
+.hist-row li .kv{margin-bottom:4px}
+.hist-row li strong{display:block;font-size:16px;margin-bottom:4px}
+.hist-row li span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.hist-row li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font:700 14px var(--mono);color:var(--cobalt);z-index:2}
+@media screen{
+  :root:not([data-theme=light]) .box p,
+  :root:not([data-theme=light]) .box li,
+  :root:not([data-theme=light]) .ver-note,
+  :root:not([data-theme=light]) .hist-row li span,
+  :root:not([data-theme=light]) td{color:#f5f5f7}
+}
+@media(prefers-reduced-motion:reduce){.ver-strip button{transition:none}}
+@media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.hist-row{grid-template-columns:1fr}.hist-row li:not(:last-child)::after{display:none}}
 @media(max-width:600px){.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}}
 @media print{.tool .seg,.tool input{display:none}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
 </style>
@@ -59,7 +77,7 @@
   <a class="hide-s" href="#overview">요약</a>
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
-  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+  <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">한계와 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" onclick="window.print()" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -72,52 +90,200 @@
    <div class="eyebrow">1인칭 전술 FPS · Unity 6 · URP · C# · HLSL · Blender(bpy) · PowerShell</div>
    <h1>에셋을 코드로 만든 1인칭 슈팅 게임</h1>
    <p class="uh-sub">VANTA RIDGE의 Operation Night Relay는 해 질 녘 능선 위 중계 기지(RELAY STATION K-7)에 들어가 적 10명을 제압하고 헬기장까지 가는 1인칭 슈팅 미션 하나입니다. 외부 에셋 없이 Blender 스크립트와 Unity 편집기 스크립트, 실행 중에 만드는 소리로 구성했습니다.</p>
-   <p class="uh-who">1인 · AI 활용</p>
+   <p class="uh-who">1인 · AI 활용 — 본인: 목표 설정·결과 승인·움직이는 화면과 소리 직접 확인 / AI: 코드·Blender·검증 스크립트 작성</p>
   </div>
-  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/m01-ads-hostile.jpg" alt="레드도트 사이트 렌즈 안에서 멀리 있는 적 병사를 겨눈 1인칭 게임 화면" data-cap="M01 빌드 자동 점검 중 캡처한 실행 화면. 적과 조준 위치는 점검 스크립트가 맞춰 둔 장면입니다."></div><figcaption><i class="ev rec">실행 기록</i> <b>D3D12, 1920×1080.</b> 렌즈 안의 빨간 점은 화면 중앙에 덧그린 것이 아니라 렌즈 셰이더가 그립니다. 적 병사와 조준 위치는 점검 스크립트가 맞춰 놓은 장면입니다.</figcaption></figure>
+  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/m01-ads-hostile.jpg" alt="레드도트 사이트 렌즈 안에서 멀리 있는 적 병사를 겨눈 1인칭 게임 화면" data-cap="M01 빌드 자동 점검 중 캡처한 실행 화면입니다. 적과 조준 위치는 점검 스크립트가 맞춰 둔 장면입니다."></div><figcaption><i class="ev rec">실행 기록</i> <b>점검 스크립트 배치 (D3D12, 1920×1080).</b> 렌즈 안의 빨간 점은 화면 중앙에 덧그린 것이 아니라 렌즈 셰이더가 그립니다. 적 병사와 조준 위치는 점검 스크립트가 맞춰 놓은 장면입니다.</figcaption></figure>
  </div>
- <dl class="uh-stats"><div><dt>빌드 자동 점검(가상 입력)</dt><dd>57 / 57</dd></div><div><dt>실제 OS 입력(SendInput) 검증</dt><dd>12 / 12</dd></div><div><dt>레드도트와 탄착의 화면 오차</dt><dd>0.45 px</dd></div><div><dt>외부 에셋</dt><dd>0</dd></div></dl>
- <p class="uh-cap">수치는 2026-11-15에 RTX 4060 Laptop, D3D12에서 확인한 값입니다. 자동 점검 일부는 위치를 옮기거나 적을 한꺼번에 제압하는 시험용 기능을 사용합니다.</p>
+ <dl class="uh-stats">
+  <div><dt>빌드 자동 점검</dt><dd>57 / 57</dd><small>가상 입력·시험용 기능 사용</small></div>
+  <div><dt>Windows OS 입력(SendInput)</dt><dd>12 / 12</dd><small>적 비활성·1280×720 창 모드</small></div>
+  <div><dt>레드도트·탄착 화면 오차</dt><dd>0.45 px</dd><small>특정 자동 점검 기록(autotest-dev02)</small></div>
+  <div><dt>프레임 기록</dt><dd>144.0 fps</dd><small>V-Sync 켜진 조건(성능 여유 아님)</small></div>
+ </dl>
+ <p class="uh-cap">수치는 2026-11-15에 RTX 4060 Laptop, D3D12에서 확인한 값입니다. 움직이는 화면과 소리는 본인이 직접 플레이하며 확인했습니다. 자동 점검 일부는 위치 이동과 적 일괄 제압 같은 시험용 기능을 사용합니다.</p>
 </div>
 </section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
- <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">가장 중요한 과제는 레드도트 조준점과 총알이 맞는 위치를 일치시키는 것이었습니다.</p>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>레드도트 조준점과 총알이 맞는 위치를 일치시키는 것이 핵심 과제였던 1인칭 슈팅 미션입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>빌드 자동 점검 57/57 PASS, 실제 OS 입력 12/12 PASS</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>다른 사람의 조작감·시각 품질 평가, 다른 PC와 GPU</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP</li><li>C#</li><li>HLSL</li><li>Blender(bpy)</li><li>PowerShell</li></ul></div></div>
+ <h2>무엇을, 왜 만들었나</h2>
+ <p class="uh-intro">가장 중요한 기술 과제는 레드도트 조준점과 총알이 맞는 위치를 일치시키는 것이었습니다. 아울러 가상 입력 자동 점검과 실제 Windows OS 입력 검증의 적용 조건을 분리해 기록했습니다.</p>
+ <div class="uh-sum">
+  <div class="card"><div class="kv">무엇을</div><p>외부 에셋 0개로 구성하고, 레드도트 조준점과 탄착 위치 일치를 핵심 과제로 둔 1인칭 슈팅 미션입니다.</p></div>
+  <div class="card"><div class="kv">검증 조건 구분</div><p>자동 점검 57/57은 가상 입력·시험용 기능을, Windows OS 입력 12/12는 적 비활성·창 모드를 사용했습니다.</p></div>
+  <div class="card"><div class="kv">직접 확인과 한계</div><p>움직이는 화면과 소리는 직접 플레이하며 확인했습니다. 외부 조작감 평가와 다른 PC·GPU 검증은 남아 있습니다.</p></div>
+  <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP</li><li>C#</li><li>HLSL</li><li>Blender(bpy)</li><li>PowerShell</li></ul></div>
+ </div>
+ <div class="scroll"><table class="ev-t stack"><thead><tr><th>검증 항목</th><th>기록</th><th>적용 조건·범위</th></tr></thead><tbody>
+  <tr><td data-l="검증 항목">빌드 자동 점검(-autotest)</td><td data-l="기록">57 / 57 PASS</td><td data-l="적용 조건·범위">가상 키보드·마우스와 위치 이동·적 일괄 제압 등 시험용 기능을 사용했습니다.</td></tr>
+  <tr><td data-l="검증 항목">Windows OS 입력(SendInput)</td><td data-l="기록">12 / 12 PASS</td><td data-l="적용 조건·범위">적 비활성 상태, 1280×720 창 모드에서 확인했습니다.</td></tr>
+  <tr><td data-l="검증 항목">레드도트·탄착 화면 오차</td><td data-l="기록">0.45 px</td><td data-l="적용 조건·범위">특정 자동 점검 기록(autotest-dev02)의 수치이며 전체 상황의 정밀도를 보장하지 않습니다.</td></tr>
+  <tr><td data-l="검증 항목">프레임 기록</td><td data-l="기록">평균 144.0 fps, 최악 7.0 ms</td><td data-l="적용 조건·범위">수직 동기화(V-Sync) 켜진 조건의 값이라 성능 여유를 뜻하지 않습니다.</td></tr>
+ </tbody></table></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
- 
- 
-<div class="blk" id="game"><h3>구성</h3><p>이동과 조준, 사격, 재장전, 적 AI가 이어져 미션 하나를 끝까지 플레이할 수 있게 하는 것이 목표였습니다. 상용 수준의 완성도를 목표로 하지는 않았습니다.</p><div class="gal"><figure><img class="zoomable" src="media/editor-map-overview.jpg" alt="Unity 편집기가 찍은 기지 전경, 헬기장 H 표시" loading="lazy" data-cap="편집기 배치 모드로 찍은 기지 전경입니다. 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다."><figcaption><i class="ev rec">실행 기록</i> <b>기지 전경.</b> 편집기 배치 모드로 찍었습니다. 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다.</figcaption></figure><figure><img class="zoomable" src="media/m01-ads-red-dot.jpg" alt="콘크리트 벽 앞에서 레드도트로 조준 중인 화면과 HUD" loading="lazy" data-cap="레드도트 조준(ADS). 벽의 탄흔, 방위·목표·체력·탄약(23/150) HUD."><figcaption><i class="ev rec">실행 기록</i> <b>레드도트 조준(ADS).</b> 벽의 탄흔, 방위·목표·체력·탄약(23/150) HUD.</figcaption></figure><figure><img class="zoomable" src="media/m01-menu-operator.jpg" alt="VANTA RIDGE 메인 메뉴와 대원 확인 화면" loading="lazy" data-cap="메인 메뉴: 조작 안내와 대원 확인 화면(드래그로 회전)."><figcaption><i class="ev rec">실행 기록</i> <b>메인 메뉴.</b> 조작 안내와 대원 확인 화면(드래그로 회전).</figcaption></figure></div><div class="cols"><div class="box "><h3>구현한 것</h3><ul><li>M4 카빈: 자동 사격(760 rpm), 30발 탄창·예비 150발, 반동·탄퍼짐, 재장전(전술 2.0초·빈 탄창 2.35초)</li><li>레드도트 조준(ADS): 렌즈를 통해서만 보이는 시준점</li><li>적 병사 10명은 순찰, 경계, 교전 상태를 오가며 시야와 총소리를 감지하고 동료에게 알립니다</li><li>미션 흐름: 메뉴 → 침투 → 전원 제압 → 헬기장 → 결과/사망/재시작</li></ul></div><div class="box "><h3>코드로 생성한 것</h3><ul><li>모델: Blender Python 스크립트 → FBX</li><li>텍스처·재질(77개)·씬: 편집기 스크립트(Perlin fBm 타일, 높이 함수에서 노멀맵)</li><li>효과음: 필터링한 노이즈와 사인파를 실행 시 합성</li><li>규모: 런타임 C# 15개 파일 2,022줄, 편집기 C# 991줄, 셰이더 5개</li></ul></div></div></div>
+
+<div class="blk" id="game">
+ <h3>실행 화면과 촬영 조건 구분</h3>
+ <p>이동과 조준, 사격, 재장전, 적 AI가 이어져 미션 하나를 끝까지 플레이할 수 있게 하는 것이 목표였습니다. 상용 수준의 완성도를 목표로 하지는 않았으며, 플레이 영상은 없고 정지 캡처만 제공합니다.</p>
+
+ <div class="tool" id="galTool">
+  <div class="hd"><b>촬영 조건별 캡처 보기</b><span class="ev">실행 기록</span></div>
+  <div class="ver-strip" role="group" aria-label="캡처 촬영 조건 필터">
+   <button type="button" data-vf="all" aria-pressed="true">전체 (5장)</button>
+   <button type="button" data-vf="runtime" aria-pressed="false">빌드 실행 (2장)</button>
+   <button type="button" data-vf="editor" aria-pressed="false">편집기 배치 (1장)</button>
+   <button type="button" data-vf="script" aria-pressed="false">점검 스크립트 배치 (1장)</button>
+   <button type="button" data-vf="defect" aria-pressed="false">알려진 시각 결함 (1장)</button>
+  </div>
+  <div class="ver-note" id="vfNote" aria-live="polite"><b>전체 보기:</b> 실제 빌드 실행 화면, 편집기 배치 전경, 점검 스크립트 배치 장면, 알려진 시각 결함 장면을 구분해 표시합니다.</div>
+  <div class="gal" id="vrGal">
+   <figure class="cap-card" data-cat="runtime">
+    <span class="cap-tag">빌드 실행</span>
+    <img class="zoomable" src="media/m01-ads-red-dot.jpg" alt="콘크리트 벽 앞에서 레드도트로 조준 중인 화면과 HUD" loading="lazy" data-cap="빌드 실행 캡처: 레드도트 조준(ADS)과 벽의 탄흔, 방위·목표·체력·탄약(23/150) HUD입니다.">
+    <figcaption><i class="ev rec">실행 기록</i> <b>레드도트 조준(ADS).</b> 벽의 탄흔과 방위·목표·체력·탄약(23/150) HUD가 표시됩니다.</figcaption>
+   </figure>
+   <figure class="cap-card" data-cat="runtime">
+    <span class="cap-tag">빌드 실행</span>
+    <img class="zoomable" src="media/m01-menu-operator.jpg" alt="VANTA RIDGE 메인 메뉴와 대원 확인 화면" loading="lazy" data-cap="빌드 실행 캡처: 메인 메뉴의 조작 안내와 대원 확인 화면(드래그로 회전)입니다.">
+    <figcaption><i class="ev rec">실행 기록</i> <b>메인 메뉴.</b> 조작 안내와 대원 확인 화면(드래그로 회전)입니다.</figcaption>
+   </figure>
+   <figure class="cap-card" data-cat="editor">
+    <span class="cap-tag">편집기 배치</span>
+    <img class="zoomable" src="media/editor-map-overview.jpg" alt="Unity 편집기가 찍은 기지 전경, 헬기장 H 표시" loading="lazy" data-cap="Unity 편집기 배치 모드로 찍은 기지 전경입니다. 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다.">
+    <figcaption><i class="ev rec">실행 기록</i> <b>기지 전경(편집기).</b> Unity 편집기 배치 모드로 촬영했으며 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다.</figcaption>
+   </figure>
+   <figure class="cap-card" data-cat="script">
+    <span class="cap-tag">점검 스크립트 배치</span>
+    <img class="zoomable" src="media/m01-mission-intro-yard.jpg" alt="컨테이너 야적장과 OPERATION NIGHT RELAY 문구" loading="lazy" data-cap="컨테이너 야적장: 점검 스크립트가 위치를 옮겨 찍은 캡처입니다.">
+    <figcaption><i class="ev rec">실행 기록</i> <b>컨테이너 야적장.</b> 점검 스크립트가 위치를 옮겨 찍은 캡처입니다.</figcaption>
+   </figure>
+   <figure class="cap-card" data-cat="defect">
+    <span class="cap-tag warn">알려진 시각 결함</span>
+    <img class="zoomable" src="media/m01-reload-empty-bolt.jpg" alt="빈 탄창 재장전 중 팔이 카메라에 가까워 보이는 화면" loading="lazy" data-cap="알려진 시각 결함 장면: 빈 탄창 재장전 중 팔이 카메라에 가깝고 손이 총과 겹칩니다.">
+    <figcaption><i class="ev rec">실행 기록</i> <b>개선 과제(재장전).</b> 팔이 카메라에 가깝고 손이 총과 겹치는 알려진 시각 결함 장면입니다.</figcaption>
+   </figure>
+  </div>
+ </div>
+
+ <div class="cols">
+  <div class="box">
+   <h3>구현한 기능</h3>
+   <ul>
+    <li>M4 카빈은 자동 사격(760 rpm), 30발 탄창·예비 150발, 반동·탄퍼짐, 재장전(전술 2.0초·빈 탄창 2.35초)으로 구성했습니다.</li>
+    <li>레드도트 조준(ADS)은 렌즈를 통해서만 시준점이 보이도록 구현했습니다.</li>
+    <li>적 병사 10명은 순찰, 경계, 교전 상태를 오가며 시야와 총소리를 감지하고 동료에게 알립니다.</li>
+    <li>미션 흐름은 메뉴 → 침투 → 전원 제압 → 헬기장 → 결과/사망/재시작으로 이어집니다.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>코드로 생성한 구성</h3>
+   <ul>
+    <li>모델은 Blender Python 스크립트로 생성해 FBX로 내보냈습니다.</li>
+    <li>텍스처·재질(77개)·씬은 편집기 스크립트로 생성했습니다(Perlin fBm 타일, 높이 함수 기반 노멀맵).</li>
+    <li>효과음은 필터링한 노이즈와 사인파를 실행 시 합성합니다.</li>
+    <li>규모는 런타임 C# 15개 파일 2,022줄, 편집기 C# 991줄, 셰이더 5개입니다.</li>
+   </ul>
+  </div>
+ </div>
+</div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<div class="blk" id="problems"><h3>주요 기술 문제</h3><div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>구현과 판단</th></tr></thead><tbody><tr><td data-l="문제">레드도트를 실제 조준축에 맞춰야 함</td><td data-l="구현과 판단">화면 중앙에 점을 그려 두면 총이 흔들려도 점이 가만히 있어 어색하고, 실제로 맞는 위치와도 상관이 없어집니다. 그래서 렌즈 셰이더가 시선과 총의 조준축이 나란한 곳에만 점을 그리고, 사격도 그 점이 보이는 화면 위치로 광선을 쏘게 했습니다. 총의 자세를 사격 판정보다 먼저 갱신해 화면에 보이는 축과 쏘는 축을 맞췄습니다. 자동 점검 기록(autotest-dev02)에서 점은 (0.5000, 0.4979), 탄착은 (0.5001, 0.4974)이고, 기록된 화면 오차는 0.45 px였습니다.</td></tr><tr><td data-l="문제">무기는 별도 카메라로 그리는데 예광탄은 월드에서 시작해야 함</td><td data-l="구현과 판단">총은 벽을 뚫고 보이지 않도록 별도 카메라(weaponCam)로 그리는데 시야각이 다릅니다. 그래서 총구가 weaponCam 화면에서 어디에 있는지 구한 뒤, 메인 카메라의 월드 좌표로 바꿔 예광탄의 시작점으로 씁니다.</td></tr><tr><td data-l="문제">가상 입력 점검만으로는 실제 입력을 보증하지 못함</td><td data-l="구현과 판단">가상 장치를 쓰는 점검은 Windows의 입력이 게임에 닿는 과정을 거치지 않습니다. 그래서 Windows SendInput으로 키와 마우스 입력을 보내고, 게임이 1초에 10번 남긴 상태 기록을 나중에 분석하는 검증을 따로 만들었습니다. 게임 창이 맨 앞이 아니면 멈춥니다. 적을 끈 상태(1280×720)에서 12/12가 통과했습니다.</td></tr><tr><td data-l="문제">개발 빌드에서 같은 점검 항목이 반복 실패</td><td data-l="구현과 판단">첫 개발 빌드는 55/57(강철 표적 반응, 메인 메뉴 표시 항목), 이후 두 빌드는 56/57(강철 표적 반응 항목), 마지막 빌드는 57/57이었습니다. 무엇을 고쳐 통과했는지는 이력에 남아 있지 않습니다.</td></tr></tbody></table></div><div class="gal two"><figure><img class="zoomable" src="media/m01-mission-intro-yard.jpg" alt="컨테이너 야적장과 OPERATION NIGHT RELAY 문구" loading="lazy" data-cap="컨테이너 야적장. 점검 스크립트가 위치를 옮겨 찍은 캡처입니다."><figcaption><i class="ev rec">실행 기록</i> <b>컨테이너 야적장.</b> 점검 스크립트가 위치를 옮겨 찍은 캡처입니다.</figcaption></figure></div></div>
+<div class="blk" id="problems">
+ <h3>주요 기술 문제</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>구현과 판단</th></tr></thead><tbody>
+  <tr><td data-l="문제">레드도트를 실제 조준축에 맞춰야 함</td><td data-l="구현과 판단">화면 중앙에 점을 그려 두면 총이 흔들려도 점이 고정되어 어색하고 실제 탄착 위치와도 어긋납니다. 렌즈 셰이더가 시선과 총의 조준축이 나란한 곳에만 점을 그리고, 사격도 점이 보이는 화면 위치로 광선을 쏘도록 했습니다. 총의 자세를 사격 판정보다 먼저 갱신해 보이는 축과 쏘는 축을 맞췄습니다. 특정 자동 점검 기록(autotest-dev02)에서 점은 (0.5000, 0.4979), 탄착은 (0.5001, 0.4974), 기록된 화면 오차는 0.45 px였습니다. 반올림된 좌표만으로 0.45 px를 독립 재현하기는 어렵습니다.</td></tr>
+  <tr><td data-l="문제">무기는 별도 카메라로 그리는데 예광탄은 월드에서 시작해야 함</td><td data-l="구현과 판단">총이 벽을 뚫고 보이지 않도록 별도 카메라(weaponCam)로 그리는데 메인 카메라와 시야각이 다릅니다. 총구가 weaponCam 화면에서 차지하는 위치를 구한 뒤, 메인 카메라의 월드 좌표로 변환해 예광탄의 시작점으로 사용합니다.</td></tr>
+  <tr><td data-l="문제">가상 입력 점검만으로는 실제 입력을 보증하지 못함</td><td data-l="구현과 판단">가상 장치를 쓰는 점검은 Windows 입력이 게임에 전달되는 과정을 거치지 않습니다. 그래서 Windows SendInput으로 키·마우스 입력을 보내고, 게임이 1초에 10번 남긴 상태 기록을 분석하는 검증을 따로 만들었습니다. 게임 창이 맨 앞이 아니면 중단되며, 적을 끈 상태(1280×720 창 모드)에서 12/12를 통과했습니다.</td></tr>
+  <tr><td data-l="문제">개발 빌드에서 같은 점검 항목이 반복 실패</td><td data-l="구현과 판단">첫 개발 빌드는 55/57(강철 표적 반응, 메인 메뉴 표시 항목 실패), 이후 두 빌드는 56/57(강철 표적 반응 항목 실패), 마지막 빌드는 57/57을 통과했습니다. 마지막 빌드가 통과한 구체적인 수정 내용은 이력에 남아 있지 않습니다.</td></tr>
+ </tbody></table></div>
+
+ <ol class="hist-row" aria-label="자동 점검 빌드 통과 이력">
+  <li><div class="kv">1차 개발 빌드</div><strong>55 / 57</strong><span>강철 표적 반응·메인 메뉴 표시 항목 실패</span></li>
+  <li><div class="kv">2~3차 개발 빌드</div><strong>56 / 57</strong><span>강철 표적 반응 항목 반복 실패</span></li>
+  <li><div class="kv">최종 개발 빌드</div><strong>57 / 57 PASS</strong><span>통과했으나 구체적 수정 내역은 기록에 없음</span></li>
+ </ol>
 </div>
+</div>
+
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="evidence"><h3>확인한 것</h3><div class="scroll"><table class="ev-t stack"><thead><tr><th>검증</th><th>결과</th><th>범위</th></tr></thead><tbody><tr><td data-l="검증">빌드 자동 점검(-autotest)</td><td data-l="결과">57/57 PASS, 오류 로그 0건</td><td data-l="범위">가상 키보드·마우스. 위치·시선 배치, 적 일괄 제압 등 테스트 훅 사용</td></tr><tr><td data-l="검증">실제 OS 입력(SendInput)</td><td data-l="결과">12/12 PASS</td><td data-l="범위">적 비활성 상태, 1280×720 창 모드</td></tr><tr><td data-l="검증">프레임</td><td data-l="결과">평균 144.0 fps, 최악 7.0 ms</td><td data-l="범위">vSync 켜진 상태의 값이라 성능 여유를 뜻하지 않음</td></tr><tr><td data-l="검증">Windows 빌드</td><td data-l="결과">성공, 오류 0·경고 1</td><td data-l="범위">—</td></tr></tbody></table></div><div class="cols"></div><div class="gal two"><figure><img class="zoomable" src="media/m01-reload-empty-bolt.jpg" alt="빈 탄창 재장전 중 팔이 카메라에 가까워 보이는 화면" loading="lazy" data-cap="다음에 고칠 부분이 보이는 장면: 팔이 카메라에 가깝고 손이 총과 겹칩니다."><figcaption><i class="ev rec">실행 기록</i> <b>다음에 고칠 장면.</b> 팔이 카메라에 가깝고 손이 총과 겹칩니다.</figcaption></figure></div><p class="note">라이선스는 정하지 않았고 외부 에셋은 없습니다(THIRD_PARTY.md).</p></div>
+<div class="blk" id="evidence">
+ <h3>검증 기록 상세</h3>
+ <div class="scroll"><table class="ev-t stack"><thead><tr><th>검증</th><th>결과</th><th>범위와 조건</th></tr></thead><tbody>
+  <tr><td data-l="검증">빌드 자동 점검(-autotest)</td><td data-l="결과">57/57 PASS, 오류 로그 0건</td><td data-l="범위와 조건">가상 키보드·마우스 사용, 위치·시선 배치 및 적 일괄 제압 등 시험용 기능을 사용했습니다.</td></tr>
+  <tr><td data-l="검증">실제 OS 입력(SendInput)</td><td data-l="결과">12/12 PASS</td><td data-l="범위와 조건">적 비활성 상태, 1280×720 창 모드에서 확인했습니다.</td></tr>
+  <tr><td data-l="검증">프레임</td><td data-l="결과">평균 144.0 fps, 최악 7.0 ms</td><td data-l="범위와 조건">수직 동기화(V-Sync)가 켜진 상태의 값이라 성능 여유를 뜻하지 않습니다.</td></tr>
+  <tr><td data-l="검증">Windows 빌드</td><td data-l="결과">성공, 오류 0·경고 1</td><td data-l="범위와 조건">개발 PC 1대(RTX 4060 Laptop, D3D12) 기준입니다.</td></tr>
+ </tbody></table></div>
+ <p class="note">라이선스는 지정하지 않았고 외부 에셋은 없습니다(THIRD_PARTY.md).</p>
 </div>
-<div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div class="box no"><ul><li>움직이는 화면과 소리는 제가 직접 플레이하며 확인했습니다. 재미·조작감·시각 품질은 다른 사람에게 평가받지 않았습니다.</li><li>합성음의 음질·균형은 확인하지 않았습니다.</li><li>캐릭터에 뼈대·스키닝이 없고, 장전 때 손과 탄창이 겹칩니다.</li><li>적 AI의 엄폐·협동·수류탄, 설정 메뉴, 단위 테스트는 없습니다.</li><li>전체 화면·다른 PC·다른 GPU는 확인하지 않았고 영상은 없습니다.</li></ul></div>
 </div>
+
+<div class="uh-cat" id="uh-c5"><h2>한계와 개선할 점</h2>
+<div class="box no"><ul>
+ <li>움직이는 화면과 소리는 제가 직접 플레이하며 확인했습니다. 다만 재미·조작감·시각 품질은 다른 사람에게 평가받지 않았습니다.</li>
+ <li>합성음의 음질과 음량 균형은 별도로 평가하지 않았습니다.</li>
+ <li>캐릭터에 뼈대·스키닝이 없고, 빈 탄창 재장전 때 팔이 카메라에 가까워지며 손과 총·탄창이 겹칩니다.</li>
+ <li>적 AI의 엄폐·협동·수류탄, 설정 메뉴, 단위 테스트는 구현하지 않았습니다.</li>
+ <li>전체 화면·다른 PC·다른 GPU 환경은 확인하지 않았으며, 플레이 영상은 없고 정지 캡처만 있습니다.</li>
+</ul></div>
+</div>
+
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
-<div class="box yes"><h3>제작 방식</h3><ul><li>코드와 Blender 스크립트, 검증 스크립트, 문서는 AI 코딩 에이전트(Claude Code)가 작성하고 실행해 점검했으며, 저는 목표를 정하고 결과를 승인했습니다</li><li>이 프로젝트는 AI 코딩 에이전트와 함께, 외부 에셋 없이 코드만으로 플레이할 수 있는 FPS를 어디까지 만들 수 있는지 확인하려고 시작한 개인 실험입니다</li></ul></div>
+<div class="box yes"><h3>제작 방식</h3><ul>
+ <li>코드와 Blender 스크립트, 검증 스크립트, 문서는 AI 코딩 에이전트(Claude Code)가 작성하고 실행해 점검했으며, 저는 목표를 정하고 결과를 승인하며 움직이는 화면과 소리를 직접 확인했습니다.</li>
+ <li>이 프로젝트는 AI 코딩 에이전트와 함께 외부 에셋 없이 코드만으로 플레이할 수 있는 FPS를 어디까지 만들 수 있는지 확인하려고 시작한 개인 실험입니다.</li>
+</ul></div>
 </div>
 </div></section>
-
-
-
-
 </main>
-<footer class="foot"><div class="wrap"> <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script>
-const lb=document.getElementById('lb');document.querySelectorAll('.zoomable').forEach(i=>{i.tabIndex=0;const o=()=>{document.getElementById('lbImg').src=i.src;document.getElementById('lbImg').alt=i.alt;document.getElementById('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');document.getElementById('lbX').focus()};i.addEventListener('click',o);i.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});
-const cl=()=>lb.classList.remove('on');document.getElementById('lbX').onclick=cl;lb.addEventListener('click',e=>{if(e.target===lb)cl()});addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+const lb=document.getElementById('lb');
+function openLb(img){
+  document.getElementById('lbImg').src=img.src;
+  document.getElementById('lbImg').alt=img.alt;
+  document.getElementById('lbCap').textContent=img.dataset.cap||'';
+  lb.classList.add('on');
+  document.getElementById('lbX').focus();
+}
+document.querySelectorAll('.zoomable').forEach(i=>{
+  i.tabIndex=0;
+  i.addEventListener('click',()=>openLb(i));
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i);}});
+});
+const cl=()=>lb.classList.remove('on');
+document.getElementById('lbX').onclick=cl;
+lb.addEventListener('click',e=>{if(e.target===lb)cl();});
+addEventListener('keydown',e=>{if(e.key==='Escape')cl();});
+
+const vfNotes={
+  all:'<b>전체 보기:</b> 실제 빌드 실행 화면, 편집기 배치 전경, 점검 스크립트 배치 장면, 알려진 시각 결함 장면을 구분해 표시합니다.',
+  runtime:'<b>빌드 실행 (2장):</b> 빌드된 Windows 실행 파일의 레드도트 조준(ADS) 화면과 메인 메뉴 화면입니다.',
+  editor:'<b>편집기 배치 (1장):</b> Unity 편집기 배치 모드에서 촬영한 기지 전경이며, 실제 플레이 시점 화면과는 구분됩니다.',
+  script:'<b>점검 스크립트 배치 (1장):</b> 자동 점검 스크립트가 위치를 옮겨 촬영한 장면입니다(상단 대표 화면도 점검 스크립트 배치 장면입니다).',
+  defect:'<b>알려진 시각 결함 (1장):</b> 빈 탄창 재장전 시 팔이 카메라에 가깝고 손이 총과 겹치는 미해결 결함 화면입니다.'
+};
+const vfBtns=[...document.querySelectorAll('[data-vf]')];
+function setVf(cat){
+  vfBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vf===cat)));
+  document.getElementById('vfNote').innerHTML=vfNotes[cat]||vfNotes.all;
+  document.querySelectorAll('#vrGal .cap-card').forEach(c=>{
+    c.hidden=!(cat==='all'||c.dataset.cat===cat);
+  });
+}
+vfBtns.forEach((b,i)=>{
+  b.addEventListener('click',()=>setVf(b.dataset.vf));
+  b.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();const n=vfBtns[(i+1)%vfBtns.length];n.focus();setVf(n.dataset.vf);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();const p=vfBtns[(i-1+vfBtns.length)%vfBtns.length];p.focus();setVf(p.dataset.vf);}
+  });
+});
 </script>
 </body>
 </html>

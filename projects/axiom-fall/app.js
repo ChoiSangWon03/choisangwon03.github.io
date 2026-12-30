@@ -4,15 +4,62 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isStatic = /(?:^|[?&])static(?:=|&|$)/.test(location.search);
 
   /* ---------- 인쇄 버튼 ---------- */
   var pb = $('#printBtn'); if (pb) pb.addEventListener('click', function () { window.print(); });
 
-  /* ---------- 영상: 모션 감소 설정이면 자동 재생하지 않음 ---------- */
+  /* ---------- 영상: 모션 감소·정적 모드면 자동 재생하지 않음 + 재생/일시정지/다시 보기 ---------- */
   var hv = $('#vHero');
   if (hv) {
-    if (reduced) { hv.removeAttribute('autoplay'); hv.pause(); }
+    var vToggle = $('#vToggle'), vReplay = $('#vReplay'), vState = $('#vState');
+    var syncVid = function () {
+      if (!vToggle) return;
+      var playing = !hv.paused && !hv.ended;
+      vToggle.textContent = playing ? '일시정지' : '재생';
+      vToggle.setAttribute('aria-pressed', String(playing));
+      if (vState) vState.textContent = playing ? '약 5초 무음 실행 녹화 재생 중' : '일시정지됨 · 약 5초 무음 실행 녹화';
+    };
+    if (reduced || isStatic) { hv.removeAttribute('autoplay'); hv.pause(); }
     else { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    hv.addEventListener('play', syncVid);
+    hv.addEventListener('pause', syncVid);
+    hv.addEventListener('ended', syncVid);
+    if (vToggle) vToggle.addEventListener('click', function () { if (hv.paused) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); } else { hv.pause(); } });
+    if (vReplay) vReplay.addEventListener('click', function () { hv.currentTime = 0; var p = hv.play(); if (p && p.catch) p.catch(function () {}); });
+    syncVid();
+  }
+
+  /* ---------- 장면 1: 동일 실행 4단계(스캔→절단→붕괴→회수) 선택 ---------- */
+  var seqTabs = $('#seqTabs'), seqFocusImg = $('#seqFocusImg'), seqFocusCap = $('#seqFocusCap');
+  if (seqTabs && seqFocusImg && seqFocusCap) {
+    var STAGES = [
+      { src: 'media/scan.jpg', alt: 'C를 눌러 확대하자 두 기둥 하단의 연결부에 청록색 괄호가 표시된 화면', cap: '구조 스캔: C를 누르면 시야가 좁아지며 하단 연결부가 표시됩니다.', title: '1. 스캔.', desc: '시야를 좁히면 남은 하단 연결부가 표시됩니다.', role: '자체 지지 규칙: 절단 가능한 하단 연결부(joint) 표시' },
+      { src: 'media/impact.jpg', alt: '한쪽 기둥 하단이 끊겨 불꽃이 튀며 기둥이 기울기 시작하는 화면', cap: '첫 연결부가 끊긴 직후. 오른쪽 기둥 하단에서 불꽃이 튑니다.', title: '2. 절단.', desc: '연결부가 끊기면 불꽃과 함께 그 위 부재가 풀려납니다.', role: '자체 지지 규칙: collapse()가 부모가 풀린 기둥 부재를 동적 강체로 전환' },
+      { src: 'media/crash.jpg', alt: '한 기둥만 남아 보가 기울고 부재가 쓰러지는 화면', cap: '두 기둥 중 한쪽이 풀려 보가 한쪽 지지만 남은 채 기울어지는 순간.', title: '3. 붕괴.', desc: '보는 두 다리가 모두 풀려야 떨어지므로, 한쪽만 남으면 버팁니다.', role: 'Rapier 물리 엔진: 풀린 부재의 실제 낙하·기울어짐·충돌 계산' },
+      { src: 'media/after.jpg', alt: '무너진 보 뒤에 청록색 DATA 회수 지점이 나타난 화면', cap: '코어 격리 완료 후, 왼쪽에 청록색 DATA 회수 지점이 나타납니다.', title: '4. 회수.', desc: '코어가 바닥에 닿으면 DATA 신호가 열립니다.', role: '진행 판정: 코어 높이 2.45 m 미만 제거 후 회수 지점 활성화' }
+    ];
+    var stIdx = 0, stBtns = $$('button[data-st]', seqTabs), stFigs = $$('#seqList figure');
+    var showStage = function (n) {
+      stIdx = (n + STAGES.length) % STAGES.length;
+      var s = STAGES[stIdx];
+      seqFocusImg.src = s.src; seqFocusImg.alt = s.alt; seqFocusImg.setAttribute('data-cap', s.cap);
+      seqFocusCap.innerHTML = '<b>' + s.title + '</b> ' + s.desc + ' <span class="seq-role">' + s.role + '</span> <i class="ev rec">실행 기록</i>';
+      stBtns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === stIdx)); });
+      stFigs.forEach(function (f, i) { f.classList.toggle('on', i === stIdx); });
+    };
+    stBtns.forEach(function (b) { b.addEventListener('click', function () { showStage(+b.getAttribute('data-st')); }); });
+    var sp = $('#seqPrev'), sn = $('#seqNext');
+    if (sp) sp.addEventListener('click', function () { showStage(stIdx - 1); });
+    if (sn) sn.addEventListener('click', function () { showStage(stIdx + 1); });
+    stFigs.forEach(function (f) {
+      f.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') showStage(+f.getAttribute('data-st')); });
+    });
+    seqTabs.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showStage(stIdx + 1); stBtns[stIdx].focus(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); showStage(stIdx - 1); stBtns[stIdx].focus(); }
+    });
+    showStage(0);
   }
 
   /* ---------- 라이트박스 ---------- */
@@ -80,9 +127,10 @@
         for (var j = -1; j <= 1; j++) addBlock(j * .9, 8.95, .9, .9, 'strut', [bridge]);
       }
     };
+    var justFreed = [];
     var collapse = function () { // 등록 순서대로 한 번 순회
       blocks.forEach(function (b) {
-        if (!b.loose && b.parents.length && b.parents.every(function (p) { return p.loose; })) b.loose = true;
+        if (!b.loose && b.parents.length && b.parents.every(function (p) { return p.loose; })) { b.loose = true; justFreed.push(b.i); }
       });
     };
     var el = function (n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; };
@@ -96,8 +144,9 @@
       if (b.type === 'core' && !b.loose) { report('차폐 코어 / 아래 주황색 지지대를 절단하세요'); return; }
       if (!b.loose && b.type !== 'joint') { report('장갑판 / 주황색 연결부를 겨냥하세요'); return; }
       if (b.loose) { report('이미 풀려난 부재입니다.'); return; }
+      justFreed = [b.i];
       b.loose = true; collapse(); draw();
-      report('연결부를 끊었습니다.');
+      report('연결부를 끊어 부재 ' + justFreed.length + '개가 새로 풀렸습니다.');
     };
     var draw = function () {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -105,8 +154,9 @@
       blocks.forEach(function (b) {
         var cx = X0 + b.x * SC, cy = Y0 - b.y * SC, w = b.w * SC, h = b.h * SC;
         var interactive = !b.loose && (b.type === 'joint');
-        var g = el('g', { class: 'blk ' + b.type + (b.loose ? ' loose' : '') });
-        if (b.type === 'joint' && b.loose) g.setAttribute('class', 'blk strut loose');
+        var jf = justFreed.indexOf(b.i) !== -1 ? ' just-freed' : '';
+        var g = el('g', { class: 'blk ' + b.type + (b.loose ? ' loose' : '') + jf });
+        if (b.type === 'joint' && b.loose) g.setAttribute('class', 'blk strut loose' + jf);
         g.appendChild(el('rect', { x: (cx - w / 2).toFixed(1), y: (cy - h / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: 2 }));
         if (interactive) {
           g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
@@ -125,6 +175,7 @@
       lbl.textContent = '정면도 · 단위 m · 바닥 y=0'; svg.appendChild(lbl);
     };
     var reset = function () {
+      justFreed = [];
       zoneIdx = +$('#zoneSel').value; build(); draw();
       msg.innerHTML = '주황색 연결부를 눌러 보세요. 보는 받치는 다리가 모두 풀려야 떨어집니다.';
     };

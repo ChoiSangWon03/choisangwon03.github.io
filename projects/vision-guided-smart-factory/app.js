@@ -30,7 +30,7 @@ function renderL(){
   var j=$('cJob');
   if(L.res){j.textContent='예약 중 '+L.res;j.className='state al'}else{j.textContent='예약 없음';j.className='state'}
   var el=$('cLog');el.innerHTML='';
-  if(!L.log.length){var p0=document.createElement('p');p0.className='a';p0.textContent='버튼을 눌러 거래를 시작하세요.';el.appendChild(p0)}
+  if(!L.log.length){var p0=document.createElement('p');p0.className='a';p0.textContent='대기 중입니다. 거래가 기록되면 여기에 표시됩니다.';el.appendChild(p0)}
   L.log.forEach(function(r){var p=document.createElement('p');p.className=r[0];p.textContent=r[1];el.appendChild(p)});
   el.scrollTop=el.scrollHeight;
 }

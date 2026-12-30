@@ -138,7 +138,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <figure class="hfig">
    <div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 대시보드: 상단 입력 바, IEX 단일 거래소 안내, 10명의 픽셀 캐릭터가 있는 분석 전술실, 7단계 진행 표시" data-cap="AlphaFloor 대시보드(분석 시작 전). 저장소 docs/images의 화면 캡처입니다. 상단에 'Alpaca Basic · IEX 단일 거래소 · 미국 전체 거래소 통합 SIP 데이터가 아님' 안내가 항상 표시됩니다."></div>
-   <figcaption><b>저장소에 기록된 분석 시작 전 화면 캡처입니다.</b> 화면 위쪽에는 데이터 범위(IEX 한 거래소이며 통합 SIP가 아님)가 늘 표시됩니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+   <figcaption><i class="ev">실행 기록</i> <b>저장소에 기록된 분석 시작 전 화면 캡처입니다.</b> 화면 위쪽에는 데이터 범위(IEX 한 거래소이며 통합 SIP가 아님)가 늘 표시됩니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>전문 에이전트 9 + 종합 ATLAS</dt><dd>9 + 1</dd></div><div><dt>로컬 LLM 동시 실행 상한</dt><dd>2</dd></div><div><dt>ATLAS 판단에 필요한 검증 통과 전문 결과</dt><dd>≥ 5</dd></div><div><dt>외부 실데이터 출처 (Alpaca IEX · SEC EDGAR)</dt><dd>2</dd></div></dl>
@@ -185,7 +185,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">요청 한 번이 지나가는 길</h3>
  <p>브라우저는 비밀키를 알지 못하고 상대 경로 <code>/api</code>만 호출합니다. 외부 데이터 호출과 LLM 호출은 모두 서버에서 일어납니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
-  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 그림 · 실행 기록 아님</span></div>
   <div class="lay" id="lay"></div>
   <ol class="steps" id="steps" aria-live="polite"></ol>
  </div>
@@ -214,7 +214,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">아홉 개의 요청이 두 슬롯을 지나가는 모양</h3>
  <p>GPU 메모리 때문에 서버가 로컬 모델의 동시 실행을 2개로 제한합니다. 시도마다 90초 시간 제한을 두고 최대 두 번 시도하며, 두 번 모두 실패하면 그 역할은 <code>INSUFFICIENT_DATA</code>가 됩니다. 아래는 이 규칙이 한 번의 분석에서 어떻게 겹치는지 보이는 <b>설명용 시뮬레이션</b>이며, 실제 소요 시간은 기록이 없어 &ldquo;단위 시간&rdquo;으로 표시합니다.</p>
  <div class="qs">
-  <div class="hd"><b>한 번의 요청 · 9개 역할 + ATLAS</b><span class="explain">설명용 · 실제 시간 아님</span></div>
+  <div class="hd"><b>한 번의 요청 · 9개 역할 + ATLAS</b><span class="explain">설명용 그림 · 실제 시간 아님</span></div>
   <div class="ctl">
    <label for="qf">검증을 통과하지 못하는 역할 수: <b id="qfo">0</b>/9<input type="range" id="qf" min="0" max="9" value="0"></label>
    <label for="qt">그 역할들의 실패 방식<br><select id="qt"><option value="call">호출 실패 (시도 2회, 2단위 소요)</option><option value="id">없는 근거 ID 인용 (1회 응답, 1단위)</option></select></label>
@@ -232,12 +232,12 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">"근거 없는 말은 남기지 않는다"의 규칙</h3>
  <p>서버가 지키는 규칙은 단순합니다. 아래 체험은 그 규칙을 보이는 <b>설명용</b> 장치이며, 실제 분석 결과나 모델 출력이 아닙니다.</p>
  <div class="vd">
-  <div class="hd"><b>① finding별 근거 ID 검사</b><span class="explain">설명용 · 합성 예시 · 실제 데이터 아님</span></div>
+  <div class="hd"><b>① finding별 근거 ID 검사</b><span class="explain">설명용 그림 · 합성 예시 · 실제 데이터 아님</span></div>
   <div class="pk" id="pk"></div>
   <div class="fnd" id="fnd"></div>
   <div class="vout" id="vout" aria-live="polite"></div>
   <hr>
-  <div class="hd"><b>② 검증 통과 전문 결과 수 → ATLAS</b><span class="explain">설명용</span></div>
+  <div class="hd"><b>② 검증 통과 전문 결과 수 → ATLAS</b><span class="explain">설명용 그림</span></div>
   <label for="nv" class="small mute">검증을 통과한 전문 결과 수 (0–9)</label>
   <input type="range" id="nv" min="0" max="9" value="7" aria-describedby="nvout">
   <div class="cnt" id="cnt" aria-hidden="true"></div>
@@ -263,7 +263,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table></div>
  <p style="margin-top:16px"><b>근거 항목</b>은 ID, ticker, 출처 유형, 데이터 제공처, 제목, URL, 발표·기준·수집 시각, 발췌문, 해시, 신뢰 등급, 메타데이터를 가집니다. LLM에는 Package 중 앞쪽 24개 항목이 전달되고(<code>packageEvidence</code>), 각 finding은 근거 ID로 원본에 연결됩니다. 가격·공시·뉴스·URL·재무수치를 추정하지 않는다는 것이 데이터 원칙입니다.</p>
  <p class="note">등락률은 스냅샷의 전일 종가를 우선 쓰고, 없으면 Alpaca가 준 마지막 두 실제 일봉 종가로 계산합니다(<code>docs/DATA_SOURCES.md</code>).</p></div>
-<div id="screens"><h3>화면 구성</h3><p>화면에는 위에서부터 입력 바와 데이터 범위 안내, 시세 영역, 캐릭터 10명이 있는 전술실, 7단계 진행 표시가 있습니다. 아래는 분석을 시작하기 전 화면이라 시세 영역이 비어 있습니다(“등락률 조회 전”).</p><figure class="shot"><div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 분석 시작 전 대시보드: 입력 바, IEX 단일 거래소 안내, 대기 중인 10명의 캐릭터, 7단계 진행 표시" data-cap="분석 시작 전 화면. 시세 영역은 비어 있고 10명의 캐릭터가 대기 중입니다." loading="lazy"></div><figcaption><b>분석 시작 전.</b> 10명의 캐릭터가 대기 중이고 7단계가 모두 비활성입니다.</figcaption></figure>
+<div id="screens"><h3>화면 구성</h3><p>화면에는 위에서부터 입력 바와 데이터 범위 안내, 시세 영역, 캐릭터 10명이 있는 전술실, 7단계 진행 표시가 있습니다. 아래는 분석을 시작하기 전 화면이라 시세 영역이 비어 있습니다(“등락률 조회 전”).</p><figure class="shot"><div class="plate wide"><img class="zoomable" src="media/dashboard.jpg" alt="AlphaFloor 분석 시작 전 대시보드: 입력 바, IEX 단일 거래소 안내, 대기 중인 10명의 캐릭터, 7단계 진행 표시" data-cap="분석 시작 전 화면. 시세 영역은 비어 있고 10명의 캐릭터가 대기 중입니다." loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>분석 시작 전.</b> 10명의 캐릭터가 대기 중이고 7단계가 모두 비활성입니다.</figcaption></figure>
  <div class="uimap">
   <div><b>상단 입력 바</b>종목, 기업명, 시장, 기간, 성향, Live/Mock 데이터 선택. 아래 띠에 &ldquo;IEX 단일 거래소 · 통합 SIP 아님&rdquo;이 항상 표시됩니다.</div>
   <div><b>분석 전술실</b>9개 전문 역할과 ATLAS를 캐릭터로 표현. 클릭하면 에이전트별 근거와 보고서 패널이 열립니다.</div>

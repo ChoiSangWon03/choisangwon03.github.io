@@ -130,8 +130,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <h3 class="uh-h">신호가 지나가는 길을 따라갑니다</h3>
   <p class="lead">아래 도식과 계산기는 원본 소스의 규칙을 그대로 옮겨 직접 만져 볼 수 있게 한 것입니다. 자료의 성격은 항목마다 표시합니다.</p>
   <div class="legend small" aria-label="자료 표기 안내">
-   <span class="ev rec">실행 기록</span> 실측·기존 실험 기록<span class="ev code">시뮬레이션</span> 원본 코드의 규칙을 그대로 다시 계산<span class="ev sim">시뮬레이션</span> 규칙을 돌려 본 시험 실행<span class="ev con">설명용 그림</span> 설명용 도식
-  </div>
+   <span class="ev rec">실행 기록</span>실측·기존 실험 기록<span class="ev code">시뮬레이션</span>원본 코드의 규칙을 그대로 다시 계산 · 규칙을 돌려 본 시험 실행<span class="ev con">설명용 그림</span>이해를 돕는 도식</div>
  </div>
 </section>
 
@@ -249,7 +248,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <p class="lead">UART는 DMA와 링 버퍼로 받고, Task가 파싱해 큐로 넘깁니다. 큐는 오래된 명령을 버리고 최신 명령을 남기는 쪽으로 정했습니다.</p></div>
   <div class="rt interactive">
    <div class="panel">
-    <div class="ph"><h3>Task 타임라인</h3><span class="ev sim">시뮬레이션</span> 주기·큐 규칙은 코드 재현</div>
+    <div class="ph"><h3>Task 타임라인</h3><span class="ev sim">시뮬레이션</span> 주기·큐 규칙은 원본 코드 그대로</div>
     <div class="lanes"><svg id="lanes" viewBox="0 0 800 250" role="img" aria-label="CommTask 1 ms, MotorTask 10 ms, ServoTask 10 ms 주기와 큐 동작 타임라인"></svg></div>
     <div class="chips"><button type="button" id="rtBurst">DRIVE 3개 연달아</button><button type="button" id="rtArm">ARM 12개 연달아</button><button type="button" id="rtPause" aria-pressed="false">일시정지</button>
     <span class="seg" role="group" aria-label="재생 속도"><button type="button" data-sp="0.05" aria-pressed="false">느리게</button><button type="button" data-sp="0.12" aria-pressed="true">보통</button><button type="button" data-sp="0.4" aria-pressed="false">빠르게</button></span></div>
@@ -337,7 +336,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      <div class="small mute" style="margin-top:6px">TIM3: PSC 99, ARR 19999 → 1 MHz 틱, 20 ms 주기(50 Hz). 펄스 폭 값이 곧 CCR 값(µs)입니다.</div>
     </div>
     <div class="panel">
-     <div class="ph"><h3>급동작을 두 겹으로 막기</h3><span class="ev sim">시뮬레이션</span> 상수는 코드 재현</div>
+     <div class="ph"><h3>급동작을 두 겹으로 막기</h3><span class="ev sim">시뮬레이션</span> 상수는 원본 코드 그대로</div>
      <div class="chart"><svg id="slew" viewBox="0 0 400 150" role="img" aria-label="명령 펄스와 실제 PWM의 시간 변화"></svg></div>
      <div class="chips"><button type="button" id="slewGo">현재 목표로 이동 재생</button></div>
      <p class="small mute">GUI는 명령 펄스를 100 ms 틱마다 최대 <b>80 µs</b>만 바꿔 보내고, STM32는 목표와 현재 PWM을 분리해 최대 <b>1000 µs/s</b>로 따라갑니다. 관절 각도는 추정값이며 실제 관절 피드백·충돌 감지는 없습니다.</p>
@@ -475,7 +474,7 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">Python 단위 테스트: 49 통과 (프로토콜 · IK · 안전 · 영상 복구)</p>
-<p class="lead">구조 · 핵심 코드 · 설계 판단 · 문제 해결 · 검증 범위를 소스와 대조해 정리했습니다. 항목을 눌러 펼칩니다.</p><details class="dd" id="d1" open><summary><b>소스 구조와 모듈</b><span class="ev code">시뮬레이션</span></summary><div class="ddb">
+<p class="lead">구조 · 핵심 코드 · 설계 판단 · 문제 해결 · 검증 범위를 소스와 대조해 정리했습니다.</p><details class="dd" id="d1" open><summary><b>소스 구조와 모듈</b><span class="ev code">시뮬레이션</span></summary><div class="ddb">
    <div class="scroll"><table>
     <thead><tr><th>모듈</th><th>역할</th><th>파일</th></tr></thead>
     <tbody>

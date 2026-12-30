@@ -20,7 +20,7 @@ function diagram(c){
   var note=m.blk?'차단: 앞선 FAIL/UNKNOWN 때문에 같은 신호의 후속 검사는 UNKNOWN으로 남았습니다.':'';
   if(m.dbg)s+='<text x="20" y="140" class="mu">SWD 보존 정책(RM0368 Table 25) 검사에서 문제가 확인됨</text>';
   s+='</svg>';
-  return '<div class="plate" style="padding:6px 8px">'+s+'</div><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span class="explain">설명용 도식</span> 합성 정상 케이스(P00)의 console_tx 값으로 그렸고, 붉게 표시된 칸은 이 케이스의 비PASS 검사 ID에서 분류한 단계입니다(ID 접미사 기준 분류). '+note+'</p>';
+  return '<div class="plate" style="padding:6px 8px">'+s+'</div><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span class="explain">설명용 그림</span> 합성 정상 케이스(P00)의 console_tx 값으로 그렸고, 붉게 표시된 칸은 이 케이스의 비PASS 검사 ID에서 분류한 단계입니다(ID 접미사 기준 분류). '+note+'</p>';
 }
 function card(c){
   var ok=c.expect===c.verdict;

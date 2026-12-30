@@ -68,8 +68,7 @@
     <h3>자료 종류 표시</h3>
     <ul class="facts">
      <li><i class="ev rec">실행 기록</i><br>당시에 적어 둔 상태입니다.</li>
-     <li><i class="ev cr">시뮬레이션</i><br>소스의 조건과 숫자를 그대로 옮겨 브라우저에서 계산한 시연입니다.</li>
-     <li><i class="ev sim">시뮬레이션</i><br>단순한 차동 구동 모델로 그린 개념 그림이며 실제 차체의 움직임이 아닙니다.</li>
+     <li><i class="ev cr">시뮬레이션</i><br>소스의 조건과 숫자를 그대로 옮겨 브라우저에서 계산한 시연입니다 · 단순한 차동 구동 모델로 그린 개념 그림이며 실제 차체의 움직임이 아닙니다</li>
      <li><i class="ev con">설명용 그림</i><br>설계 원리 설명.</li>
     </ul>
    </div>
@@ -310,7 +309,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <details class="prob"><summary><i>03</i><b>ISR 공유 변수에 volatile이 없습니다</b></summary><div class="body">
    <div><h4>증상</h4><p>당시 동작에서는 드러나지 않았을 수 있습니다.</p></div>
    <div><h4>원인</h4><p>ISR이 바꾸는 값을 main이 읽는데 컴파일러에게 알리지 않았습니다. 최적화 수준에 따라 값을 다시 읽는 동작이 빠질 수 있습니다.</p></div>
-   <div><h4>개선</h4><p>공유 변수에 <code>volatile</code>. 여러 바이트 값을 한 번에 읽는 문제는 따로 다뤄야 한다고 문서에 적었습니다.</p></div></div></details>
+   <div><h4>개선</h4><p>공유 변수에 <code>volatile</code>을 붙였습니다. 여러 바이트 값을 한 번에 읽는 문제는 따로 다뤄야 한다고 문서에 적었습니다.</p></div></div></details>
   <details class="prob"><summary><i>04</i><b>Timer0 분주비: 문서 해석과 데이터시트 표가 다릅니다</b></summary><div class="body">
    <div><h4>증상</h4><p>코드의 "0.1초" 같은 시간 값이 실제와 맞는지 확실하지 않습니다.</p></div>
    <div><h4>원인 후보</h4><p>저장소 문서는 ÷256(약 4 ms)으로 계산했습니다. ATmega128A 표에서는 0x0c가 ÷64(약 1 ms)이므로 원본에는 문제가 없었습니다.</p></div>

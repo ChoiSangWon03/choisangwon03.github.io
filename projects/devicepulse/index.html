@@ -169,7 +169,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">샘플 한 건이 지나가는 길</h3>
  <p>시뮬레이터용 모드를 백엔드에 따로 두지 않고, 시뮬레이터도 일반 장치와 같은 API로 데이터를 보냅니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>
  <div class="arch">
-  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="hd"><div class="seg" id="flowSeg" role="group" aria-label="데이터 흐름 선택"></div><span class="explain">설명용 그림 · 실행 기록 아님</span></div>
   <div class="lay" id="lay"></div>
   <ol class="steps" id="steps" aria-live="polite"></ol>
  </div>
@@ -190,7 +190,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">OFFLINE에서 WARNING으로: 한 장치의 80초</h3>
  <p>가상 장치 한 대가 정상으로 동작하다가 통신이 끊기고 다시 돌아오는 과정입니다. 슬라이더를 움직이면 그 시각의 판정과 그때까지 쌓인 이벤트가 나옵니다. 20초 동안 수신이 없으면 오프라인으로 보고, 2초마다 점검하며, 상태가 바뀔 때만 이벤트를 남깁니다. 이 값들은 소스에서 읽었습니다.</p>
  <div class="tl">
-  <div class="hd"><b>가상 장치 1대 · 5초 간격 전송</b><span class="explain">설명용 시뮬레이션 · 시뮬레이션 값</span></div>
+  <div class="hd"><b>가상 장치 1대 · 5초 간격 전송</b><span class="explain">시뮬레이션</span></div>
   <div class="ctl">
    <label for="tt">시각: <b id="tto">0</b> s<input type="range" id="tt" min="0" max="80" value="0" step="1"></label>
    <div><label for="tk">복귀 첫 샘플(50초)의 값<br><select id="tk"><option value="WARNING">온도 65.7°C → WARNING</option><option value="NORMAL">온도 36.1°C → NORMAL</option><option value="ERROR">온도 84.2°C → ERROR</option></select></label>
@@ -216,7 +216,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
  <p class="small mute" style="margin-top:10px">임곗값과 오프라인 판단 시간은 환경 변수(<code>DEVICEPULSE_*</code>)로 조정됩니다. 아래 계산기는 위 <b>기본값</b>을 그대로 옮긴 설명용 도구입니다.</p>
  <div class="calc" id="calc">
-  <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 · 입력값은 시뮬레이션 값 · 규칙은 README 기본값</span></div>
+  <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 그림 · 입력값은 시뮬레이션 값 · 규칙은 README 기본값</span></div>
   <div class="presets" id="presets" role="group" aria-label="예시 입력"></div>
   <div class="cin">
    <label>온도 (°C)<input type="number" id="cT" step="0.1" value="36.4"></label>

@@ -100,11 +100,11 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <h3 class="uh-h" id="hd">보드에서 실제로 움직이는 모습</h3>
   <p class="lead">자동 공연, 스위치 전환, UART 제어를 Basys3 보드에서 시연한 영상입니다. 보드 영상과 터미널 영상은 따로 촬영했습니다.</p>
   <div class="vids">
-   <figure><video src="media/auto-show.mp4" poster="media/poster-auto.jpg" controls muted playsinline preload="none" aria-label="120초 자동 공연 영상"></video><img class="printimg" src="media/poster-auto.jpg" alt="자동 공연 영상의 한 장면"><figcaption><b>① 자동 공연.</b> 2분 4초 영상입니다.</figcaption></figure>
-   <figure><video src="media/switch-effects.mp4" poster="media/poster-effects.jpg" controls muted playsinline preload="none" aria-label="스위치로 효과를 바꾸는 영상"></video><img class="printimg" src="media/poster-effects.jpg" alt="스위치 조작 영상의 한 장면"><figcaption><b>② 효과 전환.</b> 스위치로 바꾸는 1분 6초 영상입니다.</figcaption></figure>
-   <figure id="demo-uart"><video src="media/uart-board.mp4" poster="media/poster-uart-board.jpg" controls muted playsinline preload="none" aria-label="UART 명령에 따른 보드 LED 영상"></video><img class="printimg" src="media/poster-uart-board.jpg" alt="UART 제어 중 보드 영상의 한 장면"><figcaption><b>③ UART 제어.</b> 보드를 UART로 제어하는 2분 1초 영상입니다.</figcaption></figure>
+   <figure><video src="media/auto-show.mp4" poster="media/poster-auto.jpg" controls muted playsinline preload="none" aria-label="120초 자동 공연 영상"></video><img class="printimg" src="media/poster-auto.jpg" alt="자동 공연 영상의 한 장면"><figcaption><i class="ev">실물</i> <b>① 자동 공연.</b> 2분 4초 영상입니다.</figcaption></figure>
+   <figure><video src="media/switch-effects.mp4" poster="media/poster-effects.jpg" controls muted playsinline preload="none" aria-label="스위치로 효과를 바꾸는 영상"></video><img class="printimg" src="media/poster-effects.jpg" alt="스위치 조작 영상의 한 장면"><figcaption><i class="ev">실물</i> <b>② 효과 전환.</b> 스위치로 바꾸는 1분 6초 영상입니다.</figcaption></figure>
+   <figure id="demo-uart"><video src="media/uart-board.mp4" poster="media/poster-uart-board.jpg" controls muted playsinline preload="none" aria-label="UART 명령에 따른 보드 LED 영상"></video><img class="printimg" src="media/poster-uart-board.jpg" alt="UART 제어 중 보드 영상의 한 장면"><figcaption><i class="ev">실물</i> <b>③ UART 제어.</b> 보드를 UART로 제어하는 2분 1초 영상입니다.</figcaption></figure>
   </div>
-  <figure class="wide"><video src="media/uart-terminal.mp4" poster="media/poster-uart-terminal.jpg" controls muted playsinline preload="none" aria-label="UART 명령을 입력하는 터미널 화면"></video><img class="printimg" src="media/poster-uart-terminal.jpg" alt="Tera Term 터미널 화면"><figcaption><b>④ UART 제어 (PC 터미널, Tera Term)</b> · 2분. STOP, START, MODE, SPEED, BRIGHT, AUTO, SW, MANUAL, STATUS, HELP를 입력합니다.</figcaption></figure>
+  <figure class="wide"><video src="media/uart-terminal.mp4" poster="media/poster-uart-terminal.jpg" controls muted playsinline preload="none" aria-label="UART 명령을 입력하는 터미널 화면"></video><img class="printimg" src="media/poster-uart-terminal.jpg" alt="Tera Term 터미널 화면"><figcaption><i class="ev">실행 기록</i> <b>④ UART 제어 (PC 터미널, Tera Term)</b> · 2분. STOP, START, MODE, SPEED, BRIGHT, AUTO, SW, MANUAL, STATUS, HELP를 입력합니다.</figcaption></figure>
  </div>
 </section>
 
@@ -149,7 +149,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 
 <section class="scene night dim" id="s1" aria-labelledby="h1">
  <div class="wrap">
-  <div class="eyebrow">01 · 구조</div>
+  <div class="eyebrow">구조</div>
   <h3 class="uh-h" id="h1">하드웨어 유지와 작업 분담</h3>
   <p class="lead">정해진 시간에 해야 하는 일은 Timer ISR에, 계산과 통신은 Main Loop에 두었습니다. <b>ISR에는 UART 문자열 출력과 조명 효과 계산을 넣지 않았습니다.</b></p>
   <figure class="sysfig">
@@ -181,7 +181,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
  <div class="track" id="pwmTrack">
   <div class="stick"><div class="wrap">
    <div class="head">
-    <div class="eyebrow">02 · Software PWM</div>
+    <div class="eyebrow">Software PWM</div>
     <h3 class="uh-h" id="h2">10 ms를 100칸으로 나눈 밝기 제어</h3>
     <p class="lead">Timer가 100 µs마다 인터럽트를 걸면 그 한 번이 slot 하나입니다. 100 slot이 PWM 한 주기(10 ms)이고, duty가 <i>d</i>인 LED는 앞 <i>d</i> slot 동안 HIGH입니다.</p>
    </div>
@@ -215,7 +215,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 
 <section class="scene night dim" id="s3" aria-labelledby="h3">
  <div class="wrap">
-  <div class="eyebrow">03 · PWM 테이블과 Double Buffering</div>
+  <div class="eyebrow">PWM 테이블과 Double Buffering</div>
   <h3 class="uh-h" id="h3">ISR 계산의 Main 사전 처리</h3>
   <p class="lead">Main이 slot마다 켜야 할 LED를 16 bit GPIO 마스크로 만들어 두면, ISR은 배열 한 칸을 읽어 그대로 출력합니다. 읽는 중인 테이블은 고치지 않고, 비활성 버퍼에만 씁니다.</p>
   <div class="dbuf needs-js" id="dbuf">
@@ -238,7 +238,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 
 <section class="scene night has-track" id="s4" aria-labelledby="h4">
  <div class="wrap">
-  <div class="eyebrow">04 · 16가지 효과와 120초 공연</div>
+  <div class="eyebrow">16가지 효과와 120초 공연</div>
   <h3 class="uh-h" id="h4">led_state와 bright[]로 정하는 모양과 밝기</h3>
   <p class="lead">효과는 두 값으로 표현됩니다. <code>led_state</code>는 어떤 LED를 쓸지 정하는 16 bit 마스크, <code>bright[]</code>는 LED별 밝기입니다. 아래는 소스의 갱신 규칙을 그대로 옮긴 시뮬레이터이며, 터미널에 명령을 입력하면 UART 제어와 같은 방식으로 반응합니다.</p>
   <div class="sim needs-js" id="sim">
@@ -282,7 +282,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 
 <section class="scene night dim" id="s5" aria-labelledby="h5">
  <div class="wrap">
-  <div class="eyebrow">05 · UART</div>
+  <div class="eyebrow">UART</div>
   <h3 class="uh-h" id="h5">기다리지 않는 UART</h3>
   <p class="lead">115200 bps, 8N1. 수신은 polling이며 루프마다 데이터가 있을 때 1 byte만 읽습니다. 송신은 원형 큐에 넣고 바로 돌아옵니다. 보드는 입력 글자를 되돌려 보내지 않아 터미널의 Local echo가 필요합니다.</p>
   <ol class="flow">
@@ -313,7 +313,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 
 <section class="scene night" id="s6" aria-labelledby="h6">
  <div class="wrap">
-  <div class="eyebrow">06 · 제어 우선순위</div>
+  <div class="eyebrow">제어 우선순위</div>
   <h3 class="uh-h" id="h6">STOP이 가장 먼저, 그다음이 제어권</h3>
   <p class="lead">정지 여부(<code>running_flag</code>)와 효과 선택(<code>requested_effect</code>)을 따로 저장합니다. 그래서 정지 중에 효과를 바꿔도 LED는 켜지지 않습니다. 스위치를 눌러 보세요.</p>
   <div class="prio needs-js" id="prio">

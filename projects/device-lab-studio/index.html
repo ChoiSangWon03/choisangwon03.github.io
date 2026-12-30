@@ -202,7 +202,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">버튼 한 번이 TCP, ACK, STATE, 화면, 재생까지 가는 길</h3>
  <p>명령을 고르고 단계를 눌러 보면, 단계별 처리와 <b>화면 값이 바뀌는 시점</b>을 볼 수 있습니다. 규칙은 PROTOCOL.md와 원본 소스 대조 기록 기준이며, 아래 얼굴 그림은 앱 안의 상징적 일러스트입니다.</p>
  <div class="tl" id="tl">
-  <div class="hd"><div class="seg" id="tlSeg" role="group" aria-label="시나리오 선택"></div><span class="ev sim" title="로컬 Mock 또는 규칙 도식">시뮬레이션</span> 규칙 도식<span class="explain">설명용 · 실제 로그 아님</span></div>
+  <div class="hd"><div class="seg" id="tlSeg" role="group" aria-label="시나리오 선택"></div><span class="ev sim" title="로컬 Mock 또는 규칙 도식">시뮬레이션</span> 규칙 도식<span class="explain">설명용 그림 · 실제 로그 아님</span></div>
   <div class="cmd" id="tlCmd"></div>
   <div class="lanes" id="tlLanes" role="group" aria-label="단계"></div>
   <div class="tlb">
@@ -242,7 +242,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <div id="arch"><h3>명령 한 줄이 지나가는 길</h3><p>메인 프로세스가 TCP·파일·보고서를 소유하고, 렌더러는 좁게 정의된 IPC로만 접근합니다.</p><div class="demo">
-  <div class="hd"><b>구성요소</b><span class="explain">설명용 도식 · 실행 기록 아님</span></div>
+  <div class="hd"><b>구성요소</b><span class="explain">설명용 그림 · 실행 기록 아님</span></div>
   <div class="pipe" id="arch-pipe"></div>
  </div>
  <ul class="small mute" style="margin-top:14px">
@@ -255,7 +255,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <div id="proto"><p>원본 펌웨어는 명령마다 <code>ACK:&lt;명령&gt;</code> 한 줄과 여섯 줄의 STATE 보고를 돌려줍니다. 앱은 ACK만으로 장치 필드를 바꾸지 않고, 검증된 STATE가 올 때만 갱신합니다. 아래 “명령 타임라인”에서 세 가지 경우를 단계별로 볼 수 있습니다.</p><h3 style="margin:36px 0 8px">TCP 메시지 경계 처리</h3>
  <p>받은 데이터 조각을 바로 응답으로 보지 않고 줄바꿈(LF) 단위로 잘라 읽습니다. 조각이 나뉘거나 합쳐졌을 때, 마지막 줄이 끝나지 않았을 때 어떻게 처리하는지 확인해 보세요.</p>
  <div class="demo" id="frdemo">
-  <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용</span></div>
+  <div class="hd"><div class="seg" id="frSeg" role="group" aria-label="chunk 예시 선택"></div><span class="explain">설명용 그림</span></div>
   <h4>수신 chunk</h4><div class="chunks" id="frIn"></div>
   <h4>결과 프레임</h4><div class="chunks frames" id="frOut" aria-live="polite"></div>
   <p class="verdict" id="frV"></p>

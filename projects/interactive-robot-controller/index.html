@@ -83,7 +83,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    </dl>
    <figure class="photo">
     <img class="zoomable" src="media/hardware-overview.jpg" width="1338" height="1175" alt="브레드보드 위의 ATmega128A 보드, TFT 터치 화면(KIOSK 화면), 왼쪽의 ESP-01S, 위쪽 강압 모듈과 18650 배터리 팩, 오른쪽의 서보." loading="lazy">
-    <figcaption><b>실물 사진.</b> 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실행 기록</em>.</figcaption>
+    <figcaption><b>실물 사진.</b> 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실행 기록</em></figcaption>
    </figure>
   </div>
   <h3 class="sub">사용 기술과 선택 이유</h3>
@@ -105,7 +105,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    <li><em class="ev k-rec">실행 기록</em> 실측·기존 실험 기록</li>
    <li><em class="ev k-code">시뮬레이션</em> 원본 코드의 규칙을 그대로 다시 계산</li>
    <li><em class="ev k-sim">시뮬레이션</em> 입력을 가정해 돌린 모의 실행</li>
-   <li><em class="ev k-con">설명용 그림</em> 이해를 돕는 설명용 도식</li>
+   <li><em class="ev k-con">설명용 그림</em> 이해를 돕는 도식</li>
   </ul>
  </div>
 </section>
@@ -117,8 +117,8 @@ window.__FX=fx;window.__REDUCED=r;})();
    <p class="lead">화면 메모리가 없는 ATmega128A는 얼굴을 매번 사각형·원·선으로 칠합니다. 표정을 바꿀 때는 얼굴 영역만, 눈 깜빡임에는 눈 영역만 다시 칠해 SPI 전송량을 줄입니다.</p></div>
   <div class="face-grid">
    <div class="lcdcol">
-    <div class="lcdwrap"><div class="bezel"><canvas id="cvFace" width="480" height="640" aria-label="코드 재현 로봇 얼굴 화면. 버튼으로 7가지 표정을 바꿀 수 있습니다."></canvas>
-     <noscript><img src="media/lcd-face.png" width="240" height="320" alt="로봇 얼굴 IDLE 표정의 코드 재현 화면"></noscript></div></div>
+    <div class="lcdwrap"><div class="bezel"><canvas id="cvFace" width="480" height="640" aria-label="시뮬레이션 로봇 얼굴 화면. 버튼으로 7가지 표정을 바꿀 수 있습니다."></canvas>
+     <noscript><img src="media/lcd-face.png" width="240" height="320" alt="로봇 얼굴 IDLE 표정의 시뮬레이션 화면"></noscript></div></div>
     <div class="ev-line"><em class="ev k-code">시뮬레이션</em> app/robot_face.c의 좌표·색(RGB565)을 그대로 사용</div>
    </div>
    <div class="panel ctl">
@@ -149,7 +149,7 @@ window.__FX=fx;window.__REDUCED=r;})();
      <p class="lead" id="s2lead">스크롤하면 한 번의 터치가 단계별로 재생됩니다. 화면을 직접 눌러도 같은 경로로 계산됩니다.</p></div>
     <div class="lab">
      <div class="lcdcol">
-      <div class="lcdwrap"><div class="bezel"><canvas id="cvLab" width="480" height="640" aria-label="코드 재현 로봇 화면. 눌러서 FACE, KIOSK, SETTINGS 사이를 이동하고 ON/OFF로 서보를 움직입니다." tabindex="0"></canvas><i class="finger" id="finger" aria-hidden="true"></i></div></div>
+      <div class="lcdwrap"><div class="bezel"><canvas id="cvLab" width="480" height="640" aria-label="시뮬레이션 로봇 화면. 눌러서 FACE, KIOSK, SETTINGS 사이를 이동하고 ON/OFF로 서보를 움직입니다." tabindex="0"></canvas><i class="finger" id="finger" aria-hidden="true"></i></div></div>
       <div class="ev-line"><em class="ev k-code">시뮬레이션</em> 화면 · 상태 기계 <em class="ev k-sim">시뮬레이션</em> 터치 원시값</div>
      </div>
      <div class="chainwrap">
@@ -222,7 +222,7 @@ window.__FX=fx;window.__REDUCED=r;})();
     <p class="mute small" id="ackNote"></p></div>
    <figure class="real gui">
     <img class="zoomable" src="media/pc-gui.jpg" width="718" height="720" alt="PC GUI. 조명 버튼 3개, 표정 버튼 7개, 설정 버튼 4개와 컨트롤러 상태 패널이 있습니다." loading="lazy">
-    <figcaption><b>PC GUI.</b> PC GUI(Python · Tkinter). 연결 주소는 가렸습니다. <em class="ev k-rec">실행 기록</em>.</figcaption>
+    <figcaption><b>PC GUI.</b> PC GUI(Python · Tkinter). 연결 주소는 가렸습니다. <em class="ev k-rec">실행 기록</em></figcaption>
    </figure>
   </div>
  </div>

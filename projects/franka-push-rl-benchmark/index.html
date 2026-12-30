@@ -68,7 +68,7 @@
  <li class="hl"><b>Final Test</b>승인 파일이 있어야 실행, 정책당 한 번, 25 policies × 200 episodes</li>
 </ol>
 <p class="small mute">해시는 설정 문서(.md)의 SHA-256 앞 8자리입니다. 평가 프로그램은 시작과 끝에 설정·seed 목록·환경 소스 해시를 검증하고, 모든 Final Test report에 이 값이 남아 있습니다.</p>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb code">코드·데이터 재현</span><span class="eb sim">시뮬레이션</span><span class="eb idea">개념(설명용)</span><span class="mute small">각 항목에 근거 종류를 표시했습니다.</span></div>
+<div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span><span class="eb idea">설명용 그림</span><span class="mute small">각 항목에 근거 종류를 표시했습니다.</span></div>
 <div class="cols">
  <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 기준</h3><ul>
   <li>MuJoCo 위의 Gymnasium push 환경(30차원 관측, 7차원 관절 증분 action, 50 Hz, 에피소드 최대 300 step)</li>
@@ -88,7 +88,7 @@
 <section class="scene dim" id="results" data-t="결과 차트" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 결과와 화면은 시뮬레이션입니다.</p>
 
 <h3 class="uh-h">같은 SAC에서 19.5%도, 0%도 나왔습니다</h3>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb code">Final Test report 15개에서 값 확인</span><span class="eb sim">시뮬레이션</span></div>
+<div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span></div>
 <p>점 하나는 학습 run 하나의 마지막 checkpoint(step 1,048,576)를 Final Test seed 20000–20199에서 200번 평가해 성공한 횟수입니다. 합산 값과 최고 run 값은 서로 달라 함께 표시했습니다. 점을 누르면(키보드는 Tab·Enter) 그 run이 어떻게 끝났는지 볼 수 있습니다.</p>
 <div class="demo">
  <div class="hd"><b>run별 Final Test 성공률 (200 episode 중)</b><div class="btnrow" role="group" aria-label="표시 방식"><button type="button" class="btn sm" data-view="both" aria-pressed="true">둘 다</button><button type="button" class="btn sm" data-view="runs" aria-pressed="false">run별 점</button><button type="button" class="btn sm" data-view="agg" aria-pressed="false">합산·95% 구간</button></div></div>
@@ -103,7 +103,7 @@
  <tr><td>무작위 행동 기준선</td><td>—</td><td>0/200 = 0.0%</td><td>[0.0, 1.9]</td></tr>
 </tbody></table></div>
 <div class="note">seed를 하나만 봤다면 SAC는 아주 좋아 보이거나 쓸모없어 보였을 것입니다. 합산 7.5%만 보면 run 사이의 큰 차이가 가려집니다. 그래서 알고리즘 순위는 단정하지 않고, 이 설정에서 본 결과로만 적었습니다.</div>
-<details class="dd"><summary>run 15개의 종료 사유와 큐브 접촉 <span class="eb rec">기록</span></summary><div>
+<details class="dd"><summary>run 15개의 종료 사유와 큐브 접촉 <span class="eb rec">실행 기록</span></summary><div>
 <div class="scroll"><table class="stack"><thead><tr><th>run</th><th class="r">성공</th><th class="r">시간 초과</th><th class="r">큐브가 테이블 밖으로</th><th class="r">에피소드당 큐브 접촉 step 평균</th></tr></thead><tbody>
 <tr><td>PPO run0</td><td class="r num">4</td><td class="r num">195</td><td class="r num">1</td><td class="r num">123.04</td></tr>
 <tr><td>PPO run1</td><td class="r num">17</td><td class="r num">183</td><td class="r num">0</td><td class="r num">94.85</td></tr>
@@ -127,7 +127,7 @@
 
 <section class="scene" id="videos" data-t="영상 비교" data-lv="LEVEL 02"><div class="wrap">
 <h3 class="uh-h">영상 세 개를 같은 자리에서 보면</h3>
-<div class="ebrow"><span class="eb sim">MuJoCo 렌더</span><span class="eb lim">선택 편향 주의</span></div>
+<div class="ebrow"><span class="eb sim">시뮬레이션</span><span class="eb lim">선택 편향 주의</span></div>
 <p>맨 위 영상은 성공한 장면만 고른 것입니다. 그래서 같은 정책이 미리 정한 demo seed 5개에서 움직인 모습과 무작위 행동을 나란히 두었습니다. 세 영상은 보여 주기 위한 것이며 Final Test 결과와는 관계없습니다.</p>
 <div class="vids">
  <figure><div class="tagrow"><span class="st no">선택된 성공</span></div><div class="plate dark"><video src="media/sac-run3-showcase.mp4" poster="media/sac-run3-showcase-poster.jpg" muted loop playsinline controls preload="none" width="640" height="480" aria-label="SAC run3의 선택된 성공 사례 영상"></video></div><figcaption><b>SAC run3 · 성공 사례.</b> demo seed 40005–40014를 차례로 시도하다가 성공이 3번(40006·40008·40014) 나오자 멈춘 결과입니다. 그래서 10번 중 3번은 성공률이 아닙니다.</figcaption></figure>
@@ -161,7 +161,7 @@
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">모든 결과는 MuJoCo 시뮬레이션입니다. 실제 로봇은 사용하지 않았고, 실험은 정해 둔 절차대로 완료됐지만 과제는 해결되지 않았으며 제품에 쓸 수준은 아닙니다.</p>
 <p class="uh-more">TD3 합산 (0/1000): 0.0%</p>
-<div id="verify"><h3>기록된 검증 범위</h3><div class="ebrow"><span class="eb rec">기록</span></div>
+<div id="verify"><h3>기록된 검증 범위</h3><div class="ebrow"><span class="eb rec">실행 기록</span></div>
 <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>결과</th></tr></thead><tbody>
  <tr><td>학습</td><td>15/15 run 정상 완료, 각 1,048,576 step, run당 checkpoint 4개(모델 60개)</td></tr>
  <tr><td>Validation</td><td>60 reports × 100 episodes. best-validation checkpoint 선택에만 사용. 누락·중복·손상 파일과 Final Test 섞임이 없었고, 모델 해시 60/60이 일치했습니다</td></tr>
@@ -206,7 +206,7 @@
 
 </article>
 </main>
-<footer class="foot"><div class="wrap">수치는 최종 시험 보고서를 옮긴 것입니다. “설명용”으로 표시한 요소는 실제 실행 결과가 아닙니다. <a href="../../index.html#index">전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap">수치는 최종 시험 보고서를 옮긴 것입니다. “설명용 그림”으로 표시한 요소는 실제 실행 결과가 아닙니다. <a href="../../index.html#index">전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js?v=2"></script>
 </body>

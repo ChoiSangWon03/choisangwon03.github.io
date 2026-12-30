@@ -173,7 +173,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
   <div class="row between"><div class="seg" id="s3Seg" role="group" aria-label="설계 선택"></div><div><button type="button" class="btn sm" id="s3Run">다시 계산</button> <span class="small mute" id="s3Time"></span></div></div>
   <div class="verifyhead"><span class="ev code">시뮬레이션</span> 브라우저 계산값<span class="ev rec">실행 기록</span> fit-verification.json<b id="s3Sum" aria-live="polite">계산 대기 중</b></div>
   <div class="scroll"><table class="vt"><caption class="sr">STL 검증 항목: 브라우저 계산값과 기록값</caption>
-   <thead><tr><th>항목</th><th>내용</th><th class="r">브라우저 계산</th><th class="r">기록</th><th>일치</th></tr></thead><tbody id="stlTbl"><tr><td colspan="5" class="mute">JavaScript가 필요합니다. 저장소 기록은 기술 상세의 표를 참고하세요.</td></tr></tbody></table></div>
+   <thead><tr><th>항목</th><th>내용</th><th class="r">브라우저 계산</th><th class="r">실행 기록</th><th>일치</th></tr></thead><tbody id="stlTbl"><tr><td colspan="5" class="mute">JavaScript가 필요합니다. 저장소 기록은 기술 상세의 표를 참고하세요.</td></tr></tbody></table></div>
   <div class="two tight">
    <div class="panel"><h3>왜 STL을 다시 읽어야 하나</h3><p>체적과 외곽 치수만 보면 핀 하나가 없거나 옮겨져도 통과할 수 있습니다. 핀 하나의 체적은 전체의 0.49 %입니다. 그래서 꼭짓점에서 원을 다시 찾아 위치와 반지름을 확인하는 검사를 넣었고, 체적 허용치도 0.5 %에서 0.1 %로 좁혔습니다.</p></div>
    <div class="panel"><h3>이 표가 말하지 않는 것</h3><p>브라우저에서 다시 계산할 수 있는 것은 STL 검증(D, 32개 항목)뿐이고 나머지 세 가지 값은 저장소 기록입니다. 값이 같다는 것은 같은 파일에 같은 식을 쓰면 같은 결과가 난다는 뜻입니다. 제조할 수 있는지, 실물이 맞는지는 알려 주지 않습니다.</p></div>
@@ -320,7 +320,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
     <div><h4>환경과 도구</h4><dl class="dl"><dt>언어·도구</dt><dd>Python(표준 라이브러리 CLI), cadgen 0.7.21 / build123d / OpenCASCADE, FreeCAD 1.1.3, NumPy·Matplotlib(설명용 그림)</dd><dt>환경</dt><dd>Windows 11, Python 3.12.10. CAD 생성은 uvx의 오프라인 캐시(uv 관리 Python 3.13)가 필요합니다.</dd><dt>범위</dt><dd>합성 직사각형 부품과 지그. 실제 제품이나 기밀 치수는 없습니다.</dd></dl></div>
    </div>
    <p class="small mute">향후 확장 후보(약속 아님): 다이아몬드 핀·슬롯 구멍으로 과구속 제거, 클램프·모따기를 포함한 설계와 검증 항목, 다른 커널이나 실제 출력물 측정과의 비교, 검증 기록에 버전·시각 기록.</p>
-   <p class="small mute">이 페이지의 3D 모형은 저장소에 있는 STL 파일 그대로입니다. "코드 재현"이라고 표시한 값은 브라우저가 계산했습니다. CAD 생성과 FreeCAD 검증은 이 페이지에서 실행하지 않습니다.</p>
+   <p class="small mute">이 페이지의 3D 모형은 저장소에 있는 STL 파일 그대로입니다. "시뮬레이션"이라고 표시한 값은 브라우저가 계산했습니다. CAD 생성과 FreeCAD 검증은 이 페이지에서 실행하지 않습니다.</p>
   </article>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>

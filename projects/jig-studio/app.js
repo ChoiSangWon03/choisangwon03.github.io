@@ -140,7 +140,7 @@ function render2() {
     (list.length ? `<p><b>${codes.length}개 규칙 위반</b> → 이 입력은 CAD 엔진을 호출하기 전에 거부됩니다.</p><ul class="viol">${list.map(x => `<li><code>${x.code}</code> ${x.message}${x.measured !== undefined && x.measured !== null ? ` <span class="mute">(측정 ${x.measured}, 기준 ${x.limit})</span>` : ''}</li>`).join('')}</ul>` : '<p class="okmsg">스키마와 설계 규칙 20종을 모두 통과했습니다. 이 입력은 CAD 생성 단계로 넘어갑니다.</p>');
   const c = C.core(p2), g = (c.holes[0][2] - c.pins[0][2]), mn = g - (c.td + c.tp) / 2, need = c.th + c.tq, mg = mn - need;
   $('#fitOut').innerHTML = `<div><b>${g.toFixed(3)}</b><span>반지름 간격 노미널 (mm)</span></div><div><b>${mn.toFixed(3)}</b><span>최악 최소 간격 (mm)</span></div><div><b>${need.toFixed(3)}</b><span>필요 위치 누적 (mm)</span></div><div class="${mg < 0 ? 'bad' : ''}"><b>${mg.toFixed(3)}</b><span>${mg < 0 ? '여유 부족 · 과구속 위험' : '여유 (mm)'}</span></div>`;
-  $('#v2tag').textContent = same ? '코드 재현 형상 · 기록 입력' : '코드 재현 형상 · 변경된 입력';
+  $('#v2tag').textContent = same ? '시뮬레이션 형상 · 기록 입력' : '시뮬레이션 형상 · 변경된 입력';
 }
 async function load2(d) {
   d2 = d; base2 = JSON.parse(JSON.stringify(REC[d].params)); p2 = JSON.parse(JSON.stringify(base2));
@@ -198,7 +198,7 @@ function pick(p) {
 }
 function showRec(F, p) {
   const it = REC[d4].items.filter(i => i[0] === F && i[1] === p);
-  $('#recT').innerHTML = `${DN[d4]} · ${F} ${TITLES[F] || ''} · 경로 ${p} 기록 ${it.length}개 <span class="ev rec">기록</span>` + (p === 'D' ? ' <a href="#s3">브라우저 재계산 보기</a>' : '');
+  $('#recT').innerHTML = `${DN[d4]} · ${F} ${TITLES[F] || ''} · 경로 ${p} 기록 ${it.length}개 <span class="ev rec">실행 기록</span>` + (p === 'D' ? ' <a href="#s3">브라우저 재계산 보기</a>' : '');
   $('#recList').innerHTML = it.map(i => `<tr><td>${i[2] === 'P' ? 'PASS' : i[2]}</td><td>${i[3]}</td><td>${fmt(i[4])}</td></tr>`).join('');
   $('#recBox').hidden = false;
 }
@@ -257,7 +257,7 @@ function showDef(id) {
   $('#defT').textContent = `${String(x.id).padStart(2, '0')} · ${x.t}`; $('#defCh').textContent = x.ch;
   $('#defSvg').innerHTML = defSvg(x);
   $('#fStrip').innerHTML = FL.map(F => `<span class="${x.fail.includes(F) ? 'f' : ''}" title="${TITLES[F]}">${F.slice(1)}</span>`).join('');
-  $('#defNote').innerHTML = (x.fail.length ? `<b>FAIL 항목:</b> ${x.fail.join(', ')} <i class="ev rec">기록</i><br>` : x.kind === 'policy' ? '<b>결과:</b> 거부 <i class="ev rec">기록</i><br>' : '<b>결과:</b> PASS(기대값) <i class="ev rec">기록</i><br>') + x.note;
+  $('#defNote').innerHTML = (x.fail.length ? `<b>FAIL 항목:</b> ${x.fail.join(', ')} <i class="ev rec">실행 기록</i><br>` : x.kind === 'policy' ? '<b>결과:</b> 거부 <i class="ev rec">실행 기록</i><br>' : '<b>결과:</b> PASS(기대값) <i class="ev rec">실행 기록</i><br>') + x.note;
   defList();
 }
 $('#defList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showDef(+b.dataset.id); });

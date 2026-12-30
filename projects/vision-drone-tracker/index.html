@@ -66,7 +66,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <h3 style="margin:24px 0 8px">어려웠던 점</h3><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p>
  <h3 style="margin:24px 0 8px">결과의 범위</h3><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p>
   <div class="callout">요격 기능은 무기나 유도 시스템이 아니라 <b>서보 동작과, 화면에서 정해진 경로로 날아가는 미사일 애니메이션을 함께 보여 주는 시뮬레이션</b>입니다. 이 페이지에서도 시뮬레이션으로만 다룹니다.</div>
- <div class="uh-moved"><p class="legend small"><span class="ev rec">실행 기록</span> 실험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 수식·상수를 그대로 구현<span class="ev con">설명용 그림</span> 설명용 도식</p></div></div>
+ <div class="uh-moved"><p class="legend small"><span class="ev rec">실행 기록</span> 실험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 수식·상수를 그대로 구현<span class="ev con">설명용 그림</span> 이해를 돕는 도식</p></div></div>
 </section>
 
 <section class="scene" id="demo" aria-labelledby="hdemo">
@@ -242,7 +242,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<h3 id="d1">소스 구조 <span class="ev rec">실행 기록</span> 파일 줄 수</h3>
+<h3 id="d1">소스 구조</h3><p class="small">파일 줄 수 <span class="ev rec">실행 기록</span></p>
   <div class="scroll"><table><thead><tr><th>파일</th><th>역할</th><th class="r">줄 수</th></tr></thead><tbody>
    <tr><td><code>V2 src/vision_sentinel.py</code></td><td>듀얼 카메라 캡처, YOLO 배치 추론, Alert·Cancel·요격 UI, 시리얼 인터페이스, 가짜 입력(Mock) 모드</td><td class="r num">4,909</td></tr>
    <tr><td><code>V2 firmware/camera_pan_tracker.ino</code></td><td>명령 파서, 스테퍼 2축, HOME 우선권, 서보 시퀀스, LED·버저</td><td class="r num">1,991</td></tr>

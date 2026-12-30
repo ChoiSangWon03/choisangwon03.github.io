@@ -106,7 +106,7 @@ function Viewer(root,cfg){
   $$('.vitems button',root).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.z===id)});
   var rows=z.show.map(function(r){var b=RL.bom[r]||{};return '<tr data-r="'+r+'"><td class="mono">'+r+'</td><td>'+esc(b.v||'')+'</td><td>'+esc(ROLE[r]||'')+'</td></tr>'}).join('');
   var nets=z.nets.filter(function(n){return RL.nl[n]}).map(function(n){return '<li><code>'+esc(n)+'</code> '+esc(RL.nl[n].map(function(p){return p.replace(/:.*/,'')}).join(' · '))+'</li>'}).join('');
-  info.innerHTML='<div><h3>'+esc(z.n)+' <i class="ev cn">개념</i></h3><p>'+esc(z.d)+'</p><p class="small">구역 경계는 부품의 연결 관계로 묶은 설명용 구분입니다. 연결(net)은 <i class="ev cj">코드 재현</i>입니다.</p></div><div><div class="scroll"><table><thead><tr><th>부품</th><th>값</th><th>역할</th></tr></thead><tbody>'+rows+'</tbody></table></div><h4 style="margin-top:12px">강조한 net과 연결된 핀</h4><ul class="nets">'+nets+'</ul></div>';
+  info.innerHTML='<div><h3>'+esc(z.n)+' <i class="ev cn">설명용 그림</i></h3><p>'+esc(z.d)+'</p><p class="small">구역 경계는 부품의 연결 관계로 묶은 설명용 구분입니다. 연결(net)은 <i class="ev cj">시뮬레이션</i>입니다.</p></div><div><div class="scroll"><table><thead><tr><th>부품</th><th>값</th><th>역할</th></tr></thead><tbody>'+rows+'</tbody></table></div><h4 style="margin-top:12px">강조한 net과 연결된 핀</h4><ul class="nets">'+nets+'</ul></div>';
   $$('tbody tr',info).forEach(function(tr){tr.style.cursor='pointer';tr.addEventListener('click',function(){v.highlight(z.nets,[tr.dataset.r])})});
  }
  var items=$('.vitems',root);items.innerHTML=ZONES.map(function(z,i){return '<button type="button" data-z="'+z.id+'" aria-pressed="false"><b>'+(i+1)+'</b>'+z.n+'</button>'}).join('');
@@ -130,7 +130,7 @@ function Viewer(root,cfg){
  function go(i){cur=Math.max(0,Math.min(T.length-1,i));var s=T[cur];$$('button',tab).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===cur)});
   v.highlight(s.nets,s.ring);
   var pins=s.nets.filter(function(n){return RL.nl[n]}).map(function(n){return '<li><code>'+esc(n)+'</code> '+esc(RL.nl[n].join(' · '))+'</li>'}).join('');
-  out.innerHTML='<div><h3>'+(cur+1)+'. '+esc(s.t)+' <i class="ev cj">코드 재현</i></h3><p>'+esc(s.d)+'</p><p class="small"><b>다음 과제</b> '+esc(s.lim)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>';
+  out.innerHTML='<div><h3>'+(cur+1)+'. '+esc(s.t)+' <i class="ev cj">시뮬레이션</i></h3><p>'+esc(s.d)+'</p><p class="small"><b>다음 과제</b> '+esc(s.lim)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>';
   $('#powcnt').textContent=(cur+1)+' / '+T.length}
  $$('button',tab).forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
  $('[data-act=prev]',root).addEventListener('click',function(){go(cur-1)});$('[data-act=next]',root).addEventListener('click',function(){go(cur+1)});
@@ -151,7 +151,7 @@ function Viewer(root,cfg){
  tab.innerHTML=S.map(function(s,i){return '<button type="button" aria-pressed="false" data-i="'+i+'">'+s.t+'</button>'}).join('');
  function go(i){var s=S[i];$$('button',tab).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});v.highlight(s.nets);
   var pins=s.nets.filter(function(n){return RL.nl[n]}).map(function(n){return '<li><code>'+esc(n)+'</code> '+esc(RL.nl[n].join(' · '))+'</li>'}).join('');
-  out.innerHTML='<div><h3>'+esc(s.t)+' <i class="ev cj">코드 재현</i></h3><p class="mono" style="font-size:13.5px;line-height:1.7">'+esc(s.path)+'</p><p class="small">'+esc(s.note)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>'}
+  out.innerHTML='<div><h3>'+esc(s.t)+' <i class="ev cj">시뮬레이션</i></h3><p class="mono" style="font-size:13.5px;line-height:1.7">'+esc(s.path)+'</p><p class="small">'+esc(s.note)+'</p></div><div><h4>net과 연결된 핀 (netlist)</h4><ul class="nets">'+pins+'</ul></div>'}
  $$('button',tab).forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});go(1);
 })();
 

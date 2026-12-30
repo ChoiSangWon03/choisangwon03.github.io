@@ -34,7 +34,7 @@ function netSvg(c){
   L.forEach(function(lp,i){s+='<circle class="pin" cx="'+xl+'" cy="'+ly(i)+'" r="5"/><text x="'+(xl-12)+'" y="'+(ly(i)+4)+'" text-anchor="end">'+esc(lp)+'</text><text x="'+(xl+12)+'" y="'+(ly(i)-8)+'" class="mu">'+esc(netOf[lp]||'')+'</text>'});
   Rr.forEach(function(rp,j){s+='<circle class="pin" cx="'+xr+'" cy="'+ly(j)+'" r="5"/><text x="'+(xr+12)+'" y="'+(ly(j)+4)+'">'+esc(rp)+'</text><text x="'+(xr-12)+'" y="'+(ly(j)-8)+'" text-anchor="end" class="mu">'+esc(netOf[rp]||'')+'</text>'});
   s+='</svg>';
-  var leg='<p class="small" style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span style="color:var(--ok)">━ 배선 규칙대로 연결됨</span> · <span style="color:var(--unk)">━ 실제로 연결된 곳(배선 규칙과 다름)</span> · <span style="color:var(--bad)">┅ 배선 규칙이 요구했지만 연결되지 않은 쌍</span> <span class="explain">설명용 도식</span> net 이름과 핀 목록은 저장소의 inspector.json에서 가져왔습니다.</p>';
+  var leg='<p class="small" style="font-size:12.5px;color:var(--ink2);margin:6px 0 0"><span style="color:var(--ok)">━ 배선 규칙대로 연결됨</span> · <span style="color:var(--unk)">━ 실제로 연결된 곳(배선 규칙과 다름)</span> · <span style="color:var(--bad)">┅ 배선 규칙이 요구했지만 연결되지 않은 쌍</span> <span class="explain">설명용 그림</span> net 이름과 핀 목록은 저장소의 inspector.json에서 가져왔습니다.</p>';
   return '<div class="plate" style="padding:6px 8px">'+s+'</div>'+leg;
 }
 function m03Card(c){

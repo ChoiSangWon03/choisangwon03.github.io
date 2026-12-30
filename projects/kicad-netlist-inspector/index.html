@@ -61,7 +61,7 @@
   <div class="st hl"><small>판정</small><b>engine.py</b><p>FAIL을 UNKNOWN보다 우선합니다. 관측하지 못한 것은 추측하지 않습니다.</p><div class="vs"><span class="vb" data-v="PASS">PASS</span><span class="vb" data-v="FAIL">FAIL</span><span class="vb" data-v="UNKNOWN">UNKNOWN</span></div></div>
   <div class="st"><small>근거 출력</small><b>report.json · .md</b><p>보고서에는 규칙별 expected와 observed, 입력 SHA-256이 남고 종료 코드는 0, 1, 2 중 하나입니다. 같은 입력을 넣으면 같은 보고서가 나옵니다.</p></div>
  </div>
- <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 구조를 풀어 쓴 <span class="explain">설명용 도식</span>입니다.</p>
+ <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 구조를 풀어 쓴 설명용 그림입니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul>
    <li>Python 3.12 표준 라이브러리만 쓰는 CLI: 순수 비교 엔진(<code>engine.py</code>)과 파일 I/O(<code>cli.py</code>) 분리</li>
@@ -117,10 +117,10 @@
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <details class="dd" id="d4"><summary><b>원본 도식과 회로도 화면</b><span>저장소의 도식과 KiCad export 화면</span></summary><div class="shots">
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/architecture.svg" width="1000" height="330" alt="동작 구조: KiCad netlist와 wiring contract가 inspector engine을 거쳐 PASS / FAIL / UNKNOWN이 됨" data-cap="동작 구조(저장소의 설명용 도식)" loading="lazy"></div><figcaption><b>동작 구조.</b> 저장소의 도식입니다.</figcaption></figure>
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/erc-vs-inspector.svg" width="800" height="400" alt="ERC와 Inspector가 보고한 개수 비교" data-cap="ERC와 Inspector 보고 개수 비교(3단계). 설명용 도식." loading="lazy"></div><figcaption><b>보고 개수 비교.</b> 두 도구가 보고한 개수를 그린 것입니다.</figcaption></figure>
-  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/m03-circuit-cases.svg" width="800" height="400" alt="good, port_swap, direction_fault 세 회로의 배선" data-cap="세 회로의 배선(설명용 도식, VCC/GND 생략)" loading="lazy"></div><figcaption><b>세 회로의 배선.</b> VCC/GND는 생략했습니다.</figcaption></figure>
-  <figure class="fig wide"><div class="plate white"><img class="zoomable" src="media/schematic-crops.jpg" width="1280" height="600" alt="KiCad 10.0.7로 export한 실제 회로도 일부" data-cap="실제 KiCad 회로도 export 일부(Peripherals 시트). 라벨이 P0_*에서 P1_*로 바뀌는 모습." loading="lazy"></div><figcaption><b>실제 KiCad 회로도 export 일부(Peripherals 시트).</b> 라벨이 <code>P0_*</code>에서 <code>P1_*</code>로 바뀌는 모습. 채널 교환은 TX가 RX로 정상 연결되는 합법적 배선이라 ERC에는 보이지 않습니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/architecture.svg" width="1000" height="330" alt="동작 구조: KiCad netlist와 wiring contract가 inspector engine을 거쳐 PASS / FAIL / UNKNOWN이 됨" data-cap="동작 구조(저장소의 설명용 그림)" loading="lazy"></div><figcaption><i class="ev">설명용 그림</i> <b>동작 구조.</b> 저장소의 도식입니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/erc-vs-inspector.svg" width="800" height="400" alt="ERC와 Inspector가 보고한 개수 비교" data-cap="ERC와 Inspector 보고 개수 비교(3단계). 설명용 그림." loading="lazy"></div><figcaption><i class="ev">설명용 그림</i> <b>보고 개수 비교.</b> 두 도구가 보고한 개수를 그린 것입니다.</figcaption></figure>
+  <figure class="fig"><div class="plate white"><img class="zoomable" src="media/m03-circuit-cases.svg" width="800" height="400" alt="good, port_swap, direction_fault 세 회로의 배선" data-cap="세 회로의 배선(설명용 그림, VCC/GND 생략)" loading="lazy"></div><figcaption><i class="ev">설명용 그림</i> <b>세 회로의 배선.</b> VCC/GND는 생략했습니다.</figcaption></figure>
+  <figure class="fig wide"><div class="plate white"><img class="zoomable" src="media/schematic-crops.jpg" width="1280" height="600" alt="KiCad 10.0.7로 export한 실제 회로도 일부" data-cap="실제 KiCad 회로도 export 일부(Peripherals 시트). 라벨이 P0_*에서 P1_*로 바뀌는 모습." loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>실제 KiCad 회로도 export 일부(Peripherals 시트).</b> 라벨이 <code>P0_*</code>에서 <code>P1_*</code>로 바뀌는 모습. 채널 교환은 TX가 RX로 정상 연결되는 합법적 배선이라 ERC에는 보이지 않습니다.</figcaption></figure>
  </div></details>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
@@ -154,7 +154,7 @@
 
 
 </main>
-<footer class="foot"><div class="wrap"><p> 도식(설명용)은 실제 실행 결과가 아닙니다.</p><a href="../../index.html#index">전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p> 설명용 그림은 실제 실행 결과가 아닙니다.</p><a href="../../index.html#index">전체 프로젝트로 돌아가기</a><p style="margin-top:8px"><a href="../../index.html">포트폴리오로 돌아가기</a></p></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="verdict.js"></script><script src="data.js"></script><script src="page.js"></script>
 <script src="../../assets/stack-table.js" defer></script>

@@ -68,7 +68,7 @@
   <div class="st hl"><small>판정</small><b>정수 ps 파형 생성</b><p>같은 입력은 같은 타임라인 해시. 디코더·측정은 파형만 읽습니다.</p><div class="vs"><span class="vb" data-v="PASS">검증됨(모델)</span><span class="vb" data-v="UNKNOWN">STM32 핀표 미재검증</span></div></div>
   <div class="st"><small>근거 출력</small><b>CSV · VCD · PNG · 설정 JSON</b><p>내보낸 파일은 즉시 다시 읽어 비교하고, 별도 Python 검사기도 확인합니다.</p></div>
  </div>
- <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 구조를 풀어 쓴 <span class="explain">설명용 도식</span>입니다.</p>
+ <p class="small" style="font-size:12.5px;color:var(--ink2)">흐름도는 구조를 풀어 쓴 설명용 그림입니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것</h3><ul>
    <li>Basys 3: A 스위치→LED, B 클럭·카운터, C 7-세그먼트</li>
@@ -85,7 +85,7 @@
 <section class="scene dim" id="demo"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것이며 실물 동작이 아닙니다.</p>
  
  <div class="head"><h3 class="uh-h">숫자를 바꾸면 파형과 측정값이 어떻게 달라지는가</h3>
- <p><span class="explain">설명용 계산</span> 이 페이지 안에서 문서의 공식으로 계산한 값입니다. 앱의 원본 코드를 가져온 것이 아니며, 기본값 결과는 제작 시 원본 엔진과 Node로 대조해 일치함을 확인했습니다(PWM 2 kHz·40.00 %, UART BRR 139·−0.080 %·4비트 34.75 µs).</p></div>
+ <p><span class="explain">설명용 그림</span> 이 페이지 안에서 문서의 공식으로 계산한 값입니다. 앱의 원본 코드를 가져온 것이 아니며, 기본값 결과는 제작 시 원본 엔진과 Node로 대조해 일치함을 확인했습니다(PWM 2 kHz·40.00 %, UART BRR 139·−0.080 %·4비트 34.75 µs).</p></div>
  <div class="cols">
   <div class="box"><h3>TIM2 PWM (TIMCLK 16 MHz)</h3>
    <div class="pre"><button type="button" data-preset="7,999,400">PSC 7, ARR 999, CCR 400</button><button type="button" data-preset="15,999,250">PSC 15, ARR 999, CCR 250</button><button type="button" data-preset="70000,999,400">범위 밖 PSC 70000</button></div>

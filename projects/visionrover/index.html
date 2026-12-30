@@ -489,7 +489,7 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
     </tbody></table></div>
    <p class="small mute">STM32 쪽에는 mutex나 semaphore가 없습니다. 동기화는 큐, 스레드 플래그(<code>osThreadFlagsSet</code>), 링 버퍼 접근 구간의 PRIMASK로 해결합니다. 클록은 HSE 8 MHz → PLL → 100 MHz, FreeRTOS 틱 1 kHz, HAL 시간 기준 TIM5입니다.</p>
   </div></details>
-<details class="dd" id="d5"><summary><b>검증 범위와 개선할 점</b><span class="ev rec">실행 기록</span></summary><div class="ddb">
+<details class="dd" id="d5"><summary><b>확인한 것</b><span class="ev rec">실행 기록</span></summary><div class="ddb">
    <div class="scroll"><table>
     <thead><tr><th>구분</th><th>항목</th><th>상태</th></tr></thead>
     <tbody>

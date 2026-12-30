@@ -65,7 +65,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <div class="qa">
    <div><h3>무엇을 만들었나</h3><p>PC의 Python이 USB 카메라 영상에서 YOLO로 드론을 찾고, 박스 중심과 화면 중심의 수평 오차로 스테퍼 방향·속도를 정해 Arduino에 보냅니다. V2는 카메라 2대, 스테퍼 2축, 서보 2개, LED, 버저를 함께 다룹니다.</p></div>
    <div><h3>무엇이 어려웠나</h3><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p></div>
-   <div><h3>어디까지 확인했나</h3><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. V2.3 지표는 같은 개발 세션의 평가 세트 기준이라 일반화 성능이 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p></div>
+   <div><h3>어디까지 확인했나</h3><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p></div>
   </div>
   <div class="callout">요격 기능은 무기나 유도 시스템이 아니라 <b>서보 동작과, 화면에서 정해진 경로로 날아가는 미사일 애니메이션을 함께 보여 주는 시뮬레이션</b>입니다. 이 페이지에서도 시뮬레이션으로만 다룹니다.</div>
  <div class="uh-moved"><p class="legend small"><span class="ev rec">실행 기록</span> 실험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 수식·상수를 그대로 구현<span class="ev con">설명용 그림</span> 설명용 도식</p></div></div>
@@ -291,7 +291,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">취소 시 HOME 도착을 장치가 확인: DONE 피드백 (Arduino가 DONE 응답)</p>
-<h3 id="d5">검증 범위와 개선할 점</h3>
+<h3 id="d5">확인한 조건과 한계</h3>
   <div class="scroll"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
    <tr><td>V1 확인 방식</td><td>스마트폰 화면의 드론 이미지를 웹캠에 보여 주는 방식으로 시험했고, 실제 비행 드론과 야외에서는 확인하지 않았습니다.</td></tr>
    <tr><td>V2.3 지표</td><td>같은 개발, 촬영 세션의 평가 세트로 잰 값이며 일반화 성능이 아닙니다. Challenge 18장은 적어서 참고만 합니다.</td></tr>

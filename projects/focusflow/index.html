@@ -184,7 +184,7 @@ const tick = () =&gt; setRuntime((c) =&gt; c.status === 'running' &amp;&amp; c.t
  <div class="wrap">
   <div class="eyebrow">장면 3</div>
   <h3 class="uh-h" id="h-s3">인증 흐름: 토큰은 브라우저가 읽을 수 없는 곳에</h3>
-  <p class="lead">단계를 눌러 어느 구간에서 무엇이 오가는지 확인하세요. 모든 단계는 <code>security.py</code>, <code>dependencies.py</code>, <code>routers/auth.py</code>에서 확인한 동작입니다.</p>
+  <p class="lead">단계를 눌러 어느 구간에서 무엇이 오가는지 확인하세요. 모든 단계는 인증 코드에서 확인한 동작입니다.</p>
   <div class="grid2 authgrid">
    <figure class="panel flow">
     <svg id="authSvg" viewBox="0 0 560 330" role="img" aria-labelledby="authT authD">
@@ -262,7 +262,7 @@ const tick = () =&gt; setRuntime((c) =&gt; c.status === 'running' &amp;&amp; c.t
     <tr><td><code>GET</code></td><td><code>/stats/weekly</code></td><td>필요</td><td>–</td><td>최근 7일 Focus 통계</td></tr>
     <tr><td><code>GET</code> <code>PATCH</code></td><td><code>/settings</code></td><td>필요</td><td>PATCH만</td><td>Timer 기본값 (범위 검증)</td></tr>
    </tbody></table></div>
-  <p class="small mute">오류 응답은 <code>{"error": {"code", "message", "details"}}</code> 형태로 통일하고, 내부 예외 내용은 클라이언트에 보내지 않습니다.<i class="ev rec">실행 기록</i></p>
+  <p class="small mute">오류 응답은 <code>{"error": {"code", "message", "details"}}</code> 형태로 통일하고, 내부 예외 내용은 클라이언트에 보내지 않습니다.<i class="ev">설명용 그림</i></p>
  </div>
 </section>
 
@@ -322,22 +322,22 @@ void onComplete({ ... }).finally(() =&gt;
    <div class="scroll"><table>
     <thead><tr><th>위협</th><th>적용한 방어</th><th>코드 위치</th></tr></thead>
     <tbody>
-     <tr><td>비밀번호 유출</td><td>Argon2id 해시(평문 저장 없음)</td><td><code>security.py</code></td></tr>
-     <tr><td>토큰 탈취(XSS)</td><td>세션 토큰은 HttpOnly 쿠키에만 존재</td><td><code>routers/auth.py</code></td></tr>
-     <tr><td>DB 유출</td><td>세션 토큰은 SHA-256 해시로만 저장</td><td><code>security.py</code></td></tr>
+     <tr><td>비밀번호 유출</td><td>Argon2id 해시(평문 저장 없음)</td><td>보안 모듈</td></tr>
+     <tr><td>토큰 탈취(XSS)</td><td>세션 토큰은 HttpOnly 쿠키에만 존재</td><td>로그인 라우터</td></tr>
+     <tr><td>DB 유출</td><td>세션 토큰은 SHA-256 해시로만 저장</td><td>보안 모듈</td></tr>
      <tr><td>CSRF</td><td>상태 변경 시 헤더·쿠키·세션 저장값 3자 일치</td><td><code>dependencies.py</code></td></tr>
      <tr><td>남의 데이터 접근</td><td>모든 쿼리에 <code>user_id</code> 조건, 없으면 404</td><td><code>routers/*</code></td></tr>
      <tr><td>무차별 대입·과다 요청</td><td>로그인 분당 8회, 전체 API 분당 180회 제한(클라이언트 주소별, 메모리)</td><td><code>rate_limit.py</code></td></tr>
      <tr><td>SQL 삽입</td><td>명시적 SQL과 bound parameter, Pydantic 입력 검증</td><td><code>routers/*</code>, <code>schemas.py</code></td></tr>
      <tr><td>대용량·브라우저 악용</td><td>본문 1 MiB 제한, CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy</td><td><code>main.py</code></td></tr>
     </tbody></table></div>
-   <p class="small mute">요율 제한은 한 프로세스의 메모리에 저장합니다. 서버를 여러 대로 늘리려면 Redis 같은 공유 저장소로 바꿔야 합니다.<i class="ev rec">실행 기록</i></p>
+   <p class="small mute">요율 제한은 한 프로세스의 메모리에 저장합니다. 서버를 여러 대로 늘리려면 Redis 같은 공유 저장소로 바꿔야 합니다.<i class="ev">설명용 그림</i></p>
   </article>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">Calendar 연동·팀 기능·결제·AI 기능은 V1 범위에서 의도적으로 제외했습니다.</p>
 <article class="dsec" id="d4">
-   <h3>검증 범위와 개선할 점</h3>
+   <h3>확인한 것</h3>
    <div class="grid2">
     <div class="panel">
      <h4>검증 항목</h4>

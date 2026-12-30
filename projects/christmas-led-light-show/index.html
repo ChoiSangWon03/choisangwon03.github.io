@@ -85,7 +85,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
      <li><b class="num">16 × 101</b><span>채널 × 밝기 단계 <i class="ev">시뮬레이션</i></span></li>
      <li><b class="num">16 효과</b><span>스위치 번호와 1:1 대응하는 비트마스크 enum <i class="ev">시뮬레이션</i></span></li>
      <li><b class="num">120 s</b><span>16단계 자동 공연, 보드 시연 영상 <i class="ev">실행 기록</i></span></li>
-     <li><b class="num">WNS +1.347 ns</b><span>수업에서 받은 SoC 하드웨어를 저장소 파일로 다시 만들어 확인한 타이밍 (펌웨어 성과 아님) <i class="ev">실행 기록</i></span></li>
+     <li><b class="num">WNS +1.347 ns</b><span>수업에서 받은 SoC 하드웨어를 저장소 파일로 다시 만들어 확인한 타이밍 <i class="ev">실행 기록</i></span></li>
     </ul>
    </div>
   </div>
@@ -185,7 +185,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <p class="lead">Timer가 100 µs마다 인터럽트를 걸면 그 한 번이 slot 하나입니다. 100 slot이 PWM 한 주기(10 ms)이고, duty가 <i>d</i>인 LED는 앞 <i>d</i> slot 동안 HIGH입니다.</p>
    </div>
    <div class="lab needs-js" id="lab">
-    <div class="labtop"><span class="num" id="slotTxt">slot 0 · 0.0 ms</span><span class="ev-note"><i class="ev">코드 재현</i> 설계값 기반 파형 · 계측기 실측 아님</span></div>
+    <div class="labtop"><span class="num" id="slotTxt">slot 0 · 0.0 ms</span><span class="ev-note"><i class="ev">시뮬레이션</i> 설계값 기반 파형</span></div>
     <svg class="wave" id="wave" role="img" aria-label="LED 4개의 PWM 파형 2주기"></svg>
     <div class="readout">
      <div class="gpio"><span class="k">GPIO 출력 <code>pwm_table[active][slot]</code></span><b class="num" id="mask">0x0000</b><span class="num bits" id="bits">0000 0000 0000 0000</span></div>
@@ -202,7 +202,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   </div></div>
  </div>
  <div class="wrap">
-  <table class="specs"><thead><tr><th>항목</th><th>값 (설계 계산값, 계측기 실측 아님)</th></tr></thead><tbody>
+  <table class="specs"><thead><tr><th>항목</th><th>값 (설계 계산값)</th></tr></thead><tbody>
    <tr><td>Timer clock</td><td class="num">100 MHz</td></tr>
    <tr><td>Timer tick / reset value</td><td><span class="num">10,000 cycles / 9,998</span> (down count 주기 = (reset value + 2) / clock)</td></tr>
    <tr><td>Timer interrupt</td><td class="num">100 µs</td></tr>
@@ -218,7 +218,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <h3 class="uh-h" id="h3">ISR 계산의 Main 사전 처리</h3>
   <p class="lead">Main이 slot마다 켜야 할 LED를 16 bit GPIO 마스크로 만들어 두면, ISR은 배열 한 칸을 읽어 그대로 출력합니다. 읽는 중인 테이블은 고치지 않고, 비활성 버퍼에만 씁니다.</p>
   <div class="dbuf needs-js" id="dbuf">
-   <div class="hd"><b id="bt"></b><span class="ev-note"><i class="ev">개념</i> 동작 원리 도식</span></div>
+   <div class="hd"><b id="bt"></b><span class="ev-note"><i class="ev">설명용 그림</i> 동작 원리 도식</span></div>
    <div class="slotbar" aria-hidden="true"><span>ISR slot</span><div id="isrbar"></div></div>
    <div class="bufs"><div class="buf" id="bufA"></div><div class="buf" id="bufB"></div></div>
    <p class="flags num" id="flags"></p>
@@ -276,7 +276,6 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     // 기준 시각에 재생 시간을 더하여 누적 지연 방지
     auto_last_count += auto_sequence[auto_index].duration_ms * 10U;
     auto_index++;</code></pre>
-  <p class="src">main.c 777–780행</p>
  </div>
 </section>
 
@@ -292,7 +291,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <li><b>명령 검사</b><span><code>strcmp</code> / <code>strncmp</code>로 비교</span></li>
    <li><b>숫자·범위 검사</b><span><code>ParseNumber()</code>: 빈 값, 숫자 아닌 문자, 범위 초과 거부</span></li>
   </ol>
-  <h3 class="mt">송신 원형 큐 <span class="ev-note"><i class="ev">개념</i> 실제 큐는 2,048 byte</span></h3>
+  <h3 class="mt">송신 원형 큐 <span class="ev-note"><i class="ev">설명용 그림</i> 실제 큐는 2,048 byte</span></h3>
   <div class="ring needs-js" id="ring">
    <div class="rcells" id="rcells" aria-hidden="true"></div>
    <div class="rstat num" id="rstat"></div>
@@ -304,7 +303,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <figure><img class="zoomable" src="media/uart-welcome.png" alt="시작 화면과 STOP, START, MODE, SPEED 명령 실행" data-cap="시작 화면, 자동 공연 로그, STOP·START·MODE·SPEED 실행" loading="lazy" width="400" height="400"><figcaption><b>시작 화면.</b> 명령을 실행한 화면입니다. <i class="ev">실행 기록</i></figcaption></figure>
    <figure><img class="zoomable" src="media/uart-help.png" alt="HELP 명령 출력: 명령 목록과 16가지 모드" data-cap="HELP 출력" loading="lazy"><figcaption><b>HELP.</b> 명령 목록을 출력한 화면입니다. <i class="ev">실행 기록</i></figcaption></figure>
    <div>
-    <figure><img class="zoomable" src="media/uart-status.png" alt="STATUS 출력" data-cap="STATUS 출력. SW 0x2900(8, 11, 13번)에서 가장 높은 13번의 HEARTBEAT가 선택된 상태" loading="lazy"><figcaption><b>STATUS.</b> <i class="ev">실행 기록</i> <b>STATUS.</b> <code>SW 0x2900</code>(8·11·13번) 중 가장 높은 13번의 HEARTBEAT 선택.</figcaption></figure>
+    <figure><img class="zoomable" src="media/uart-status.png" alt="STATUS 출력" data-cap="STATUS 출력. SW 0x2900(8, 11, 13번)에서 가장 높은 13번의 HEARTBEAT가 선택된 상태" loading="lazy"><figcaption><b>STATUS.</b> <i class="ev">실행 기록</i> <code>SW 0x2900</code>(8·11·13번) 중 가장 높은 13번의 HEARTBEAT 선택.</figcaption></figure>
     <figure class="mt2"><img class="zoomable" src="media/uart-auto.png" alt="AUTO 명령 후 공연 단계 출력" data-cap="AUTO 명령 후 단계별 공연 정보" loading="lazy"><figcaption><b>AUTO.</b> 실행 후의 단계 출력입니다. <i class="ev">실행 기록</i></figcaption></figure>
    </div>
   </div>
@@ -338,7 +337,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     }
     return AUTO;
 }</code></pre>
-  <p class="src">main.c 1126–1133행. <code>START</code>는 정지 상태에서만 동작하며, 선택된 효과를 처음부터 다시 시작합니다.</p>
+  <p class="src"><code>START</code>는 정지 상태에서만 동작하며, 선택된 효과를 처음부터 다시 시작합니다.</p>
  </div>
 </section>
 
@@ -387,7 +386,6 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
         }
     }
 }</code></pre>
-  <p class="src">main.c 364–387행, 주석 일부 생략</p>
 <h3>PWM 테이블 작성</h3>
   <table class="stack"><thead><tr><th>변수</th><th>실제 역할</th></tr></thead><tbody>
    <tr><td><code>bright[16]</code></td><td>LED별 밝기 0~100. 효과가 바꾸는 원본값</td></tr>
@@ -415,7 +413,6 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     }
     buffer_ready = 1U;
 }</code></pre>
-  <p class="src">main.c 554–572행</p>
 <h3>UART 명령</h3>
   <table class="stack"><thead><tr><th>명령</th><th>범위</th><th>동작</th><th>제어권</th></tr></thead><tbody>
    <tr><td><code>START</code></td><td>—</td><td>정지 상태에서 선택된 효과를 처음부터 시작</td><td>유지</td></tr>
@@ -437,7 +434,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     uart_tx[tx_head] = ch;
     tx_head = next;
 }</code></pre>
-  <p class="src">main.c 195–205행. <code>ServiceUartTx()</code>는 FIFO에 자리가 있을 때만 루프당 최대 16 byte를 보냅니다.</p>
+  <p class="src"><code>ServiceUartTx()</code>는 FIFO에 자리가 있을 때만 루프당 최대 16 byte를 보냅니다.</p>
 <h3>16가지 효과</h3>
   <p>각 효과는 <code>LightEffect</code> enum의 bit 하나(<code>1 &lt;&lt; n</code>)라서 스위치 번호와 바로 대응합니다. AUTO 시간은 자동 공연의 시작 시각과 길이입니다.</p>
   <div class="scroll"><table class="fx"><thead><tr><th>MODE · SW</th><th>이름</th><th>동작과 기법</th><th class="r">AUTO 시간</th></tr></thead><tbody>
@@ -459,19 +456,18 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <tr><td class="num">16 · SW15</td><td><code>CURTAIN</code></td><td>중앙부터 열렸다 닫힘 · <code>static</code> 상태</td><td class="r num">114 s · 6 s</td></tr>
   </tbody></table></div>
   <p class="small mute">AUTO 시간표 합계는 120 s이며 마지막 단계 뒤에는 인사말을 출력하고 처음부터 반복합니다. 실제 공연 시간 오차는 측정하지 않았습니다.</p>
-<div id="d7"><h3>핵심 코드 위치와 전체 소스</h3><p>펌웨어는 <code>main.c</code> 한 파일입니다. 아래 행 번호는 커밋 <code>fa121d7</code> 기준입니다.</p><p class="note">아래는 커밋 fa121d7의 main.c 행 위치입니다.</p>
-  <table class="stack"><thead><tr><th>내용</th><th>함수</th><th>main.c 위치</th></tr></thead><tbody>
-   <tr><td>ISR, 버퍼 교체</td><td><code>TimerCallback</code></td><td><span class="num">364–387행</span></td></tr>
-   <tr><td>PWM 테이블 생성</td><td><code>pwm_update</code></td><td><span class="num">554–572행</span></td></tr>
-   <tr><td>송신 큐</td><td><code>UartPutChar, ServiceUartTx</code></td><td><span class="num">193–221행</span></td></tr>
-   <tr><td>명령 처리와 수신</td><td><code>ProcessUartCommand, HandleUartCommand</code></td><td><span class="num">590–714행</span></td></tr>
-   <tr><td>효과 시작·갱신 시점</td><td><code>change_clear, timer_check</code></td><td><span class="num">716–737행</span></td></tr>
-   <tr><td>자동 공연 시간표</td><td><code>auto_sequence</code></td><td><span class="num">134–151행</span></td></tr>
-   <tr><td>자동 공연 진행</td><td><code>auto_show</code></td><td><span class="num">764–791행</span></td></tr>
-   <tr><td>16가지 효과</td><td><code>blink ~ curtain</code></td><td><span class="num">793–1123행</span></td></tr>
-   <tr><td>제어 우선순위·Main Loop</td><td><code>priority_check, main</code></td><td><span class="num">1125–1307행</span></td></tr>
-  </tbody></table>
-  <div class="rel"><a class="btn" href="../basys3-ondevice-ai/index.html">관련: Basys3 On-Device AI</a><a class="btn" href="../../index.html">포트폴리오 전체</a></div></div>
+<div id="d7"><h3>핵심 코드 위치와 전체 소스</h3><p>펌웨어는 <code>main.c</code> 한 파일입니다.</p>
+  <table class="stack"><thead><tr><th>내용</th><th>함수</th></tr></thead><tbody>
+   <tr><td>ISR, 버퍼 교체</td><td><code>TimerCallback</code></td></tr>
+   <tr><td>PWM 테이블 생성</td><td><code>pwm_update</code></td></tr>
+   <tr><td>송신 큐</td><td><code>UartPutChar, ServiceUartTx</code></td></tr>
+   <tr><td>명령 처리와 수신</td><td><code>ProcessUartCommand, HandleUartCommand</code></td></tr>
+   <tr><td>효과 시작·갱신 시점</td><td><code>change_clear, timer_check</code></td></tr>
+   <tr><td>자동 공연 시간표</td><td><code>auto_sequence</code></td></tr>
+   <tr><td>자동 공연 진행</td><td><code>auto_show</code></td></tr>
+   <tr><td>16가지 효과</td><td><code>blink ~ curtain</code></td></tr>
+   <tr><td>제어 우선순위·Main Loop</td><td><code>priority_check, main</code></td></tr>
+  </tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <div id="d3"><h3>문제 해결과 방지 구조</h3><div class="probs">

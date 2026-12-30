@@ -49,7 +49,7 @@
    <div class="cta"><a class="btn pri" href="#demo">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <div class="cmp" style="margin:0;grid-template-columns:1fr">
-   <div><h4>검증 기록</h4><div class="cnt" style="margin-top:6px"><span class="p">Node 19/19</span><span class="p">Python 18 ALL PASS</span></div></div>
+   <div><h4>검증 기록</h4><div class="cnt" style="margin-top:6px"><span class="p">Node 19/19</span><span class="p">Python 18개 모두 통과</span></div></div>
    <p style="margin:0;font-size:12.5px;color:var(--ink2)">개발할 때 확인한 결과입니다.</p>
   </div>
  </div>
@@ -60,7 +60,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <div class="head"><h2>무엇을, 왜 만들었나</h2>
- <p>의존 패키지와 외부 통신 없이 JavaScript만으로 만든 앱입니다. 측정(주파수·주기·듀티·Δt)과 UART·SPI 디코더는 파형의 transition만 읽고, 정답 데이터를 몰래 쓰지 않습니다.</p></div>
+ <p>의존 패키지와 외부 통신 없이 JavaScript만으로 만든 앱입니다. 측정(주파수·주기·듀티·Δt)과 UART·SPI 디코더는 파형의 transition만 읽고, 정답 데이터는 쓰지 않습니다.</p></div>
  <div class="pipe rv" aria-label="입력에서 근거까지의 흐름 (설명용)">
   <div class="st"><small>입력</small><b>Lab 설정</b><p>PSC·ARR·CCR, PCLK1·baud 같은 파라미터와 가상 스위치·버튼.</p></div>
   <div class="st"><small>기준</small><b>유효 범위 검사</b><p>범위를 벗어난 값은 이유를 알리고 거부하며 이전 파형은 그대로 둡니다.</p></div>
@@ -107,7 +107,7 @@
  <details class="dd" style="margin-top:14px"><summary><b>Python 독립 검증 18개</b><span>JS와 코드를 공유하지 않는 내보내기 검사기</span></summary><div><ul id="py"></ul></div></details>
  <div class="cols" style="margin-top:14px">
   <div class="box"><h3>Basys 3 핀</h3><p><span class="stamp ok">검증</span> Digilent 공식 XDC와 대조했습니다.</p></div>
-  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">UNKNOWN</span> ST 공식 문서와의 <b>재검증</b>은 아직 하지 않았습니다(앱에도 “NOT re-verified”로 표시).</p></div>
+  <div class="box"><h3>STM32 핀·클럭 정보</h3><p><span class="stamp unk">미확인</span> ST 공식 문서와의 <b>재검증</b>은 아직 하지 않았습니다(앱에도 다시 확인하지 않았다고 표시).</p></div>
  </div>
 </div></section>
 
@@ -142,7 +142,7 @@
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div id="d2"><ul>
-  <li>STM32 핀·클럭 정보는 ST 공식 문서와 대조하지 않아 UNKNOWN입니다.</li>
+  <li>STM32 핀·클럭 정보는 ST 공식 문서와 대조하지 않아 미확인입니다.</li>
   <li>동작 모델에 바운스·아날로그 특성은 없습니다(Basys 3는 이상적인 0 ps 동기 논리).</li>
   <li>콘솔에 favicon 404가 남아 있습니다(화면 기록은 스크립트로 구동한 Chromium).</li>
   <li>라이선스는 정하지 않았습니다.</li></ul></div>

@@ -84,7 +84,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다. 거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 적극 활용</p></div><div class="card"><div class="kv">검증 범위와 개선할 점</div><p>원본의 타입 검사·빌드, 테스트 99개</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>TypeScript</li><li>Three.js 0.180</li><li>Vite</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다. 거리 규모가 전혀 다른 실내와 천체를 한 화면에 그리는 것이 가장 큰 문제였습니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 활용</p></div><div class="card"><div class="kv">확인한 것</div><p>원본의 타입 검사·빌드, 테스트 99개</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>TypeScript</li><li>Three.js 0.180</li><li>Vite</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
@@ -98,7 +98,7 @@
 <div class="blk" id="problems"><h3>엔지니어링 문제와 대응</h3><p>마지막 칸은 다음에 확인할 부분입니다.</p><div class="scroll"><table class="stack"><thead><tr><th>문제</th><th>구현상 대응</th><th>다음에 확인할 것</th></tr></thead><tbody><tr><td data-l="문제">천체 거리와 좁은 실내를 한 화면에 표현</td><td data-l="구현상 대응">물리 거리와 표시 축척을 따로 누적합니다. 시선과 FOV가 같은 카메라 두 대를 두고 실내를 그리기 전에 깊이 버퍼를 비웁니다</td><td data-l="남은 검증">전체 브라우저 경로·장시간 GPU 성능 미검증</td></tr><tr><td data-l="문제">에어록 문이 보이는 상태와 통과 가능 여부가 어긋남</td><td data-l="구현상 대응">문 개방량 하나를 메시 이동과 충돌 판정이 함께 읽음</td><td data-l="남은 검증">조작감 평가 전</td></tr><tr><td data-l="문제">항행 후 남은 입력 때문에 생기는 드리프트</td><td data-l="구현상 대응">도착하면 입력을 잠그고 플레이어가 조작을 놓을 때까지 기다립니다. 처음 시험에서 항행이 끝난 뒤에도 누르고 있던 추진 입력 때문에 도착 위치가 어긋나 94개 중 1개가 실패했고, 이 처리로 고쳤습니다</td><td data-l="남은 검증">오프라인 입력 기반 검증과 실제 플레이는 구분</td></tr></tbody></table></div></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="evidence"><h3>검증 범위와 개선할 점</h3><div class="cols"><div class="box yes"><h3>확인한 것</h3><ul><li>원본의 타입 검사·빌드, 테스트 99개</li><li>컨트롤러 입력으로 조종석 → 비행·안정화 → 실내 보행 → 에어록 → EVA → 복귀 → 재탑승 → 목적지 4곳 방문까지 한 번에 통과한 기록(매 단계 에어록 문 상태 확인, 브라우저·GPU 실행은 아님)</li><li>Node에서 <code>npm test</code>로 테스트 실행 가능</li></ul></div></div><div class="cols"></div></div>
+<div class="blk" id="evidence"><h3>확인한 것</h3><div class="cols"><div class="box yes"><ul><li>원본의 타입 검사·빌드, 테스트 99개</li><li>컨트롤러 입력으로 조종석 → 비행·안정화 → 실내 보행 → 에어록 → EVA → 복귀 → 재탑승 → 목적지 4곳 방문까지 한 번에 통과한 기록(매 단계 에어록 문 상태 확인, 브라우저·GPU 실행은 아님)</li><li>Node에서 <code>npm test</code>로 테스트 실행 가능</li></ul></div></div><div class="cols"></div></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="box no"><ul><li>조작감과 시각 품질은 평가받지 않았습니다.</li><li>비행은 연출용 로컬 근사이며 실제 궤도 비행 모델이 아닙니다.</li><li>장시간 GPU 성능과 전체 브라우저 조작 경로는 확인하지 않았습니다.</li><li>독립 클론에서의 소스 빌드는 확인하지 않았습니다(별도 로컬 SDK 필요).</li></ul></div>

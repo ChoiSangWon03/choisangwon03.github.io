@@ -104,7 +104,7 @@
 <div class="blk" id="fix"><h3>문제 해결</h3><div class="cols"><div class="box"><h3>멀어지면 0으로 읽혔습니다</h3><p>계산해 보니 10 kΩ에선 게이트 전압이 0.55 V로 너무 낮았습니다. 100 kΩ으로 바꿨더니(같은 빛·CdS 50 kΩ 가정 시 2.20 V) 더 멀리서도 읽혔습니다.</p></div><div class="box"><h3>옆 채널의 빛이 들어왔습니다</h3><p>꺼진 채널이 켜진 것으로 읽힐 수 있어, 골판지로 센서 사이와 바깥을 막았습니다.</p></div></div><div class="gal"><figure><img class="zoomable" src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy" data-cap="DATA 광 링크"><figcaption><b>DATA 광 링크.</b> LED와 센서를 마주 보게 배치했습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy" data-cap="골판지 차광 구조"><figcaption><b>차광 구조.</b> 골판지로 센서 주변을 막았습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-receiver.jpg" alt="CdS 수신 회로" loading="lazy" data-cap="CdS 수신 회로"><figcaption><b>수신 회로.</b> CdS를 쓴 수신부입니다.</figcaption></figure></div></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<div class="blk" id="limits"><h3>검증 범위와 개선할 점</h3><div class="cols"><div class="box yes"><h3>확인</h3><ul><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div></div></div>
+<div class="blk" id="limits"><h3>확인한 것</h3><div class="cols"><div class="box yes"><ul><li>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</li><li>FND 실시간 표시, DC 모터 ON/OFF·PWM·방향 (실물)</li><li>RTL 시뮬레이션: cds_rx 7, p2_axi_regs 11, motor_drive 6개 항목 통과</li></ul></div></div></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="box no"><ul><li>통신 거리, 오류율, 모터 회전수는 재지 않았습니다.</li><li>ACK 신호가 켜졌을 때 1로 읽히는지(극성)는 더 측정하지 않았습니다.</li><li>CRC와 재전송은 없습니다.</li></ul></div>

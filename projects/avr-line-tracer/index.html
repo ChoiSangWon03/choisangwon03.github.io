@@ -77,7 +77,7 @@
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="hsh">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것이며 실물 동작이 아닙니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것입니다.</p>
   
   <h3 class="uh-h" id="hsh">코드가 바뀐 지점을 직접 만져 보기</h3>
 
@@ -214,7 +214,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    </div>
   </div>
   <div class="nojs panel" style="margin-top:16px">
-   <h4>전이 규칙 (시연 대신 요약)</h4>
+   <h4>전이 규칙</h4>
    <table><thead><tr><th>상태</th><th>조건</th><th>다음</th></tr></thead><tbody>
     <tr><td>WAIT_START_LINE</td><td>센서 4개 모두 감지, 3번 연속</td><td>WAIT_START_CLEAR</td></tr>
     <tr><td>WAIT_START_CLEAR</td><td>4개 모두 감지가 아닌 상태 3번 연속 (그동안 9/9 직진)</td><td>RUNNING</td></tr>
@@ -246,9 +246,9 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
     <p id="tmImpl" style="margin-top:12px;font-size:14.5px"></p>
    </div>
   </div>
-  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 MCU 모델명이 없지만 사용한 칩은 ATmega128A(JMOD 보드, 당시 기억)이고, 쓰인 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)는 ATmega128 계열을 가리킵니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 그래서 원본은 1 ms, 개선판은 0.5 ms로 봤습니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
+  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 MCU 모델명이 없지만 사용한 칩은 ATmega128A(JMOD 보드)이고, 쓰인 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)는 ATmega128 계열을 가리킵니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 그래서 원본은 1 ms, 개선판은 0.5 ms로 봤습니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
   <div class="nojs panel">
-   <h4>계산 요약 (시연 대신)</h4>
+   <h4>계산 요약</h4>
    <table><thead><tr><th></th><th>해석</th><th>tick (OCR0=249)</th></tr></thead><tbody>
     <tr><td>원본 0x0c</td><td>저장소 문서 ÷256</td><td>4 ms</td></tr>
     <tr><td>원본 0x0c</td><td>ATmega128 표 ÷64</td><td>1 ms</td></tr>
@@ -284,11 +284,11 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <div class="stage2"><canvas id="cv" width="640" height="480" role="img" aria-label="두 바퀴 속도 차이로 그려지는 주행 궤적 도식"></canvas></div>
   </div>
   <div class="nojs panel">
-   <h4>회전 방식 비교 (시연 대신)</h4>
+   <h4>회전 방식 비교</h4>
    <table><thead><tr><th>명령</th><th>2024 원본</th><th>2026 개선</th></tr></thead><tbody>
-    <tr><td>직진</td><td>PORTF = 0x0c (두 신호)</td><td>duty 9 / 9</td></tr>
-    <tr><td>좌회전</td><td>PORTF = 0x04 (한 신호만)</td><td>duty 4 / 9</td></tr>
-    <tr><td>우회전</td><td>PORTF = 0x08 (한 신호만)</td><td>duty 9 / 4</td></tr>
+    <tr><td>직진</td><td>PORTF = 0x0c (두 신호)</td><td>좌 9 · 우 9</td></tr>
+    <tr><td>좌회전</td><td>PORTF = 0x04 (한 신호만)</td><td>좌 4 · 우 9</td></tr>
+    <tr><td>우회전</td><td>PORTF = 0x08 (한 신호만)</td><td>좌 9 · 우 4</td></tr>
     <tr><td>라인 놓침</td><td>별도 복구 전략 없음</td><td>직전 좌 3/8 · 직전 우 8/3 · 모름 5/5</td></tr></tbody></table>
   </div>
   <p class="small mute" style="margin-top:10px">PF2/PF3이 실제로 어느 쪽 바퀴인지는 기록에 없습니다. 개선 코드는 PF2=왼쪽, PF3=오른쪽을 가정했고 이 가정도 실차 확인 대상입니다. 도식은 "안쪽 바퀴를 줄인다"는 개념만 보여 줍니다.</p>
@@ -346,7 +346,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <tr><td>실물 검증</td><td>출발→결승 주행 확인</td><td>재검증 필요</td></tr></tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<p class="uh-more">이 페이지의 시연은 소스의 규칙을 브라우저에서 다시 계산한 것이며 실물 주행 영상이 아닙니다. 사진·영상·회로도는 없고, MCU는 ATmega128A(JMOD 보드)입니다(당시 기억 기준).</p>
+<p class="uh-more">이 페이지의 시연은 소스의 규칙을 브라우저에서 다시 계산한 것이며 실물 주행 영상이 아닙니다. 사진·영상·회로도는 없고, MCU는 ATmega128A(JMOD 보드)입니다.</p>
 <h3 id="d3">검증 범위 — 무엇이 확인됐고 무엇이 아닌가</h3>
   <div class="grid2">
    <div class="panel"><h4>확인된 것</h4><ul class="facts"><li>2024 원본이 실제 하드웨어에서 출발→결승 주행을 했다는 당시 기록</li><li>원본·개선 소스 전문을 직접 읽어 확인한 구조 차이(플래그, 모터 명령, Timer0 설정, volatile 유무, FND 표)</li><li>개선판의 FSM 규칙과 duty 값 (이 페이지 시연이 같은 규칙으로 계산)</li></ul></div>

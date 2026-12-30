@@ -131,7 +131,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
    <h1>장치 상태를 검증하고 기록하는 모니터링 시스템</h1>
    <p class="uh-sub">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 전환 이벤트는 SQLite에 저장해 웹 대시보드로 보여 줍니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">Python 가상 장치 5대로 동작하며, 화면의 값은 시뮬레이션 데이터입니다.</p>
+   <p class="uh-note">Python 가상 장치 5대로 동작합니다.</p>
    <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig">
@@ -227,7 +227,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <div class="out"><div class="badge" id="badge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="why"></ul></div>
  </div>
- <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다(소스 읽기 기준).</div>
+ <div class="note">예시 버튼의 값은 이 페이지의 화면 캡처에 보이는 시뮬레이션 값입니다. 소스를 읽어 보면 기본 시뮬레이터의 과열(목표 약 68°C)과 저전압(목표 3.00V)은 둘 다 WARNING 구간에 머물고, <code>sensor_error</code> 장애만 <code>error_code</code>로 ERROR를 만듭니다.</div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
@@ -287,7 +287,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>센서 오류</td><td>1.5%</td><td>2~5 주기</td><td><code>error_code = SENSOR_FAULT</code></td></tr>
  </tbody></table></div>
  <p class="small mute" style="margin-top:10px">확률과 지속 주기는 <code>simulator/device_simulator.py</code>의 값을 옮긴 것입니다. 전송 간격 기본 5초, <code>--seed</code>·<code>--interval</code>·<code>--duration</code> 옵션으로 재현 가능한 실행과 제한 시간 실행을 지원합니다.</p></div>
-<div id="verify"><h3>검증한 것과 다음에 확인할 것</h3><p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
+<div id="verify"><h3>검증한 것</h3><p>Windows와 Python 3.12.10에서 실행한 결과입니다. 모든 시험에는 가상 장치를 썼습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody>
   <tr><td>Python 컴파일 · Ruff</td><td>통과 · 문제 0건</td></tr>
   <tr><td>엄격한 Mypy</td><td>소스 파일 9개, 문제 0건</td></tr>
   <tr><td>pytest</td><td>12/12 통과 (API 10건 + 시뮬레이터 2건)</td></tr>
@@ -297,13 +297,13 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <tr><td>상태 처리</td><td>경고 · 오류 · 오프라인 · OFFLINE→WARNING 복구 확인</td></tr>
   <tr><td>대시보드</td><td>데스크톱, 장치 상세, 375px 모바일 화면을 스크린샷으로 확인하는 동안 콘솔 경고와 오류는 0건이었습니다</td></tr>
  </tbody></table></div>
- <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한 (<code>tests/</code>의 시험 이름 기준).</p>
+ <p class="small mute" style="margin-top:10px">API 시험이 다루는 항목: 장치 생성과 갱신(중복 없음), 형식 오류·추가 필드 거부, 서버 계산 WARNING/ERROR, 오프라인 감지와 복구 이벤트, 이력 페이지 나누기, 404 표준 오류, 상태 필터·집계, 보안 헤더와 요청 크기 제한.</p>
  </div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 
  <div class="cols">
-  <div class="box no"><h3>구현 범위에서 넓힐 점</h3><ul><li>ESP32/STM32 실제 장치는 연동하지 않았고 시뮬레이터 기준입니다.</li><li>TLS, 장치별 자격 증명, 대시보드 인증은 없습니다.</li><li>요청 제한기는 프로세스 로컬 방식입니다.</li><li>화면은 5초 폴링으로 갱신합니다.</li><li>저장은 SQLite 단일 파일이며 보존·집계 정책은 없습니다.</li></ul></div>
+  <div class="box no"><ul><li>ESP32/STM32 실제 장치는 연동하지 않았고 시뮬레이터 기준입니다.</li><li>TLS, 장치별 자격 증명, 대시보드 인증은 없습니다.</li><li>요청 제한기는 프로세스 로컬 방식입니다.</li><li>화면은 5초 폴링으로 갱신합니다.</li><li>저장은 SQLite 단일 파일이며 보존·집계 정책은 없습니다.</li></ul></div>
   <div class="box"><ul><li>부하·처리량·응답 지연, 장시간 연속 실행은 재지 않았습니다.</li><li>장치가 5대를 넘는 경우는 시험하지 않았습니다.</li><li>보안 기능의 침투 시험은 하지 않았습니다.</li></ul></div>
  </div>
 </div>

@@ -162,3 +162,13 @@
 /* 첫 화면 움직임이 보일 자리 */
 @media (min-width:900px){.hm .hm-hero{min-height:560px}}
 @media (max-width:899px){.hm .hm-hero{padding-bottom:220px}}
+
+/* 여섯 칸 색: GitHub 프로필의 여섯 칸과 같게 */
+.hm .hm-can>li{background:#0b0b0d;border:1.5px solid #2e3035;border-radius:18px;color:#f5f5f7}
+.hm .hm-can>li:hover{border-color:#6ea0dc}
+.hm .hm-can>li::before{width:34px;height:4px;background:#6ea0dc}
+.hm .hm-can h3{color:#f5f5f7}
+.hm .hm-can .hm-k{color:#d49a52}
+.hm .hm-can .hm-p{color:#c9ced6}
+.hm .hm-can .hm-rel,.hm .hm-can .hm-rel a{color:#9aa1ab}
+.hm .hm-can .hm-rel a:hover{color:#6ea0dc}

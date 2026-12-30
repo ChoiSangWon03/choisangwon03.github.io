@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -21,6 +21,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
@@ -39,7 +40,6 @@
    <h1 id="h0">일정, 집중 타이머, 통계를 한 화면에 모은 앱</h1>
    <p class="uh-sub">타이머 앱은 얼마나 집중했는지를, 할 일 앱은 무엇을 할지를 따로 보여 줍니다. FocusFlow는 하루 일정과 집중 타이머, 집중 통계를 한 화면에 모은 개인용 앱입니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="shot" aria-labelledby="heroCap">
    <img src="media/dashboard.jpg" width="1920" height="1065" alt="FocusFlow 대시보드. 상단에 오늘의 집중 시간·완료 Task·Focus Block 요약 카드, 아래에 일정 목록과 Focus Timer가 나란히 있습니다.">
@@ -92,20 +92,15 @@
    <article class="panel"><span class="no">4</span><h4>상태 범위 분리</h4><p>250 ms마다 바뀌는 시계 상태를 타이머 컴포넌트 안에 가두어 일정·통계 화면이 다시 그려지지 않게 했습니다.</p><a href="#d2">상태 관리</a></article>
   </div>
 
-  <div class="legend panel" aria-label="자료 종류 표시 안내">
-   <b>자료 종류 표시</b>
-   <span><i class="ev rec">실행 기록</i>실제 앱 화면과 시험에서 나온 수치</span>
-   <span><i class="ev cr">시뮬레이션</i>실제 소스의 로직을 그대로 옮겨 실행 · 모델을 가정해 계산한 시연</span>
-   <span><i class="ev con">설명용 그림</i>구조를 설명하는 그림</span>
-  </div>
+  
  </div>
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   
   <h3 class="uh-h" id="h2s">직접 만져 보는 설계</h3>
-  <p class="lead">아래 시연은 이 페이지 안에서 실행됩니다. 서버가 없어도 움직이도록 소스의 판단 로직만 옮겼습니다.</p>
+  <p class="lead"> 서버가 없어도 움직이도록 소스의 판단 로직만 옮겼습니다.</p>
  </div>
 </section>
 

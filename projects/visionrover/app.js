@@ -21,7 +21,6 @@ function whenVisible(el, on, off) {
 /* 인쇄 선택: 요약(2쪽)은 html.p-summary 로 구간만 숨긴다. ?print=summary 로도 켤 수 있다. */
 const printMode = summary => document.documentElement.classList.toggle('p-summary', summary);
 $('printBtn').addEventListener('click', () => { printMode(false); window.print(); });
-$('printSum').addEventListener('click', () => { printMode(true); window.print(); });
 if (/[?&]print=summary\b/.test(location.search)) printMode(true);
 else addEventListener('afterprint', () => printMode(false));
 { let was = []; /* 인쇄할 때는 접힌 항목을 모두 펼침 */
@@ -35,12 +34,8 @@ document.querySelectorAll('.pp').forEach(b => {
   whenVisible(v, () => { if (!userPaused) v.play().catch(() => {}); }, () => v.pause());
 });
 
-/* 영상 아래 단계 띠: 영상이 재생 중일 때만 한 단계씩 짚음 */
-document.querySelectorAll('.chain').forEach(ch => {
-  const v = $(ch.dataset.for), li = [...ch.children]; let i = -1;
-  if (REDUCED) return;
-  setInterval(() => { if (v.paused) { li.forEach(x => x.classList.remove('on')); i = -1; return; } i = (i + 1) % li.length; li.forEach((x, k) => x.classList.toggle('on', k === i)); }, 900);
-});
+/* 영상 아래 단계 띠: 영상 시간과 맞춘 것이 아니라서 모두 켜 둠 */
+document.querySelectorAll('.chain li').forEach(x => x.classList.add('on'));
 
 /* ================= S1 명령의 길 · 영상의 길 ================= */
 (() => {

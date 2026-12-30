@@ -108,14 +108,14 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
-  <a class="hide-s" href="#summary">요약</a>
+  <a class="hide-s" href="#summary">요약</a> <a class="hide-s" href="#arch">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#arch">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -132,11 +132,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
    <p class="uh-sub">가상 장치 5대가 온도와 전압, 신호 세기를 보내면 서버가 검증해 NORMAL, WARNING, ERROR, OFFLINE 중 하나로 판정합니다. 이력과 상태 전환 이벤트는 SQLite에 저장해 웹 대시보드로 보여 줍니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">Python 가상 장치 5대로 동작합니다.</p>
-   <div class="cta"><a class="btn pri" href="#arch">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig">
     <div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="DevicePulse 전체 장치 화면: 장치 5대의 상태 집계와 장치 카드" data-cap="전체 장치 화면. 시뮬레이션 데이터입니다. 실제 장치에서 수집한 값이 아닙니다."></div>
-    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션</span> 데이터</b> 가상 장치 5대의 현재 상태. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+    <figcaption><b>전체 장치 화면 <span class="simtag">시뮬레이션</span> 데이터</b> 가상 장치 5대의 현재 상태.</figcaption>
    </figure>
  </div>
  <dl class="uh-stats"><div><dt>가상 장치 (시뮬레이션)</dt><dd>5</dd></div><div><dt>서버 판정 상태</dt><dd>4</dd></div><div><dt>REST 엔드포인트</dt><dd>6</dd></div><div><dt>pytest 통과</dt><dd>12/12</dd></div></dl>
@@ -164,7 +163,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+<section class="scene dim" id="arch" data-t="시스템 구조"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">샘플 한 건이 지나가는 길</h3>
  <p>시뮬레이터용 모드를 백엔드에 따로 두지 않고, 시뮬레이터도 일반 장치와 같은 API로 데이터를 보냅니다. 흐름을 고르면 지나가는 구성요소가 표시됩니다.</p>

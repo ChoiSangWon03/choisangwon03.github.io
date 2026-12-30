@@ -34,3 +34,8 @@ h3.uh-h{font-size:21px;margin:32px 0 12px}
 @media(max-width:900px){.uh-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.uh-sum{grid-template-columns:minmax(0,1fr)}}
 @media print{.uh-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.uh-sum>.card{background:#fff;border-color:#bbb;padding:8px 10px;break-inside:avoid}.uh-sum p,.uh-sum .tags li{color:#222}.uh-sum .kv{color:#1d4f91}}
+
+/* uh-white: summary text is white, only the blue titles keep colour */
+@media screen{.uh-sum p,.uh-sum .tags li,#overview p,#overview li,#overview td{color:#f5f5f7}
+header.top nav>a,header.top nav>details>summary,header.top nav>button#printBtn,header.top nav>button[onclick]{color:#a1a1a8!important}
+header.top nav>button#printBtn,header.top nav>button[onclick]{display:inline-block!important}}

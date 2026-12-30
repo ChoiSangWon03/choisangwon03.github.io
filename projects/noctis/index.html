@@ -57,6 +57,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -72,7 +73,6 @@
    <h1>조종석에서 우주선 밖까지 이동하는 1인칭 우주 탐험</h1>
    <p class="uh-sub">NOCTIS는 브라우저에서 조종석을 떠나 에어록을 통과하고 EVA(선외 활동) 후 복귀하는 1인칭 우주 탐험 프로토타입입니다. 같은 가상 항성계에서 궤도와 이심률을 관측하는 모드도 있습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/expedition-start.jpg" alt="NOCTIS 시작 화면: 조종석 창밖의 행성과 BEGIN EXPEDITION 버튼" data-cap=""></div><figcaption><i class="ev">실행 기록</i> <b>시작 화면.</b> 실제 브라우저에서 캡처했습니다.</figcaption></figure>
  </div>
@@ -87,7 +87,7 @@
  <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>브라우저에서 즐기는 1인칭 우주 탐험 프로토타입입니다. 조종석, 에어록, 선외 활동, 복귀로 이어지며 궤도 관측 모드가 있습니다.</p></div><div class="card"><div class="kv">담당</div><p>1인 · AI 활용</p></div><div class="card"><div class="kv">확인한 것</div><p>원본의 타입 검사·빌드, 테스트 99개</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>TypeScript</li><li>Three.js 0.180</li><li>Vite</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
 <div class="blk" id="systems"><h3>구현</h3><div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody><tr><td data-l="구성">flight.ts</td><td data-l="역할">좌석·보행·에어록·EVA·복귀 상태 전이, 충돌, 상대 속도</td></tr><tr><td data-l="구성">flight-space.ts · orbital.ts</td><td data-l="역할">천체 프레임과 로컬 위치 변환, Kepler 계산</td></tr><tr><td data-l="구성">explorer.ts · ship.ts</td><td data-l="역할">입력 연결, 카메라, 두 렌더 패스, 절차적 실내·외부 메시</td></tr><tr><td data-l="구성">scene.ts · shaders.ts</td><td data-l="역할">Three.js 행성 표현, 대기·고리·표면 셰이더</td></tr></tbody></table></div><p style="margin-top:16px">입력 → 비행 상태·충돌 → 천체 프레임 변환 → 외부·실내 렌더링 순서입니다.</p><div class="tool"><div class="hd"><b>궤도 계산 체험</b><span class="explain">설명용 그림</span></div><label>이심률 e <b id="keV"></b><input id="ke" type="range" min="0" max="0.6" step="0.01" value="0.3"></label><label style="display:block;margin-top:10px">평균 근점이각 M <b id="kMV"></b><input id="kM" type="range" min="0" max="360" step="1" value="60"></label><div class="out" id="kOut" aria-live="polite" style="margin-top:12px"></div></div><p class="note">주기는 2π√(a³/μ), E − e sin(E) = M을 Newton 반복으로 풀며, 유효하지 않은 입력이나 비수렴은 오류로 처리합니다. 실제 천체력이나 NASA 실측 데이터가 아닌 가상의 항성계이며, 이 계산기의 값은 앱의 값과 다를 수 있습니다.</p></div>

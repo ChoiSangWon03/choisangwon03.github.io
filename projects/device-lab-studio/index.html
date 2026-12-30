@@ -127,14 +127,14 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
-  <a class="hide-s" href="#summary">요약</a>
+  <a class="hide-s" href="#summary">요약</a> <a class="hide-s" href="#real">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#summary">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#real">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -151,11 +151,10 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
    <p class="uh-sub">Interactive Robot Controller에 TCP 명령을 보내고, 장치의 응답(ACK)과 장치가 보고한 상태(STATE)를 따로 보여 줍니다. 세션은 저장해 다시 재생하거나 두 개를 비교할 수 있고, 지연 분석 보고서도 만듭니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">대부분 PC 안의 Mock Robot으로 확인했고, 실물 장치는 일부만 확인했습니다.</p>
-   <div class="cta"><a class="btn pri" href="#real">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig">
    <div class="plate shot"><img class="zoomable" src="media/live-active.jpg" alt="Device Lab Studio 실제 앱 창: 로컬 Mock 연결, 장치 상태, 명령 데스크, 프로토콜 저널" data-cap="M05 마일스톤 시점의 실제 Electron 앱 창(로컬 Mock 연결, 127.0.0.1). 표시된 장치는 PC 안의 Mock Robot입니다."></div>
-   <figcaption><span class="ev sw">실행 기록</span> <b>실제 앱 창 캡처(소프트웨어 실행).</b> 화면의 장치는 앱 안의 로컬 Mock Robot이며 실물 장치가 아닙니다. 상단 표시도 “LOCAL MOCK LAB”입니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+   <figcaption><span class="ev sw">실행 기록</span> <b>실제 앱 창 캡처(소프트웨어 실행).</b> 화면의 장치는 앱 안의 로컬 Mock Robot이며 실물 장치가 아닙니다. 상단 표시도 “LOCAL MOCK LAB”입니다.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>단위 테스트 (M07 기록)</dt><dd>118/118</dd></div><div><dt>실제 앱 창 실행 시험</dt><dd>11/11</dd></div><div><dt>PC 안 네트워크 시험</dt><dd>14/14</dd></div><div><dt>UX 감사 대상 실제 화면 상태</dt><dd>14</dd></div></dl>
@@ -184,7 +183,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
  </tbody></table>
 </div></section>
 
-<section class="scene dim" id="real" data-t="Mock과 실물" ><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+<section class="scene dim" id="real" data-t="Mock과 실물" ><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">어디까지가 시뮬레이션이고, 어디부터 실물인가</h3>
  <p>검증 결과는 무엇을 대상으로 확인했는지에 따라 뜻이 다릅니다. </p>
@@ -217,7 +216,7 @@ article h2{margin-bottom:14px}article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="screens" data-t="실제 화면"><div class="wrap">
  
  <h3 class="uh-h">실제 Electron 앱 창</h3>
- <p>모두 앱 창을 캡처한 것이고 장치는 Mock이거나 합성 세션입니다. 개발 단계(M02–M07)마다 남긴 것이라 찍은 시점은 서로 다릅니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+ <p>모두 앱 창을 캡처한 것이고 장치는 Mock이거나 합성 세션입니다. 개발 단계(M02–M07)마다 남긴 것이라 찍은 시점은 서로 다릅니다.</p>
  <div class="gfil"><div class="seg" id="gSeg" role="group" aria-label="화면 분류"></div></div>
  <div class="gal" id="gal">
   <figure data-g="cmd"><div class="plate shot"><img class="zoomable" src="media/awaiting-ack.jpg" alt="명령 FACE:SAD를 보낸 뒤 ACK를 기다리는 화면" data-cap="Mock 연결. FACE:SAD 송신 후 ACK 대기 중(0.6초/3초)으로, 장치 얼굴은 아직 이전 값(IDLE)입니다." loading="lazy"></div><figcaption><span class="ev sw">실행 기록</span> <b>ACK 대기 (Mock).</b> 3초 타이머가 진행 중이고 명령 데스크는 한 번에 한 명령만 허용합니다. 장치 필드는 아직 바뀌지 않았습니다.</figcaption></figure>

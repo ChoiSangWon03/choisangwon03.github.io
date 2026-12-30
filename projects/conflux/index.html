@@ -17,7 +17,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--mt:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -25,6 +25,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#roles">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#roles">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
@@ -44,7 +45,6 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <p class="uh-sub">Claude Code·Codex·PowerShell <b>공식 화면</b>을 한 창에 나란히 띄우고, 상태와 사용량만 공식 인터페이스로 읽어 오는 Windows 앱입니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">Windows 11 PC 한 대에서 시험했습니다.</p>
-   <div class="cta"><a class="btn pri" href="#roles">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="stage" id="stage" aria-labelledby="stageCap">
    <div class="win"><img src="media/workspace-overview.jpg" width="1750" height="1020" alt="CONFLUX 실제 실행 화면. 왼쪽에 세션 트리, 가운데에 Claude Code·Codex·PowerShell 두 개가 나란한 터미널 Pane 네 개, 오른쪽에 세션 정보 패널이 있습니다."></div>
@@ -102,7 +102,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 </section>
 
 <section class="scene dim" id="roles" aria-labelledby="hroles">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   <div class="eyebrow">사용한 기술</div>
   <h3 class="uh-h" id="hroles">기술이 맡은 역할</h3>
   <p class="lead">Rust 엔진부터 WebView2까지, 각 기술이 맡은 모듈과 그 소스 위치입니다.</p>
@@ -233,7 +233,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<p>구조, 주요 규칙, 선택 이유, 해결한 문제를 짧게 정리했습니다. 항목을 눌러 펼칩니다.</p><details class="dd" id="d1"><summary><h3>시스템 설계<small>프로세스와 저장 방식</small></h3></summary><div class="ddb">
+<p>구조, 주요 규칙, 선택 이유, 해결한 문제를 짧게 정리했습니다.</p><details class="dd" id="d1"><summary><h3>시스템 설계<small>프로세스와 저장 방식</small></h3></summary><div class="ddb">
    <ul><li><b>화면과 엔진을 나눴습니다.</b> WPF 앱이 Rust 엔진(<code>conflux-engine.exe</code>)을 자식 프로세스로 실행하고, 둘은 파이프로 한 줄씩 메시지를 주고받습니다.</li>
    <li><b>종료하면 남는 프로세스가 없게 했습니다.</b> 세션마다 Windows Job Object 하나로 셸과 그 아래 프로세스를 묶어 한 번에 정리합니다.</li>
    <li><b>배치 파일이 깨져도 세션 목록은 남습니다.</b> 세션 목록과 화면 배치를 다른 파일에 저장합니다.</li>

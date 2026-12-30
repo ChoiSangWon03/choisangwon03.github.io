@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -21,6 +21,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -37,7 +38,6 @@
    <p class="uh-sub">STM32L496 MCU에 USB-C 전원, CAN 트랜시버 2개, RS-485 트랜시버를 얹은 96 × 76 mm 4층 기판을 KiCad로 설계했습니다. 전원 보호 순서, 신호 경로, 실패와 수정 5건, 다음에 확인할 것을 정리했습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">설계 단계이며, 이미지는 KiCad 3D 렌더와 회로도입니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig"><img src="media/pcb-top.jpg" alt="RoboLink-4 기판 윗면 KiCad 3D 렌더" width="1800" height="1123"><figcaption><i class="ev">렌더·생성 이미지</i> KiCad로 렌더한 것이며 실물 사진이 아닙니다.</figcaption></figure>
  </div>
@@ -49,7 +49,7 @@
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
  <p class="lead">제어 기판의 회로도부터 4층 배치·배선까지 설계했습니다. 규칙 위반과 자료가 부족한 부분도 그대로 적었습니다.</p>
- <div class="legend"><span><i class="ev">실행 기록</i> 설계 결과에서 읽은 값</span><span><i class="ev cj">시뮬레이션</i> 설계 파일에서 읽어 이 페이지가 다시 그린 것</span><span><i class="ev cn">설명용 그림</i> 이해를 돕기 위한 단순화·해석</span></div>
+ 
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>STM32L496 MCU에 USB-C 전원, CAN 2채널, RS-485를 얹은 96 × 76 mm 4층 기판을 KiCad로 설계했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ERC·DRC 위반 0, 설계 요구 조건 대조, PC 모의 펌웨어 시험 통과</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>기판 제작과 실측, SPICE 시뮬레이션</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>KiCad·PCB</li><li>STM32</li><li>CAN</li><li>RS-485</li><li>C/C++</li><li>Python</li></ul></div></div>
  <h3 style="margin:24px 0 8px">풀어야 했던 문제</h3><p>입력 보호와 전원 변환 경로를 짧게 유지하면서 통신 라인 3계통의 보호·종단을 점퍼로 선택하게 해야 했습니다.</p>
  <h3 style="margin:24px 0 8px">설계 판단</h3><p>DRC 위반이 나면 간격 규칙을 완화하지 않고 커넥터를 교체했고, 자료가 없는 값은 UNKNOWN으로 남겼습니다.</p>

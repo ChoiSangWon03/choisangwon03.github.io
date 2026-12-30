@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -20,6 +20,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
@@ -38,8 +39,6 @@
    <h1 id="h0">외계 행성 네 지역을 탐사하고 생명체를 기록하는 브라우저 작품</h1>
    <p class="uh-sub">AURELIA는 가상의 외계 행성을 <b>실시간 3D 궤도 지도</b>로 내려다보고, <b>4개 탐사 지역</b>에 진입해 환경과 상호작용하며 <b>10종의 외계 생명체</b>를 스캔·기록하는 브라우저 작품입니다. 외부 서버나 CDN 없이, PC 안의 작은 정적 서버(server.js)로 실행됩니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <p class="uh-note">화면은 정지 이미지로 보여 드립니다.</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="stage">
    <div class="frame"><img class="zoomable" src="media/run-orbit-map.jpg" width="1280" height="720" alt="AURELIA 3D 궤도 행성 지도: 행성, 위성, 좌측 4개 지역 목록, 우측 선택 지역 정보 패널" data-cap="실제 실행 화면: 궤도 행성 지도(1440×810 캡처를 1280×720으로 축소)."></div>
@@ -93,20 +92,15 @@
    <article class="panel"><span class="no">4</span><h4>검증 범위를 분리</h4><p>자동 점검 결과와 직접 조작해 본 느낌은 따로 적었습니다.</p><a href="#d2">범위 보기</a></article>
   </div>
 
-  <div class="legend panel" aria-label="자료 종류 표시 안내">
-   <b>자료 종류 표시</b>
-   <span><i class="ev rec">실행 기록</i> 작품을 실행해 캡처한 화면</span>
-   <span><i class="ev gen">렌더·생성 이미지</i> AI 이미지 생성으로 만든 에셋</span>
-   <span><i class="ev con">설명용 그림</i> 구조를 설명하는 그림</span>
-  </div>
+  
  </div>
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   
   
-  <p class="lead">영상 대신 실행 화면을 장면 순서로 보여 드립니다. 이어서 지역 비교, 스캔 시연, 생명체 이미지의 출처, 문제 해결 과정이 이어집니다.</p>
+  <p class="lead"> 이어서 지역 비교, 스캔 시연, 생명체 이미지의 출처, 문제 해결 과정이 이어집니다.</p>
  </div>
 </section>
 
@@ -114,7 +108,7 @@
  <div class="wrap">
   <div class="eyebrow">장면 1</div>
   <h3 class="uh-h" id="h-s1">오프닝, 궤도 지도, 4개 지역</h3>
-  <p class="lead">오프닝에서 궤도로 접근하고, 지도에서 지역을 골라 대기권으로 진입합니다. 아래는 모두 작품을 실제로 실행해 얻은 캡처입니다.</p>
+  <p class="lead">오프닝에서 궤도로 접근하고, 지도에서 지역을 골라 대기권으로 진입합니다.</p>
   <div class="gal">
    <figure><img class="zoomable" src="media/run-opening.jpg" width="1280" height="720" loading="lazy" alt="레터박스 오프닝에서 3D 행성이 보이는 화면" data-cap="실제 실행: 시네마틱 오프닝."><figcaption><b>오프닝.</b> 레터박스 연출과 3D 행성입니다. <i class="ev rec">실행 기록</i></figcaption></figure>
    <figure><img class="zoomable" src="media/run-lumina.jpg" width="1280" height="720" loading="lazy" alt="발광 우림 지역 탐사 화면과 생체 신호 표시" data-cap="실제 실행: 발광 우림(LUMINA FOREST)."><figcaption><b>발광 우림.</b>광학 드론 시점, 포자·빛줄기.<i class="ev rec">실행 기록</i></figcaption></figure>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -21,6 +21,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#s1">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#s1">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
@@ -39,7 +40,6 @@
    <p class="uh-sub">웨이퍼가 FOUP에서 나와 세정부터 검사까지 10단계를 거쳐 산화막 패턴이 되는 과정을 보여 주는 교육용 디지털 트윈입니다. 3D 클린룸과 층 단면으로 볼 수 있습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">교육용 가상 모델입니다.</p>
-   <div class="cta"><a class="btn pri" href="#s1">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure>
    <div class="plate"><a class="zoom" href="media/cleanroom-overview.jpg" data-cap="Unity 플레이어 캡처(교육용 모델). 왼쪽 Lot/Wafer 상태, 가운데 3D 클린룸, 아래 층 단면과 공정 타임라인."><img src="media/cleanroom-overview.jpg" width="1280" height="720" alt="3D 클린룸 전체 뷰와 왼쪽 Lot·Wafer 상태, 아래 층 단면과 공정 타임라인이 보이는 Unity 플레이어 화면"></a></div>
@@ -89,11 +89,11 @@
     <li>실제 제조사 로고·장비 사양</li>
    </ul></div>
   </div>
- <div class="uh-moved"><p class="legend"><span class="ev rec">실행 기록</span> 시험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 규칙과 상수를 그대로 구현<span class="ev con">설명용 그림</span> 이해를 돕는 도식</p></div></div>
+ </div>
 </section>
 
 <section class="scene dim" id="s1" aria-labelledby="h1s">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 결과와 화면은 시뮬레이션입니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   
   <h3 class="uh-h" id="h1s">10단계를 직접 눌러 보는 공정 시뮬레이터</h3>
   <p class="lead">웨이퍼는 8개 영역의 on/off 상태로 표현됩니다. 아래는 소스(<code>FabSimulation.cs</code>)의 규칙과 마스크 값을 그대로 옮긴 계산기입니다. 단계를 순서대로 누르면 층이 바뀌고, 순서를 어기면 모델이 거부합니다. <span class="ev code">시뮬레이션</span></p>
@@ -180,7 +180,7 @@
  <div class="wrap">
   
   <h3 class="uh-h" id="h4s">실제 Unity GPU 플레이어가 저장한 화면</h3>
-  <p class="lead">아래 이미지는 빌드된 플레이어가 1920×1080으로 저장한 캡처를 줄여 실은 것입니다. 장비 형상은 이 프로젝트에서 새로 만든 절차적(procedural) 컷어웨이이고, 실물 사진이 아닙니다. 이미지를 누르면 확대됩니다. <span class="ev sim">시뮬레이션</span></p>
+  <p class="lead">아래 이미지는 빌드된 플레이어가 1920×1080으로 저장한 캡처를 줄여 실은 것입니다. 장비 형상은 이 프로젝트에서 새로 만든 절차적(procedural) 컷어웨이이고, 실물 사진이 아닙니다. <span class="ev sim">시뮬레이션</span></p>
   <div class="shots">
    <figure><div class="plate"><a class="zoom" href="media/foup-closeup.jpg" data-cap="FOUP 근접. 폴리머 shell·rib·base 디테일."><img src="media/foup-closeup.jpg" width="1280" height="720" alt="FOUP 근접 장면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>FOUP 근접.</b> 폴리머 shell·rib·base 디테일. FOUP은 고정되고 웨이퍼만 이송됩니다.</figcaption></figure>
    <figure><div class="plate"><a class="zoom" href="media/layer-exposed.jpg" data-cap="노광까지 끝난 시점의 단면. 타임라인 5/10 완료. 노광 기록(주황)과 Positive PR(자홍)."><img src="media/layer-exposed.jpg" width="1280" height="720" alt="노광까지 끝난 시점의 웨이퍼 층 단면" loading="lazy"></a></div><figcaption><span class="ev sim">시뮬레이션</span> <b>노광 직후 단면.</b> 타임라인 5/10 완료. 노광 기록(주황)이 마스크 개구와 같고 PR(자홍)은 아직 전체에 남아 있습니다.</figcaption></figure>
@@ -327,7 +327,7 @@
 
 
 </main>
-<footer class="foot"><div class="wrap"> 웹에서 눌러 보는 도구는 소스의 규칙을 옮긴 것이고 실제 실행 결과가 아닙니다. <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
+<footer class="foot"><div class="wrap"> <a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button type="button" id="lbX">닫기</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <script src="app.js"></script>
 <script src="../../assets/stack-table.js" defer></script>

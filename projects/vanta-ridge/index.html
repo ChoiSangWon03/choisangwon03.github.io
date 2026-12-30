@@ -57,6 +57,7 @@
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -72,7 +73,6 @@
    <h1>에셋을 코드로 만든 1인칭 슈팅 게임</h1>
    <p class="uh-sub">VANTA RIDGE의 Operation Night Relay는 해 질 녘 능선 위 중계 기지(RELAY STATION K-7)에 들어가 적 10명을 제압하고 헬기장까지 가는 1인칭 슈팅 미션 하나입니다. 외부 에셋 없이 Blender 스크립트와 Unity 편집기 스크립트, 실행 중에 만드는 소리로 구성했습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <div class="cta"><a class="btn pri" href="#showcase">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/m01-ads-hostile.jpg" alt="레드도트 사이트 렌즈 안에서 멀리 있는 적 병사를 겨눈 1인칭 게임 화면" data-cap="M01 빌드 자동 점검 중 캡처한 실행 화면. 적과 조준 위치는 점검 스크립트가 맞춰 둔 장면입니다."></div><figcaption><i class="ev rec">실행 기록</i> <b>D3D12, 1920×1080.</b> 렌즈 안의 빨간 점은 화면 중앙에 덧그린 것이 아니라 렌즈 셰이더가 그립니다. 적 병사와 조준 위치는 점검 스크립트가 맞춰 놓은 장면입니다.</figcaption></figure>
  </div>
@@ -87,7 +87,7 @@
  <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>레드도트 조준점과 총알이 맞는 위치를 일치시키는 것이 핵심 과제였던 1인칭 슈팅 미션입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>빌드 자동 점검 57/57 PASS, 실제 OS 입력 12/12 PASS</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>다른 사람의 조작감·시각 품질 평가, 다른 PC와 GPU</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity 6</li><li>URP</li><li>C#</li><li>HLSL</li><li>Blender(bpy)</li><li>PowerShell</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다.</p>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
 <div class="blk" id="game"><h3>구성</h3><p>이동과 조준, 사격, 재장전, 적 AI가 이어져 미션 하나를 끝까지 플레이할 수 있게 하는 것이 목표였습니다. 상용 수준의 완성도를 목표로 하지는 않았습니다.</p><div class="gal"><figure><img class="zoomable" src="media/editor-map-overview.jpg" alt="Unity 편집기가 찍은 기지 전경, 헬기장 H 표시" loading="lazy" data-cap="편집기 배치 모드로 찍은 기지 전경입니다. 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다."><figcaption><i class="ev rec">실행 기록</i> <b>기지 전경.</b> 편집기 배치 모드로 찍었습니다. 담장, 헬기장 H, 컨테이너, 조명 반경이 보입니다.</figcaption></figure><figure><img class="zoomable" src="media/m01-ads-red-dot.jpg" alt="콘크리트 벽 앞에서 레드도트로 조준 중인 화면과 HUD" loading="lazy" data-cap="레드도트 조준(ADS). 벽의 탄흔, 방위·목표·체력·탄약(23/150) HUD."><figcaption><i class="ev rec">실행 기록</i> <b>레드도트 조준(ADS).</b> 벽의 탄흔, 방위·목표·체력·탄약(23/150) HUD.</figcaption></figure><figure><img class="zoomable" src="media/m01-menu-operator.jpg" alt="VANTA RIDGE 메인 메뉴와 대원 확인 화면" loading="lazy" data-cap="메인 메뉴: 조작 안내와 대원 확인 화면(드래그로 회전)."><figcaption><i class="ev rec">실행 기록</i> <b>메인 메뉴.</b> 조작 안내와 대원 확인 화면(드래그로 회전).</figcaption></figure></div><div class="cols"><div class="box "><h3>구현한 것</h3><ul><li>M4 카빈: 자동 사격(760 rpm), 30발 탄창·예비 150발, 반동·탄퍼짐, 재장전(전술 2.0초·빈 탄창 2.35초)</li><li>레드도트 조준(ADS): 렌즈를 통해서만 보이는 시준점</li><li>적 병사 10명은 순찰, 경계, 교전 상태를 오가며 시야와 총소리를 감지하고 동료에게 알립니다</li><li>미션 흐름: 메뉴 → 침투 → 전원 제압 → 헬기장 → 결과/사망/재시작</li></ul></div><div class="box "><h3>코드로 생성한 것</h3><ul><li>모델: Blender Python 스크립트 → FBX</li><li>텍스처·재질(77개)·씬: 편집기 스크립트(Perlin fBm 타일, 높이 함수에서 노멀맵)</li><li>효과음: 필터링한 노이즈와 사인파를 실행 시 합성</li><li>규모: 런타임 C# 15개 파일 2,022줄, 편집기 C# 991줄, 셰이더 5개</li></ul></div></div></div>

@@ -180,7 +180,7 @@ details.dd>*{display:block}
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -188,6 +188,7 @@ details.dd>*{display:block}
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#eng">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu" id="menu"><summary>바로가기 ▾</summary><div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#eng">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
@@ -204,7 +205,6 @@ details.dd>*{display:block}
    <p class="uh-sub">Basys3 On-Device AI의 64→16→10 MLP 코어 추론을 Q8.8 정수 명세로 정하고, 같은 입력에서 세 구현이 hidden 16개, 점수 10개, 예측 class까지 비트 단위로 같은지 비교했습니다. 이 결과는 소프트웨어, 시뮬레이션, 구현 리포트 수준이며 실제 보드 실행이 아닙니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
    <p class="uh-note">시뮬레이션과 구현 리포트까지 확인했습니다.</p>
-   <div class="cta"><a class="btn pri" href="#eng">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <div class="vis"><svg viewBox="0 0 520 330" role="img" aria-label="Python, C, RTL 세 구현이 같은 연산 규칙을 따라 같은 결과 레코드를 내는 구조">
    <rect x="170" y="14" width="180" height="48" rx="6" fill="none" stroke="#c0c4ca"/><text x="260" y="36" text-anchor="middle" font-size="13" font-weight="700">ARITHMETIC-SPEC-v1</text><text x="260" y="53" text-anchor="middle" font-size="10" fill="#aaaeb4">Q8.8 정수 연산 규칙</text>
@@ -237,9 +237,9 @@ details.dd>*{display:block}
   <li><div><b>Vivado 구현 리포트 (100 MHz)</b><small>xc7a35tcpg236-1에서 route_design까지 실행해 리소스와 post-route 타이밍 리포트를 얻었습니다. 비트스트림은 만들지 않았습니다</small></div><span class="tag a">실행 기록</span></li>
   <li><div><b>물리 STM32 / Basys3 실행</b><small>실행하지 않음. 선택적 확장으로 남김</small></div></li>
  </ol>
-<div class="uh-moved"><div class="legend small"><span>자료의 종류</span><i class="ev rec">실행 기록</i><i class="ev rep">시뮬레이션</i><i class="ev con">설명용 그림</i></div></div></div></section>
+</div></section>
 
-<section class="scene" id="eng"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것입니다.</p><div class="head"><h3 class="uh-h">해결한 네 가지 문제</h3></div>
+<section class="scene" id="eng"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><div class="head"><h3 class="uh-h">해결한 네 가지 문제</h3></div>
  <div class="cards">
   <div class="card"><span class="k">문제 01</span><h3>예상과 달랐던 RTL 의미</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
   <div class="card"><span class="k">문제 02</span><h3>실제 모델이 닿지 않은 경계값</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>

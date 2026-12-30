@@ -15,7 +15,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 </script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);--r:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -23,6 +23,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
  <a class="brand" href="../../index.html">최상원</a>
  <nav aria-label="페이지 이동">
   <a class="hide-s" href="#overview">요약</a>
+  <a class="hide-s" href="#demo">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
     <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#demo">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c1">구조</a><a href="#uh-c2">핵심 코드</a><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
@@ -42,7 +43,6 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <h1 id="h0">FPGA 보드의 LED 16개 밝기를 C 펌웨어로 제어한 조명</h1>
    <p class="uh-sub">켜고 끄는 GPIO만 있는 보드에서, 100 µs Timer 인터럽트로 LED 16개의 밝기를 따로 만들었습니다. 하드웨어는 그대로 두고 C 펌웨어만으로 16가지 효과, 스위치·UART 제어, 120초 자동 공연까지 구현했습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
-   <div class="cta"><a class="btn pri" href="#demo">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
   <figure class="phone">
    <div class="phone-in">
@@ -90,12 +90,12 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     </ul>
    </div>
   </div>
-  <p class="legend small"><b>근거 표기</b> <i class="ev">실행 기록</i> 촬영·빌드 화면 · <i class="ev">시뮬레이션</i> 소스 규칙을 옮긴 화면(난수 포함) · <i class="ev">설명용 그림</i> 원리를 설명하는 도식입니다. 파형은 모두 설계값이며 계측기로 측정하지 않았습니다.</p>
+  
  </div>
 </section>
 
 <section class="scene night" id="demo" aria-labelledby="hd">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
   <div class="eyebrow">00 · 실제 보드 시연</div>
   <h3 class="uh-h" id="hd">보드에서 실제로 움직이는 모습</h3>
   <p class="lead">자동 공연, 스위치 전환, UART 제어를 Basys3 보드에서 시연한 영상입니다. 보드 영상과 터미널 영상은 따로 촬영했습니다.</p>

@@ -96,7 +96,6 @@
    <b>자료 종류 표시</b>
    <span><i class="ev rec">실행 기록</i> 작품을 실행해 캡처한 화면</span>
    <span><i class="ev gen">렌더·생성 이미지</i> AI 이미지 생성으로 만든 에셋</span>
-   <span><i class="ev cr">소스 값</i> 실제 소스의 설정값을 옮긴 표시</span>
    <span><i class="ev con">설명용 그림</i> 구조를 설명하는 그림</span>
   </div>
  </div>
@@ -180,7 +179,7 @@
     </tbody></table>
    </article>
   </div>
-  <p class="small mute src">수치·문구는 <code>src/data.js</code>의 <code>BIOMES</code> 정의입니다. 색 견본은 각 지역의 강조색·보조색·배경 색조 값입니다.<i class="ev cr">소스 값</i></p>
+  <p class="small mute src">수치·문구는 <code>src/data.js</code>의 <code>BIOMES</code> 정의입니다. 색 견본은 각 지역의 강조색·보조색·배경 색조 값입니다.</p>
  </div>
 </section>
 
@@ -191,7 +190,7 @@
   <p class="lead">생체 신호를 길게 누르면 원형 진행 표시가 차오르고, 소스에 정한 <code>scanDuration = 1.35</code>초가 지나면 스캔이 완료됩니다. 중간에 손을 떼면 진행이 0으로 돌아갑니다. 아래 버튼은 같은 규칙(<code>진행 += dt / 1.35</code>)만 옮긴 시연입니다.</p>
   <div class="grid2" style="align-items:center">
    <div class="panel live scanbox">
-    <h3>스캔 규칙 시연 <i class="ev cr">소스 값</i></h3>
+    <h3>스캔 규칙 시연 </h3>
     <div class="ring" id="ring" style="--deg:0deg"><button type="button" id="scanBtn" aria-describedby="scanHelp">길게 눌러 스캔</button></div>
     <p class="out" id="scanOut" aria-live="polite">버튼을 1.35초 이상 누르고 있으세요. (키보드: Space 또는 Enter를 누르고 있기)</p>
     <p class="small mute" id="scanHelp">실제 작품의 화면 효과(카메라 확대, 홀로그램 빔, 음향)는 이 시연에 포함되지 않습니다.</p>
@@ -247,7 +246,7 @@
     <tr><td data-l="생명체">신더 위습 군체</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">생성 이미지</td><td data-l="출현 조건">처음부터</td></tr>
     <tr><td data-l="생명체">이그니스 갑각 타이탄</td><td data-l="지역">진홍의 황무지</td><td data-l="표시 방식">절차 렌더(열화상)</td><td data-l="출현 조건">열화상 전환 후</td></tr>
    </tbody></table></div>
-  <p class="small mute src">종 구성과 출현 조건은 <code>src/data.js</code>의 <code>hiddenUntilInteraction</code> 값입니다. 절차 렌더 3종은 도시에에 “LIVE SENSOR RECONSTRUCTION // PROCEDURAL CANVAS” 표시가 붙습니다.<i class="ev cr">소스 값</i></p>
+  <p class="small mute src">종 구성과 출현 조건은 <code>src/data.js</code>의 <code>hiddenUntilInteraction</code> 값입니다. 절차 렌더 3종은 도시에에 “LIVE SENSOR RECONSTRUCTION // PROCEDURAL CANVAS” 표시가 붙습니다.</p>
  </div>
 </section>
 
@@ -319,13 +318,13 @@
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 <div class="panel">
-     <h4>다음에 확인할 것</h4>
+     
      <ul class="tick no">
-      <li>합성 음향의 실제 스피커 청감과 음량 밸런스</li>
-      <li>직접 조작해 본 느낌, 감상·창작 품질에 대한 평가 (<b>평가 전</b>)</li>
-      <li>실시간 플레이 영상(미확보), 장시간 플레이 성능, 4개 지역 전체를 이어서 실행한 성능</li>
-      <li>모바일·터치 기기와 Chrome 외 브라우저</li>
-      <li>완성도와 재미는 사람 평가로 확인(자동 점검과 별도)</li>
+      <li>합성 음향을 실제 스피커로 듣고 음량 균형을 확인하지 않았습니다.</li>
+      <li>직접 조작해 본 느낌과 감상·창작 품질은 평가받지 않았습니다.</li>
+      <li>실시간 플레이 영상은 없고, 장시간 플레이와 4개 지역을 이어서 실행한 성능은 확인하지 않았습니다.</li>
+      <li>모바일·터치 기기와 Chrome 외 브라우저에서는 확인하지 않았습니다.</li>
+      <li>완성도와 재미는 자동 점검으로 판단할 수 없어 사람의 평가가 필요합니다.</li>
      </ul>
     </div>
 </div>

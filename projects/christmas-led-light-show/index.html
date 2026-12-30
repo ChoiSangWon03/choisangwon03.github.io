@@ -89,7 +89,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     </ul>
    </div>
   </div>
-  <p class="legend small"><b>근거 표기</b> <i class="ev">실행 기록</i> 촬영·빌드 화면 · <i class="ev">시뮬레이션</i> 소스 규칙을 옮긴 화면 · <i class="ev">시뮬레이션</i> 난수 포함 · <i class="ev">설명용 그림</i> 원리를 설명하는 도식입니다. 파형은 모두 설계값이며 계측기로 측정하지 않았습니다.</p>
+  <p class="legend small"><b>근거 표기</b> <i class="ev">실행 기록</i> 촬영·빌드 화면 · <i class="ev">시뮬레이션</i> 소스 규칙을 옮긴 화면(난수 포함) · <i class="ev">설명용 그림</i> 원리를 설명하는 도식입니다. 파형은 모두 설계값이며 계측기로 측정하지 않았습니다.</p>
  </div>
 </section>
 
@@ -113,7 +113,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <h3 class="uh-h" id="heng">직접 풀어낸 다섯 가지 문제</h3>
   <p class="lead">무엇이 문제였고, 무엇을 선택했고, 어떤 결과가 되었는지를 한 줄씩 정리했습니다.</p>
   <ol class="eng">
-   <li><div class="en">01</div><div class="et"><h3>밝기를 만들 하드웨어가 없다</h3><span class="tag">Software PWM</span></div>
+   <li><div class="en">01</div><div class="et"><h3>밝기 제어 하드웨어의 부재</h3><span class="tag">Software PWM</span></div>
     <div class="ec"><b>문제</b>Vivado 하드웨어를 바꿀 수 없고, GPIO는 켜짐·꺼짐만 있음</div>
     <div class="ec"><b>선택</b>Timer 인터럽트 100 µs × 100 slot = 10 ms 주기. duty만큼 앞 slot에서 켬</div>
     <div class="ec r"><b>결과</b>LED 16개 × 0~100% 밝기, 설계상 100 Hz</div><a class="go" href="#s2">파형 보기</a></li>
@@ -125,7 +125,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
     <div class="ec"><b>문제</b>Main이 쓰는 중에 ISR이 읽으면 한 주기 안에 이전·새 패턴이 섞일 수 있음</div>
     <div class="ec"><b>선택</b>버퍼 2개. 비활성 버퍼에만 쓰고, PWM 주기 경계에서만 교체</div>
     <div class="ec r"><b>결과</b>패턴이 바뀌어도 한 주기는 항상 한 패턴</div><a class="go" href="#s3">단계 보기</a></li>
-   <li><div class="en">04</div><div class="et"><h3>UART를 기다리면 조명이 멈춘다</h3><span class="tag">Non-blocking</span></div>
+   <li><div class="en">04</div><div class="et"><h3>UART 대기와 조명 갱신</h3><span class="tag">Non-blocking</span></div>
     <div class="ec"><b>문제</b>입력 대기·송신 대기 동안 효과 갱신이 정지</div>
     <div class="ec"><b>선택</b>루프마다 1 byte만 수신, 송신은 2,048 byte 원형 큐로 분리</div>
     <div class="ec r"><b>결과</b>명령을 입력하는 동안에도 효과가 이어지며, 큐가 넘치면 글자를 버리고 알립니다</div><a class="go" href="#s5">UART 보기</a></li>
@@ -149,7 +149,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene night dim" id="s1" aria-labelledby="h1">
  <div class="wrap">
   <div class="eyebrow">01 · 구조</div>
-  <h3 class="uh-h" id="h1">하드웨어는 그대로, 일은 둘로 나눕니다</h3>
+  <h3 class="uh-h" id="h1">하드웨어 유지와 작업 분담</h3>
   <p class="lead">정해진 시간에 해야 하는 일은 Timer ISR에, 계산과 통신은 Main Loop에 두었습니다. <b>ISR에는 UART 문자열 출력과 조명 효과 계산을 넣지 않았습니다.</b></p>
   <figure class="sysfig">
    <svg viewBox="0 0 1100 380" role="img" aria-labelledby="sysT sysD">
@@ -181,7 +181,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <div class="stick"><div class="wrap">
    <div class="head">
     <div class="eyebrow">02 · Software PWM</div>
-    <h3 class="uh-h" id="h2">10 ms를 100칸으로 나눠 밝기를 만듭니다</h3>
+    <h3 class="uh-h" id="h2">10 ms를 100칸으로 나눈 밝기 제어</h3>
     <p class="lead">Timer가 100 µs마다 인터럽트를 걸면 그 한 번이 slot 하나입니다. 100 slot이 PWM 한 주기(10 ms)이고, duty가 <i>d</i>인 LED는 앞 <i>d</i> slot 동안 HIGH입니다.</p>
    </div>
    <div class="lab needs-js" id="lab">
@@ -215,7 +215,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene night dim" id="s3" aria-labelledby="h3">
  <div class="wrap">
   <div class="eyebrow">03 · PWM 테이블과 Double Buffering</div>
-  <h3 class="uh-h" id="h3">ISR이 할 계산을 Main에서 미리 끝냅니다</h3>
+  <h3 class="uh-h" id="h3">ISR 계산의 Main 사전 처리</h3>
   <p class="lead">Main이 slot마다 켜야 할 LED를 16 bit GPIO 마스크로 만들어 두면, ISR은 배열 한 칸을 읽어 그대로 출력합니다. 읽는 중인 테이블은 고치지 않고, 비활성 버퍼에만 씁니다.</p>
   <div class="dbuf needs-js" id="dbuf">
    <div class="hd"><b id="bt"></b><span class="ev-note"><i class="ev">개념</i> 동작 원리 도식</span></div>
@@ -227,7 +227,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
    <ol class="printonly small" id="bAll"></ol>
   </div>
   <noscript><p class="small">4단계: ① ISR이 활성 버퍼 A를 읽음 → ② Main이 비활성 버퍼 B를 작성 → ③ 작성이 끝나면 buffer_ready=1, 주기 끝까지 대기 → ④ slot 99 출력 직후 active_buffer를 B로 교체.</p></noscript>
-  <h3 class="mt"><code>volatile</code>과 일관성 규칙은 역할이 다릅니다</h3>
+  <h3 class="mt">volatile과 일관성 규칙의 역할</h3>
   <ul class="pl">
    <li><code>volatile</code>: ISR과 Main이 함께 보는 값(<code>interrupt_count</code>, <code>pwm_table</code>, <code>active_buffer</code>, <code>buffer_ready</code>, <code>running_flag</code>)의 읽기·쓰기를 컴파일러가 생략하지 않게 합니다. 여러 값을 한 번에 안전하게 바꿔 주지는 않습니다.</li>
    <li>일관성 규칙: Main은 <code>buffer_ready == 0</code>일 때만 새 테이블을 쓰고, 다 쓴 뒤 1로 올립니다. ISR은 slot 99를 출력한 직후에만 <code>active_buffer</code>를 바꾸고 0으로 내립니다.</li>
@@ -238,7 +238,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 <section class="scene night has-track" id="s4" aria-labelledby="h4">
  <div class="wrap">
   <div class="eyebrow">04 · 16가지 효과와 120초 공연</div>
-  <h3 class="uh-h" id="h4">led_state와 bright[]가 모양과 밝기를 만듭니다</h3>
+  <h3 class="uh-h" id="h4">led_state와 bright[]로 정하는 모양과 밝기</h3>
   <p class="lead">효과는 두 값으로 표현됩니다. <code>led_state</code>는 어떤 LED를 쓸지 정하는 16 bit 마스크, <code>bright[]</code>는 LED별 밝기입니다. 아래는 소스의 갱신 규칙을 그대로 옮긴 시뮬레이터이며, 터미널에 명령을 입력하면 UART 제어와 같은 방식으로 반응합니다.</p>
   <div class="sim needs-js" id="sim">
    <div class="simtop">
@@ -497,7 +497,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
   <figure class="shot"><img class="zoomable" src="media/vitis-build.png" alt="Vitis에서 빌드에 성공한 화면" data-cap="개발 당시 Vitis 빌드 성공 화면" loading="lazy"><figcaption><b>빌드 화면.</b> 개발 당시의 Vitis 화면입니다. <i class="ev">실행 기록</i></figcaption></figure></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div id="d6"><h3>고찰 및 향후 개선</h3><p>아래 항목은 아직 구현하지 않았습니다.</p><table class="stack"><thead><tr><th>개선 과제</th><th>현재 상태와 방향</th></tr></thead><tbody>
+<div id="d6"><p>아래 항목은 아직 구현하지 않았습니다.</p><table class="stack"><thead><tr><th>개선 과제</th><th>현재 상태와 방향</th></tr></thead><tbody>
    <tr><td><b>PWM 테이블 생성 연산 최적화</b></td><td>지금은 slot마다 나눗셈을 반복합니다.</td></tr>
    <tr><td><b>PWM 주기·ISR 실행 시간 계측</b></td><td>10 ms·100 Hz는 설계 계산값이며 로직 분석기로 실측하지 않았습니다.</td></tr>
    <tr><td><b>UART RX 인터럽트·Ring Buffer</b></td><td>지금은 polling으로 루프마다 1 byte를 읽습니다.</td></tr>

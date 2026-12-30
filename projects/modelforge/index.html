@@ -156,10 +156,10 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">결과가 비었거나 실패하면 그럴듯한 도형을 대신 보여 주지 않고 오류를 알리도록 설계했습니다.</p>
  <p>이미지를 3D로 바꾸는 데모 중에는 처리를 외부 API에 맡기고, 실패해도 그럴듯한 기본 도형을 보여 주는 경우가 있습니다. ModelForge에서는 이미지가 어디에 저장되는지, 지금 어느 단계인지, 화면의 메시가 정말 모델이 만든 것인지 사용자가 확인할 수 있게 하려 했습니다.</p>
  <div class="cols4">
-  <div class="box yes"><span class="m">TRIPOSR</span><h3>메시를 만든다</h3><p>신경망이 CUDA에서 3D 형상을 추론해 GLB를 만듭니다. 화면에 보이는 결과는 모두 여기서 나옵니다.</p></div>
-  <div class="box"><span class="m">OLLAMA · QWEN3-VL</span><h3>의미를 읽는다</h3><p>이미지 속 물체를 부품 목록과 생성 계획으로 풀어 줍니다. 메시를 직접 만들지는 않습니다.</p></div>
-  <div class="box"><span class="m">IMG2THREEJS</span><h3>명세를 검증한다</h3><p>스키마 생성·검증과 절차형 Three.js 소스, 결과 리뷰 절차를 제공합니다(Apache-2.0, 저장소에 포함).</p></div>
-  <div class="box"><span class="m">THREE.JS</span><h3>보여 주고 내보낸다</h3><p>생성된 GLB를 <code>GLTFLoader</code>로 불러와 회전·와이어프레임으로 확인하고 파일로 내보냅니다.</p></div>
+  <div class="box yes"><span class="m">TRIPOSR</span><h3>메시 생성</h3><p>신경망이 CUDA에서 3D 형상을 추론해 GLB를 만듭니다. 화면에 보이는 결과는 모두 여기서 나옵니다.</p></div>
+  <div class="box"><span class="m">OLLAMA · QWEN3-VL</span><h3>의미 해석</h3><p>이미지 속 물체를 부품 목록과 생성 계획으로 풀어 줍니다. 메시를 직접 만들지는 않습니다.</p></div>
+  <div class="box"><span class="m">IMG2THREEJS</span><h3>명세 검증</h3><p>스키마 생성·검증과 절차형 Three.js 소스, 결과 리뷰 절차를 제공합니다(Apache-2.0, 저장소에 포함).</p></div>
+  <div class="box"><span class="m">THREE.JS</span><h3>표시와 내보내기</h3><p>생성된 GLB를 <code>GLTFLoader</code>로 불러와 회전·와이어프레임으로 확인하고 파일로 내보냅니다.</p></div>
  </div>
  <table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
   <tr><td data-l="구성">구성</td><td data-l="내용">React 19 UI, Node.js·Express 로컬 작업 서버, Python 워커(TripoSR), Ollama 비전 모델, Three.js·React Three Fiber 뷰어</td></tr>
@@ -270,8 +270,8 @@ upstream img2threejs validation: pass</div>
 <div id="evidence"><h3>무엇이 확인됐고, 무엇은 아닌가</h3><div class="scroll"><table class="ev-t stack"><thead><tr><th>항목</th><th>소스 확인</th><th>실행 기록</th><th>비고</th></tr></thead><tbody id="evT"></tbody></table></div></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div id="limits"><h3>아직 하지 못한 것</h3><div class="cols">
-  <div class="box no"><h3>다음에 개선할 점</h3><ul><li>단일 시점 이미지 방식이라 가려진 형상의 복원은 제한적입니다.</li><li>출력에는 분리, watertight, 표면 노이즈 문제가 남습니다.</li><li>얼굴 세부, 머리카락, 바퀴살, 가는 관, 작은 기계 부품은 잘 표현하지 못합니다.</li><li>흰 배경이 아닌 사진의 배경 제거는 지원하지 않습니다.</li><li>NVIDIA 외 GPU와 CPU 전용 추론은 확인하지 않았습니다.</li><li>첫 설치에는 uv, 패키지, 체크포인트 다운로드가 필요합니다(오프라인 설치 없음).</li><li>Windows Smart App Control이 Python 네이티브 확장을 막을 수 있습니다.</li></ul></div>
+<div id="limits"><div class="cols">
+  <div class="box no"><ul><li>단일 시점 이미지 방식이라 가려진 형상의 복원은 제한적입니다.</li><li>출력에는 분리, watertight, 표면 노이즈 문제가 남습니다.</li><li>얼굴 세부, 머리카락, 바퀴살, 가는 관, 작은 기계 부품은 잘 표현하지 못합니다.</li><li>흰 배경이 아닌 사진의 배경 제거는 지원하지 않습니다.</li><li>NVIDIA 외 GPU와 CPU 전용 추론은 확인하지 않았습니다.</li><li>첫 설치에는 uv, 패키지, 체크포인트 다운로드가 필요합니다(오프라인 설치 없음).</li><li>Windows Smart App Control이 Python 네이티브 확장을 막을 수 있습니다.</li></ul></div>
   <div class="box yes"><h3>아직 없는 것 (미구현)</h3><ul><li>Smart App Control과 호환되는 서명된 Python 런타임 경로는 검증하지 않았습니다.</li><li>완료된 단계를 건너뛰는 단계별 재개는 없습니다.</li><li>다중 시점 참조 이미지 입력은 없습니다.</li><li>토폴로지 보정과 출력 가능성 보고는 없습니다.</li><li>명시적 보존 설정이 있는 작업 라이브러리는 없습니다.</li><li>재배포 가능한 샘플 이미지로 하는 종단 간 자동 테스트는 없습니다.</li></ul></div>
  </div></div>
 </div>

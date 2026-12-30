@@ -243,10 +243,10 @@ details.dd>*{display:block}
 
 <section class="scene" id="eng"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 시연은 웹 브라우저에서 다시 계산한 것이며 실물 동작이 아닙니다.</p><div class="head"><div class="eyebrow">Engineering</div><h3 class="uh-h">해결한 네 가지 문제</h3></div>
  <div class="cards">
-  <div class="card"><span class="k">문제 01</span><h3>RTL의 실제 의미가 예상과 달랐다</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
-  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 경계를 밟지 않았다</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
-  <div class="card"><span class="k">문제 03</span><h3>음수에서 C의 시프트가 달라질 수 있다</h3><p>floor를 <code>-((-v+255)/256)</code>로 정의해 시프트 의존을 없애고, 이 상수만 바꾼 C가 검증에서 실패하는지 확인했습니다.</p></div>
-  <div class="card"><span class="k">문제 04</span><h3>검증기가 틀린 결과를 통과시킬 수 있었다</h3><p>검증기의 틈 세 가지를 찾아 v2 검증기로 고치고, 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했습니다.</p></div>
+  <div class="card"><span class="k">문제 01</span><h3>예상과 달랐던 RTL 의미</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
+  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 닿지 않은 경계값</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
+  <div class="card"><span class="k">문제 03</span><h3>음수에 대한 C 시프트 차이</h3><p>floor를 <code>-((-v+255)/256)</code>로 정의해 시프트 의존을 없애고, 이 상수만 바꾼 C가 검증에서 실패하는지 확인했습니다.</p></div>
+  <div class="card"><span class="k">문제 04</span><h3>틀린 결과를 통과시킬 수 있던 검증기</h3><p>검증기의 틈 세 가지를 찾아 v2 검증기로 고치고, 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했습니다.</p></div>
  </div>
  <div class="panel link-panel" style="margin-top:22px"><div><h3>Basys3 On-Device AI와의 관계</h3><p class="mute" style="margin:6px 0 0">여기서 검증한 RTL 코어는 Basys3 프로젝트 원본과 byte-identical 사본입니다. 같은 코어는 해당 프로젝트에서 실제 Basys 3 보드로 학습·추론까지 실행했습니다. 이 페이지의 검증과 보드 실행은 별개의 증거이고, 그 프로젝트의 93% 정확도는 여기서 쓴 seed-42 초기 가중치의 성능이 아닙니다.</p><p class="hash" style="margin:8px 0 0">RTL 코어 SHA-256 2152f7b78c65325e0aa63ee46e55b9e8ac0aea01675fadaabf4423b2043f4a03</p></div><a class="btn pri" href="../basys3-ondevice-ai/index.html">Basys3 프로젝트 보기</a></div>
 </div></section>
@@ -312,7 +312,7 @@ details.dd>*{display:block}
  <div class="scroll mxwrap"><table class="mxt cov"><thead><tr><th>주입한 C 결함</th><th>digits</th><th>directed</th><th>fuzz</th><th>diag +</th><th>diag −</th><th>diag 공식</th><th>helpers</th></tr></thead><tbody><tr><td>음수 floor를 0 방향 절삭으로 <span class="mono small mute">floor_truncates_toward_zero</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td></tr><tr><td>hidden 상한을 32766으로 <span class="mono small mute">hidden_sat_at_32766</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="y">검출</td></tr><tr><td>동점 때 마지막 index 선택 <span class="mono small mute">argmax_last_wins</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td></tr><tr><td>output 편향을 128만 곱함 <span class="mono small mute">output_bias_alignment_128</span></td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td></tr><tr><td>hidden 편향에 256 곱함 <span class="mono small mute">hidden_bias_scaled</span></td><td class="y">검출</td><td class="y">검출</td><td class="y">검출</td><td class="n">-</td><td class="n">-</td><td class="y">검출</td><td class="n">-</td></tr></tbody></table></div>
 </div></section>
 
-<section class="scene" id="s5"><div class="wrap"><div class="head"><div class="eyebrow">Scene 05 · 검증기의 검증</div><h3 class="uh-h">검증기가 틀린 결과를 통과시킬 수 있었다</h3><p class="lead">별도 검토에서 산술은 맞아도 검증기가 틀린 결과를 통과시키는 틈 세 가지가 발견되었습니다. 산술 의미, 가중치, RTL, 결과 값은 바뀌지 않았고 검증기만 v2로 고쳤습니다.</p></div>
+<section class="scene" id="s5"><div class="wrap"><div class="head"><div class="eyebrow">Scene 05 · 검증기의 검증</div><h3 class="uh-h">틀린 결과를 통과시킬 수 있던 검증기</h3><p class="lead">별도 검토에서 산술은 맞아도 검증기가 틀린 결과를 통과시키는 틈 세 가지가 발견되었습니다. 산술 의미, 가중치, RTL, 결과 값은 바뀌지 않았고 검증기만 v2로 고쳤습니다.</p></div>
  <div class="grid3">
   <div class="pcard"><b class="n">P1</b><div><b>형식 확인 없음</b><p>comparator가 어떤 두 개의 M 레코드든 받아들였고, 단계 이름과 word 수는 확인하지 않았습니다.</p></div></div>
   <div class="pcard"><b class="n">P2</b><div><b>순서 확인 없음</b><p>레코드를 id로 찾아 비교해서, 파일 안의 순서가 0..n−1인지는 보지 않았습니다.</p></div></div>
@@ -403,12 +403,12 @@ details.dd>*{display:block}
  </div></details>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<details class="dd" id="d5" open><summary><b>재현 방법과 개선할 점</b><span>다음에 확인할 것</span></summary><div class="ddb">
-  <h4>다음에 확인할 것</h4><ul class="lim"><li>물리 Basys3·STM32 실행, ARM 런타임</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)</li><li>지금 가중치는 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아닙니다.</li></ul>
+<div id="d5">
+  <ul class="lim"><li>물리 Basys3·STM32 보드와 ARM 런타임에서는 실행하지 않았습니다.</li><li>링크된 펌웨어의 flash, 최대 stack, peak RAM, 전력은 재지 않았습니다.</li><li>I/O 타이밍, Fmax, 모델 품질(정확도)은 확인하지 않았습니다.</li><li>지금 가중치는 seed-42 초기값이며 Basys3 프로젝트의 93% 모델이 아닙니다.</li></ul>
   <p class="small mute">검증 과정의 중간 파일 일부는 남기지 않아 그 시점을 그대로 재구성할 수는 없습니다.</p>
   <h4 style="margin-top:14px">다시 돌려 본 것</h4><ul class="lim"><li>Windows + MinGW gcc 9.5.0에서 Python 표준 라이브러리와 C 컴파일러만으로 시험 입력 해시, reference 기대 해시, C(-O0·-O2) byte 일치를 확인하는 스크립트 실행(저장소 기록)</li><li>RTL/XSim, Vivado, 호스트 성능은 작성자 환경 전용이며 2026-10 기록값입니다</li></ul>
   <h4 style="margin-top:14px">데이터 출처</h4><p class="small mute">digits 입력은 UCI Optical Recognition of Handwritten Digits(CC BY 4.0)의 파생입니다. 시연 영상은 없습니다. 하드웨어를 실행하지 않았기 때문입니다.</p>
- </div></details>
+ </div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>

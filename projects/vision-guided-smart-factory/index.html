@@ -89,19 +89,19 @@
     <li>화면 품질에 대한 사람의 평가</li>
    </ul></div>
   </div>
- <div class="uh-moved"><p class="legend"><span class="ev rec">실행 기록</span> 시험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 규칙과 상수를 구현<span class="ev sim">시뮬레이션</span> 가상 모델<span class="ev con">설명용 그림</span> 설명용</p></div></div>
+ <div class="uh-moved"><p class="legend"><span class="ev rec">실행 기록</span> 시험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 규칙과 상수를 구현<span class="ev con">설명용 그림</span> 설명용</p></div></div>
 </section>
 
 <section class="scene dim" id="s1" aria-labelledby="h1s">
  <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 결과와 화면은 시뮬레이션입니다.</p>
   
   <h3 class="uh-h" id="h1s">부품이 지나가는 길</h3>
-  <p class="lead">입력부터 배출까지 순서대로 진행합니다. 앞 단계의 조건이 맞아야 다음 단계로 넘어가고, 조건을 판단할 수 없으면 라인이 FAULT 상태로 일시정지합니다. <span class="ev code">코드</span></p>
+  <p class="lead">입력부터 배출까지 순서대로 진행합니다. 앞 단계의 조건이 맞아야 다음 단계로 넘어가고, 조건을 판단할 수 없으면 라인이 FAULT 상태로 일시정지합니다.</p>
   <div class="flow" aria-label="라인 흐름">
    <span>입력 공급</span><i>→</i><span>합성 광학 검사</span><i>→</i><span>로봇 분류</span><i>→</i><span class="hl">A/B 버퍼</span><i>→</i><span>조립(클램프·프레스)</span><i>→</i><span>기하 QC</span><i>→</i><span>PASS / REJECT 배출</span>
   </div>
   <div class="grid2">
-   <div class="box"><h3>멈추는 조건 <span class="ev code">소스</span></h3><ul>
+   <div class="box"><h3>멈추는 조건</h3><ul>
     <li>QC 측정값을 판단할 수 없는 UNKNOWN은 PASS로 보내지 않고 FAULT HOLD</li>
     <li>슬라이더로 부품을 집을 때 위치 차이가 2 mm를 넘으면 FAULT</li>
     <li>버퍼가 가득 차거나 부품 쌍이 없으면 WAIT로 유지</li>
@@ -262,7 +262,7 @@
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <h3 id="d4">설계 판단</h3>
   <div class="grid2">
-   <div class="box"><h3>UNKNOWN은 PASS가 아니다</h3><p>판단할 수 없는 측정을 PASS로 보내면 오류가 숨습니다. FAULT HOLD로 멈추면 불확실함이 바로 드러납니다.</p></div>
+   <div class="box"><h3>UNKNOWN 판정의 처리</h3><p>판단할 수 없는 측정을 PASS로 보내면 오류가 숨습니다. FAULT HOLD로 멈추면 불확실함이 바로 드러납니다.</p></div>
    <div class="box"><h3>누계와 현재 수를 분리</h3><p><code>Sorted</code>는 누계이고 <code>Inventory</code>는 소비 전 버퍼입니다. 두 값이 다르다는 점을 문서에 남겼습니다.</p></div>
    <div class="box"><h3>예약과 소비를 나눔</h3><p>예약한 부품은 소비 전까지 자리를 차지하고, 소비는 한 번만 인정됩니다. 중복 소비가 구조적으로 막힙니다.</p></div>
    <div class="box"><h3>검증을 층으로 분리</h3><p>단위 → GPU PlayMode → 빌드 플레이어의 자동 시나리오 → OS 포인터 자동 입력을 각각 기록하고, 서로의 증거로 쓰지 않습니다.</p></div>

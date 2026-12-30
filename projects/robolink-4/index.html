@@ -53,7 +53,7 @@
  <div class="grid4">
   <div class="card"><div class="kv">무엇을</div><h3>USB-C 전원 제어 기판</h3><p>MCU 1개, CAN 트랜시버 2개, RS-485 트랜시버 1개, 디버그 커넥터와 LED. 5 V 입력을 3.3 V로 내려 모두 공급합니다.</p></div>
   <div class="card"><div class="kv">어떤 문제를</div><h3>작은 면적의 전원·보호·통신</h3><p>입력 보호와 전원 변환 경로를 짧게 유지하면서 통신 라인 3계통의 보호·종단을 점퍼로 선택하게 해야 했습니다.</p></div>
-  <div class="card"><div class="kv">어떤 판단을</div><h3>규칙은 두고 설계를 바꿨다</h3><p>DRC 위반이 나면 간격 규칙을 완화하지 않고 커넥터를 교체했고, 자료가 없는 값은 UNKNOWN으로 남겼습니다.</p></div>
+  <div class="card"><div class="kv">어떤 판단을</div><h3>규칙을 유지한 설계 변경</h3><p>DRC 위반이 나면 간격 규칙을 완화하지 않고 커넥터를 교체했고, 자료가 없는 값은 UNKNOWN으로 남겼습니다.</p></div>
   <div class="card"><div class="kv">어디까지 검증했나</div><h3>설계 검사까지, 실물은 없음</h3><p>ERC와 DRC 위반 0, 설계 요구 조건 대조, PC 모의 펌웨어 시험까지 했습니다. 제작과 측정, SPICE는 하지 않았습니다.</p></div>
  </div>
  <h3 style="margin:36px 0 10px">기술별 역할</h3>
@@ -113,7 +113,7 @@
 
  <div id="s5" style="margin-top:64px"><h3>다섯 번의 실패와 수정 <i class="ev">실행 기록</i></h3><p class="mute" style="max-width:68ch">설계 중 실제로 막힌 다섯 지점입니다. 어떤 값이 어떤 기준에 어긋났는지, 무엇을 바꾸고 무엇을 바꾸지 않았는지, 끝에 무엇이 남았는지를 적었습니다.</p>
  <div class="tl">
-  <details data-n="1" open><summary><b>USB-C 커넥터가 구멍 간격 기준에 걸렸다</b><span>규칙은 두고 부품을 바꿨습니다</span></summary><div class="body">
+  <details data-n="1" open><summary><b>USB-C 커넥터의 구멍 간격 기준 위반</b><span>규칙은 두고 부품을 바꿨습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>기존 후보 커넥터(GCT USB4105-GF-A) 주변에서 DRC <code>hole_clearance</code> 위반 4건. 구멍 간격 기준은 0.25 mm인데 실제 값은 0.194 mm였습니다.</p></div>
    <div><h4>판단</h4><p>이 기판에는 서로 다른 두 간격 기준이 있습니다. <b>구멍 가장자리 간격 0.25 mm</b>와 <b>구리 간격 0.20 mm</b>입니다. 규칙을 완화하거나 예외를 두지 않고, 후보를 두 기준으로 모두 따져 가렸습니다.</p></div>
    <div class="wide scroll"><table><thead><tr><th>후보</th><th>판정</th><th>근거 (명목 수치)</th></tr></thead><tbody>
@@ -129,11 +129,11 @@
    <div><h4>조치</h4><p>저장된 PCB에서 실제 구리 경로의 길이·층·비아 수를 추출해 비교하고, 회로·부품값·U2 위치는 유지한 채 C1/C2/L1/R60의 위치와 연결만 국소 수정했습니다. 첫 후보는 L1과 PG 배선이 충돌해 간격 위반이 났고, 실패를 남긴 채 두 번 고쳐 최종 검사에서 위반 0이 되었습니다.</p></div>
    <div class="wide"><h4>구리 경로 길이 (기록, 막대는 설명용) <i class="ev">실행 기록</i></h4><div class="bars"><div class="bar"><span>C1 → U2 VIN</span><i><u style="width:70.12622720897616%"></u><s style="width:32.19431340048451%"></s></i><em>이전 5.500 mm → 수정 후 2.525 mm</em></div><div class="bar"><span>SW → L1</span><i><u style="width:59.79854647456331%"></u><s style="width:35.075863827616985%"></s></i><em>이전 4.690 mm → 수정 후 2.751 mm</em></div><div class="bar"><span>L1 → C2</span><i><u style="width:68.02244039270687%"></u><s style="width:50.84788983807217%"></s></i><em>이전 5.335 mm → 수정 후 3.988 mm</em></div><div class="bar"><span>C2 → VOS</span><i><u style="width:100%"></u><s style="width:77.45760550809639%"></s></i><em>이전 7.843 mm → 수정 후 6.075 mm</em></div></div><p class="small mute"><span style="color:var(--mg)">■</span> 이전 후보 · <span style="color:var(--cy)">■</span> 수정 후. C1 GND → U2 GND는 이전에 길이를 특정할 수 없었고 수정 후 3.275 mm의 명시 경로가 되었습니다. 같은 기준의 감소율은 만들지 않았습니다.</p></div>
    <div class="wide"><h4>다음에 개선할 점</h4><p>입력 루프 면적 4.97 mm²는 도형 근사값입니다. 전류 분포, 리플, 안정성, EMI, 열은 아직 확인하지 않았습니다.</p></div></div></details>
-  <details data-n="3"><summary><b>세라믹 커패시터의 유효 용량을 입증하지 못했다</b><span>부품은 유지하고 '미확인'으로 기록했습니다</span></summary><div class="body">
+  <details data-n="3"><summary><b>세라믹 커패시터의 유효 용량 미입증</b><span>부품은 유지하고 '미확인'으로 기록했습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>C1(TDK C3216X7R1E106K160AB, 10 µF 25 V X7R)과 C2(TDK C2012X7S1A226M125AC, 22 µF 10 V X7S)가 TPS62902의 최소 유효 용량(입력 3 µF 이상, 출력 10 µF 이상)을 실제 동작 조건에서 만족하는지 알 수 없었습니다.</p></div>
    <div><h4>판단</h4><p>설계 오류가 아니라 <b>자료 부족</b>이었습니다. 허용오차와 온도 계수만 적용한 계산은 C1 7.65 µF, C2 13.728 µF였고, 요구를 만족하려면 DC 바이어스 후 용량 유지율이 C1 39.2 %, C2 72.8 % 이상이어야 했습니다. 이를 입증할 정량 자료와 공식 SPICE 모델이 없었고, 용량 값만 키우면 근거 없이 배치 문제만 옮겨 가서, 부품은 그대로 두고 확인 안 된 가정으로 남겼습니다.</p></div>
    <div class="wide"><h4>결과와 개선할 점</h4><p>'미달이 확인된 것도, 충족이 입증된 것도 아님'. C1/C2 유효 용량은 UNKNOWN입니다. 자료로 미달이 확인되면 확정 범위와 무관하게 수정해야 합니다.</p></div></div></details>
-  <details data-n="4"><summary><b>검증 도구가 먼저 틀렸다</b><span>설계 성공으로 세지 않고 도구를 고쳤습니다</span></summary><div class="body">
+  <details data-n="4"><summary><b>검증 도구의 오류</b><span>설계 성공으로 세지 않고 도구를 고쳤습니다</span></summary><div class="body">
    <div><h4>증상</h4><p>검증 스크립트가 KiCad Python API 세 곳(문자열 변환, 속성 읽기, 보드 두께)에서 오류를 냈습니다.</p></div>
    <div><h4>조치와 결과</h4><p>원인은 API 차이였습니다. CAD 파일은 바꾸지 않고, 저장된 파일을 직접 읽도록 도구를 고쳐 최종 검사를 종료 코드 0으로 확인했습니다. 도구 오류는 설계 검증 성공으로 세지 않았습니다.</p></div></div></details>
   <details data-n="5"><summary><b>USB CDC 전송과 Stop 저전력 정책의 충돌</b><span>전송이 끝나지 않으면 Stop 진입을 보류합니다</span></summary><div class="body">

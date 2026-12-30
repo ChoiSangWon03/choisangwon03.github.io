@@ -271,7 +271,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <dl class="out" id="simOut" aria-live="polite"></dl>
  </div>
  <p class="note">검색 근거가 있어도 모델이 그것을 확인된 근거로 고르지 못하면 <code>EVIDENCE_FOUND_UNRESOLVED</code>로 표시합니다. "근거를 찾았지만 이 답을 뒷받침한다고 확인하지는 못했다"는 뜻이며, 근거를 보여 주되 확인된 것처럼 꾸미지 않기 위한 세 번째 상태입니다.</p>
- <h3 style="margin:36px 0 8px">임베딩 캐시도 믿지 않는다</h3>
+ <h3 style="margin:36px 0 8px">임베딩 캐시 검증</h3>
  <p class="mute">임베딩 캐시 값은 그대로 믿지 않고, 아래 같은 잘못된 값은 걸러 냈습니다.</p>
  <ul>
   <li>깨진 JSON, 형식 오류, 숫자가 아닌 원소, 차원 불일치, NaN, ±inf</li>
@@ -305,8 +305,8 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
 
  <div class="cols">
-  <div class="box"><h3>저장소 문서에 적힌 개선할 점</h3><ul><li>복잡하고 밀집된 표는 잘 읽지 못합니다(PDF 텍스트 선형화 문제).</li><li>semantic 유사도와 직접 근거를 가려내는 데 한계가 있습니다.</li><li>근거 선택은 로컬 모델 판단과 표본 변동의 영향을 받습니다.</li><li>semantic 경로는 캐시 기준으로 질문당 약 2초가 걸립니다.</li><li>Ollama 모델 revision이 바뀌어도 임베딩 캐시는 자동으로 무효화되지 않습니다.</li><li>프롬프트 인젝션 방어는 제한적입니다.</li></ul></div>
-  <div class="box"><h3>다음에 확인할 것</h3><ul><li>macOS/Linux에서의 전체 시험 통과 (Windows만 기록)</li><li>개발 종료 뒤 LM358 benchmark와 Ollama·bge-m3 경로의 전체 재실행</li><li>실제 벤더 PDF로 찍은 화면 (재배포 권리가 확인되지 않아 저장소·페이지 모두에서 제외)</li><li>여러 실제 문서 유형의 private 검증 내용 (저장소가 의도적으로 비공개)</li></ul></div>
+  <div class="box"><ul><li>복잡하고 밀집된 표는 잘 읽지 못합니다(PDF 텍스트 선형화 문제).</li><li>semantic 유사도와 직접 근거를 가려내는 데 한계가 있습니다.</li><li>근거 선택은 로컬 모델 판단과 표본 변동의 영향을 받습니다.</li><li>semantic 경로는 캐시 기준으로 질문당 약 2초가 걸립니다.</li><li>Ollama 모델 revision이 바뀌어도 임베딩 캐시는 자동으로 무효화되지 않습니다.</li><li>프롬프트 인젝션 방어는 제한적입니다.</li></ul></div>
+  <div class="box"><ul><li>macOS/Linux에서의 전체 시험 통과 (Windows만 기록)</li><li>개발 종료 뒤 LM358 benchmark와 Ollama·bge-m3 경로의 전체 재실행</li><li>실제 벤더 PDF로 찍은 화면 (재배포 권리가 확인되지 않아 저장소·페이지 모두에서 제외)</li><li>여러 실제 문서 유형의 private 검증 내용 (저장소가 의도적으로 비공개)</li></ul></div>
  </div>
  <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>비고</th></tr></thead><tbody id="scope"></tbody></table></div>
 </div>
@@ -341,13 +341,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
 
 
-<section class="scene dim" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
- <h2>다른 사례 연구</h2>
- <div class="rel"><div><div style="margin-bottom:6px"><span class="ev sw" title="소프트웨어를 실제로 실행해 확인">실행 기록</span></div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">AI 코딩 에이전트를 한 화면에서 실행하고 관찰하는 Windows 작업대. 무엇을 믿고 무엇을 UNKNOWN으로 둘지 정한 사례입니다.</p></div>
-  <a class="btn" href="../conflux/index.html">사례 연구 보기</a></div>
- <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
-  <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
-</div></section>
+
  </article>
 </div>
 </main>

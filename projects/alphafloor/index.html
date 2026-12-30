@@ -281,16 +281,16 @@ article h2+p{color:var(--ink2);max-width:66ch}
  </div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<h3 style="margin:36px 0 8px">다음에 개선할 점</h3>
+
  <div class="cols">
   <div class="box"><h3>데이터·기능</h3><ul><li>지금 시세는 IEX만 씁니다(미국 전체 통합 시세 미연결).</li><li>지금 차트는 분석할 때 조회한 일봉입니다(실시간 스트리밍 없음).</li><li>IR/RSS·FRED는 연결하지 않았고, 거시 에이전트(MACRO)에는 근거가 없습니다.</li><li>지금 에이전트는 서로의 의견을 읽지 않고 따로 분석합니다.</li><li>분석에는 로컬 모델과 하드웨어에 따라 수 분이 걸립니다.</li></ul></div>
-  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 스위트 없음(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>)</li><li>근거 ID 존재만 검사, 주장과 근거의 내용 일치는 미검사</li><li>LLM 출력의 정확도·수익성 평가 기록 없음</li><li>사용자 인증·외부 배포 보안 구성 없음 — 외부 배포하지 않음</li><li>라이선스 미정</li></ul></div>
+  <div class="box"><h3>검증·운영</h3><ul><li>자동화 테스트 모음은 없습니다(검증 명령은 <code>doctor</code>·<code>typecheck</code>·<code>build</code>).</li><li>근거 ID가 있는지만 검사하고, 주장과 근거의 내용이 맞는지는 검사하지 않습니다.</li><li>LLM 출력의 정확도와 수익성을 평가한 기록은 없습니다.</li><li>사용자 인증과 외부 배포용 보안 구성이 없어 외부에 배포하지 않았습니다.</li><li>라이선스는 정하지 않았습니다.</li></ul></div>
  </div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
 <p>AI를 적극 활용했고, 기획과 방향은 제가 정했습니다.</p>
-<div id="role"><h3>AI와 함께 만든 첫 포트폴리오</h3><p>'만들고 싶은 것'과 '연구 도구로 쓸 수 있는지'를 보고 방향을 정했고, AI 코딩 도구를 적극적으로 썼습니다. 생성된 코드는 그대로 받지 않고 Provider 응답, 스택 트레이스, TypeScript 검사, 빌드로 반복해서 확인했습니다.</p><p>지킨 원칙은 세 가지입니다. 동작하는 기능은 보호하고, 실패를 가짜 데이터로 숨기지 않고, 문서에는 구현한 것만 씁니다.</p></div>
+<div id="role"><p>생성된 코드는 그대로 쓰지 않고 응답, 오류 기록, 타입 검사, 빌드로 반복해서 확인했습니다.</p></div>
 </div>
 </div></section>
 
@@ -314,15 +314,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
 
 
-<section class="scene dim" id="related" data-t="관련 프로젝트"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>관련 프로젝트</div>
- <h2>다른 사례 연구</h2>
- <div class="rel"><div><div style="margin-bottom:6px"><span class="ev sw" title="소프트웨어">소프트웨어·AI 도구</span></div><h3>CONFLUX</h3><p class="mute" style="margin:6px 0 0">AI 코딩 에이전트 여러 개를 한 화면에서 실행하고 지켜보는 Windows 작업대입니다.</p></div>
-  <a class="btn" href="../conflux/index.html">사례 연구 보기</a></div>
- <div class="rel"><div><div style="margin-bottom:6px"><span class="ev hw" title="실제 보드·장치로 구동">실물</span></div><h3>Basys3 On-Device AI</h3><p class="mute" style="margin:6px 0 0">FPGA 안에서 학습까지 하는 손글씨 숫자 분류기입니다.</p></div>
-  <a class="btn" href="../basys3-ondevice-ai/index.html">사례 연구 보기</a></div>
- <div class="rel"><div><h3>전체 프로젝트</h3><p class="mute" style="margin:6px 0 0">다른 프로젝트는 전체 목록에서 볼 수 있습니다.</p></div>
-  <a class="btn" href="../../index.html#index">전체 프로젝트에서 보기</a></div>
-</div></section>
+
  </article>
 </div>
 </main>

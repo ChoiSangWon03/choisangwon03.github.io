@@ -181,7 +181,7 @@
      <g id="s30"></g>
      <g class="lg" transform="translate(300,238)"></g>
     </svg>
-    <figcaption><b>프레임률 비교.</b> 입력은 144 fps(선)와 30 fps(점)입니다.</figcaption>
+    <figcaption><i class="ev cr">시뮬레이션</i> <b>프레임률 비교.</b> 입력은 144 fps(선)와 30 fps(점)입니다.</figcaption>
    </figure>
   </div>
  </div>
@@ -193,9 +193,9 @@
   <h3 class="uh-h" id="h-s4">정말 소리에 반응하는지 확인한 방법</h3>
   <p class="lead">한 주파수만 담은 WAV 파일(82 / 750 / 6,500 Hz)을 열어 해당 대역만 반응하는지 확인했습니다. 데모 음악 AFTERIMAGE는 외부 음원 없이 드럼과 베이스, 패드, 멜로디를 코드로 만든 것입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><b>저음.</b> 82 Hz 입력에서 LOW 막대가 반응합니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><b>중음.</b> 750 Hz 입력에서 MID 막대가 반응합니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><b>고음.</b> 6,500 Hz 입력에서 AIR 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/bass-82hz.jpg" width="1280" height="800" loading="lazy" alt="82Hz 사인파를 열었을 때 LOW 막대만 채워진 화면" data-cap="82 Hz 입력: 오른쪽 위 LOW 막대."><figcaption><i class="ev rec">실행 기록</i> <b>저음.</b> 82 Hz 입력에서 LOW 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/mid-750hz.jpg" width="1280" height="800" loading="lazy" alt="750Hz 사인파를 열었을 때 MID 막대가 채워진 화면" data-cap="750 Hz 입력: MID 막대."><figcaption><i class="ev rec">실행 기록</i> <b>중음.</b> 750 Hz 입력에서 MID 막대가 반응합니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/high-6500hz.jpg" width="1280" height="800" loading="lazy" alt="6,500Hz 사인파를 열었을 때 AIR 막대가 채워진 화면" data-cap="6,500 Hz 입력: AIR 막대."><figcaption><i class="ev rec">실행 기록</i> <b>고음.</b> 6,500 Hz 입력에서 AIR 막대가 반응합니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>입력</th><th>저음</th><th>중음</th><th>고음</th><th>렌더 파라미터</th></tr></thead>
@@ -260,10 +260,10 @@ result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' 
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
   <div class="gal">
-   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더.</b> 점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간.</b> 입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><b>③ 보정 후.</b> 연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><i class="ev rec">실행 기록</i> <b>① 첫 렌더.</b> 점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><i class="ev rec">실행 기록</i> <b>② 중간.</b> 입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><i class="ev rec">실행 기록</i> <b>③ 보정 후.</b> 연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><i class="ev rec">실행 기록</i> <b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
   </div>
   <div class="scroll"><table class="stack">
    <thead><tr><th>문제</th><th>해결</th></tr></thead>

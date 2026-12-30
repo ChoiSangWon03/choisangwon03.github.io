@@ -114,8 +114,8 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    </figure>
   </div>
   <div class="photos">
-   <figure><img src="media/visionrover-front-view.jpg" width="1400" height="788" loading="lazy" alt="VisionRover 전면. 팔 끝의 카메라 홀더, 배터리 홀더, 보드와 배선이 보입니다."><figcaption><b>전면.</b> 배터리·보드·배선 구성입니다.</figcaption></figure>
-   <figure><img src="media/visionrover-front-closeup.jpg" width="900" height="1600" loading="lazy" alt="팔 끝 클로즈업. 흰색 홀더에 OV2640 카메라가 고정되어 있습니다."><figcaption><b>카메라.</b> 팔 끝의 ESP32-CAM(OV2640)입니다.</figcaption></figure>
+   <figure><img src="media/visionrover-front-view.jpg" width="1400" height="788" loading="lazy" alt="VisionRover 전면. 팔 끝의 카메라 홀더, 배터리 홀더, 보드와 배선이 보입니다."><figcaption><span class="ev rec">실물</span> <b>전면.</b> 배터리·보드·배선 구성입니다.</figcaption></figure>
+   <figure><img src="media/visionrover-front-closeup.jpg" width="900" height="1600" loading="lazy" alt="팔 끝 클로즈업. 흰색 홀더에 OV2640 카메라가 고정되어 있습니다."><figcaption><span class="ev rec">실물</span> <b>카메라.</b> 팔 끝의 ESP32-CAM(OV2640)입니다.</figcaption></figure>
   </div>
   <ul class="reallist">
    <li><b>구성</b> NUCLEO-F411RE, AI Thinker ESP32-CAM, L298N + DC 모터 4륜, 서보 4채널(MG996R 계열). STM32·ESP32-CAM·서보 전원은 분리하고 신호 기준 접지는 공통으로 묶었습니다.</li>
@@ -350,7 +350,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   </tbody></table>
   <p class="small mute">두 링크 L1 130 mm · L2 120 mm. 모든 값은 <code>arm_ik.py</code> 출력입니다. GUI는 명령 펄스를 100 ms마다 최대 80 µs 바꿔 보내고, STM32는 최대 1000 µs/s로 따라갑니다.</p></div>
   <div class="armvid">
-   <figure class="vid port" style="margin:0"><img src="media/arm-gui-ik-panel.jpg" width="1400" height="256" loading="lazy" alt="실제 GUI의 역기구학 패널. 목표 X 143 mm, Y 18 mm에서 S2 58.8°, S3 109.6°가 표시됩니다(명령 펄스 S2 1712 µs · S3 896 µs 기준)." style="width:100%;height:auto"><figcaption><b>역기구학 패널.</b> GUI 화면입니다.</figcaption></figure>
+   <figure class="vid port" style="margin:0"><img src="media/arm-gui-ik-panel.jpg" width="1400" height="256" loading="lazy" alt="실제 GUI의 역기구학 패널. 목표 X 143 mm, Y 18 mm에서 S2 58.8°, S3 109.6°가 표시됩니다(명령 펄스 S2 1712 µs · S3 896 µs 기준)." style="width:100%;height:auto"><figcaption><span class="ev rec">실행 기록</span> <b>역기구학 패널.</b> GUI 화면입니다.</figcaption></figure>
    <div class="panel"><h3 style="margin-bottom:6px">GUI 표시와 계산기 대조</h3>
     <p class="small mute" style="margin:0">GUI의 <b>TARGET</b>은 클릭한 점이 아니라, 지금 <b>보낸 펄스</b>(S2 1712 µs · S3 896 µs)를 순기구학으로 다시 계산한 좌표(143.2, 18.2 mm)입니다. 각도도 그 값으로 냅니다. 그래서 S3 109.6°입니다. 정확히 (143, 18) mm를 역산하면 <span class="num" id="chk143">S2 1712 / S3 897</span> µs로 정수 반올림에서 1 µs 높고 S3는 109.7°입니다. 계산 방식은 같고, <code>arm_ik.py</code> 출력과 일치합니다. <span class="ev rec">실행 기록</span> GUI 캡처</p></div>
   </div>

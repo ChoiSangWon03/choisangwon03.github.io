@@ -173,7 +173,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <figure class="hfig">
    <div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="Datasheet Copilot 실행 화면: 질문 '최대 공급 전압'에 대해 2페이지 근거와 후보값 6.0V를 표시" data-cap="Extractive 모드로 실행한 앱 화면. 문서는 가상 부품(ACME AX100) 5페이지 합성 PDF입니다."></div>
-   <figcaption><b>실제 앱 화면(소프트웨어 실행).</b> 질문 → 답 → 근거 페이지 → 원문 페이지 보기가 한 화면에 있습니다. 문서는 <b>합성 데모 PDF</b>이며 실제 벤더 데이터시트가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+   <figcaption><i class="ev">실행 기록</i> <b>실제 앱 화면(소프트웨어 실행).</b> 질문 → 답 → 근거 페이지 → 원문 페이지 보기가 한 화면에 있습니다. 문서는 <b>합성 데모 PDF</b>이며 실제 벤더 데이터시트가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>자동 시험 통과</dt><dd>104</dd></div><div><dt>벤치마크 질문 (답 있음 + 답 없음)</dt><dd>11 + 2</dd></div><div><dt>로컬 우선 provider</dt><dd>4</dd></div><div><dt>필수 API key · 클라우드 의존</dt><dd>0</dd></div></dl>
@@ -225,9 +225,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
  <h3 class="uh-h">합성 문서에서 실행한 앱 화면</h3>
  <p>가상 부품(ACME AX100) 5페이지 합성 PDF로 앱을 실행해 찍은 화면입니다. 실제 벤더 데이터시트나 사용자 문서는 쓰지 않았습니다. Ollama가 없는 환경에서 실행했습니다.</p>
  <div class="gal">
-  <figure><div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="supported 응답: 후보값 6.0V와 2페이지 근거" data-cap="Extractive 모드. 질문 'What is the maximum supply voltage?'에 대해 근거 2페이지와 후보값 6.0V를 표시하고, 근거를 누르면 오른쪽에 해당 페이지 원문을 보여 줍니다." loading="lazy"></div><figcaption><b>supported + 근거 페이지.</b> 화면은 근거 페이지를 중심으로 구성했습니다. 근거를 누르면 오른쪽 뷰어에서 원문을 볼 수 있습니다.</figcaption></figure>
-  <figure><div class="plate"><img class="zoomable" src="media/s2-unsupported.jpg" alt="unsupported 응답: 문서에 없는 I2C 주소 질문" data-cap="문서에 없는 질문(I2C address)에 근거 0개와 'Not confirmed in this document'를 반환. 오른쪽 소스 뷰어에는 직전 질문의 페이지가 남아 있습니다." loading="lazy"></div><figcaption><b>unsupported.</b> 문서에 없는 질문에는 지어낸 답 대신 "문서에서 확인되지 않음"과 근거 0개를 반환합니다.</figcaption></figure>
-  <figure><div class="plate"><img class="zoomable" src="media/s3-hybrid.jpg" alt="Hybrid 모드에서 Ollama 없이 동작하는 화면" data-cap="Hybrid 모드를 선택하고 같은 질문을 실행. Ollama 서버가 없는 환경이라 발췌 방식(extractive)으로 바뀌어 같은 근거를 반환합니다(API 응답의 provider는 hybrid-degraded-extractive)." loading="lazy"></div><figcaption><b>Hybrid, Ollama 없음.</b> 로컬 모델이 없어도 요청이 실패하지 않고 모델 없이 발췌만 보여 주는 방식으로 바뀌며, 응답의 provider 필드가 그 사실을 표시합니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/s1-supported.jpg" alt="supported 응답: 후보값 6.0V와 2페이지 근거" data-cap="Extractive 모드. 질문 'What is the maximum supply voltage?'에 대해 근거 2페이지와 후보값 6.0V를 표시하고, 근거를 누르면 오른쪽에 해당 페이지 원문을 보여 줍니다." loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>supported + 근거 페이지.</b> 화면은 근거 페이지를 중심으로 구성했습니다. 근거를 누르면 오른쪽 뷰어에서 원문을 볼 수 있습니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/s2-unsupported.jpg" alt="unsupported 응답: 문서에 없는 I2C 주소 질문" data-cap="문서에 없는 질문(I2C address)에 근거 0개와 'Not confirmed in this document'를 반환. 오른쪽 소스 뷰어에는 직전 질문의 페이지가 남아 있습니다." loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>unsupported.</b> 문서에 없는 질문에는 지어낸 답 대신 "문서에서 확인되지 않음"과 근거 0개를 반환합니다.</figcaption></figure>
+  <figure><div class="plate"><img class="zoomable" src="media/s3-hybrid.jpg" alt="Hybrid 모드에서 Ollama 없이 동작하는 화면" data-cap="Hybrid 모드를 선택하고 같은 질문을 실행. Ollama 서버가 없는 환경이라 발췌 방식(extractive)으로 바뀌어 같은 근거를 반환합니다(API 응답의 provider는 hybrid-degraded-extractive)." loading="lazy"></div><figcaption><i class="ev">실행 기록</i> <b>Hybrid, Ollama 없음.</b> 로컬 모델이 없어도 요청이 실패하지 않고 모델 없이 발췌만 보여 주는 방식으로 바뀌며, 응답의 provider 필드가 그 사실을 표시합니다.</figcaption></figure>
  </div>
  <p class="note warn"><b>검색이 놓친 사례(합성 문서).</b> 같은 합성 문서에서 "What is the function of pin 3?"를 Extractive로 물었을 때 근거를 찾지 못하고 <code>unsupported</code>가 반환됐습니다(문서 3페이지에 "Pin 3: USART1_TX"가 있음). 질문에 쓰인 단어가 문서에 거의 없는 짧은 질문에서 단어 검색이 놓치는 사례입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다. 위 질문 흐름의 3단계가 이 사례입니다.</p>
 </div></section>

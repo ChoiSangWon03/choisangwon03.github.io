@@ -44,7 +44,7 @@
    <p class="uh-note">MuJoCo 시뮬레이션 결과입니다.</p>
    <div class="cta"><a class="btn pri" href="#compare">구현 보기</a><a class="btn" href="#deep">기술 상세</a><a class="btn" href="../../index.html">포트폴리오</a></div>
   </div>
-  <div class="hfig hpair"><div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><b>PPO 학습 정책.</b> 목표 seed 1000의 결과입니다.</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><b>무작위 제어.</b> 같은 목표 seed 1000의 결과입니다.</figcaption></figure></div></div>
+  <div class="hfig hpair"><div class="pair"><figure><div class="plate dark"><video src="media/ppo-seed1000.mp4" poster="media/ppo-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="PPO 학습 정책의 시뮬레이션 도달 장면"></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>PPO 학습 정책.</b> 목표 seed 1000의 결과입니다.</figcaption></figure><figure><div class="plate dark"><video src="media/random-seed1000.mp4" poster="media/random-seed1000-poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="480" aria-label="같은 목표에서 무작위 제어의 시뮬레이션 동작"></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>무작위 제어.</b> 같은 목표 seed 1000의 결과입니다.</figcaption></figure></div></div>
  </div>
  <dl class="uh-stats"><div><dt>PPO 성공 (목표 20개)</dt><dd>20/20</dd></div><div><dt>무작위 제어 성공</dt><dd>0/20</dd></div><div><dt>PPO 평균 최종 거리</dt><dd>1.20 mm</dd></div><div><dt>무작위 평균 최종 거리</dt><dd>461.6 mm</dd></div></dl>
  <p class="uh-cap">수치는 평가 결과 파일의 값입니다. 상단 영상은 목표 seed 1000 한 건의 시뮬레이션 렌더이고, 정량 평가는 목표 20개 전체로 했습니다.</p>
@@ -105,7 +105,7 @@
 <h3 class="uh-h">같은 목표를 학습 단계별로 다시 풀어 보기</h3>
 <div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span></div>
 <p>학습 후 저장한 체크포인트 7개로 같은 목표(seed 1000) 한 건을 렌더한 결과입니다. 영상의 7칸은 같은 장면을 동시에 재생한 것이고, 슬라이더는 그 기록(<code>checkpoint_summary.json</code>)을 보여 줄 뿐이며, 추가 학습은 하지 않았습니다.</p>
-<figure><div class="plate dark"><video src="media/reach-learning-progress.mp4" autoplay muted loop playsinline preload="metadata" width="1024" height="414" aria-label="체크포인트 7개가 같은 목표를 동시에 푸는 시뮬레이션 영상. 학습 초기에는 실패하고 이후 모두 성공합니다."></video></div><figcaption><b>학습 단계별 동시 재생.</b> step 0은 시간 초과로 실패(250 스텝), step 32,768부터 성공. 노란 고리가 목표입니다.</figcaption></figure>
+<figure><div class="plate dark"><video src="media/reach-learning-progress.mp4" autoplay muted loop playsinline preload="metadata" width="1024" height="414" aria-label="체크포인트 7개가 같은 목표를 동시에 푸는 시뮬레이션 영상. 학습 초기에는 실패하고 이후 모두 성공합니다."></video></div><figcaption><span class="eb sim">시뮬레이션</span> <b>학습 단계별 동시 재생.</b> step 0은 시간 초과로 실패(250 스텝), step 32,768부터 성공. 노란 고리가 목표입니다.</figcaption></figure>
 <div class="demo">
  <div class="hd"><b>체크포인트별 결과 (목표 seed 1000, 단일 에피소드)</b><span class="simtag">시뮬레이션</span></div>
  <label for="ck" class="small mute">학습 단계 선택</label>
@@ -117,7 +117,7 @@
   <div><b id="ckN">14</b><span>성공까지 제어 스텝</span></div>
  </div>
 </div>
-<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><b>체크포인트별 최종 장면.</b> 학습 뒤 저장한 모델로 그린 장면입니다. 성능 평가나 모델 선택에는 쓰지 않았습니다.</figcaption></figure>
+<figure style="margin-top:20px"><div class="plate dark"><img class="zoomable" src="media/checkpoint-comparison.jpg" width="1280" height="510" alt="체크포인트 7개의 최종 장면과 결과 표" data-cap="체크포인트별 최종 장면(노란 고리가 목표). 학습 후 저장 모델로 렌더한 시각화이며 시뮬레이션입니다." loading="lazy"></div><figcaption><span class="eb sim">시뮬레이션</span> <b>체크포인트별 최종 장면.</b> 학습 뒤 저장한 모델로 그린 장면입니다. 성능 평가나 모델 선택에는 쓰지 않았습니다.</figcaption></figure>
 </div></section>
 
 <section class="scene dim" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>

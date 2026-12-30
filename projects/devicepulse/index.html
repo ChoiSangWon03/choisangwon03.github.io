@@ -108,7 +108,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <style>@media screen and (min-width:701px),print{.just{display:flex!important;align-items:flex-start;max-width:calc(var(--sum)*520px)}.just>figure{flex:var(--r) 1 0!important;min-width:0;margin:0!important}.just>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
@@ -151,6 +151,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
  <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">Python 3.12, FastAPI, Pydantic, SQLite, Canvas로 만들었습니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>가상 장치 5대의 값을 검증해 상태를 판정하고 기록하는 모니터링 시스템입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>가상 장치 시뮬레이션 기준 분기 커버리지 81%</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 ESP32·STM32 장치 연동, 처리량과 장시간 실행</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li><li>REST API</li><li>JavaScript</li></ul></div></div>
  <p>서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 가상 장치 기준</h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>

@@ -15,7 +15,7 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
 </script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);--r:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -60,9 +60,10 @@ var fx=innerWidth>=900&&!r,c=document.documentElement.classList;try{var t=localS
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>C 펌웨어만으로 FPGA 보드의 LED 16개 밝기를 제어한 조명입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Vitis 빌드 성공, Basys3 실물 시연 영상</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>PWM 주기와 ISR 실행 시간 실측</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>FPGA</li><li>MicroBlaze V</li><li>C/C++</li><li>Vivado</li><li>Vitis</li><li>UART</li></ul></div></div>
   <div class="ov">
    <div class="ov-w">
-    <h3>무엇을 만들었나</h3>
+    <h3>자세히</h3>
     <p class="lead">수업에서 구성한 SoC(GPIO·Timer·INTC·UART) 위에서 <b>펌웨어만으로</b> LED 밝기를 제어했습니다. 10 ms를 100칸으로 나누고 LED마다 켜 두는 칸 수를 정하는 방식이라 별도 PWM 하드웨어나 외부 부품이 필요 없습니다.</p>
     <div class="cols">
      <div class="box"><h4>수업에서 제공·구축한 기반</h4><ul><li>SoC 하드웨어 구성(Block Design, 핀 제약)</li><li>GPIO·Timer·INTC 초기화와 인터럽트 연결 흐름</li><li>UART 1바이트 송수신, 16진수 출력의 틀</li></ul></div>

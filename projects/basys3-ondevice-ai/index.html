@@ -18,7 +18,7 @@ window.__FX=fx;})();
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -79,9 +79,10 @@ window.__FX=fx;})();
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>신경망의 추론과 학습을 Basys 3 보드 안의 Verilog로 돌렸습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>실제 보드에서 학습, 시험 정확도 93.0% (epoch를 같은 시험 100장으로 고른 값)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>온도·전원을 바꾼 시험, 보드에서의 신호·클럭 실측</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Verilog·FPGA</li><li>Vivado</li><li>Python</li><li>UART</li><li>Tkinter</li></ul></div></div>
   <div class="ov">
    <div class="ov-w">
-    <h3>무엇을 만들었나</h3>
+    <h3>자세히</h3>
     <p class="lead">Basys 3 보드에 64→16→10 신경망의 <b>순전파, 손실, 역전파, SGD 갱신</b>을 Verilog로 넣었습니다. PC의 Python은 데이터 전달, 통신, 화면 표시만 맡고, 가중치와 바이어스 1,210개는 FPGA가 직접 고칩니다.</p>
     <p><b>담당</b> · 3인 팀 프로젝트 · 구현은 본인이 맡았고, AI 코딩 도구를 많이 썼습니다.</p>
    </div>

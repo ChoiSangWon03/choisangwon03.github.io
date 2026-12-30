@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--bl:var(--tone);--cobalt:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -56,9 +56,10 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">2026년에 그 코드를 다시 읽고 원인을 찾아 구조를 고쳤습니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>2024년에 짠 AVR 라인트레이서 코드를 다시 읽고 구조를 고쳤습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>2024년 원본의 실제 주행 기록, 원본과 개선판의 소스 구조 차이</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>개선판의 실차 주행, 센서 극성과 모터 핀 매핑</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>AVR</li><li>C/C++</li><li>FSM</li><li>Software PWM</li><li>Timer·인터럽트</li></ul></div></div>
   <div class="ov">
    <div>
-    <h3>무엇을 만들었나</h3>
+    <h3>자세히</h3>
     <p class="lead">적외선 센서 4개로 바닥 라인을 읽고 좌우 모터를 제어하는 라인트레이서입니다. 8×8 Dot Matrix로 진행 방향을, 4자리 FND로 주행 시간을 보여 줍니다.</p>
     <p>새 코드를 쓰는 것보다, <b>기존 코드가 Timer·인터럽트·상태 모델·모터 제어에서 왜 거칠었는지</b> 정리했습니다. 원본은 일부러 덮어쓰지 않고 그대로 두고, 개선판을 따로 두어 두 설계를 나란히 비교할 수 있게 했습니다.</p>
     <div class="note"><b>구분해서 읽어 주세요.</b> 실제 주행으로 확인된 것은 <b>2024 원본</b>뿐입니다. 2026 개선판의 PWM 값(9/9, 4/9, 9/4)은 구조를 설명하는 기준값이고, 센서 극성·모터 핀 매핑·튜닝은 실차에서 다시 확인해야 합니다.</div>

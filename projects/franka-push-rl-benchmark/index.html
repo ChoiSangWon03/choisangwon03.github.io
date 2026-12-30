@@ -18,7 +18,7 @@
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
@@ -57,6 +57,7 @@
 <section class="scene" id="summary" data-t="요약" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
 
 <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">점수는 낮습니다. 이 프로젝트에서 보여 드리려는 것은 무엇을 언제 정해 두고 어떻게 지켰는지입니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>Franka 팔의 큐브 밀기 과제로 PPO·SAC·TD3를 비교한 실험입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>시뮬레이션: 학습 15 run 완료, Final Test 5,000 episodes 무결성 검사 통과</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>TD3가 실패한 원인, 실제 로봇 실험</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>강화학습</li><li>MuJoCo</li><li>Gymnasium</li><li>Stable-Baselines3</li><li>PPO·SAC·TD3</li><li>Python</li></ul></div></div>
 <p>Franka Panda 팔이 큐브를 목표 위치로 미는 과제에서 PPO·SAC·TD3를 같은 환경, 같은 environment step 수로 비교했습니다. 성능은 낮았고 저장소에는 그 결과를 그대로 적었습니다. 결과를 보기 전에 규칙을 정하는 같은 방식으로 더 단순한 과제를 다룬 <a href="../franka-reach-rl/index.html">Franka Reach RL</a>도 함께 볼 수 있습니다.</p>
 <ol class="pipe" style="--n:6" aria-label="규칙 고정에서 감사까지의 순서">
  <li class="fz"><b>환경 설정</b>관측·action·보상·성공·종료 고정<code>sha256 c0c5587c…</code></li>

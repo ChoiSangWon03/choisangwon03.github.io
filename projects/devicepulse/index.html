@@ -150,7 +150,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="summary" data-t="요약"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  
  <h2>무엇을, 왜 만들었나</h2><p class="uh-intro">Python 3.12, FastAPI, Pydantic, SQLite, Canvas로 만들었습니다.</p>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>가상 장치 5대의 값을 검증해 상태를 판정하고 기록하는 모니터링 시스템입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>가상 장치 시뮬레이션 기준 분기 커버리지 81%</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 ESP32·STM32 장치 연동, 처리량과 장시간 실행</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li><li>REST API</li><li>JavaScript</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>가상 장치 5대의 값을 검증해 상태를 판정하고 기록하는 모니터링 시스템입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>가상 장치 시뮬레이션에서 pytest 12/12 통과 및 분기 커버리지 81%를 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 ESP32·STM32 장치 연동, 처리량과 장시간 실행 안정성은 아직 확인하지 않았습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li><li>REST API</li><li>JavaScript</li></ul></div></div>
  <p>서버가 입력을 검증해 상태와 통신 끊김을 같은 규칙으로 판정하게 했습니다. V1은 이 과정을 작은 규모로 만들었습니다.</p>
  <div class="cols">
   <div class="box yes"><h3>구현한 것 (가상 장치 시뮬레이션 기준)</h3><ul><li>센서 특성을 반영한 가상 장치 5대 시뮬레이터 (스레드 5개)</li><li>검증된 텔레메트리 수신 REST API (<code>/api/v1</code>)</li><li>서버 측 상태 판정과 환경 변수로 조정되는 임곗값</li><li>SQLite 영속화: 현재 스냅샷 · 추가 전용 이력 · 상태 전환 이벤트</li><li>오프라인 감지와 통신 복구 이벤트</li><li>전체 장치 · 장치 상세 반응형 대시보드 (Canvas 차트)</li></ul></div>

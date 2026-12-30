@@ -53,7 +53,7 @@ code,.mono{font-family:var(--mono);font-size:.88em}
 .hero .ev{color:#b7bbc1}
 .shot{margin:0}.shot img{border-radius:10px;border:1px solid #ffffff26;box-shadow:0 24px 60px #0008;height:auto;width:100%}
 .shot figcaption,.gallery figcaption,.arch figcaption,.wavefig figcaption{font-size:13px;color:var(--ink2);margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
 @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 .stats div{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column-reverse}

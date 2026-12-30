@@ -76,7 +76,7 @@
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  <h3 class="uh-h">어떻게 쓰나</h3>
-<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><img class="poster-print" src="media/poster.jpg" alt="LED가 켜진 풋스위치 동작 확인 지그"><p class="small"><i class="ev">실물</i> 동작 확인 영상입니다.</p><ol class="flow ft-flow"><li data-ft-step="1"><b>1단계 · 꽂기 (초록 LED)</b><span>지그에 풋스위치를 꽂으면 초록 LED가 켜져 장비가 인식합니다.</span><i class="ft-arrow" aria-hidden="true"></i></li><li class="ok" data-ft-step="2"><b>2단계 · 누르기 (빨간 LED)</b><span>풋스위치를 누르면 빨간 LED가 켜져 정상 동작을 확인합니다.</span></li></ol><div id="ft-walkthrough"></div></div>
+<div class="blk" id="s1"><h3>동작 확인</h3><video controls muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="지그에 풋스위치를 꽂으면 초록 LED, 누르면 빨간 LED가 켜지는 영상"><source src="media/test.mp4" type="video/mp4"></video><img class="poster-print" src="media/poster.jpg" alt="LED가 켜진 풋스위치 동작 확인 지그"><p class="small"><i class="ev">실물</i> 동작 확인 영상입니다.</p><ol class="flow ft-flow"><li data-ft-step="1"><b>1단계 · 꽂기 (초록 LED)</b><span>지그에 풋스위치를 꽂으면 초록 LED가 켜져 연결 상태를 확인합니다.</span><i class="ft-arrow" aria-hidden="true"></i></li><li class="ok" data-ft-step="2"><b>2단계 · 누르기 (빨간 LED)</b><span>풋스위치를 누르면 빨간 LED가 켜져 눌림 신호를 확인합니다.</span></li></ol><div id="ft-walkthrough"></div></div>
 </div></section>
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
@@ -101,16 +101,16 @@
   if(!host)return;
   var steps=[
     {id:0,label:'연결 전',green:false,red:false,desc:'풋스위치를 지그에 꽂기 전 상태입니다. 두 LED 모두 꺼져 있습니다.'},
-    {id:1,label:'1단계 · 꽂기',green:true,red:false,desc:'지그에 풋스위치를 꽂으면 초록 LED가 켜져 장비 인식을 확인합니다.'},
-    {id:2,label:'2단계 · 누르기',green:true,red:true,desc:'풋스위치를 누르면 빨간 LED가 함께 켜져 정상 동작을 확인합니다.'}
+    {id:1,label:'1단계 · 꽂기',green:true,red:false,desc:'지그에 풋스위치를 꽂으면 초록 LED가 켜져 연결 상태를 확인합니다.'},
+    {id:2,label:'2단계 · 누르기',green:true,red:true,desc:'풋스위치를 누르면 빨간 LED가 함께 켜져 눌림 신호를 확인합니다.'}
   ];
   var wrap=document.createElement('div');
   wrap.className='ft-demo';
   wrap.innerHTML='<div class="ft-demo-head"><span class="ft-demo-title">2단계 LED 동작 확인</span><i class="ev">설명용 그림</i></div>'
     +'<div class="chips" role="group" aria-label="풋스위치 2단계 확인"></div>'
     +'<div class="ft-leds">'
-    +'<div class="ft-led" data-led="green"><span class="ft-dot" aria-hidden="true"></span><div><b>초록 LED</b><small>장비 인식</small></div></div>'
-    +'<div class="ft-led" data-led="red"><span class="ft-dot" aria-hidden="true"></span><div><b>빨간 LED</b><small>정상 동작</small></div></div>'
+    +'<div class="ft-led" data-led="green"><span class="ft-dot" aria-hidden="true"></span><div><b>초록 LED</b><small>연결 확인</small></div></div>'
+    +'<div class="ft-led" data-led="red"><span class="ft-dot" aria-hidden="true"></span><div><b>빨간 LED</b><small>눌림 신호</small></div></div>'
     +'</div>'
     +'<p class="ft-status" aria-live="polite"></p>';
   var chips=wrap.querySelector('.chips');

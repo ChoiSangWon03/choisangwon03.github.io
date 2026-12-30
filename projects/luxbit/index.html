@@ -137,19 +137,19 @@ figcaption .ev::before{background:#6ea0dc}
  <div class="uh-grid">
   <div class="uh-txt">
    <div class="eyebrow">LuxBit · FPGA 가시광 통신 · 3인 팀 · Basys 3 · Verilog · MicroBlaze V · C · Vivado · Vitis</div>
-   <h1>FPGA 보드 두 대가 빛으로 글자를 주고받는 통신 장치</h1>
-   <p class="uh-sub">FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave 보드와 회로, 발표</b>를 맡았습니다.</p>
+   <h1>FPGA 보드 두 대가 빛으로 문자열을 전송하고 모터를 제어하는 장치</h1>
+   <p class="uh-sub">FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p>
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/photo-system.jpg" alt="Basys 3 보드 두 대와 LED·조도 센서 회로로 구성한 LuxBit 실물" data-cap="전체 시스템 실물"></div><figcaption><i class="ev">실물</i><b>실물 사진.</b> 왼쪽과 오른쪽의 두 보드를 빛으로 연결했습니다.</figcaption></figure>
  </div>
- <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>글자 하나를 보내는 시간</dt><dd>500 ms</dd></div><div><dt>이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd><small>cds_rx · p2_axi_regs · motor_drive</small></div></dl>
+ <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>글자 하나를 보내는 시간</dt><dd>500 ms</dd></div><div><dt>데이터 구간 이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd><small>cds_rx · p2_axi_regs · motor_drive</small></div></dl>
 </div>
 </section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 제어하는 가시광 통신 장치입니다. 3인 팀 프로젝트에서 저는 <b>Slave 보드와 수신 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ASCII 문자열 송수신, START·STOP 광 ACK, FND 표시, DC 모터 ON/OFF·PWM·방향 전환을 실물에서 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>통신 거리, 비트 오류율, 모터 회전수(RPM)와 ACK 수신 극성은 추가로 측정해야 합니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, 받은 문자열로 DC 모터를 제어하는 가시광 통신 장치입니다. 3인 팀 프로젝트에서 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ASCII 문자열 송수신, START·STOP 광 ACK, FND 표시, DC 모터 ON/OFF·PWM·방향 전환을 실물에서 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>통신 거리·비트 오류율·모터 회전수(RPM)는 측정하지 않았습니다. ACK 수신 극성은 핀 측정으로 추가 확인해야 합니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
@@ -272,7 +272,7 @@ figcaption .ev::before{background:#6ea0dc}
 
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<div class="blk" id="fix"><h3>문제 해결</h3><div class="cols"><div class="box"><span class="m">SENSITIVITY</span><h3>멀어지면 0으로 읽혔습니다</h3><p>계산해 보니 10 kΩ에서는 게이트 전압이 0.55 V로 너무 낮았습니다. R2를 100 kΩ으로 바꿨더니(같은 빛·CdS 50 kΩ 가정 시 계산값 2.20 V) 더 멀리서도 수신되었습니다.</p></div><div class="box"><span class="m">CROSSTALK</span><h3>옆 채널의 빛이 들어왔습니다</h3><p>꺼진 채널이 켜진 것으로 읽힐 수 있어, 골판지로 센서 사이와 바깥을 막아 주변광과 인접 채널 간섭을 줄였습니다.</p></div></div><div class="gal"><figure><img class="zoomable" src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy" data-cap="DATA 광 링크"><figcaption><i class="ev">실물</i><b>DATA 광 링크.</b> LED와 센서를 마주 보게 배치했습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy" data-cap="골판지 차광 구조"><figcaption><i class="ev">실물</i><b>차광 구조.</b> 골판지로 센서 주변을 막았습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-receiver.jpg" alt="CdS 수신 회로" loading="lazy" data-cap="CdS 수신 회로"><figcaption><i class="ev">실물</i><b>수신 회로.</b> CdS와 2N7000으로 구성한 수신부입니다.</figcaption></figure></div></div>
+<div class="blk" id="fix"><h3>문제 해결</h3><div class="cols"><div class="box"><span class="m">SENSITIVITY</span><h3>멀어지면 0으로 읽혔습니다</h3><p>동일한 빛·CdS 50 kΩ 가정에서 R2가 10 kΩ일 때 게이트 전압 계산값은 0.55 V이며, 100 kΩ일 때는 2.20 V입니다. 실제로 R2를 100 kΩ으로 바꾼 뒤 더 멀리서도 수신되었습니다.</p></div><div class="box"><span class="m">CROSSTALK</span><h3>옆 채널의 빛이 들어왔습니다</h3><p>꺼진 채널이 켜진 것으로 읽힐 수 있어, 골판지로 센서 사이와 바깥을 막아 주변광과 인접 채널 간섭을 줄였습니다.</p></div></div><div class="gal"><figure><img class="zoomable" src="media/photo-hero-link.jpg" alt="DATA 광 링크" loading="lazy" data-cap="DATA 광 링크"><figcaption><i class="ev">실물</i><b>DATA 광 링크.</b> LED와 센서를 마주 보게 배치했습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-shield.jpg" alt="골판지 차광 구조" loading="lazy" data-cap="골판지 차광 구조"><figcaption><i class="ev">실물</i><b>차광 구조.</b> 골판지로 센서 주변을 막았습니다.</figcaption></figure><figure><img class="zoomable" src="media/photo-receiver.jpg" alt="CdS 수신 회로" loading="lazy" data-cap="CdS 수신 회로"><figcaption><i class="ev">실물</i><b>수신 회로.</b> CdS와 2N7000으로 구성한 수신부입니다.</figcaption></figure></div></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <div class="blk" id="limits"><h3>검증된 범위와 근거</h3><div class="cols"><div class="box yes"><span class="m">VERIFIED · 실물</span><h3>실물 및 영상 분석</h3><ul><li><code>HELLO LUXBIT</code> 12바이트 문자열 송수신과 START·STOP 광 ACK 완료를 실물 UART 로그에서 확인했습니다.</li><li>FND 실시간 표시(왼쪽 bit 7)와 DC 모터 ON/OFF · PWM 듀티(30~100%) · 방향 전환(CW/CCW)을 실물 영상과 로그로 확인했습니다.</li><li><code>HELLO</code> 핸드셰이크 영상(30 fps, ±33 ms) 프레임 분석에서 글자 간격 약 0.5초, START~IDLE 약 3.5초(유효 약 11.4 bit/s)를 확인했습니다.</li></ul></div><div class="box yes"><span class="m">VERIFIED · RTL 시뮬레이션</span><h3>Vivado xsim 2024.2</h3><ul><li><code>cds_rx</code> 7개 항목 통과(극성 반전, 2회 연속 일치 필터, 짧은 노이즈 무시).</li><li><code>p2_axi_regs</code> 11개 항목 통과(읽기·쓰기, 비트 위치, 읽기 전용, 바이트 쓰기).</li><li><code>motor_drive</code> 6개 항목 통과(1 kHz PWM, 듀티 70%, 방향 전환 시 100 ms Dead Time, IN1·IN2 동시 1 방지).</li></ul></div></div></div>

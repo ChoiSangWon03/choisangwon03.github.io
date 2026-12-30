@@ -29,7 +29,7 @@
   <a class="hide-s" href="#showcase">구현</a>
   <a class="hide-s" href="#deep">기술 상세</a>
   <details class="menu"><summary>바로가기 ▾</summary>
-    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나요</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나요</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
+    <div class="list"><p>LEVEL 01</p><a href="#overview">무엇을, 왜 만들었나</a><p>LEVEL 02</p><a href="#showcase">어떻게 동작하나</a><p>LEVEL 03</p><a href="#uh-c3">문제와 해결</a><a href="#uh-c4">확인한 범위</a><a href="#uh-c5">다음에 개선할 점</a><a href="#uh-c6">담당</a><p>이동</p><a href="../../index.html">포트폴리오</a></div></details>
   <a class="back" href="../../index.html">포트폴리오로 돌아가기</a>
   <button type="button" id="printBtn" aria-label="PDF로 저장 또는 인쇄">PDF</button>
  </nav>
@@ -58,8 +58,8 @@
 <section class="scene" id="overview" aria-labelledby="h1o">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
-  <h2 id="h1o">무엇을, 왜 만들었나요</h2><p class="uh-intro">완성된 게임은 아닙니다.</p>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>게임 규칙은 Rust, 화면은 Godot로 만드는 던전 게임의 기반입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Rust 테스트 456개, Godot 53종 2,087개 검사 (합성 입력)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>사람이 직접 플레이, 실제 키보드 입력</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Godot</li><li>Rust</li><li>GDExtension</li><li>GDScript</li></ul></div></div>
+  <h2 id="h1o">무엇을, 왜 만들었나</h2><p class="uh-intro">2026-12-26 통합 시험판의 개발 기록이며, 완성된 게임을 소개하는 페이지는 아닙니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>게임 규칙은 Rust, 화면은 Godot로 만드는 던전 게임의 기반입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>Rust 테스트 456개, Godot 53종 2,087개 검사 (합성 입력)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>이 기록에 포함되지 않은 직접 플레이·실제 키보드 입력 검증</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Godot</li><li>Rust</li><li>GDExtension</li><li>GDScript</li></ul></div></div>
   <p class="lead">아직 게임 콘텐츠가 아니라 <b>기반 구조와 검증 체계</b>를 확인하는 단계입니다. 그래서 만든 구조와 확인한 기록, 다음에 확인할 것을 나눠 적었습니다.</p>
   <p class="lead">2026-12-26 기준: 다층 월드, 채굴·전력·층간 물류, 보스·침공·포탑 방어, 세 캐릭터의 네 방향·11동작을 연결한 <b>통합 시험판</b>까지 만들었습니다. 그림과 수치는 개발용 임시입니다. 아래 화면은 P1(2026-12-13) 때의 것입니다.</p>
   <dl class="stats">
@@ -94,7 +94,7 @@
 </section>
 
 <section class="scene dim" id="showcase" aria-labelledby="h2s">
- <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2 id="h2s">어떻게 동작하나요</h2>
+ <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2 id="h2s">어떻게 동작하나</h2>
   <p class="lead">플레이 영상은 없습니다. 아래 화면은 사람이 플레이한 것이 아니라 코드가 만든 입력으로 동작을 검사하면서 남긴 것입니다.</p>
  </div>
 </section>
@@ -178,9 +178,9 @@
    <div class="grid2">
     <div class="panel">
      <ul class="tick no">
-      <li>사람이 직접 플레이한 결과는 없고, 지금까지는 합성 입력으로 시험했습니다.</li>
-      <li>재미·조작감·난이도·경제 균형·아트 품질은 평가하지 않았습니다.</li>
-      <li>다른 PC, 실제 키보드 입력, Steam 배포는 확인하지 않았습니다.</li>
+      <li>이 페이지에 수록된 2026-12-26까지의 통합 검사 수치는 합성 입력 시험 결과이며, 사람의 직접 플레이 평가가 아닙니다.</li>
+      <li>이 검사 기록은 재미·조작감·난이도·경제 균형·아트 품질 평가를 포함하지 않습니다.</li>
+      <li>이 기록에서 다른 PC, 실제 키보드 입력, Steam 배포는 검증 범위에 포함되지 않았습니다.</li>
       <li>Godot ↔ Rust 호출 비용은 Foundation-1 단계에서는 재지 않았고, P1에서 설비 목록 1회 약 1~2.4ms만 확인했습니다.</li>
      </ul></div>
     <div class="panel"><h4>아직 정해지지 않은 것</h4>

@@ -18,7 +18,7 @@
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
 <link rel="stylesheet" href="../../assets/showroom/case-cx.css?v=1">
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#summary">본문으로 건너뛰기</a>
@@ -57,16 +57,17 @@
 <section class="scene" id="summary" data-t="요약" data-lv="LEVEL 01"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
 
 <h2>무엇을, 왜 만들었나</h2>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>Franka Panda 로봇팔의 손을 3D 목표점으로 보내는 과제를 시뮬레이션으로 만들고, PPO 정책을 무작위 제어와 비교했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>목표 20개에서 PPO 20/20 성공, 무작위 제어 0/20 (MuJoCo 시뮬레이션)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실물 로봇, 여러 학습 seed에서의 일반화</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>강화학습</li><li>MuJoCo</li><li>Gymnasium</li><li>Stable-Baselines3</li><li>PPO</li><li>Python</li></ul></div></div>
 <p>Franka Panda 7관절 로봇팔의 손(hand-body) 원점을 3D 목표점으로 보내는 reaching 과제를 Gymnasium 환경으로 구현하고, PPO로 학습한 정책을 같은 목표의 무작위 제어와 비교했습니다. 로봇 모델은 MuJoCo Menagerie의 <code>franka_emika_panda</code>를 읽기 전용으로만 쓰고, 환경·제어·보상·평가 파이프라인은 별도로 작성했습니다. 같은 방식을 접촉 과제로 넓힌 <a href="../franka-push-rl-benchmark/index.html">Franka Push RL Benchmark</a>도 함께 볼 수 있습니다.</p>
 <ol class="pipe" style="--n:5" aria-label="설정 고정에서 비교까지">
- <li class="fz"><b>R0 환경 설정</b>목표·관측·보상·성공 판정 고정<code>sha256 2be0a239…</code></li>
- <li class="fz"><b>R1 실행 설정</b>실행 절차·seed 고정<code>sha256 844d2381…</code></li>
- <li class="fz"><b>R2 학습 설정</b>PPO 설정·512k 스텝 고정<code>sha256 d2528ae8…</code></li>
+ <li class="fz"><b>환경 설정</b>목표·관측·보상·성공 판정 고정</li>
+ <li class="fz"><b>실행 설정</b>실행 절차·seed 고정</li>
+ <li class="fz"><b>학습 설정</b>PPO 설정·512k 스텝 고정</li>
  <li class="hl"><b>학습 후 고정한 모델로 평가</b>모델·정규화 통계 해시가 그대로인지 확인, 학습 호출 0회</li>
  <li class="hl"><b>무작위와 쌍 비교</b>같은 20개 목표 seed(1000–1019)</li>
 </ol>
-<p class="small mute">해시는 설정 문서(.md)의 SHA-256 앞 8자리입니다. 평가 스크립트는 이 해시를 먼저 검증한 뒤 동작합니다.</p>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb code">코드·데이터 재현</span><span class="eb sim">시뮬레이션</span><span class="eb idea">개념(설명용)</span><span class="mute small">각 항목에 근거 종류를 표시했습니다.</span></div>
+<p class="small mute">설정 문서는 해시로 고정했고, 평가 스크립트가 해시를 먼저 확인한 뒤 동작합니다.</p>
+<div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span><span class="eb idea">설명용 그림</span><span class="mute small">각 항목에 근거 종류를 표시했습니다.</span></div>
 <div class="cols">
  <div class="box yes"><h3>구현한 것 <span class="simtag">시뮬레이션</span> 기준</h3><ul>
   <li>런타임 <code>MjSpec</code>으로 비충돌 목표 마커를 추가하는 Gymnasium 환경. 목표 XYZ를 관측·보상·표시에 동일하게 사용</li>
@@ -86,7 +87,7 @@
 <section class="scene dim" id="compare" data-t="PPO와 무작위 비교" data-lv="LEVEL 02"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 결과와 화면은 시뮬레이션입니다.</p>
 
 <h3 class="uh-h">20개 목표 모두에서 PPO가 더 가까웠습니다</h3>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb code">evaluation_r2.json의 목표별 값</span><span class="eb sim">시뮬레이션</span></div>
+<div class="ebrow"><span class="eb rec">실행 기록</span><span class="mute small">evaluation_r2.json의 목표별 값</span><span class="eb sim">시뮬레이션</span></div>
 <p>목표 seed 1000–1019마다 PPO 정책과 무작위 제어의 최종 손–목표 거리를 짝지어 그렸습니다(세로축은 로그 눈금). PPO는 0.55–2.5 mm, 무작위는 138–878 mm였고, 20개 쌍 모두에서 PPO의 최종 거리가 더 짧았습니다. 짝을 누르면(키보드는 Tab·Enter) 값이 표시됩니다.</p>
 <div class="demo">
  <div class="hd"><b>목표별 최종 거리: PPO 대 무작위</b><span class="simtag">시뮬레이션</span> 기록</div>
@@ -102,8 +103,8 @@
 
 <section class="scene" id="learning" data-t="학습 과정" data-lv="LEVEL 02"><div class="wrap">
 <h3 class="uh-h">같은 목표를 학습 단계별로 다시 풀어 보기</h3>
-<div class="ebrow"><span class="eb rec">기록</span><span class="eb sim">MuJoCo 렌더</span></div>
-<p>학습 후 저장한 체크포인트 7개로 같은 목표(seed 1000) 한 건을 렌더한 결과입니다. 영상의 7칸은 같은 장면을 동시에 재생한 것이고, 슬라이더는 그 기록(<code>checkpoint_summary.json</code>)을 보여 줄 뿐 새로 실행하는 것이 아닙니다. 독립적인 추가 학습이나 일반화 평가가 아닙니다.</p>
+<div class="ebrow"><span class="eb rec">실행 기록</span><span class="eb sim">시뮬레이션</span><span class="mute small">MuJoCo 렌더</span></div>
+<p>학습 후 저장한 체크포인트 7개로 같은 목표(seed 1000) 한 건을 렌더한 결과입니다. 영상의 7칸은 같은 장면을 동시에 재생한 것이고, 슬라이더는 그 기록(<code>checkpoint_summary.json</code>)을 보여 줄 뿐이며, 추가 학습은 하지 않았습니다.</p>
 <figure><div class="plate dark"><video src="media/reach-learning-progress.mp4" autoplay muted loop playsinline preload="metadata" width="1024" height="414" aria-label="체크포인트 7개가 같은 목표를 동시에 푸는 시뮬레이션 영상. 학습 초기에는 실패하고 이후 모두 성공합니다."></video></div><figcaption><b>학습 단계별 동시 재생.</b> step 0은 시간 초과로 실패(250 스텝), step 32,768부터 성공. 노란 고리가 목표입니다.</figcaption></figure>
 <div class="demo">
  <div class="hd"><b>체크포인트별 결과 (목표 seed 1000, 단일 에피소드)</b><span class="simtag">시뮬레이션</span> 기록</div>
@@ -120,8 +121,8 @@
 </div></section>
 
 <section class="scene dim" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
-<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<div id="design"><h3>구조와 설계 판단</h3><div class="ebrow"><span class="eb idea">개념(구조도)</span></div>
+<div class="uh-cat" id="uh-c1"><h2>구조</h2>
+<div id="design"><h3>구조와 설계 판단</h3><div class="ebrow"><span class="eb idea">설명용 그림</span></div>
 <style>
 .flow{display:block;width:100%;max-width:520px;height:auto;margin:14px auto 0;break-inside:avoid;font-family:inherit}
 .flow .n{fill:#fff;stroke:#555b64;stroke-width:1.2}.flow .d{stroke-dasharray:4 3}
@@ -134,7 +135,7 @@
   <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0 0L8 4L0 8Z"/></marker></defs>
   <rect class="n" x="2" y="2" width="356" height="52" rx="8"/>
   <text class="t" x="180" y="24">고정 설정</text>
-  <text class="s" x="180" y="41">R0 환경 → R1 실행 → R2 학습, SHA-256</text>
+  <text class="s" x="180" y="41">환경 → 실행 → 학습 설정, 해시 확인</text>
   <rect class="n" x="2" y="78" width="356" height="52" rx="8"/>
   <text class="t" x="180" y="100">MuJoCo Menagerie의 Franka 모델</text>
   <text class="s" x="180" y="117">외부, 읽기 전용</text>
@@ -164,6 +165,10 @@
   <text class="s" x="106" y="251" style="text-anchor:start">23차원 관측</text>
   <text class="s" x="224" y="378">7개 action</text>
 </svg>
+</div>
+</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<div id="design"><h3>설계 판단</h3>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>문제 / 판단</th><th>접근</th><th>근거</th></tr></thead><tbody>
  <tr><td>시뮬레이터와 보상의 목표점이 어긋날 위험</td><td>마커·관측·거리 판정을 하나의 목표 XYZ에 연결하고, 벤더 XML은 수정하지 않음</td><td>환경 설정, <code>franka_reach_env.py</code></td></tr>
  <tr><td>학습 로그만으로는 성능을 확인하기 어려움</td><td>512k 스텝에서 학습을 끝낸 뒤 평가. 평가 중 학습 호출 0회, 모델·정규화 해시가 그대로인지 확인</td><td><code>training_r2.json</code>, <code>evaluation_r2.json</code></td></tr>
@@ -174,8 +179,8 @@
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">이 페이지의 모든 결과와 영상은 MuJoCo 시뮬레이션입니다. 실제 Franka 로봇, 모터·센서·TCP·안전 제어는 사용하지 않았습니다. 실물에서는 확인하지 않았습니다.</p>
 <p class="uh-more">PPO 학습 스텝 (seed 0 한 번): 512k</p>
-<div id="verify"><h3>기록된 평가와 개선할 점</h3><div class="ebrow"><span class="eb rec">기록</span><span class="eb lim">개선할 점</span></div>
-<p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 범위에서 한 번만 돌렸습니다. 독립적으로 20번 학습한 결과는 아닙니다.</p>
+<div id="verify"><h3>기록된 평가와 개선할 점</h3><div class="ebrow"><span class="eb rec">실행 기록</span></div>
+<p>아래는 평가 결과입니다. 평가는 고정된 좁은 목표 범위에서 한 번만 돌렸습니다. 학습은 seed 0 한 번입니다.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>대상</th><th>기록된 결과</th><th>근거</th></tr></thead><tbody>
  <tr><td>PPO 학습</td><td>512,000 / 512,000 스텝 정상 완료 (CPU, 학습 seed 0 한 번)</td><td><code>training_r2.json</code></td></tr>
  <tr><td>고정 모델 평가 (PPO)</td><td>20/20 성공, 평균 성공까지 13.75 제어 스텝, 평균 최종 거리 1.20 mm</td><td><code>evaluation_r2.json</code></td></tr>

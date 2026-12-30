@@ -16,7 +16,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -62,10 +62,11 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
   <p class="lead">탐지 정확도는 모델의 일이고, 카메라를 어디로 얼마나 돌릴지는 제어의 일이고, 끊기거나 취소될 때 어떻게 멈출지는 안전 설계의 일입니다. 이 프로젝트는 세 층을 나눠 각각의 문제를 풀었습니다.</p>
-  <div class="qa">
-   <div><h3>무엇을 만들었나</h3><p>PC의 Python이 USB 카메라 영상에서 YOLO로 드론을 찾고, 박스 중심과 화면 중심의 수평 오차로 스테퍼 방향·속도를 정해 Arduino에 보냅니다. V2는 카메라 2대, 스테퍼 2축, 서보 2개, LED, 버저를 함께 다룹니다.</p></div>
-   <div><h3>무엇이 어려웠나</h3><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p></div>
-   <div><h3>어디까지 확인했나</h3><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p></div>
+  <div class="grid4 uh-sum">
+   <div class="card"><div class="kv">무엇을 만들었나</div><p>PC의 Python이 USB 카메라 영상에서 YOLO로 드론을 찾고, 박스 중심과 화면 중심의 수평 오차로 스테퍼 방향·속도를 정해 Arduino에 보냅니다. V2는 카메라 2대, 스테퍼 2축, 서보 2개, LED, 버저를 함께 다룹니다.</p></div>
+   <div class="card"><div class="kv">무엇이 어려웠나</div><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p></div>
+   <div class="card"><div class="kv">어디까지 확인했나</div><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p></div>
+   <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>비전·YOLO</li><li>OpenCV</li><li>Arduino</li><li>Stepper·Servo</li></ul></div>
   </div>
   <div class="callout">요격 기능은 무기나 유도 시스템이 아니라 <b>서보 동작과, 화면에서 정해진 경로로 날아가는 미사일 애니메이션을 함께 보여 주는 시뮬레이션</b>입니다. 이 페이지에서도 시뮬레이션으로만 다룹니다.</div>
  <div class="uh-moved"><p class="legend small"><span class="ev rec">실행 기록</span> 실험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 수식·상수를 그대로 구현<span class="ev con">설명용 그림</span> 설명용 도식</p></div></div>

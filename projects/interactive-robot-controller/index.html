@@ -18,7 +18,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -60,7 +60,7 @@ window.__FX=fx;window.__REDUCED=r;})();
     <li><b>1</b> 노트북 GUI → Wi-Fi(TCP) → 로봇</li>
     <li><b>2</b> ATmega128A 보드의 표정 · 서보 동작</li>
     <li><b>3</b> TFT 터치 → 서보 (로컬 경로)</li></ol>
-    <span>실제 하드웨어 시연 기록 · 소리 없음 · GUI의 접속 주소는 가렸습니다</span>.</figcaption>
+    <span>실물 시연 영상 · 소리 없음 · GUI의 접속 주소는 가렸습니다</span>.</figcaption>
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>PC → 로봇 문자열 명령</dt><dd>14</dd><small>표정 7 · 조명 3 · 설정 4</small></div><div><dt>직접 그린 로봇 표정</dt><dd>7</dd><small>프레임버퍼 없이 사각형·원·선으로</small></div><div><dt>서보 PWM 주기 20 ms</dt><dd>50 Hz</dd><small>펄스 1.0 · 1.5 · 2.0 ms</small></div><div><dt>입력 경로 → 같은 서보</dt><dd>2 → 1</dd><small>로컬 터치 · PC GUI(Wi-Fi)</small></div></dl>
@@ -71,6 +71,7 @@ window.__FX=fx;window.__REDUCED=r;})();
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hOv">무엇을, 왜 만들었나</h2>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>ATmega128A 하나로 TFT 로봇 표정과 터치, Wi-Fi, 서보를 처리합니다. 화면 터치와 PC 명령 두 경로로 벽 스위치를 누릅니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>터치와 Wi-Fi 명령으로 서보가 스위치를 누르는 실물 시연, 실물에서 문제 3건의 원인 좁힘</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>지금 저장소 코드로 다시 빌드해 실물에서 재현하기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>AVR</li><li>ESP8266</li><li>C/C++</li><li>Python</li><li>Tkinter</li><li>UART</li></ul></div></div>
   <p class="lead">터치와 Wi-Fi라는 서로 다른 입력이 같은 표정과 서보 상태를 바꾸도록 펌웨어 하나로 설계했습니다.</p>
   <div class="ov">
    <dl class="facts">
@@ -82,7 +83,7 @@ window.__FX=fx;window.__REDUCED=r;})();
    </dl>
    <figure class="photo">
     <img class="zoomable" src="media/hardware-overview.jpg" width="1338" height="1175" alt="브레드보드 위의 ATmega128A 보드, TFT 터치 화면(KIOSK 화면), 왼쪽의 ESP-01S, 위쪽 강압 모듈과 18650 배터리 팩, 오른쪽의 서보." loading="lazy">
-    <figcaption><b>실제 하드웨어.</b> 실제 하드웨어. 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실행 기록</em>.</figcaption>
+    <figcaption><b>실물 사진.</b> 왼쪽 ESP-01S · 가운데 AVR 보드 · 아래 TFT(KIOSK 화면) · 오른쪽 서보 · 위쪽 전원부. 사진은 구성을 보여 줄 뿐이며 전기적 검증을 마쳤다는 뜻은 아닙니다. <em class="ev k-rec">실행 기록</em>.</figcaption>
    </figure>
   </div>
   <h3 class="sub">사용 기술과 선택 이유</h3>
@@ -90,16 +91,9 @@ window.__FX=fx;window.__REDUCED=r;})();
  </div>
 </section>
 
-<section class="scene dim" id="eng" aria-labelledby="hEng">
+<section class="scene dim" id="eng">
  <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
-  <h3 class="uh-h" id="hEng">해결한 엔지니어링 문제</h3>
-  <p class="lead">세 건은 실물에서 원인을 좁혔고, 한 건은 소스와 데이터시트를 대조하다 찾은 시간 기준 불일치입니다. 과정은 <a href="#d5">기술 상세</a>에 있습니다.</p>
-  <ol class="eng">
-   <li><span class="n">01</span><div><h3>터치 RAW 값이 계속 0 <em class="ev k-rec">실행 기록</em></h3><p>LCD의 SDO와 터치의 T_DO가 같은 MISO(PB3) 선을 동시에 구동하고 있었습니다. LCD는 쓰기 전용이라 SDO를 떼어 해결했습니다. 마감 배선은 LCD SDO를 연결하지 않고 터치 T_DO만 MISO(PB3)에 둡니다.</p></div></li>
-   <li><span class="n">02</span><div><h3>서보가 움직이면 MCU 리셋 <em class="ev k-rec">실행 기록</em></h3><p>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋됐습니다. 서보 3선을 분리하면 사라졌고, 외부 전원을 쓰자 동작 중 연결이 유지됐습니다. 공통 GND 등 전원 회로 전체는 확인하지 않았습니다.</p></div></li>
-   <li><span class="n">03</span><div><h3>재연결이 터치를 굼뜨게 함 <em class="ev k-rec">실행 기록</em></h3><p>AT 명령이 blocking이라 재연결이 루프를 오래 잡았습니다. 기능 수보다 터치 반응성을 우선해 재연결 호출을 의도적으로 껐습니다.</p></div></li>
-   <li><span class="n">04</span><div><h3>시간 기준이 주석의 절반 <em class="ev k-code">시뮬레이션</em></h3><p>Timer0 주석은 1 ms인데 레지스터 값(CS02:0 = 011)은 /32라 16 MHz에서 0.5 ms입니다. 데이터시트와 대조해 모든 tick 임계값의 실제 시간을 다시 계산했습니다.</p></div></li>
-  </ol>
+  
  </div>
 </section>
 
@@ -118,7 +112,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene" id="s1" aria-labelledby="h1a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">01 · ROBOT FACE</div>
+  <div class="head"><div class="eyebrow">01 · 로봇 표정</div>
    <h3 class="uh-h" id="h1a">프레임버퍼 없이, 사각형과 원으로 그린 표정</h3>
    <p class="lead">화면 메모리가 없는 ATmega128A는 얼굴을 매번 사각형·원·선으로 칠합니다. 표정을 바꿀 때는 얼굴 영역만, 눈 깜빡임에는 눈 영역만 다시 칠해 SPI 전송량을 줄입니다.</p></div>
   <div class="face-grid">
@@ -150,7 +144,7 @@ window.__FX=fx;window.__REDUCED=r;})();
  <div class="track" id="trk2" style="--len:620vh">
   <div class="stick">
    <div class="wrap">
-    <div class="head"><div class="eyebrow">02 · TOUCH → SERVO</div>
+    <div class="head"><div class="eyebrow">02 · 터치 → 서보</div>
      <h3 class="uh-h" id="h2a">터치 한 번이 서보 펄스가 되기까지</h3>
      <p class="lead" id="s2lead">스크롤하면 한 번의 터치가 단계별로 재생됩니다. 화면을 직접 눌러도 같은 경로로 계산됩니다.</p></div>
     <div class="lab">
@@ -189,7 +183,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene dim" id="s3" aria-labelledby="h3a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">03 · TWO PATHS</div>
+  <div class="head"><div class="eyebrow">03 · 두 입력 경로</div>
    <h3 class="uh-h" id="h3a">두 입력 경로, 하나의 서보</h3>
    <p class="lead">터치는 명령 파서를 거치지 않고 UI가 Light·Face 함수를 직접 부릅니다. PC 입력만 UART 수신 → 파서 → 핸들러를 지납니다. 두 경로는 같은 함수에서 합류합니다.</p></div>
   <div class="seg" role="group" aria-label="경로 선택"><button type="button" data-p="loc" aria-pressed="true">로컬: 터치</button><button type="button" data-p="rem" aria-pressed="false">원격: PC GUI</button><button type="button" id="pathPlay" class="play">▶ 재생</button></div>
@@ -201,7 +195,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene" id="s4" aria-labelledby="h4a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">04 · ONE COMMAND</div>
+  <div class="head"><div class="eyebrow">04 · 명령 전달</div>
    <h3 class="uh-h" id="h4a">명령 하나가 비트가 되어 도착하는 길</h3>
    <p class="lead">GUI 버튼은 줄바꿈 없는 문자열 하나(<code>LIGHT:ON</code>)를 TCP로 보냅니다. ESP-01S가 <code>+IPD,&lt;길이&gt;:</code> 머리를 붙여 UART1(8N1)로 전달하고, AVR은 한 글자씩 상태 기계로 조립해 정확히 일치하는 명령만 실행합니다.</p></div>
   <div class="pk">
@@ -236,7 +230,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene dim" id="s5" aria-labelledby="h5a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">05 · SERVO PWM</div>
+  <div class="head"><div class="eyebrow">05 · 서보 PWM</div>
    <h3 class="uh-h" id="h5a">Timer1이 만드는 50 Hz 펄스</h3>
    <p class="lead">16 MHz를 64로 나누면 카운트 하나가 4 µs입니다. <code>ICR1 = 4999</code>가 주기 20 ms를 정하고, 명령마다 <code>OCR1A</code>만 바뀌어 HIGH 폭이 1.0 / 1.5 / 2.0 ms가 됩니다.</p></div>
   <div class="pwm">
@@ -261,7 +255,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene" id="s6" aria-labelledby="h6a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">06 · TOUCH CALIBRATION</div>
+  <div class="head"><div class="eyebrow">06 · 터치 보정</div>
    <h3 class="uh-h" id="h6a">흔들리는 ADC 값을 화면 좌표로</h3>
    <p class="lead">저항막 터치는 접점 노이즈가 큽니다. 펌웨어는 최대 15번 시도해 유효한 샘플 5개를 모으고, 축마다 중앙값을 취한 뒤 선형 보정으로 화면 좌표를 얻습니다. 값을 바꿔 평균과 비교해 보세요.</p></div>
   <div class="cal">
@@ -283,7 +277,7 @@ window.__FX=fx;window.__REDUCED=r;})();
 
 <section class="scene dim" id="s7" aria-labelledby="h7a">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">07 · COOPERATIVE LOOP</div>
+  <div class="head"><div class="eyebrow">07 · 메인 루프</div>
    <h3 class="uh-h" id="h7a">RTOS 없이, 한 개의 루프와 세 개의 상태 기계</h3>
    <p class="lead">appMain()은 무한 루프 안에서 서보 복귀 → 표정 갱신 → ESP 수신 → 터치 폴링을 차례로 돌립니다. 각 기능은 시간 비교로 스스로 상태를 넘기는 비동기 상태 기계라 서로를 기다리지 않습니다. 다만 AT 응답 대기와 LCD 그리기는 blocking이라 그 사이 루프가 멈춥니다.</p></div>
   <div class="loopg">
@@ -348,6 +342,14 @@ window.__FX=fx;window.__REDUCED=r;})();
   </article>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<h3 class="uh-h" id="hEng">해결한 엔지니어링 문제</h3>
+  <p class="lead">세 건은 실물에서 원인을 좁혔고, 한 건은 소스와 데이터시트를 대조하다 찾은 시간 기준 불일치입니다. 풀어 간 과정은 <a href="#d5">아래</a>에 있습니다.</p>
+  <ol class="eng">
+   <li><span class="n">01</span><div><h3>터치 RAW 값이 계속 0 <em class="ev k-rec">실행 기록</em></h3><p>LCD의 SDO와 터치의 T_DO가 같은 MISO(PB3) 선을 동시에 구동하고 있었습니다. LCD는 쓰기 전용이라 SDO를 떼어 해결했습니다. 마감 배선은 LCD SDO를 연결하지 않고 터치 T_DO만 MISO(PB3)에 둡니다.</p></div></li>
+   <li><span class="n">02</span><div><h3>서보가 움직이면 MCU 리셋 <em class="ev k-rec">실행 기록</em></h3><p>USB 전원에서 서보를 구동하면 MCU와 COM 포트가 리셋됐습니다. 서보 3선을 분리하면 사라졌고, 외부 전원을 쓰자 동작 중 연결이 유지됐습니다. 공통 GND 등 전원 회로 전체는 확인하지 않았습니다.</p></div></li>
+   <li><span class="n">03</span><div><h3>재연결이 터치를 굼뜨게 함 <em class="ev k-rec">실행 기록</em></h3><p>AT 명령이 blocking이라 재연결이 루프를 오래 잡았습니다. 기능 수보다 터치 반응성을 우선해 재연결 호출을 의도적으로 껐습니다.</p></div></li>
+   <li><span class="n">04</span><div><h3>시간 기준이 주석의 절반 <em class="ev k-code">시뮬레이션</em></h3><p>Timer0 주석은 1 ms인데 레지스터 값(CS02:0 = 011)은 /32라 16 MHz에서 0.5 ms입니다. 데이터시트와 대조해 모든 tick 임계값의 실제 시간을 다시 계산했습니다.</p></div></li>
+  </ol>
 <article id="d5" class="dsec"><h3>문제 해결 과정</h3>
    <div id="probs"></div>
   </article>

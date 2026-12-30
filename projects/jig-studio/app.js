@@ -264,6 +264,6 @@ $('#defList').addEventListener('click', e => { const b = e.target.closest('butto
 $('#gSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#gSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); gSel = b.dataset.g; dSel = DEFECTS.find(v => v.g === gSel).id; showDef(dSel); });
 showDef(1);
 const GN = { D: '설계 거부', C: '결함 CAD', A: '산출물 변조', P: '경로 정책', H: '검토 후 추가' };
-$('#counts').innerHTML = Object.entries(NEG).map(([g, v]) => `<div><b>${v.passed} / ${v.total}</b><span>${g} · ${GN[g]}</span><i style="width:${v.passed / v.total * 100}%"></i></div>`).join('');
+$('#counts').innerHTML = Object.entries(NEG).map(([g, v]) => `<div><b>${v.passed} / ${v.total}</b><span>${GN[g]}</span><i style="width:${v.passed / v.total * 100}%"></i></div>`).join('');
 
 /* ---------- 장면 6: 보정 이력 ---------- */

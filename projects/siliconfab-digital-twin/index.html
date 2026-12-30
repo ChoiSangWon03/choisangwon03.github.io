@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <script src="../../assets/showroom/dark.js"></script>
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -55,10 +55,11 @@
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">공정 규칙은 Unity와 분리한 C# 모델이 관리하고, 화면은 그 상태를 읽어서 그리기만 합니다.</p>
   <p class="lead">반도체 공정은 눈에 보이지 않아서 화면이 그럴듯해도 규칙이 맞는지 알기 어렵습니다. 그래서 공정 상태는 화면이 아니라 모델이 관리하게 했고, 모델은 미리 정해 둔 기대값으로 검증했습니다.</p>
-  <div class="qa">
-   <div><h3>무엇을 만들었나</h3><p>웨이퍼 한 장이 LOAD PORT에서 나와 세정·산화·PR 도포·노광·현상·식각·PR 제거·검사를 거쳐 FOUP으로 돌아오는 10단계를 Unity에서 재생합니다. 정상 웨이퍼와 마스크 정렬 오류 웨이퍼 두 장이 같은 레시피로 처리되어 PASS와 REJECT로 갈립니다.</p></div>
-   <div><h3>풀려 한 문제</h3><p>장비 애니메이션이 규칙과 따로 움직이면 설명 자료로 믿기 어렵고, 규칙을 화면 코드에 섞으면 시험하기 어렵습니다. 그래서 모델과 이송, 화면의 역할을 나누고 단면은 모델 값을 그대로 읽게 했습니다.</p></div>
-   <div><h3>결과는 어디까지인가</h3><p>정상 웨이퍼는 산화막 <code>11001010</code>으로 PASS, 정렬 오류 웨이퍼는 <code>01100101</code>로 6개 영역이 달라 REJECT입니다. 시험, 빌드 실행, 화면 캡처에서 모두 같은 값이 나왔습니다. 실제 박막 물리와 수율은 모델링하지 않았습니다.</p></div>
+  <div class="grid4 uh-sum">
+   <div class="card"><div class="kv">무엇을 만들었나</div><p>웨이퍼 한 장이 LOAD PORT에서 나와 세정·산화·PR 도포·노광·현상·식각·PR 제거·검사를 거쳐 FOUP으로 돌아오는 10단계를 Unity에서 재생합니다. 정상 웨이퍼와 마스크 정렬 오류 웨이퍼 두 장이 같은 레시피로 처리되어 PASS와 REJECT로 갈립니다.</p></div>
+   <div class="card"><div class="kv">풀려 한 문제</div><p>장비 애니메이션이 규칙과 따로 움직이면 설명 자료로 믿기 어렵고, 규칙을 화면 코드에 섞으면 시험하기 어렵습니다. 그래서 모델과 이송, 화면의 역할을 나누고 단면은 모델 값을 그대로 읽게 했습니다.</p></div>
+   <div class="card"><div class="kv">결과는 어디까지인가</div><p>정상 웨이퍼는 산화막 <code>11001010</code>으로 PASS, 정렬 오류 웨이퍼는 <code>01100101</code>로 6개 영역이 달라 REJECT입니다. 시험, 빌드 실행, 화면 캡처에서 모두 같은 값이 나왔습니다. 실제 박막 물리와 수율은 모델링하지 않았습니다.</p></div>
+   <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>URP</li></ul></div>
   </div>
   <div class="callout">이 프로젝트에는 <b>실물 장비·실제 팹 데이터가 없습니다.</b> 전부 소프트웨어 시뮬레이션이며, 공정 규칙은 일반 원리를 단순하게 만든 교육용입니다. 웨이퍼와 박막 두께는 실제 비율이 아닙니다.</div>
 

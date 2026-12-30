@@ -15,7 +15,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
 </script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--cy:var(--tone);--mg:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -61,6 +61,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1a">무엇을, 왜 만들었나</h2><p class="uh-intro">파일이 만들어졌다고 끝내지 않고, 만든 파일이 조건을 지키는지까지 확인하는 도구입니다. AI 활용 역량을 키우고, 여러 분야에 AI를 접목할 수 있다는 것을 보여 주려고 여러 가지를 만들어 본 작업 중 하나입니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>부품 치수와 구멍 두 개를 적은 JSON으로 조립 지그의 STEP·STL을 만들고, 파일을 다시 읽어 검증합니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>합성 부품 기준 세 설계 모두 PASS (간섭·간격·정렬·접촉)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>제조 가능성, 실제 출력·가공 공차, 실물 끼워맞춤, 구조 강도</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>build123d</li><li>OpenCASCADE</li><li>FreeCAD</li><li>STEP·STL</li></ul></div></div>
   <p class="lede">치수를 바꿔 지그를 다시 만들면 핀 위치가 0.01 mm 어긋나거나 부품과 지그가 겹쳐도 눈으로는 놓치기 쉽습니다. 그래서 만드는 코드와 별개로, 만든 파일을 다시 읽어 판정하게 했습니다.</p>
   <ol class="flow4">
    <li><b>입력</b><span>JSON 한 개(<code>jigstudio.stage2/1</code>)로 부품·핀·펜스·간격·공차 가정을 적습니다.</span></li>
@@ -217,7 +218,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
     <div class="fstrip" id="fStrip"></div><p id="defNote" class="small"></p></div>
   </div>
   <div class="counts" id="counts"></div>
-  <p class="small mute">"98/98"은 판정 항목 수이고 독립된 결함 변형 수가 아닙니다. 그룹별로 D 설계 거부 29, C 결함 CAD 27, A 산출물·파일 변조 29, P 경로 정책 2, H 검토 후 추가 11입니다.</p>
+  <p class="small mute">판정 항목 98개 통과. 그룹별로 설계 거부 29, 결함 CAD 27, 산출물·파일 변조 29, 경로 정책 2, 검토 후 추가 11입니다(결함 변형의 종류 수는 더 적습니다).</p>
  </div>
 </section>
 
@@ -292,14 +293,14 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <article id="d3" class="dd">
-   <h3>검증 항목 F01–F13과 허용 오차</h3>
+   <h3>검증 항목 13개와 허용 오차</h3>
    <div class="scroll"><table><caption class="sr">검증 항목과 경로</caption><thead><tr><th>코드</th><th>항목</th><th>경로</th></tr></thead><tbody>
     <tr><td class="num">F01</td><td>파일 존재·헤더</td><td>B C D</td></tr><tr><td class="num">F02</td><td>솔리드 유효성</td><td>B C</td></tr><tr><td class="num">F03</td><td>부품 치수·배치</td><td>B C D</td></tr><tr><td class="num">F04</td><td>지그 치수·체적</td><td>B C D</td></tr><tr><td class="num">F05</td><td>부품 구멍 중심·지름</td><td>B C D</td></tr><tr><td class="num">F06</td><td>지그 핀·장착 구멍</td><td>B C D</td></tr><tr><td class="num">F07</td><td>핀–구멍 정렬 오차</td><td>B C</td></tr><tr><td class="num">F08</td><td>노미널 간격</td><td>B C</td></tr><tr><td class="num">F09</td><td>부품–베이스 공간 관계</td><td>B C</td></tr><tr><td class="num">F10</td><td>조립 간섭</td><td>B C</td></tr><tr><td class="num">F11</td><td>STEP import/export</td><td>B C</td></tr><tr><td class="num">F12</td><td>STL 수밀성·체적</td><td>D</td></tr><tr><td class="num">F13</td><td>매니페스트 교차 확인</td><td>A</td></tr></tbody></table></div>
    <p>허용 오차는 검증 전에 미리 정한 값입니다: STEP/B-Rep 선형 ± 0.005 mm, 핀–구멍 정렬 ≤ 0.01 mm, 간섭 체적 ≤ 1×10⁻⁴ mm³, 접촉 면적·체적 상대 1×10⁻⁶, STL bbox ± 0.01 mm, STL 체적 상대 0.1 %(0.5 %에서 좁힘), STL 원 복원 ± 0.01 mm.</p>
    <h4>STL 원 복원 알고리즘 <span class="ev code">시뮬레이션</span></h4>
    <ol class="ul"><li>정점 좌표를 소수 넷째 자리로 반올림해 중복을 제거합니다.</li><li>기대 원의 높이 z(핀 윗면, 구멍 윗 가장자리)에서 중심거리가 기대 반지름 ±0.25 mm 안인 정점을 모읍니다(8개 미만이면 실패).</li><li>모은 정점의 평균 위치와 기대 중심의 차(off), 평균 반지름(r_mean), 기대 반지름 대비 최대 편차(max_dev)가 모두 0.01 mm 이내인지 확인합니다.</li><li>펜스는 평면 위 정점이 펜스 높이 범위에서 4개 이상 있는지 확인합니다.</li></ol>
    <p class="small mute">Standard 핀0: 정점 252개, off 0.000000, r_mean 3.00001, max_dev 0.00005 mm (3번 장면에서 직접 계산).</p>
-   <figure class="fig"><div class="gal"><img src="media/top_view.png" alt="Standard 상면도: 측정값 기반" loading="lazy"><img src="media/hole_pin_alignment.png" alt="핀·구멍 정렬: 중심 오프셋 0, 간격 0.300 mm" loading="lazy"><img src="media/clearance_section.png" alt="반지름 간격 단면 도식" loading="lazy"></div><figcaption><b>측정 그림.</b> 저장소가 측정값으로 그린 정적 그림(상면도, 핀·구멍 정렬, 간격 단면). 설명용. <span class="ev sim">설명용 그림</span></figcaption></figure>
+   <figure class="fig"><div class="gal"><img src="media/top_view.png" alt="Standard 상면도: 측정값 기반" loading="lazy"><img src="media/hole_pin_alignment.png" alt="핀·구멍 정렬: 중심 오프셋 0, 간격 0.300 mm" loading="lazy"><img src="media/clearance_section.png" alt="반지름 간격 단면 도식" loading="lazy"></div><figcaption><b>측정 그림.</b> 저장소가 측정값으로 그린 정적 그림(상면도, 핀·구멍 정렬, 간격 단면). <span class="ev sim">설명용 그림</span></figcaption></figure>
   </article>
 <article id="d5" class="dd">
    <h3>확인한 것</h3>
@@ -351,7 +352,7 @@ document.documentElement.classList.add('js');window.__REDUCED=r;})();
 
 <footer class="foot"><div class="wrap"><a href="../../index.html">포트폴리오로 돌아가기</a></div></footer>
 <noscript><style>.ctrl,.vtag{display:none}</style></noscript>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=b3"></script>
 <script src="../../assets/stack-table.js" defer></script>
 </body>
 </html>

@@ -42,7 +42,7 @@ const find = node('<a class="ib sr-find" href="#index" aria-label="프로젝트 
 tools.insertBefore(find, tools.firstChild);
 find.addEventListener('click', e => { e.preventDefault(); $('#index').scrollIntoView({ behavior }); $('#q').focus({ preventScroll: true }); });
 
-/* 대표 작업: hub.js가 제출 관점마다 다시 그리므로 그때마다 큰 사진·발표형 연결을 덧붙인다 */
+/* 대표 작업: hub.js가 보기 방식마다 다시 그리므로 그때마다 큰 사진·발표형 연결을 덧붙인다 */
 function decorate(box, useHero) {
   $$('.pcard', box).forEach(card => {
     const p = BY[card.dataset.id]; if (!p || card.dataset.sr) return;

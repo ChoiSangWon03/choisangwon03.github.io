@@ -49,7 +49,7 @@ function card(p,opt){opt=opt||{};var href=p.href?esc(p.href):'';var tag=href?'a'
  if(p.tags.length&&!opt.noTags)h+='<p class="pc-t">'+p.tags.slice(0,4).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p>';
  return h+'</div></article>'}
 
-/* ===== 대표 작업 (제출 관점별) ===== */
+/* ===== 대표 작업 (보기 방식별) ===== */
 function drawReps(k){var R=ROLES[k],g=$('#repGrid'),h='';
  R.reps.forEach(function(r,i){var p=P[r.id];if(!p)return;var it=ITEMS[r.id]||{};h+=card(p,{big:i===0,why:it.line||r.why,who:it.who,noRep:true})});
  g.innerHTML=h;g.dataset.n=R.reps.length;
@@ -74,12 +74,12 @@ function drawGallery(){if(!$('#galGrid'))return;var list=ORDER.concat(['vimm']).
   return '<li><'+tg+(href?' href="'+href+'"':'')+' class="gt">'+media(p,'gt-m')+'<span class="gt-b"><b>'+esc(p.t)+'</b><small>'+esc(g.genre||p.evl)+'</small><small class="gt-e">'+esc(eng)+(g.st?' · '+esc(g.st):(p.alias?' · VisionArm 포함':''))+'</small></span></'+tg+'></li>'}).join('')+'</ul>';
  $('#galGrid').innerHTML=h}
 
-/* ===== 제출 관점 ===== */
+/* ===== 보기 방식 ===== */
 function paramRole(){var m=(location.search+'&'+location.hash.replace(/^#\??/,'')).match(/(?:^|[?&])role=([a-z0-9]+)/);return m&&ROLES[m[1]]?m[1]:'all'}
 var capOrder=null;
 function applyRole(k,push){var R=ROLES[k];root.dataset.role=k;
  $$('.roles [data-role]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.role===k)});$('#roleSel').value=k;
- $('#roleStmt').textContent=R.statement;$('#rolePrint').textContent=k==='all'?'':'제출 관점: '+R.label;
+ $('#roleStmt').textContent=R.statement;$('#rolePrint').textContent=k==='all'?'':'보기 방식: '+R.label;
  drawReps(k);
  
  if(push){var u=new URL(location.href);history.replaceState(null,'',u.pathname+(k==='all'?'':'?role='+k)+u.hash)}}

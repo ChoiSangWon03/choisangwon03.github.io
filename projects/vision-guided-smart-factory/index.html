@@ -55,12 +55,9 @@
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">판단할 수 없는 상태에서는 넘어가지 않고 FAULT HOLD로 멈춥니다.</p>
   <p class="lead">생산 라인 시뮬레이션이 화면만 그럴듯하면 부품이 어디에 있고 어느 작업이 쓰고 있는지 알 수 없습니다. 그래서 모든 부품과 제품에 ID를 붙이고, 저장부터 도착까지의 변화를 장부에 기록하게 했습니다.</p>
-  <div class="grid4 uh-sum">
-   <div class="card"><div class="kv">무엇을 만들었나</div><p>입력 부품을 검사하고, 로봇 팔이 A/B 버퍼로 분류하고, 한 쌍을 예약해 클램프·프레스로 조립한 뒤, 기하 검사로 PASS/REJECT를 나눠 각 출력 컨베이어로 보내는 가상 라인입니다. START, PAUSE, RESUME, RESET, SUPPLY와 6개 카메라를 조작할 수 있습니다.</p></div>
-   <div class="card"><div class="kv">풀려 한 문제</div><p>공정이 여러 단계로 이어지면 앞 단계가 끝나기 전에 다음으로 넘어가거나 같은 부품을 두 번 쓰기 쉽습니다. 확인되지 않으면 진행하지 않게 하고, 장부가 같은 처리를 한 번만 인정하게 해서 막았습니다.</p></div>
-   <div class="card"><div class="kv">결과는 어디까지인가</div><p>시험 시나리오에서 입력 4개가 분류 A2·B2, 조립 2개, PASS 1·REJECT 1로 끝났고 버퍼는 0/0이 되었습니다. 압입력·공차·충돌 안전 같은 실제 제조 물리는 다루지 않았습니다.</p></div>
-   <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>URP</li><li>Blender</li></ul></div>
-  </div>
+  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>검사, 분류, 조립, PASS/REJECT 분리까지 이어지는 Unity 가상 생산 라인입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>EditMode 60/60, PlayMode 8/8, 입력 4개에서 조립 2개 (PASS 1 · REJECT 1)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>압입력·공차·충돌 안전·센서 정확도·제조 타당성</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Unity</li><li>C#·.NET</li><li>URP</li><li>Blender</li></ul></div></div>
+ <h3 style="margin:24px 0 8px">해결하려던 문제</h3><p>공정이 여러 단계로 이어지면 앞 단계가 끝나기 전에 다음으로 넘어가거나 같은 부품을 두 번 쓰기 쉽습니다. 확인되지 않으면 진행하지 않게 하고, 장부가 같은 처리를 한 번만 인정하게 해서 막았습니다.</p>
+ <h3 style="margin:24px 0 8px">결과의 범위</h3><p>시험 시나리오에서 입력 4개가 분류 A2·B2, 조립 2개, PASS 1·REJECT 1로 끝났고 버퍼는 0/0이 되었습니다. 압입력·공차·충돌 안전 같은 실제 제조 물리는 다루지 않았습니다.</p>
   <div class="callout r"><b>이름의 “Vision”은 실제 카메라나 AI 비전이 아닙니다.</b> 소스의 “광학 검사”는 부품이 스캔 지점 1 mm 안에서 0.7초를 머물면 미리 입력해 둔 부품 정보를 읽는 방식입니다. 이미지를 분석하지 않습니다. 실물 설비와 실제 센서 데이터를 쓴 검사 성능 확인은 아직 하지 않았습니다.</div>
 
   <h3 style="margin:28px 0 10px">쓴 기술과 맡은 역할 <span class="ev rec">실행 기록</span></h3>
@@ -70,7 +67,7 @@
     <tr><td>Unity 6000.6.0f1 · URP 17.6.0</td><td>3D 라인 렌더링, 6개 카메라, HUD, URP 재질과 조명. 로봇 팔은 Base·Shoulder·Elbow·Wrist 관절 계층으로 만들고, 목표 위치는 2링크 해석적 역기구학으로 풀어 움직입니다. 닿을 수 없는 위치면 FAULT입니다.</td></tr>
     <tr><td>C# · asmdef (Runtime / Editor / Tests 분리)</td><td>라인 상태 머신(<code>ProductionLine</code>)과 장부(<code>ProductionLedger</code>)를 구현하고, 시험 코드를 실행 코드에서 분리했습니다.</td></tr>
     <tr><td>Unity Test Framework</td><td>EditMode로 규칙을 단위 검증하고, PlayMode로 실제 GPU에서 Scene 연결을 확인합니다.</td></tr>
-    <tr><td>Blender → FBX</td><td>외관을 개선하면서(Visual Upgrade) 로봇 팔과 컨베이어 셀, 환경 모델을 만들었습니다. 원래의 제어 구조는 건드리지 않았습니다.</td></tr>
+    <tr><td>Blender → FBX</td><td>외관을 개선하면서 로봇 팔과 컨베이어 셀, 환경 모델을 만들었습니다. 원래의 제어 구조는 건드리지 않았습니다.</td></tr>
     <tr><td>Editor 스크립트</td><td>Scene과 시각 자원을 코드로 생성해 재현 가능하게 했습니다.</td></tr>
     <tr><td>Windows x64 · Direct3D 12 빌드</td><td>빌드된 플레이어가 자동 시나리오를 실행하고 결과 JSON과 캡처를 기록합니다.</td></tr>
    </tbody></table></div>
@@ -81,7 +78,7 @@
     <li>부품·제품 ID, 예약·소비·판정·도착 거래, 중복 소비 방지를 하는 <code>ProductionLedger</code></li>
     <li>UNKNOWN은 FAULT HOLD, 자원 부족은 WAIT로 유지</li>
     <li>HUD, 6개 카메라, START / PAUSE / RESUME / RESET / SUPPLY</li>
-    <li>Blender FBX와 URP 재질로 외관을 보강한 Visual Upgrade</li>
+    <li>Blender FBX와 URP 재질로 외관을 보강한 외관 개선</li>
    </ul></div>
    <div class="box no"><h3>하지 않은 것</h3><ul>
     <li>실제 카메라·AI 비전·이미지 추론, 산업용 검사 성능</li>
@@ -215,7 +212,7 @@
   <p class="lead">셀 하나로 시작해 외관을 보강한 뒤 여러 스테이션으로 늘렸습니다. 단계마다 시험 구성이 달라 아래 숫자는 서로 합치지 않았습니다. <span class="ev rec">실행 기록</span></p>
   <ul class="vers">
    <li><span class="tag">M01 · 단일 셀</span><h3>분류 셀</h3><ul><li>로봇 팔(2링크 역기구학), 컨베이어, 분류 로직, HUD</li><li>Editor 생성기</li></ul><div class="tests">EditMode 26/26<br>PlayMode 1/1<br>Runtime 12/12<br>빌드 0 / 0</div></li>
-   <li><span class="tag">Visual Upgrade</span><h3>외관 보강</h3><ul><li>Blender FBX 3개, URP 재질, 조명·카메라 보정</li><li>원본 M01의 263개 파일 SHA와 12개 런타임 소스가 그대로임을 확인</li></ul><div class="tests">EditMode 40/40<br>GPU PlayMode 3/3 (TopFix 포함 4/4)<br>Runtime 26/26 (자동 명령)</div></li>
+   <li><span class="tag">외관 개선</span><h3>외관 보강</h3><ul><li>Blender FBX 3개, URP 재질, 조명·카메라 보정</li><li>원본 M01의 263개 파일 SHA와 12개 런타임 소스가 그대로임을 확인</li></ul><div class="tests" style="display:block;margin-top:10px">EditMode 40/40<br>GPU PlayMode 3/3 (상단 시점 수정 포함 4/4)<br>Runtime 26/26 (자동 명령)</div></li>
    <li><span class="tag">M02 · 다중 스테이션</span><h3>생산 라인</h3><ul><li>검사·공급·로봇·슬라이더·클램프·프레스·QC·배출</li><li>ProductionLine, ProductionLedger</li></ul><div class="tests">EditMode 60/60<br>GPU PlayMode 8/8<br>Runtime 21/21<br>빌드 0 / 0</div></li>
   </ul>
  </div>
@@ -223,7 +220,7 @@
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<p class="lead">여기부터는 구현을 확인하려는 분을 위한 상세입니다. </p><h3 id="d1">소스 구조</h3>
+<h3 id="d1">소스 구조</h3>
   <div class="scroll"><table>
    <thead><tr><th>위치</th><th>내용</th></tr></thead>
    <tbody>
@@ -268,13 +265,13 @@
    <div class="box"><h3>예약과 소비를 나눔</h3><p>예약한 부품은 소비 전까지 자리를 차지하고, 소비는 한 번만 인정됩니다. 중복 소비가 구조적으로 막힙니다.</p></div>
    <div class="box"><h3>검증을 층으로 분리</h3><p>단위 → GPU PlayMode → 빌드 플레이어의 자동 시나리오 → OS 포인터 자동 입력을 각각 기록하고, 서로의 증거로 쓰지 않습니다.</p></div>
    <div class="box"><h3>시간은 입력으로만</h3><p><code>Tick(dt)</code>는 유한하고 0 이상 0.25초 이하인 값만 받아, 결과가 재현 가능합니다.</p></div>
-   <div class="box"><h3>제어 계층은 건드리지 않음</h3><p>Visual Upgrade는 파생 메시와 재질만 더하고, 원래 제어 계층은 그대로 두었습니다.</p></div>
+   <div class="box"><h3>제어 계층은 건드리지 않음</h3><p>외관 개선는 파생 메시와 재질만 더하고, 원래 제어 계층은 그대로 두었습니다.</p></div>
   </div>
 <h3 id="d5">문제 해결</h3>
   <details class="prob"><summary>1. 첫 컴파일 실패: ShadowQuality·ShadowResolution 이름 충돌 (M01)</summary><p>URP와 UnityEngine에 같은 이름의 형식(ShadowQuality·ShadowResolution)이 있어 첫 컴파일이 실패했고, 전체 이름을 적어 고쳤습니다. 수정한 뒤의 빌드는 오류 0, 경고 0이었습니다.</p></details>
   <details class="prob"><summary>2. 3D 문자 라벨이 거울처럼 보임 (M01)</summary><p>TextMesh 라벨이 뒤집혀 보이는 문제를 라벨을 180도 돌려 고쳤습니다.</p></details>
-  <details class="prob"><summary>3. Null 그래픽에서 2/3, GPU에서 3/3 (Visual Upgrade)</summary><p>그래픽이 없는 환경에서는 반사 프로브의 렌더 텍스처 생성이 실패해 PlayMode가 2/3이었습니다. 같은 시험이 실제 GPU에서는 통과해, 그래픽 의존 시험은 GPU 환경으로 구분해 기록했습니다.</p></details>
-  <details class="prob"><summary>4. 너무 어두운 조명 (Visual Upgrade)</summary><p>캡처를 보니 화면이 너무 어두워 조명을 보정했습니다.</p></details>
+  <details class="prob"><summary>3. Null 그래픽에서 2/3, GPU에서 3/3 (외관 개선)</summary><p>그래픽이 없는 환경에서는 반사 프로브의 렌더 텍스처 생성이 실패해 PlayMode가 2/3이었습니다. 같은 시험이 실제 GPU에서는 통과해, 그래픽 의존 시험은 GPU 환경으로 구분해 기록했습니다.</p></details>
+  <details class="prob"><summary>4. 너무 어두운 조명 (외관 개선)</summary><p>캡처를 보니 화면이 너무 어두워 조명을 보정했습니다.</p></details>
   <details class="prob"><summary>5. 폴리시 단계의 경로 오류 (M02)</summary><p>이름에 “/”가 들어간 하위 오브젝트를 경로로 해석해 한 번 실패했고, 이후 실행에서는 성공했습니다.</p></details>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
@@ -285,7 +282,7 @@
    <thead><tr><th>버전</th><th>단위(EditMode)</th><th>GPU PlayMode</th><th>빌드 / Runtime</th><th>비고</th></tr></thead>
    <tbody>
     <tr><td>M01</td><td class="num">26/26</td><td class="num">1/1</td><td>빌드 0/0 · Runtime 12/12</td><td>첫 컴파일은 URP와 UnityEngine의 ShadowQuality·ShadowResolution 이름 충돌 2건으로 실패, 이후 수정</td></tr>
-    <tr><td>Visual Upgrade</td><td class="num">40/40</td><td class="num">3/3 (TopFix 포함 4/4)</td><td>Runtime 26/26 (자동 명령 전달, OS 포인터 아님)</td><td>Null 그래픽 PlayMode는 2/3, 같은 시험이 GPU에서는 통과</td></tr>
+    <tr><td>외관 개선</td><td class="num">40/40</td><td class="num">3/3 (상단 시점 수정 포함 4/4)</td><td>Runtime 26/26 (자동 명령 전달, OS 포인터 아님)</td><td>Null 그래픽 PlayMode는 2/3, 같은 시험이 GPU에서는 통과</td></tr>
     <tr><td>M02</td><td class="num">60/60 (기존 40 + 신규 20)</td><td class="num">8/8 (기존 4 + 신규 4)</td><td>빌드 0/0 · Runtime 21/21</td><td>입력 4, 분류 A2·B2, 조립 2, PASS 1·REJECT 1, 잔여 0/0</td></tr>
    </tbody></table></div>
   <div class="scroll" style="margin-top:14px"><table>

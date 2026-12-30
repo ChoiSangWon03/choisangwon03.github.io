@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:var(--tone);--g:var(--tone);}</style>
-<link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
+<link rel="stylesheet" href="../../assets/showroom/uh.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">본문으로 건너뛰기</a>
@@ -54,6 +54,7 @@
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="h1o">무엇을, 왜 만들었나</h2><p class="uh-intro">음악을 화면으로 그리는 데 필요한 신호 처리, GPU 렌더링, 오디오 자원 관리를 빌드 도구 없이 끝까지 구현해 보려고 만들었습니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>음악의 저음·중음·고음에 반응하는 3D 입자 작품을 브라우저에 만들었습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>브라우저 점검 34/34, 신호 처리 단위 테스트 7/7</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 스피커 청감, 모바일·Safari·Firefox 동작</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>JavaScript</li><li>Three.js·WebGL</li><li>GLSL</li><li>Web Audio</li></ul></div></div>
   <p class="lead">먼저 소리의 어떤 성질을 형태의 어떤 성질에 연결할지 규칙으로 정했고, 그다음 그 규칙이 <b>프레임률이나 장치에 따라 달라지지 않게</b> 했습니다.</p>
   <dl class="stats">
    <div><dd class="num"><b>53,740</b></dd><dt>GPU 입자<small>매듭 51,840(720×72) + 먼지 1,900</small></dt></div>
@@ -107,7 +108,7 @@
  <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
   
   
-  <p class="lead">연결 규칙, 직접 만져 보는 계산기, 부드러움의 원리, 반응 확인, 문제 해결 순서로 봅니다.</p>
+  <p class="lead">연결 규칙, 직접 만져 보는 계산기, 부드러움의 원리, 반응 확인 순서로 봅니다.</p>
  </div>
 </section>
 
@@ -155,7 +156,7 @@
    </div>
   </div>
   <div class="nojs panel"><p class="small mute">시연 없이 식만: 매듭 배율 = 1 + 저음 × 강도 × 0.16 + beat × 강도 × 0.045, 리본 폭 = 0.30 + 중음 × 강도 × 0.22, 블룸 = 0.88 + 고음 × 강도 × 0.24 + beat × 강도 × 0.15.</p></div>
-  <p class="small mute src">보정 입력(82 / 750 / 6,500 Hz)에서 기록된 값은 장면 4에 있습니다.</p>
+  <p class="small mute src">보정 입력(82 / 750 / 6,500 Hz)에서 기록된 값은 아래 반응 확인 화면에 있습니다.</p>
  </div>
 </section>
 
@@ -207,27 +208,7 @@
  </div>
 </section>
 
-<section class="scene" id="s5" aria-labelledby="h-s5">
- <div class="wrap">
-  <div class="eyebrow">장면 5</div>
-  <h3 class="uh-h" id="h-s5">문제와 해결</h3>
-  <p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
-  <div class="gal">
-   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더.</b>점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간.</b>입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><b>③ 보정 후.</b>연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
-   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
-  </div>
-  <div class="scroll"><table class="stack">
-   <thead><tr><th>문제</th><th>해결</th></tr></thead>
-   <tbody>
-    <tr><td data-l="문제">점묘 같은 첫 화면</td><td data-l="해결">입자 사이에 연속 선 섬유를 추가하고, 어두운 영역을 누르는 그레이딩 패스를 더함</td></tr>
-    <tr><td data-l="문제">브라우저 점검이 11/12에서 멈춤</td><td data-l="해결">재생 위치 막대가 키보드로 한 번에 움직이는 양을 테스트가 잘못 알고 있었고, 구현은 정상이었습니다. 구현은 그대로 두고 막대의 58% 지점을 클릭해 확인하도록 테스트를 고쳤습니다</td></tr>
-    <tr><td data-l="문제">저음 시각 반응이 약함(20/21)</td><td data-l="해결">대역 분리는 맞았지만 형태 변화가 기준에 못 미쳤습니다. 임계값은 낮추지 않고 시각 감도를 저음 2.8→4.5, 중음 4.8→5.8로 올려 다시 확인했고 최종 34/34를 통과했습니다</td></tr>
-    <tr><td data-l="문제">재생 소스 경쟁 조건</td><td data-l="해결">version 카운터로 오래된 디코딩 결과를 버리고, 일시정지 때 소스를 해제하며, 반복 후에도 활성 소스 1개와 GPU 자원 수가 유지되는지 점검</td></tr>
-   </tbody></table></div>
- </div>
-</section>
+
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
@@ -252,7 +233,7 @@
    <div class="scroll"><table class="stack" style="margin-top:20px">
     <thead><tr><th>파일</th><th>줄 수</th><th>역할</th></tr></thead>
     <tbody>
-     <tr><td data-l="파일"><code>src/signal.js</code></td><td data-l="줄 수" class="num">15</td><td data-l="역할">대역 경계, 대역 에너지 계산, 지수 보간, 시간 표기, 값 제한을 단위 테스트합니다</td></tr>
+     <tr><td data-l="파일"><code>src/signal.js</code></td><td data-l="줄 수" class="num">15</td><td data-l="역할">대역 경계, 대역 에너지 계산, 지수 보간, 시간 표기, 값 제한 (단위 테스트 대상)</td></tr>
      <tr><td data-l="파일"><code>src/audio.js</code></td><td data-l="줄 수" class="num">103</td><td data-l="역할">데모 음악 합성, 파일 디코딩, 분석기, RMS와 beat 계산, 재생 소스 관리</td></tr>
      <tr><td data-l="파일"><code>src/sculpture.js</code></td><td data-l="줄 수" class="num">147</td><td data-l="역할">입자 생성, 매듭 곡선·셰이더, 후처리, 바닥·궤도선, 자원 해제</td></tr>
      <tr><td data-l="파일"><code>src/app.js</code></td><td data-l="줄 수" class="num">70</td><td data-l="역할">UI 연결, 재생·볼륨·강도·초기화·전체 화면</td></tr>
@@ -275,6 +256,23 @@ export function smooth(current, target, dt, attack = .055, release = .28) {
 result[name] = clamp(Math.sqrt(power) * (name === 'bass' ? 4.5 : name === 'mid' ? 5.8 : 8.0));</code></pre>
    <p class="small mute">단위 테스트 7개는 무음 입력, 82 / 750 / 6,500 Hz가 각자의 대역에만 들어가는지, attack이 release보다 빠르고 넘치지 않는지, 30·144프레임 감쇠 일치, 시간 표기와 값 제한을 확인합니다.<i class="ev rec">실행 기록</i></p>
   </article>
+</div>
+<div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
+<p class="lead">실제로 고친 순서입니다. 아래 화면은 최종이 아닌 개발 중간 코드의 렌더이며, 마지막은 최종 화면입니다.</p>
+  <div class="gal">
+   <figure><img class="zoomable" src="media/visual-02.jpg" width="1280" height="800" loading="lazy" alt="점이 흩어져 보이고 배경이 밝은 첫 렌더" data-cap="개발 중간 코드의 첫 렌더: 점이 흩어져 보이고 배경이 밝았습니다."><figcaption><b>① 첫 렌더.</b>점이 흩어져 보이고 배경이 밝았습니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-03.jpg" width="960" height="600" loading="lazy" alt="입자가 선처럼 이어지지만 배경이 푸른 회색인 중간 렌더" data-cap="개발 중간 코드: 입자가 이어지기 시작했지만 배경은 아직 푸른 회색입니다."><figcaption><b>② 중간.</b>입자가 이어지기 시작했으나 배경은 아직 푸른 회색입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/visual-04.jpg" width="1280" height="800" loading="lazy" alt="연속 섬유와 어둠 보정이 적용된 렌더" data-cap="연속 섬유 추가와 어둠 보정 뒤(개발 중간 코드)."><figcaption><b>③ 보정 후.</b>연속 섬유와 어둠 보정을 더한 뒤의 중간 코드 화면입니다.</figcaption></figure>
+   <figure><img class="zoomable" src="media/demo-final.jpg" width="960" height="600" loading="lazy" alt="최종 화면: 어두운 배경 위의 빛 매듭과 재생 패널" data-cap="최종 화면: 데모 재생 중(00:11 / 00:35)."><figcaption><b>④ 최종 화면.</b> 어두운 배경, 재생 패널, 대역 막대가 데모 재생 중에 보입니다.</figcaption></figure>
+  </div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>문제</th><th>해결</th></tr></thead>
+   <tbody>
+    <tr><td data-l="문제">점묘 같은 첫 화면</td><td data-l="해결">입자 사이에 연속 선 섬유를 추가하고, 어두운 영역을 누르는 그레이딩 패스를 더함</td></tr>
+    <tr><td data-l="문제">브라우저 점검이 11/12에서 멈춤</td><td data-l="해결">재생 위치 막대가 키보드로 한 번에 움직이는 양을 테스트가 잘못 알고 있었고, 구현은 정상이었습니다. 구현은 그대로 두고 막대의 58% 지점을 클릭해 확인하도록 테스트를 고쳤습니다</td></tr>
+    <tr><td data-l="문제">저음 시각 반응이 약함(20/21)</td><td data-l="해결">대역 분리는 맞았지만 형태 변화가 기준에 못 미쳤습니다. 임계값은 낮추지 않고 시각 감도를 저음 2.8→4.5, 중음 4.8→5.8로 올려 다시 확인했고 최종 34/34를 통과했습니다</td></tr>
+    <tr><td data-l="문제">재생 소스 경쟁 조건</td><td data-l="해결">version 카운터로 오래된 디코딩 결과를 버리고, 일시정지 때 소스를 해제하며, 반복 후에도 활성 소스 1개와 GPU 자원 수가 유지되는지 점검</td></tr>
+   </tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">영상에는 소리가 없습니다. 청각 경험, 실제 스피커 출력, 모바일·Safari·Firefox 동작은 아직 확인하지 않았습니다.</p>

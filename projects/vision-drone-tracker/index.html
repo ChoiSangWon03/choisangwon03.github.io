@@ -62,12 +62,9 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
   <p class="lead">탐지 정확도는 모델의 일이고, 카메라를 어디로 얼마나 돌릴지는 제어의 일이고, 끊기거나 취소될 때 어떻게 멈출지는 안전 설계의 일입니다. 이 프로젝트는 세 층을 나눠 각각의 문제를 풀었습니다.</p>
-  <div class="grid4 uh-sum">
-   <div class="card"><div class="kv">무엇을 만들었나</div><p>PC의 Python이 USB 카메라 영상에서 YOLO로 드론을 찾고, 박스 중심과 화면 중심의 수평 오차로 스테퍼 방향·속도를 정해 Arduino에 보냅니다. V2는 카메라 2대, 스테퍼 2축, 서보 2개, LED, 버저를 함께 다룹니다.</p></div>
-   <div class="card"><div class="kv">무엇이 어려웠나</div><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p></div>
-   <div class="card"><div class="kv">어디까지 확인했나</div><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p></div>
-   <div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>비전·YOLO</li><li>OpenCV</li><li>Arduino</li><li>Stepper·Servo</li></ul></div>
-  </div>
+  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>웹캠으로 드론을 찾고 Arduino 스테퍼가 카메라를 좌우로 돌려 따라가는 시스템입니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>실물 장치의 추적 영상, 따로 둔 52장의 오탐 이미지 22장 → 0장</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>실제 비행 드론과 야외에서의 동작</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Python</li><li>비전·YOLO</li><li>OpenCV</li><li>Arduino</li><li>Stepper·Servo</li></ul></div></div>
+ <h3 style="margin:24px 0 8px">어려웠던 점</h3><p>오프라인 점수가 높아도 실제 웹캠 앞에서는 로고·장비·안경을 드론으로 잘못 찾았고, 멀리 있는 작은 드론은 놓쳤습니다. 이 실패를 수집해 학습 데이터로 되돌리는 순환을 만들었습니다.</p>
+ <h3 style="margin:24px 0 8px">결과의 범위</h3><p>V1은 스마트폰 화면의 드론 이미지를 웹캠에 비추는 방식으로 확인했고 실제 비행 드론은 아닙니다. 요격은 서보 동작과 화면 애니메이션의 시뮬레이션입니다.</p>
   <div class="callout">요격 기능은 무기나 유도 시스템이 아니라 <b>서보 동작과, 화면에서 정해진 경로로 날아가는 미사일 애니메이션을 함께 보여 주는 시뮬레이션</b>입니다. 이 페이지에서도 시뮬레이션으로만 다룹니다.</div>
  <div class="uh-moved"><p class="legend small"><span class="ev rec">실행 기록</span> 실험에서 나온 값<span class="ev code">시뮬레이션</span> 소스의 수식·상수를 그대로 구현<span class="ev con">설명용 그림</span> 설명용 도식</p></div></div>
 </section>
@@ -93,13 +90,13 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   <ol class="vers" id="vers">
    <li data-v="V1"><span class="tag">V1 · 파이프라인 성립</span><h3>103장</h3>
     <ul><li>YOLO 형식 데이터셋 103장(train 82 · valid 10 · test 11), YOLO26n 미세조정 50 epoch, 입력 640, batch 8</li>
-    <li>웹캠 1대, 28BYJ-48 스테퍼 1축 팬</li><li>확인 방식: 스마트폰 화면의 드론 이미지를 웹캠에 비춤 (실제 비행 드론 아님)</li><li>작은 데이터의 일반화 한계를 확인</li></ul><span class="ev rec">실행 기록</span></li>
+    <li>웹캠 1대, 28BYJ-48 스테퍼 1축 팬</li><li>확인 방식: 스마트폰 화면의 드론 이미지를 웹캠에 비춤</li><li>작은 데이터의 일반화 한계를 확인</li></ul><span class="ev rec">실행 기록</span></li>
    <li data-v="V2"><span class="tag">V2 · 외부 데이터와 전이학습</span><h3>공개 데이터셋</h3>
     <ul><li>Hugging Face의 Seraphim Drone Detection 데이터셋 사용, 학습·검증·평가 세트 중복 방지</li><li>사전학습 YOLO26n을 드론 1-class로 미세조정</li><li>오프라인 지표는 크게 개선, 그러나 웹캠에서 로고 등 오탐과 먼 소형 드론 미탐 발견</li></ul><span class="ev rec">실행 기록</span></li>
    <li data-v="V2.1"><span class="tag">V2.1 · 실패 데이터 반영</span><h3>실패 샘플 161장</h3>
     <ul><li>Hard Negative 95장, Hard Positive 66장 추가</li><li>목표는 실제 환경의 오탐·미탐 개선</li><li>평가 지표는 오히려 소폭 하락(아래 차트)</li></ul><span class="ev rec">실행 기록</span></li>
    <li data-v="V2.2"><span class="tag">V2.2 · 규모 확대</span><h3>5,210장</h3>
-    <ul><li>Train 5,210 · Validation 125 · Standard Test 111</li><li>50 epoch, 입력 640, batch 8, RTX 4060 Laptop GPU 약 2.766시간</li><li>seed 42, deterministic, AMP, optimizer auto</li></ul><span class="ev rec">실행 기록</span></li>
+    <ul><li>Train 5,210 · Validation 125 · Standard Test 111</li><li>50 epoch, 입력 640, batch 8, RTX 4060 Laptop GPU 약 2.766시간</li><li>같은 결과가 다시 나오도록 난수 값을 42로 고정하고, 혼합 정밀도(AMP)를 쓰며, 옵티마이저는 자동 설정으로 두었습니다.</li></ul><span class="ev rec">실행 기록</span></li>
    <li data-v="V2.3"><span class="tag">V2.3 · 배치 환경 오탐 제거</span><h3>5,414장</h3>
     <ul><li>실제 배치에서 Arduino 보드·컴퓨터 장비·안경 오탐 발견</li><li>외부 카메라로 Hard Negative 256장 수집 → 204장 학습, 52장은 holdout으로 분리</li><li>V2.2 최적 가중치에서 30 epoch 이어서 미세조정</li></ul><span class="ev rec">실행 기록</span></li>
   </ol>
@@ -155,7 +152,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <li><h3>YOLO 배치 추론</h3><p>활성 카메라 프레임을 한 리스트로 묶어 한 번에 추론하고, 결과를 카메라 번호에 다시 대응시킵니다.</p><details class="dd"><summary>선택 규칙</summary><p>confidence 0.50 이상만 표시하고, 가장 높은 박스를 카메라별 추적 대상으로 고릅니다. 지연된 카메라는 추론에서 제외합니다.</p></details></li>
    <li><h3>오차 → 방향·속도</h3><p>박스 중심과 화면 중심의 수평 오차를 ±40px 데드존과 120–600 속도로 바꿉니다.</p><details class="dd"><summary>직접 움직여 보기</summary><p>아래 “오차를 속도로” 장면에서 같은 수식을 직접 돌려 볼 수 있습니다.</p></details></li>
    <li><h3>USB 시리얼 115200</h3><p><code>TRACK,N,L/R,SPEED</code> 같은 쉼표 구분 한 줄 텍스트. 추적 명령은 최대 약 20Hz로 보냅니다.</p><details class="dd"><summary>왜 텍스트인가</summary><p>시리얼 모니터에서 사람이 바로 읽고 입력해 장치별로 단독 진단할 수 있습니다. 배선·전원 문제를 소프트웨어 수정 전에 분리 진단하려는 목적입니다.</p></details></li>
-   <li><h3>Arduino UNO</h3><p>ULN2003 스테퍼 2축(카메라 팬), 서보 2개, 경고 LED, 패시브 버저. AccelStepper로 구동합니다.</p><details class="dd"><summary>HOME의 의미</summary><p>리밋 스위치가 없어서 시작 위치를 소프트웨어 0으로 가정합니다. 물리적 절대 원점이 아니라 상대 좌표 0 복귀입니다.</p></details><span class="small mute">.ino</span></li>
+   <li><h3>Arduino UNO</h3><p>ULN2003 스테퍼 2축(카메라 팬), 서보 2개, 경고 LED, 패시브 버저. AccelStepper로 구동합니다.</p><details class="dd"><summary>HOME의 의미</summary><p>리밋 스위치가 없어서 시작 위치를 소프트웨어 0으로 가정합니다. 물리적 절대 원점이 아니라 상대 좌표 0 복귀입니다.</p></details><span class="small mute">camera_pan_tracker.ino</span></li>
   </ol>
   <p class="small mute">카메라 인덱스 <code>[1, 0]</code>은 영구적인 물리 번호가 아닙니다. 실행 전 <code>camera_index_check.py</code>로 확인하는 절차를 둔 이유가 이것입니다.</p>
  </div>
@@ -204,7 +201,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
      </div>
      <div class="log" id="hLog" aria-live="polite"></div>
     </div>
-    <p class="small nojs mute">JS가 꺼진 상태: CANCEL 이후 위치 0에 도달하기 전까지 TRACK·STOP은 무시되고, 도달 시 DONE 응답으로 우선권이 풀립니다.</p>
+    <noscript><p class="small mute">JS가 꺼진 상태: CANCEL 이후 위치 0에 도달하기 전까지 TRACK·STOP은 무시되고, 도달 시 DONE 응답으로 우선권이 풀립니다.</p></noscript>
    </div>
    <div>
     <h3>지연과 끊김 분리 <span class="ev code">시뮬레이션</span></h3>
@@ -294,7 +291,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <p class="uh-more">취소 시 HOME 도착을 장치가 확인: DONE 피드백 (Arduino가 DONE 응답)</p>
 <h3 id="d5">확인한 조건과 한계</h3>
   <div class="scroll"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
-   <tr><td>V1 확인 방식</td><td>스마트폰 화면의 드론 이미지를 웹캠에 보여 주는 방식으로 시험했고, 실제 비행 드론과 야외에서는 확인하지 않았습니다.</td></tr>
+   <tr><td>V1 확인 방식</td><td>스마트폰 화면의 드론 이미지를 웹캠에 보여 주는 방식으로 시험했습니다.</td></tr>
    <tr><td>V2.3 지표</td><td>같은 개발, 촬영 세션의 평가 세트로 잰 값이며 일반화 성능이 아닙니다. Challenge 18장은 적어서 참고만 합니다.</td></tr>
    <tr><td>요격</td><td>서보 동작과 화면 애니메이션으로 만든 시뮬레이션이며 실제 무기나 유도 시스템이 아닙니다.</td></tr>
    <tr><td>HOME</td><td>리밋 스위치 없이 시작 위치를 소프트웨어 0으로 가정합니다. 물리적 절대 원점 검출이 아닙니다.</td></tr>

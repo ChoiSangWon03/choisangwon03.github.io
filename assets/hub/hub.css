@@ -228,7 +228,7 @@ tr[hidden]{display:none}
 @media(max-width:600px){.hero h1 em{white-space:normal}.sfacts{grid-template-columns:1fr}.sfacts div,.sfacts div+div{padding:10px 0;border-left:0;border-top:1px solid #ffffff1c;flex-direction:row;gap:12px;align-items:baseline;flex-wrap:wrap}
  .sfacts dd{min-width:7em}.roles button{padding:6px 12px}.bench .fr figcaption{font-size:10px;padding:18px 8px 6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* ---------- 8 인쇄 (A4, 선택한 제출 관점 기준 요약) ---------- */
+/* ---------- 8 인쇄 (A4, 선택한 보기 방식 기준 요약) ---------- */
 @page{size:A4;margin:11mm 12mm 12mm}
 @media print{
  :root{color-scheme:light}

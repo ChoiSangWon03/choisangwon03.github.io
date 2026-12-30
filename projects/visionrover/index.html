@@ -130,6 +130,36 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 html:not(.fx) .vr-tread{animation:none}
 @media print{.vr-drive-bench{display:none}.vr-arm-clip{display:none}.vr-result,.vr-diagram,.vr-node,.vr-gui,.vr-lane,.vr-wave-row,.vr-lane-body>div,.vr-safe-note{background:#fff!important;color:#1a2738!important;border-color:#b8c5d4!important}}
 
+
+/* Neutral chromatic system: remove green undertones from ALL VisionRover diagrams. */
+.vr-diagram,.vr-gui{--vr-ink:#ededf0;--vr-muted:#a4a4ad;--vr-border:#37373d;color:var(--vr-ink);background:#080809;border-color:#37373d}
+.vr-diag-head,.vr-kicker{color:#bcbcc5}.vr-node{background:#151516;border-color:#4b4b52}.vr-result,.vr-wave-row,.vr-safe-note{background:#141416;border-color:#36363a}
+.vr-node strong,.vr-result h4{color:#f0f0f3}.vr-node p,.vr-result p,.vr-safe-note{color:#c9c9cf}.vr-arrow{color:#bcbcc5}.vr-arrow i{background:#aaaab0}.vr-arrow i:after{border-color:#aaaab0}
+.vr-steer-control,.vr-rover-side{background:#0a0a0b;border-color:#3b3b42}.vr-steer-control label span,.vr-steer-control label output,.vr-visual-title,.vr-meter-pair span{color:#b0b0b8}
+.vr-presets button{background:#18181b;border-color:#44444c;color:#e0e0e5}.vr-presets button[aria-pressed=true]{background:#d49a52;border-color:#d49a52;color:#161214}
+.vr-meter{background:#303037}.vr-steer-explain{background:#18181b;color:#d6d6dc}.vr-arm-clip{background:#080809;border-color:#37373d}.vr-gui img,.vr-gui .vr-open{border-color:#48484e}.vr-gui figcaption{color:#d1d1d6}.vr-gui a{color:#d4d4db}
+#sysfig .nd rect{fill:#151516;stroke:#7a7a80}#sysfig .nd .t{fill:#ededf0}#sysfig .nd .s{fill:#bcbcc5}
+.vr-taskdemo{--vr-task-amber:#d49a52;--vr-task-blue:#6ea0dc}
+.vr-task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:19px}
+.vr-task-head h4{margin:4px 0 6px;font-size:clamp(18px,2vw,23px);color:#f0f0f3;line-height:1.4}.vr-task-head p{margin:0;max-width:72ch;font-size:14px;line-height:1.65;color:#bcbcc5}
+.vr-task-intake{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:8px}
+.vr-task-in{position:relative;display:flex;flex-direction:column;gap:5px;background:#151516;border:1px solid #505057;border-radius:10px;padding:14px 16px 14px 48px;min-width:0}.vr-task-in strong{font-size:16px;color:#f1f1f4;line-height:1.4}.vr-task-in small{font-size:12px;color:#b7b7c1;line-height:1.45}.vr-task-num{position:absolute;top:14px;left:14px;color:#d49a52;font:700 12px var(--mono)}
+.vr-task-arr{font-size:26px;text-align:center;color:#a8a8b0}.vr-task-fork svg{width:100%;height:40px;display:block}
+.vr-task-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vr-task-path{--task-color:#d49a52;border:1px solid #484850;border-top:2px solid var(--task-color);border-radius:11px;background:#131315;padding:16px;min-width:0}.vr-task-arm{--task-color:#6ea0dc}
+.vr-task-title{display:flex;align-items:center;gap:12px;margin-bottom:15px}.vr-task-title svg{width:40px;height:40px;stroke:var(--task-color);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.vr-task-title strong{font-size:18px;color:#f0f0f3;display:block;line-height:1.45}.vr-task-title small{color:var(--task-color);font:600 12px/1.4 var(--mono)}
+.vr-task-queue>span{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;color:#bcbcc5;font-size:12px;margin-bottom:7px}.vr-task-queue b{color:#dfdfe5}
+.vr-slot,.vr-servo-slots>span{display:flex;align-items:center;justify-content:center;min-height:32px;background:#0a0a0b;border:1px dashed #565660;border-radius:6px;font:600 12px/1.3 var(--mono);color:#9494a0;text-align:center;padding:4px 6px;min-width:0}.vr-slot.vr-filled{border-style:solid;border-color:var(--task-color);color:var(--task-color);background:#1b1b1e}
+.vr-servo-slots{display:grid;grid-template-columns:1fr repeat(7,minmax(10px,.22fr));gap:4px}.vr-servo-slots .vr-slot{font-size:10.5px}
+.vr-task-down{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--task-color);font-weight:700;padding:8px 0;font-size:19px}.vr-task-down span{color:#b8b8c1;font-size:11px;font-weight:500}
+.vr-task-out{background:#0a0a0b;border:1px solid #3c3c43;border-radius:8px;padding:12px 14px}.vr-task-out>span{font-size:12px;color:#b8b8c1;display:block}.vr-task-out strong{display:block;font:700 clamp(20px,2.5vw,30px)/1.4 var(--mono);color:var(--task-color)}.vr-task-out strong small{font-size:13px;color:#a9a9b3}.vr-task-out p{margin:8px 0 0;font-size:12px;color:#c6c6d0;line-height:1.5}
+.vr-task-meter{height:8px;background:#29292f;border-radius:6px;overflow:hidden;margin-top:3px}.vr-task-meter i{display:block;height:100%;background:var(--task-color);border-radius:6px;transition:width .3s ease}
+.vr-task-control{margin-top:18px;padding:15px;background:#151516;border:1px solid #3c3c42;border-radius:10px}.vr-task-state>span{display:inline-block;font:700 12px var(--mono);color:#d49a52;margin-right:10px}.vr-task-state>b{font-size:15px;color:#ededf0}.vr-task-state p{margin:8px 0 13px;line-height:1.6;color:#d1d1d6;font-size:14px}
+.vr-task-buttons{display:flex;flex-wrap:wrap;gap:7px}.vr-task-buttons button{padding:8px 13px;background:#202025;border:1px solid #51515a;border-radius:6px;color:#ededf0;font-size:13px;font-weight:650;cursor:pointer}.vr-task-buttons button:first-child{background:#d49a52;color:#161214;border-color:#d49a52}.vr-task-buttons button:disabled{opacity:.42;cursor:default}.vr-task-buttons button:focus-visible{outline:2px solid #6ea0dc;outline-offset:2px}
+.vr-task-detail{font-size:13px;color:#c9c9d0;line-height:1.6;margin:14px 0 8px}.vr-task-detail b{color:#ededf0}.vr-taskdemo .vr-foot{color:#acacb6}
+@media(max-width:650px){.vr-task-head{display:block}.vr-task-intake{grid-template-columns:1fr}.vr-task-arr{transform:rotate(90deg);line-height:1}.vr-task-fork{display:none}.vr-task-paths{grid-template-columns:1fr;margin-top:14px}.vr-task-path{padding:12px}.vr-task-title strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.vr-task-meter i{transition:none}}
+@media print{.vr-task-in,.vr-task-path,.vr-task-out,.vr-task-control,.vr-slot,.vr-servo-slots>span{background:white!important;color:#1a2738!important;border-color:#b8c5d4!important}.vr-task-buttons{display:none}}
+.vr-tires rect{fill:color-mix(in srgb,var(--vr-tire-color) 20%,#141416)}.vr-tires.vr-stopped rect{stroke:#64646c;fill:#15151a}
 </style>
 </head>
 <body>
@@ -269,6 +299,7 @@ html:not(.fx) .vr-tread{animation:none}
 <section class="scene dim" id="s4" aria-labelledby="h4s">
  <div class="wrap">
   <div class="head"><h3 class="uh-h" id="h4s">주행 명령이 바퀴까지 가는 길</h3><p class="lead">PC는 무엇을 할지만 보내고, 바퀴에 주는 힘은 보드가 계산해 PWM으로 만듭니다.</p></div>
+  <figure class="vr-gui vr-drive-gui"><a href="media/drive-gui.jpg" target="_blank" rel="noopener" aria-label="실제 주행 GUI 전체 원본 열기"><img src="media/drive-gui.jpg" width="1400" height="788" loading="lazy" alt="VisionRover 실제 PC 주행 조작 GUI: 실시간 카메라 영상, 핸들, P R N D 기어, 가속·브레이크, 비상 정지"></a><figcaption><span><span class="ev rec">실행 기록</span> <b>실제 PC 주행 GUI.</b> 카메라 영상과 핸들, 기어, 가속·브레이크 조작 화면.</span><a class="vr-open" href="media/drive-gui.jpg" target="_blank" rel="noopener">원본 크기로 보기 ↗</a></figcaption></figure>
   <div class="vr-diagram vr-drive" aria-label="조작 입력부터 모터 구동까지">
 <div class="vr-diag-head"><span>DRIVE CONTROL · 신호 흐름</span><span>명령 → 계산 → 실제 구동</span></div>
 <div class="vr-steps"><div class="vr-node "><div class="vr-node-top"><span class="vr-step">01</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="35" rx="5"/><path d="M24 45v9m16-9v9M17 54h30M17 21h14m-14 8h21m5-7 6 4-6 4"/></svg></div><strong>조작 입력</strong><span class="vr-tech">PC · Python GUI</span><p>키보드·마우스로 속도와 방향 지정</p><small>100 ms마다 전송</small></div><div class="vr-arrow" aria-label="TCP · 15 B"><span>TCP · 15 B</span><i aria-hidden="true"></i></div><div class="vr-node "><div class="vr-node-top"><span class="vr-step">02</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="17" y="26" width="30" height="29" rx="4"/><path d="M22 26v-5m8 5v-5m8 5v-5m-16 34v-5m8 5v-5m8 5v-5M18 10q14-12 28 0M23 16q9-8 18 0"/><circle cx="32" cy="38" r="5"/><path d="m26 46 4 4 8-8"/></svg></div><strong>명령 검증</strong><span class="vr-tech">ESP32-CAM</span><p>CRC16 검사로 손상된 명령을 제외</p><small>유효한 프레임 전달</small></div><div class="vr-arrow" aria-label="UART · 115200"><span>UART · 115200</span><i aria-hidden="true"></i></div><div class="vr-node "><div class="vr-node-top"><span class="vr-step">03</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="5"/><rect x="22" y="22" width="20" height="20" rx="3"/><path d="M5 22h8M5 32h8M5 42h8M51 22h8m-8 10h8m-8 10h8M22 5v8M32 5v8M42 5v8M22 51v8m10-8v8m10-8v8"/></svg></div><strong>출력 계산</strong><span class="vr-tech">STM32 · MotorTask</span><p>기어·가속·감속·차동 조향 계산</p><small>가속 +8 / 감속 −15</small></div><div class="vr-arrow" aria-label="PWM · 10 kHz"><span>PWM · 10 kHz</span><i aria-hidden="true"></i></div><div class="vr-node "><div class="vr-node-top"><span class="vr-step">04</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><rect x="7" y="11" width="10" height="16" rx="3"/><rect x="47" y="11" width="10" height="16" rx="3"/><rect x="7" y="37" width="10" height="16" rx="3"/><rect x="47" y="37" width="10" height="16" rx="3"/><path d="M26 27v-8h12v8m-6 0v15m-5-5 5 5 5-5"/></svg></div><strong>바퀴 구동</strong><span class="vr-tech">L298N · DC 모터 ×4</span><p>좌·우 바퀴의 힘을 다르게 만들어 회전</p><small>10 kHz PWM 출력</small></div></div>
@@ -278,11 +309,11 @@ html:not(.fx) .vr-tread{animation:none}
  <div class="vr-drive-bench">
   <div class="vr-steer-control">
    <svg id="vrWheel" class="vr-wheel" viewBox="0 0 200 200" role="img" aria-label="조향 핸들, 드래그 가능. 키보드는 조향 슬라이더 사용">
-    <circle cx="100" cy="100" r="93" fill="#070908" stroke="#555a57" stroke-dasharray="3 7"/>
+    <circle cx="100" cy="100" r="93" fill="#0a0a0b" stroke="#575760" stroke-dasharray="3 7"/>
     <g id="vrWheelTurn" transform="rotate(0 100 100)">
-     <circle cx="100" cy="100" r="76" fill="#121814" stroke="#aeb6b0" stroke-width="12"/>
-     <path d="M35 70L85 94M165 70L115 94M100 115V176" stroke="#939b97" stroke-width="16" stroke-linecap="round"/>
-     <circle cx="100" cy="100" r="25" fill="#222a26" stroke="#d1d7d2" stroke-width="2.5"/>
+     <circle cx="100" cy="100" r="76" fill="#151516" stroke="#b3b3ba" stroke-width="12"/>
+     <path d="M35 70L85 94M165 70L115 94M100 115V176" stroke="#9999a0" stroke-width="16" stroke-linecap="round"/>
+     <circle cx="100" cy="100" r="25" fill="#25252b" stroke="#d5d5da" stroke-width="2.5"/>
      <path d="M100 16V38" stroke="#d49a52" stroke-width="8" stroke-linecap="round"/>
      <path d="M90 100h20" stroke="#d49a52" stroke-width="4" stroke-linecap="round"/>
     </g><path d="M94 4h12" stroke="#d49a52" stroke-width="2" stroke-linecap="round"/>
@@ -295,14 +326,14 @@ html:not(.fx) .vr-tread{animation:none}
    <input id="vrThrottle" type="range" min="0" max="1000" step="10" value="800" aria-label="주행 PWM 입력">
   </div>
   <div class="vr-rover-side">
-   <div class="vr-visual-title"><span>상부에서 본 모터 출력</span><span>← 로버 전방 ↑ →</span></div>
+   <div class="vr-visual-title"><span>상부에서 본 모터 출력</span><span>전방 ↑</span></div>
    <svg class="vr-rover-map" viewBox="0 0 340 230" role="img" aria-label="로버를 위에서 본 구조, 왼쪽과 오른쪽 모터 출력 표시">
-    <defs><pattern id="vrBenchGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#232823" stroke-width="1"/></pattern><marker id="vrTurnTip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d49a52"/></marker></defs>
-    <rect x="1" y="1" width="338" height="228" rx="8" fill="url(#vrBenchGrid)" stroke="#313633"/>
+    <defs><pattern id="vrBenchGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#25252b" stroke-width="1"/></pattern><marker id="vrTurnTip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d49a52"/></marker></defs>
+    <rect x="1" y="1" width="338" height="228" rx="8" fill="url(#vrBenchGrid)" stroke="#35353a"/>
     <path id="vrDirectionPath" d="M170 86V18" stroke="#d49a52" stroke-width="4" fill="none" marker-end="url(#vrTurnTip)" stroke-linecap="round"/>
-    <rect x="125" y="73" width="90" height="143" rx="14" fill="#161c18" stroke="#949c96" stroke-width="2"/>
+    <rect x="125" y="73" width="90" height="143" rx="14" fill="#19191d" stroke="#9898a1" stroke-width="2"/>
     <path d="M151 90h38l-19-11z" fill="#d49a52"/>
-    <rect x="144" y="118" width="52" height="59" rx="6" fill="#252d28" stroke="#66756b"/><path d="M155 130h30M155 140h30M155 150h30" stroke="#919a94" stroke-width="2"/>
+    <rect x="144" y="118" width="52" height="59" rx="6" fill="#28282f" stroke="#6b6b75"/><path d="M155 130h30M155 140h30M155 150h30" stroke="#9a9aa2" stroke-width="2"/>
     <g id="vrTireLeft" class="vr-tires" style="--vr-tire-color:#d49a52;--vr-wheel-speed:0.8">
      <rect x="91" y="88" width="26" height="42" rx="5"/><rect x="91" y="169" width="26" height="42" rx="5"/>
      <path d="M97 96V122M104 96V122M111 96V122M97 177V203M104 177V203M111 177V203" class="vr-tread"/>
@@ -327,14 +358,30 @@ html:not(.fx) .vr-tread{animation:none}
 
 <section class="scene" id="s3" aria-labelledby="h3s">
  <div class="wrap">
-  <div class="head"><h3 class="uh-h" id="h3s">보드 안에서 명령이 처리되는 순서</h3><p class="lead">팔이 움직이는 동안에도 조종 명령을 계속 받도록 FreeRTOS 작업을 나눴습니다.</p></div>
-  <div class="vr-diagram vr-rtos" aria-label="FreeRTOS 명령 분기">
-<div class="vr-diag-head"><span>REAL-TIME CONTROL · 독립 태스크</span><span>수신 → 분기 → 병렬 처리</span></div>
-<div class="vr-ingress"><div class="vr-node "><div class="vr-node-top"><span class="vr-step">01</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="14" height="28" rx="3"/><rect x="25" y="18" width="14" height="28" rx="3"/><rect x="44" y="18" width="14" height="28" rx="3"/><path d="M12 32h2m17 0h2m17 0h2"/></svg></div><strong>명령 수신</strong><span class="vr-tech">UART · DMA</span><p>256 B 수신 버퍼</p></div><div class="vr-arrow" aria-label="수신 데이터"><span>수신 데이터</span><i aria-hidden="true"></i></div><div class="vr-node "><div class="vr-node-top"><span class="vr-step">02</span><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="5"/><rect x="22" y="22" width="20" height="20" rx="3"/><path d="M5 22h8M5 32h8M5 42h8M51 22h8m-8 10h8m-8 10h8M22 5v8M32 5v8M42 5v8M22 51v8m10-8v8m10-8v8"/></svg></div><strong>명령 분류</strong><span class="vr-tech">CommTask · 1 ms</span><p>CRC 확인 후 주행·팔 명령을 구분</p><small>PING 수신 시 PONG 회신</small></div></div>
-<div class="vr-split"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M735 0V16H250V52M735 16H750V52" fill="none" stroke="#d49a52" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M735 16H750V52" fill="none" stroke="#6ea0dc" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M242 44L250 53L258 44" fill="none" stroke="#d49a52" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M742 44L750 53L758 44" fill="none" stroke="#6ea0dc" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div><span>주행 명령</span><span>팔 명령</span></div></div>
-<div class="vr-lanes"><section class="vr-lane vr-motor"><div class="vr-lane-title"><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><rect x="7" y="11" width="10" height="16" rx="3"/><rect x="47" y="11" width="10" height="16" rx="3"/><rect x="7" y="37" width="10" height="16" rx="3"/><rect x="47" y="37" width="10" height="16" rx="3"/><path d="M26 27v-8h12v8m-6 0v15m-5-5 5 5 5-5"/></svg><div><small>DRIVE</small><h4>주행 경로</h4></div></div><div class="vr-lane-body"><div><b>최신 명령만</b><small>주행 큐 · 1칸</small></div><i>↓</i><div><b>MotorTask</b><small>10 ms 주기 · 500 ms 무명령 시 정지</small></div><i>↓</i><div><b>모터 4개</b><small>TIM1 · 주행 PWM</small></div></div></section><section class="vr-lane vr-servo"><div class="vr-lane-title"><svg class="vr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 55h28M21 55V44l15-23 19 9M36 21l-5-8M55 30v8m-6 1 6 5 6-5"/><circle cx="21" cy="44" r="4" fill="currentColor"/><circle cx="36" cy="21" r="4" fill="currentColor"/></svg><div><small>ARM</small><h4>로봇팔 경로</h4></div></div><div class="vr-lane-body"><div><b>순서대로 처리</b><small>팔 큐 · 8칸</small></div><i>↓</i><div><b>ServoTask</b><small>10 ms 주기 · 최대 1000 µs/s</small></div><i>↓</i><div><b>서보 4개</b><small>TIM3 · 50 Hz PWM</small></div></div></section></div>
-<div class="vr-result vr-servo-result"><div><span class="vr-kicker">설계값 예시 · 50 Hz</span><h4>서보는 펄스 폭으로 위치를 지정</h4><p>20 ms마다 신호를 출력합니다. 펄스 폭은 서보별 허용 범위에 맞추며, 아래는 1712 µs 예시입니다.</p></div><svg viewBox="0 0 400 62" role="img" aria-label="한 주기 20밀리초, 펄스 폭 1712마이크로초 예시"><path d="M1 47V12H35.24V47H399" stroke="#67e6bd" stroke-width="3" fill="none"/><path d="M1 53H399M1 49V57M399 49V57" stroke="currentColor" opacity=".65"/><path d="M1 5H35.24" stroke="#67e6bd" stroke-width="2"/></svg><div class="vr-foot">↑ 켜진 시간 1.712 ms · 전체 주기 20 ms · 실측 아님</div></div></div>
-  <p class="figcap"><span class="ev con">설명용 그림</span> <b>FreeRTOS 태스크·큐 구조와 서보 신호 예시.</b> 펌웨어 설계값 기준이며 오실로스코프 실측이 아닙니다.</p>
+  <div class="head"><h3 class="uh-h" id="h3s">보드 안에서 명령이 처리되는 순서</h3><p class="lead">팔을 움직이는 동안에도 주행 속도와 방향 명령을 처리할 수 있도록 FreeRTOS에서 수신·주행·팔 제어 작업을 분리했습니다.</p></div>
+  <div class="vr-diagram vr-taskdemo" id="vrTaskDemo" aria-label="FreeRTOS 작업 분리 시연">
+<div class="vr-task-head"><div><span class="vr-kicker">FreeRTOS · 코드 기반 예시</span><h4>로봇팔이 이동하는 동안에도 바퀴 명령을 처리</h4><p>STM32 한 개에서 수신·주행·팔 제어를 독립 작업으로 분리했습니다. 아래 시연은 실제 코드의 큐와 출력 갱신 규칙을 느린 단계로 보여줍니다.</p></div><span class="ev code">시뮬레이션</span></div>
+<div class="vr-task-intake"><div class="vr-task-in"><span class="vr-task-num">01</span><strong>PC 명령 수신</strong><small>UART · DMA 256 B</small></div><span class="vr-task-arr" aria-hidden="true">→</span><div class="vr-task-in"><span class="vr-task-num">02</span><strong>CommTask · 명령 분류</strong><small>1 ms 대기 · CRC 확인 후 각 큐에 전달</small></div></div>
+<div class="vr-task-fork" aria-hidden="true"><svg viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M750 0V12H250V38M750 12V38" stroke="#898d94" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke"/><path d="M244 31L250 39L256 31" stroke="#d49a52" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/><path d="M744 31L750 39L756 31" stroke="#6ea0dc" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="vr-task-paths">
+ <div class="vr-task-path vr-task-drive">
+  <div class="vr-task-title"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><rect x="4" y="8" width="8" height="13" rx="2"/><rect x="36" y="8" width="8" height="13" rx="2"/><rect x="4" y="27" width="8" height="13" rx="2"/><rect x="36" y="27" width="8" height="13" rx="2"/><path d="M24 14v19m-5-14 5-5 5 5"/></svg><div><strong>바퀴를 계속 제어</strong><small>주행 경로 · MotorTask</small></div></div>
+  <div class="vr-task-queue"><span>명령 대기 칸 <b>1칸 · 최신 명령만</b></span><div id="vrDriveSlot" class="vr-slot">비어 있음</div></div>
+  <div class="vr-task-down">↓ <span>10 ms 대기 후 다음 반복</span></div>
+  <div class="vr-task-out"><span>모터 PWM 출력</span><strong id="vrTaskMotor">600 <small>/ 1000</small></strong><div class="vr-task-meter"><i id="vrTaskMotorBar" style="width:60%"></i></div><p id="vrTaskDriveHint">목표 600으로 주행 중</p></div>
+ </div>
+ <div class="vr-task-path vr-task-arm">
+  <div class="vr-task-title"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 43h23M15 43V34l12-18 17 9m0 0v7m-5 0 5 4 3-4"/><circle cx="15" cy="34" r="3"/><circle cx="27" cy="16" r="3"/></svg><div><strong>팔은 목표까지 이동</strong><small>로봇팔 경로 · ServoTask</small></div></div>
+  <div class="vr-task-queue"><span>명령 대기 칸 <b>8칸 · 새 목표 수신</b></span><div class="vr-servo-slots" aria-label="서보 큐 8칸"><span id="vrArmSlot" class="vr-slot">비어 있음</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="vr-task-down">↓ <span>10 ms 대기 후 다음 반복</span></div>
+  <div class="vr-task-out"><span>예시 서보 PWM 펄스 폭</span><strong><span id="vrTaskServo">750</span> <small>µs</small></strong><div class="vr-task-meter"><i id="vrTaskServoBar" style="width:0%"></i></div><p id="vrTaskArmHint">현재 750 µs 유지</p></div>
+ </div>
+</div>
+<div class="vr-task-control"><div class="vr-task-state"><span id="vrTaskTime">0 ms</span><b id="vrTaskStage">1 / 5 · 기존 주행 중</b><p id="vrTaskExplain" aria-live="polite">바퀴는 PWM 600으로 움직이고, 팔은 750 µs 위치를 유지합니다. 시연을 시작해 새 주행·팔 명령이 들어오는 상황을 살펴보세요.</p></div><div class="vr-task-buttons" role="group" aria-label="작업 분리 시연 제어"><button type="button" id="vrTaskPlay">▶ 자동 시연</button><button type="button" id="vrTaskNext">다음 단계 →</button><button type="button" id="vrTaskReset">초기화</button></div></div>
+<div class="vr-task-detail"><b>실제로 중요한 차이:</b> 주행 큐가 차면 오래된 주행 명령을 버리고 최신 명령으로 교체합니다. 팔 큐는 최대 8건을 읽어 각 서보의 최신 목표를 갱신한 뒤 펄스 폭을 점진적으로 바꿉니다. 통신 작업은 높은 우선순위, 주행·팔 작업은 일반 우선순위입니다.</div>
+<div class="vr-foot">실제 <code>main.c</code>·<code>freertos.c</code> 규칙에서 가져온 논리 시연 · 정상 연결 및 이미 주행 중인 초기 상태 가정 · 10 ms 논리 단계(실제 RTOS 스케줄링·물리 속도 실측 아님).</div>
+</div>
+  <p class="figcap"><span class="ev code">시뮬레이션</span> <b>FreeRTOS의 작업 분리와 큐 동작.</b> 펌웨어 규칙을 바탕으로 단계별 출력 변화를 재현합니다.</p>
  </div>
 </section>
 
@@ -356,7 +403,7 @@ html:not(.fx) .vr-tread{animation:none}
     <p class="figcap"><span class="ev code">시뮬레이션</span> <code>arm_ik.py</code>의 2-Link 역기구학·보정점 규칙을 브라우저에서 계산한 결과입니다(실제 서보 각도 실측 아님).</p>
    </div>
    <div class="ctrl"><div class="panel"><dl class="kv" id="ikKv"></dl><div class="verdict" id="ikOut" aria-live="polite"></div></div>
-<figure class="vr-arm-clip"><video id="vrArmEvidence" src="media/arm-control-demo.mp4" poster="media/arm-control-poster.jpg" preload="metadata" controls muted playsinline loop aria-label="실제 VisionRover 로봇팔이 물체를 집고 들어 올리는 실행 영상"></video><figcaption><span class="ev rec">실행 기록</span><b>실제 로봇팔 동작.</b> 목표 위치에 있는 물체를 집고 들어 올리는 영상입니다. 왼쪽 계산 시뮬레이션과는 별도의 실제 기록입니다.</figcaption></figure>
+<figure class="vr-arm-clip"><video id="vrArmEvidence" src="media/arm-control-demo.mp4" poster="media/arm-control-poster.jpg" preload="metadata" controls muted playsinline loop aria-label="실제 VisionRover 로봇팔이 물체를 집고 들어 올리는 실행 영상"></video></figure>
     </div>
   </div>
  </div>
@@ -525,6 +572,56 @@ Servo_WriteCompare(i, servoCurrentUs[i]);</pre>
  function end(e){if(drag&&drag.id===e.pointerId){drag=null;if(wheel.hasPointerCapture(e.pointerId))wheel.releasePointerCapture(e.pointerId)}}
  wheel.addEventListener('pointerup',end);wheel.addEventListener('pointercancel',end);wheel.addEventListener('lostpointercapture',()=>drag=null);
  render();
+})();
+</script>
+<script>
+
+(() => {
+ const VR=window.VR,demo=document.getElementById('vrTaskDemo');
+ if(!demo||!VR||typeof VR.Rover!=='function')return;
+ const $=id=>document.getElementById(id);
+ const cmd=t=>({gear:3,throttle:t,brake:0,steering:0});
+ let model,stage=0,timer=null;
+ const stages=[
+  ['기존 주행 중','바퀴는 PWM 600으로 움직이고, 팔은 750 µs 위치를 유지합니다. 시연을 시작해 새 주행·팔 명령이 들어오는 상황을 살펴보세요.'],
+  ['새 명령이 분리됨','예시로 주행 명령 700 → 800이 처리 전에 연달아 들어오면 1칸 큐에는 최신 800만 남습니다. 팔 목표 1100 µs는 별도의 큐로 전달됩니다.'],
+  ['첫 제어 반복','바퀴는 새로운 목표 800을 향해 가속하고, 팔은 1100 µs를 향해 펄스 폭을 바꿉니다. 둘 중 하나가 끝날 때까지 기다리지 않습니다.'],
+  ['100 ms 후','팔의 움직임이 아직 끝나지 않았지만 바퀴의 PWM 역시 계속 갱신됩니다. 각 작업의 점진적인 변화가 보입니다.'],
+  ['350 ms 후','이 예시에서는 주행 PWM이 800에 도달하고 팔 펄스 폭도 1100 µs에 도달합니다. 두 작업을 분리했기 때문에 조작이 서로의 완료를 기다릴 필요가 없습니다.']
+ ];
+ function init(){
+  model=new VR.Rover();
+  // A healthy, already-driving state; starting/gear-shift sequences are not part of this demonstration.
+  Object.assign(model,{interlock:false,armLinkOk:true,fsmGear:3,fsmTarget:3,rampGear:3,rampCur:600,rampTarget:600,motor:600,servoCur:750,servoTgt:750});
+  stage=0;render();
+ }
+ function render(){
+  $('vrTaskTime').textContent=model.now+' ms';$('vrTaskStage').textContent=(stage+1)+' / 5 · '+stages[stage][0];$('vrTaskExplain').textContent=stages[stage][1];
+  $('vrTaskMotor').innerHTML=model.motor+' <small>/ 1000</small>';
+  $('vrTaskServo').textContent=model.servoCur;
+  $('vrTaskMotorBar').style.width=clamp(model.motor/10)+'%';
+  $('vrTaskServoBar').style.width=clamp((model.servoCur-750)/350*100)+'%';
+  $('vrDriveSlot').textContent=model.q?'PWM '+model.q.throttle:'비어 있음';
+  $('vrDriveSlot').classList.toggle('vr-filled',!!model.q);
+  $('vrArmSlot').textContent=model.servoQ.length?model.servoQ[model.servoQ.length-1]+' µs':'비어 있음';
+  $('vrArmSlot').classList.toggle('vr-filled',model.servoQ.length>0);
+  $('vrTaskDriveHint').textContent=stage===1?'대기 중: PWM 700 → 800 교체':'목표 '+model.rampTarget+' / 출력 '+model.motor;
+  $('vrTaskArmHint').textContent=stage===1?'대기 중: 1100 µs 목표':'목표 '+model.servoTgt+' µs / 현재 '+model.servoCur+' µs';
+  $('vrTaskNext').disabled=stage===4;
+ }
+ function clamp(n){return Math.max(0,Math.min(100,n))}
+ function stop(){if(timer!==null){clearInterval(timer);timer=null}$('vrTaskPlay').textContent='▶ 자동 시연'}
+ function next(){
+  if(stage>=4){stop();return}
+  stage++;
+  if(stage===1){model.putDrive(cmd(700));model.putDrive(cmd(800));model.putServo(1100)}
+  else {const n=stage===2?1:stage===3?9:25;for(let i=0;i<n;i++)model.motorStep()}
+  render();if(stage===4)stop();
+ }
+ $('vrTaskNext').addEventListener('click',()=>{stop();next()});$('vrTaskReset').addEventListener('click',()=>{stop();init()});
+ $('vrTaskPlay').addEventListener('click',()=>{if(timer!==null){stop();return}if(stage===4)init();$('vrTaskPlay').textContent='일시 정지';next();if(stage<4)timer=setInterval(next,1400)});
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()},{threshold:.05}).observe(demo);
+ init();
 })();
 </script>
 <script src="../../assets/stack-table.js" defer></script>

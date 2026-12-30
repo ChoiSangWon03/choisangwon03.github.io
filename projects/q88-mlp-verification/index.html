@@ -225,7 +225,7 @@ details.dd>*{display:block}
 <section class="band" id="overview"><div class="wrap"><div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
  <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>추론 규칙을 문서로 먼저 정하고, Python·C·RTL 세 구현의 계산 결과를 비트 단위로 비교했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>RTL 시뮬레이션 12,271건을 두 세션 돌려 불일치 0, 의도적으로 손상한 시험 21건을 검증기가 모두 거부</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>물리 Basys3·STM32 보드에서 실행하기</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Verilog·FPGA</li><li>Vivado·XSim</li><li>Python</li><li>C/C++</li><li>고정소수점 Q8.8</li></ul></div></div>
- <h3 style="margin:24px 0 8px">풀려던 문제</h3><p>C의 음수 시프트처럼 환경마다 결과가 달라지는 연산, 실제 모델이 밟지 않는 포화 경계, 틀린 결과를 통과시킬 수 있는 검증기의 틈을 막았습니다.</p>
+ <h3 style="margin:24px 0 8px">풀려던 문제</h3><p>C의 음수 시프트처럼 환경마다 결과가 달라지는 연산, 기준 모델이 밟지 않는 포화 경계, 틀린 결과를 통과시킬 수 있는 검증기의 틈을 막았습니다.</p>
  <h3 style="margin:24px 0 8px">검증 방법</h3><p>불일치가 나와도 명세를 고쳐 맞추지 않는 규칙, 경계를 강제로 밟는 진단 입력, 결함을 일부러 주입해 검증이 실패하는지 보는 틀린 입력 시험 21개, 그리고 보존한 raw 결과를 더 엄격한 검증기로 다시 검사하는 재검증입니다.</p>
  <h3 style="margin:24px 0 8px">결과의 범위</h3><p>정해 둔 입력 묶음에 대한 시뮬레이션 결과가 일치했다는 뜻입니다. 모든 입력을 형식 검증한 것도 아니고, 구현 리포트까지만 얻었습니다. 가중치는 학습하지 않은 seed-42 초기값이라, 모델 품질은 따지지 않았습니다.</p>
  <h3 style="margin:30px 0 12px">검증 단계와 증거 수준</h3>
@@ -242,7 +242,7 @@ details.dd>*{display:block}
 <section class="scene" id="eng"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><div class="head"><h3 class="uh-h">해결한 네 가지 문제</h3></div>
  <div class="cards">
   <div class="card"><span class="k">문제 01</span><h3>예상과 달랐던 RTL 의미</h3><p>입력은 Q8.8이 아니라 signed int8이었고, 출력은 반올림 없는 floor였습니다. RTL의 동작을 거꾸로 읽어 명세를 거기에 맞춰 고정하고, reference는 명세만 보고 작성했습니다.</p></div>
-  <div class="card"><span class="k">문제 02</span><h3>실제 모델이 닿지 않은 경계값</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
+  <div class="card"><span class="k">문제 02</span><h3>기준 모델이 닿지 않은 경계값</h3><p>digits 입력에서는 hidden 포화도 출력 clamp도 한 번도 일어나지 않았습니다. 경계를 강제로 통과시키는 진단 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
   <div class="card"><span class="k">문제 03</span><h3>음수에 대한 C 시프트 차이</h3><p>floor를 <code>-((-v+255)/256)</code>로 정의해 시프트 의존을 없애고, 이 상수만 바꾼 C가 검증에서 실패하는지 확인했습니다.</p></div>
   <div class="card"><span class="k">문제 04</span><h3>틀린 결과를 통과시킬 수 있던 검증기</h3><p>검증기의 틈 세 가지를 찾아 v2 검증기로 고치고, 보존한 raw 결과를 RTL 재시뮬레이션 없이 다시 검사했습니다.</p></div>
  </div>
@@ -284,7 +284,7 @@ details.dd>*{display:block}
  </div>
 </div></section>
 
-<section class="scene" id="s3"><div class="wrap"><div class="head"><div class="eyebrow">장면 3 · 음수 floor</div><h3 class="uh-h">음수에서 나눗셈과 floor는 다릅니다 <i class="ev rep">시뮬레이션</i></h3><p class="lead">C에서 음수의 오른쪽 시프트 <code>&gt;&gt;</code>는 구현에 따라 달라질 수 있고, 정수 나눗셈 <code>/</code>는 0 방향으로 버립니다. 명세는 floor를 <code>-((-v+255)/256)</code>로 정의했습니다. 실제 모델의 출력 누산기 중 상당수가 이 차이가 드러나는 값입니다.</p></div>
+<section class="scene" id="s3"><div class="wrap"><div class="head"><div class="eyebrow">장면 3 · 음수 floor</div><h3 class="uh-h">음수에서 나눗셈과 floor는 다릅니다 <i class="ev rep">시뮬레이션</i></h3><p class="lead">C에서 음수의 오른쪽 시프트 <code>&gt;&gt;</code>는 구현에 따라 달라질 수 있고, 정수 나눗셈 <code>/</code>는 0 방향으로 버립니다. 명세는 floor를 <code>-((-v+255)/256)</code>로 정의했습니다. 기준 모델의 출력 누산기 중 상당수가 이 차이가 드러나는 값입니다.</p></div>
  <div class="calc">
   <div class="panel"><h4>Q16.16 누산기 값으로 직접 확인</h4>
    <div class="jsonly"><input type="text" id="acc" inputmode="numeric" value="-257" aria-label="누산기 정수 값"><div class="chips" id="presets"></div><dl class="out" id="accOut"></dl></div>
@@ -298,11 +298,11 @@ details.dd>*{display:block}
  </div>
  <h3 style="margin:28px 0 8px">브라우저 재계산 대 기록된 SHA-256 <i class="ev rep">시뮬레이션</i></h3>
  <p class="mute">시험 입력으로 같은 정수 규칙을 이 페이지에서 다시 계산해 결과 레코드(54바이트) 해시를 기록값과 비교합니다. fuzz 10,000개는 Python 난수 순서에 의존해 브라우저에서 다시 만들지 않고 기록만 둡니다.</p>
- <details class="dd"><summary>해시 비교표 펼치기</summary><div class="scroll"><table class="chk"><thead><tr><th>묶음</th><th class="r">개수</th><th>기록 SHA-256</th><th>재계산 SHA-256</th><th>비교</th></tr></thead><tbody id="chkBody"><tr><td>digits (실제 모델)</td><td class="r num">1,797개</td><td class="hash">857de16234736cd6…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>directed</td><td class="r num">144개</td><td class="hash">4e5dbfafdcf3c786…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>fuzz 10,000</td><td class="r num">10,000개</td><td class="hash">82673f8131b299c0…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag +한계</td><td class="r num">8개</td><td class="hash">8a9f278de9e50ad4…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag −한계</td><td class="r num">8개</td><td class="hash">db8729f55dab3713…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag 공식 모델</td><td class="r num">300개</td><td class="hash">44fbdfc8a068c074…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>HAND-1</td><td class="r num">1개</td><td class="hash">5ac355e82c95cb26…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>HAND-2</td><td class="r num">1개</td><td class="hash">df52d4db188ce054…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr></tbody></table></div></details>
+ <details class="dd"><summary>해시 비교표 펼치기</summary><div class="scroll"><table class="chk"><thead><tr><th>묶음</th><th class="r">개수</th><th>기록 SHA-256</th><th>재계산 SHA-256</th><th>비교</th></tr></thead><tbody id="chkBody"><tr><td>digits (기준 모델)</td><td class="r num">1,797개</td><td class="hash">857de16234736cd6…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>directed</td><td class="r num">144개</td><td class="hash">4e5dbfafdcf3c786…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>fuzz 10,000</td><td class="r num">10,000개</td><td class="hash">82673f8131b299c0…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag +한계</td><td class="r num">8개</td><td class="hash">8a9f278de9e50ad4…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag −한계</td><td class="r num">8개</td><td class="hash">db8729f55dab3713…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>diag 공식 모델</td><td class="r num">300개</td><td class="hash">44fbdfc8a068c074…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>HAND-1</td><td class="r num">1개</td><td class="hash">5ac355e82c95cb26…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr><tr><td>HAND-2</td><td class="r num">1개</td><td class="hash">df52d4db188ce054…</td><td class="hash mute">(JS 필요)</td><td class="z">실행 기록</td></tr></tbody></table></div></details>
  <p class="verdict ok jsonly" id="chkSum"></p>
 </div></section>
 
-<section class="scene dim" id="s4"><div class="wrap"><div class="head"><div class="eyebrow">장면 4 · 경계 지도</div><h3 class="uh-h">실제 모델이 닿지 못하는 경계를 따로 만들었습니다 <i class="ev rec">실행 기록</i></h3><p class="lead">seed-42 모델은 가중치가 작아 hidden 포화, 출력 clamp, ReLU 0을 한 번도 밟지 않습니다. 그래서 경계를 강제로 통과시키는 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
+<section class="scene dim" id="s4"><div class="wrap"><div class="head"><div class="eyebrow">장면 4 · 경계 지도</div><h3 class="uh-h">기준 모델이 닿지 못하는 경계를 따로 만들었습니다 <i class="ev rec">실행 기록</i></h3><p class="lead">기준 모델(seed-42 초기값)은 가중치가 작아 hidden 포화, 출력 clamp, ReLU 0을 한 번도 밟지 않습니다. 그래서 경계를 강제로 통과시키는 모델과 입력을 시험 데이터로 추가했습니다.</p></div>
  <div class="scroll mxwrap"><table class="cov"><thead><tr><th>시험 입력</th><th>ReLU 0</th><th>hidden 중간</th><th>hidden 포화</th><th>출력 clamp +</th><th>출력 clamp −</th><th>음수 비정확 floor</th><th>출처</th></tr></thead><tbody id="covBody"><tr><td>diag +한계</td><td>64</td><td>16</td><td class="hit">48</td><td class="hit">40</td><td class="z">0</td><td>0</td><td class="z">실행 기록</td></tr><tr><td>diag −한계</td><td>64</td><td>0</td><td class="hit">64</td><td class="z">0</td><td class="hit">40</td><td>0</td><td class="z">실행 기록</td></tr><tr><td>diag 공식 모델</td><td>2242</td><td>2558</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>1608</td><td class="z">실행 기록</td></tr><tr><td>HAND-1</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>4</td><td class="z">실행 기록</td></tr><tr><td>HAND-2</td><td>15</td><td>1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td>0</td><td class="z">실행 기록</td></tr></tbody></table></div>
  <p class="small mute">진단 모델 DM1은 모든 가중치 +32767, DM2는 −32768, DM3는 공식으로 만든 혼합 모델입니다. 표는 브라우저 재계산이 끝나면 기록과의 일치 여부를 표시합니다. 한 세션 12,271 레코드 = primary 11,941 + diag 316 + hand 2 + replay 12.</p>
  <h3 style="margin:28px 0 8px">C에 결함을 하나씩 넣었을 때 어느 입력이 잡아내나</h3>
@@ -363,7 +363,7 @@ details.dd>*{display:block}
    <tr><td>오버플로</td><td>누산기 48-bit, 최악 |acc| &lt; 2^47이라 도달 가능한 wrap 없음</td></tr>
    <tr><td>결과 레코드</td><td>54바이트 = hidden int16 16개 + 점수 int16 10개 + 예측 int16</td></tr></tbody></table>
   <h4 style="margin-top:18px">기대 결과 SHA-256 (시험 입력별)</h4>
-  <div class="scroll"><table><tbody><tr><td>digits (실제 모델)</td><td class="hash">857de16234736cd615cdb9f9041b0896124e1d25d0205dc4240614d6790d9cd8</td></tr><tr><td>directed</td><td class="hash">4e5dbfafdcf3c7868c4eb15a236e98032f52709b425aeacc78f7739b42125156</td></tr><tr><td>fuzz 10,000</td><td class="hash">82673f8131b299c0ec5378ed5ecac257453834abe91f62d4425e4c9ea6b5df74</td></tr><tr><td>diag +한계</td><td class="hash">8a9f278de9e50ad4e4936ffcbabfe79d38c8b60ec6537900aaac3f69e0b2b7cd</td></tr><tr><td>diag −한계</td><td class="hash">db8729f55dab37137562f78f5dcec405c41f23e125a6ff6f73bd63d83c62b415</td></tr><tr><td>diag 공식 모델</td><td class="hash">44fbdfc8a068c0740789b9505c16353fb1ba6ac4da4805db89f581c3be122e10</td></tr><tr><td>HAND-1</td><td class="hash">5ac355e82c95cb26831e32ec83b870cbd60ca0f1aec3da8a1dbc797a72f9a166</td></tr><tr><td>HAND-2</td><td class="hash">df52d4db188ce054b8d20011407bf96a9efcaa719ce7c65b117d2a11d91820ab</td></tr><tr><td>helper 값 168개</td><td class="hash">4bdedbc8500f92bf89d19325b9c2dd19fe33e10b51621e7615293cccbea8fbfa</td></tr></tbody></table></div>
+  <div class="scroll"><table><tbody><tr><td>digits (기준 모델)</td><td class="hash">857de16234736cd615cdb9f9041b0896124e1d25d0205dc4240614d6790d9cd8</td></tr><tr><td>directed</td><td class="hash">4e5dbfafdcf3c7868c4eb15a236e98032f52709b425aeacc78f7739b42125156</td></tr><tr><td>fuzz 10,000</td><td class="hash">82673f8131b299c0ec5378ed5ecac257453834abe91f62d4425e4c9ea6b5df74</td></tr><tr><td>diag +한계</td><td class="hash">8a9f278de9e50ad4e4936ffcbabfe79d38c8b60ec6537900aaac3f69e0b2b7cd</td></tr><tr><td>diag −한계</td><td class="hash">db8729f55dab37137562f78f5dcec405c41f23e125a6ff6f73bd63d83c62b415</td></tr><tr><td>diag 공식 모델</td><td class="hash">44fbdfc8a068c0740789b9505c16353fb1ba6ac4da4805db89f581c3be122e10</td></tr><tr><td>HAND-1</td><td class="hash">5ac355e82c95cb26831e32ec83b870cbd60ca0f1aec3da8a1dbc797a72f9a166</td></tr><tr><td>HAND-2</td><td class="hash">df52d4db188ce054b8d20011407bf96a9efcaa719ce7c65b117d2a11d91820ab</td></tr><tr><td>helper 값 168개</td><td class="hash">4bdedbc8500f92bf89d19325b9c2dd19fe33e10b51621e7615293cccbea8fbfa</td></tr></tbody></table></div>
   <h4 style="margin-top:18px">의미 해시</h4>
   <p class="hash">Phase 1 (Python·C semantic) 9deccc079eed00de3064f9bfd8868f904a2ad7306783d99456fd40070dbeb939</p>
   <p class="hash">Phase 2 (RTL 독립 2세션, 동일) 09d711817e4a34fe809b86b0668608a064dab179aca65baa806966f10e5edf47</p>
@@ -375,7 +375,7 @@ details.dd>*{display:block}
 <details class="dd" id="d3" open><summary><b>막혔던 지점</b><span>원인과 해결</span></summary><div class="ddb">
   <ul class="lim">
    <li><b>회로의 실제 계산이 예상과 달랐습니다.</b> 입력이 8비트 정수였고 반올림 없이 버림을 했습니다. 규칙 문서를 회로에 맞춰 정했습니다.</li>
-   <li><b>실제 모델 입력만으로는 상한 처리가 시험되지 않았습니다.</b> 한계값을 반드시 지나는 입력을 따로 만들었습니다.</li>
+   <li><b>기준 모델 입력만으로는 상한 처리가 시험되지 않았습니다.</b> 한계값을 반드시 지나는 입력을 따로 만들었습니다.</li>
    <li><b>C의 음수 시프트는 환경마다 결과가 다를 수 있습니다.</b> 버림 나눗셈을 직접 써서 해결했습니다.</li>
    <li><b>첫 성능 측정은 실행 인자 오류로 무효였습니다.</b> 고친 뒤 다시 측정했습니다.</li>
   </ul>
@@ -539,7 +539,7 @@ function drawRules(){
 $('rules').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rsel=+b.dataset.i;drawRules()});
 
 /* S2 한 벡터 따라가기 */
-const GR=[['dig','실제 모델 · digits'],['pos','진단 · 양의 한계'],['neg','진단 · 음의 한계'],['mix','진단 · 공식 모델'],['hand','손으로 유도']];
+const GR=[['dig','기준 모델 · digits'],['pos','진단 · 양의 한계'],['neg','진단 · 음의 한계'],['mix','진단 · 공식 모델'],['hand','손으로 유도']];
 let tg='dig',ti=0,th=0,tj=64,tk=0,tl=16;
 const px=(v,bin)=>{if(bin)return v?'background:var(--cy)':'background:var(--rule)';const a=Math.min(1,Math.abs(v)/127);return v>0?`background:color-mix(in srgb,var(--cy) ${a*100}%,var(--rule))`:v<0?`background:color-mix(in srgb,var(--mg) ${a*100}%,var(--rule))`:'background:var(--rule)'};
 function drawTrace(){
@@ -597,7 +597,7 @@ function runChecks(){
 }
 const CK=[['diag_pos','diag +한계','hidden_relu_zero'],['diag_neg','diag −한계'],['diag_mix','diag 공식'],['hand1','HAND-1'],['hand2','HAND-2']];
 function drawCov(cov){
- const rows=[['digits','digits (실제 모델)',null],['directed','directed (실제 모델)',null],['diag_pos','diag +한계','diag_pos'],['diag_neg','diag −한계','diag_neg'],['diag_mix','diag 공식 모델','diag_mix'],['hand1','HAND-1','hand1'],['hand2','HAND-2','hand2']];
+ const rows=[['digits','digits (기준 모델)',null],['directed','directed (기준 모델)',null],['diag_pos','diag +한계','diag_pos'],['diag_neg','diag −한계','diag_neg'],['diag_mix','diag 공식 모델','diag_mix'],['hand1','HAND-1','hand1'],['hand2','HAND-2','hand2']];
  const F=[['rz','hidden_relu_zero'],['mid','hidden_mid'],['sat','hidden_sat_32767'],['cp','out_clamp_pos'],['cn','out_clamp_neg'],['nif','out_negative_inexact_floor']];
  $('covBody').innerHTML=rows.map(([k,l,rk])=>{const c=cov[k];let allm=true,has=!!rk;
   const tds=F.map(([f,rf])=>{const v=c[f];if(rk&&D.cov[rk][rf]!==v)allm=false;const z=v===0,hit=(f==='sat'||f==='cp'||f==='cn')&&v>0;return `<td class="${z?'z':''}${hit?' hit':''}">${fmt(v)}</td>`}).join('');

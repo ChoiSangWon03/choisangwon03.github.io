@@ -4,7 +4,7 @@ if(box){
  try{
   const THREE=await import('../../assets/vendor/three/three.module.min.js');
   const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','회전할 수 있는 3D 데모 도형. 드래그 또는 화살표 키로 회전, 휠 또는 +/- 키로 확대, 0 키로 초기화');
-  box.querySelector('.fb')?.remove();box.prepend(cv);
+  box.prepend(cv);
   const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(40,1,.1,100);
   const geo=new THREE.TorusKnotGeometry(1,.34,160,24);
@@ -21,7 +21,7 @@ if(box){
   addEventListener('resize',size);size();
   cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];auto=false;cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pit=Math.max(-1.3,Math.min(1.3,pit+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];if(isStatic)draw()});
-  cv.addEventListener('pointerup',()=>drag=null);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>cv.addEventListener(type,()=>drag=null));
   cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;dist=Math.max(3,Math.min(12,dist*(1+e.deltaY*.001)));if(isStatic)draw()},{passive:false});
   cv.addEventListener('keydown',e=>{
     let hit=true;
@@ -39,5 +39,6 @@ if(box){
   box.parentElement.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);T[b.dataset.t](on);if(isStatic)draw()}));
   box.parentElement.querySelector('[data-r]').addEventListener('click',()=>{yaw=.6;pit=.25;dist=6.2;if(isStatic)draw()});
   if(!isStatic){const loop=()=>{if(auto)yaw+=.004;draw();requestAnimationFrame(loop)};loop()}else{draw()}
- }catch(err){const f=box.querySelector('.fb');if(f)f.textContent='이 환경에서는 3D 뷰어를 띄울 수 없습니다(WebGL 미지원 또는 모듈 로드 실패). 아래 설명은 그대로 확인할 수 있습니다.';console.warn(err)}
+  box.querySelector('.fb')?.remove();
+ }catch(err){box.querySelector('canvas')?.remove();const f=box.querySelector('.fb');if(f)f.textContent='이 환경에서는 3D 뷰어를 띄울 수 없습니다(WebGL 미지원 또는 모듈 로드 실패). 아래 설명은 그대로 확인할 수 있습니다.';console.warn(err)}
 }

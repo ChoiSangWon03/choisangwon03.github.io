@@ -80,7 +80,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <ul class="ach">
      <li><b class="num">3 종류</b><span>Claude Code · Codex · PowerShell을 한 그룹에서 병렬 실행하며, Pane 이동 때 프로세스를 다시 시작하지 않습니다. <i class="ev rec">실행 기록</i></span></li>
      <li><b class="num">0 → 1.69 MB</b><span>한 Pane의 출력 처리가 늦어지는 동안 다른 Pane이 받은 출력입니다(합성 부하). 선로가 하나였을 때는 0바이트였습니다. <i class="ev rec">실행 기록</i></span></li>
-     <li><b class="num">3,033 → 14.9 ms</b><span>같은 조건(합성 부하)에서 세 번째 셸의 echo 왕복 시간입니다. <i class="ev rec">실행 기록</i></span></li>
+     <li><b class="num">3,033 → 14.9 ms</b><span>ACK를 5초 보류한 CMD 3개 합성 부하에서 세 번째 셸의 echo 왕복 시간입니다. <i class="ev rec">실행 기록</i></span></li>
      <li><b class="num">17 / 25</b><span>ConPTY와 xterm.js 기본값의 글자 폭 불일치 샘플입니다. 로컬 폭 규칙(78줄)으로 25개 모두 일치시켰습니다. <i class="ev rec">실행 기록</i></span></li>
     </ul>
     <div class="scope" style="grid-template-columns:1fr;margin-top:18px">
@@ -263,7 +263,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
    <div class="cx"><h4>한 Pane이 느리면 다른 Pane까지 멈춤</h4><dl>
     <dt>원인</dt><dd>모든 세션의 출력이 통로 하나를 같이 썼습니다.</dd>
     <dt>해결</dt><dd>세션마다 출력 허용량을 따로 뒀습니다(장면 5).</dd>
-    <dt>확인</dt><dd>한 Pane을 5초 멈춘 시험에서 다른 Pane의 출력은 0 → 1,691,354바이트, 응답 시간은 3,033 → 14.9 ms가 됐습니다.</dd></dl></div>
+    <dt>확인</dt><dd>CMD 3개 합성 부하 중 한 Pane의 ACK를 5초 보류한 시험에서 다른 Pane의 출력은 0 → 1,691,354바이트, 응답 시간은 3,033 → 14.9 ms가 됐습니다.</dd></dl></div>
    <div class="cx"><h4>에이전트 사이의 작업 전달 기능을 중단</h4><dl>
     <dt>상황</dt><dd>Claude 입력줄에 작업 지시를 넣는 기능이 직접 해 본 시험에서 4회 연속 실패했습니다.</dd>
     <dt>판단</dt><dd>화면 글자에 의존하는 방식은 도구가 업데이트될 때마다 흔들렸습니다. 원인 하나는 고쳤지만, 기능을 늘리지 않고 관찰에 집중하기로 했습니다.</dd>

@@ -41,6 +41,7 @@
 .rp-tabs button[aria-pressed=true],.st-tabs button[aria-pressed=true]{background:var(--cobalt);color:#0b1016;border-color:var(--cobalt)}
 .rp-svg-wrap{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px;margin-bottom:14px}
 .rp-svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+@media(max-width:600px){.rp-svg-wrap{overflow-x:auto}.rp-svg{min-width:600px;margin:0}}
 .rp-svg .node{fill:var(--raise);stroke:var(--rule);stroke-width:1.5;transition:stroke .15s ease,fill .15s ease}
 .rp-svg .node.on{fill:rgba(110,160,220,.16);stroke:var(--cobalt);stroke-width:2.2}
 .rp-svg .ttl{font:700 13px var(--sans);fill:var(--ink)}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="장비에 조립한 뒤에야 알던 동작 불량을, 조립 전에 채널 3개로 따로 확인하는 지그입니다.">
+<meta name="description" content="장비 조립 전에 세 채널을 동시에 검사하고 각 채널의 구동·복귀 상태를 따로 판정하는 지그입니다.">
 <title>Shutter Ass&#x27;y Functional Tester | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
@@ -35,8 +35,8 @@
  <div class="hero-grid">
   <div>
    <div class="eyebrow">Arduino · C/C++ · 릴레이 · 센서·LCD</div>
-   <h1>조립 전에 <span>채널 3개를 따로 구동해</span> 확인하는 지그</h1>
-   <p class="hero-sub">Shutter Ass'y Functional Tester. 장비에 조립한 뒤에야 알던 동작 불량을, 조립 전에 채널 3개로 따로 확인하는 지그입니다.</p>
+   <h1>조립 전 <span>3채널의 구동·복귀를 각각 판정하는</span> 검사 지그</h1>
+   <p class="hero-sub">Shutter Ass'y Functional Tester. 장비 조립 전에 세 채널을 동시에 검사하고 각 채널의 구동·복귀 상태를 따로 판정하는 지그입니다.</p>
    <p class="who-line">1인 · AI 활용</p>
   </div>
   <figure class="hfig"><img src="../../assets/hub/thumbs/mfg-shutter.jpg" alt="Shutter 지그의 3채널 판정 도식"><figcaption><i class="ev con">설명용 그림</i> Shutter 지그의 3채널 판정 도식입니다.</figcaption></figure>
@@ -46,7 +46,7 @@
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">어떤 작업인가</div><p>장비의 출력을 차단하는 안전 관련 부품의 동작을 확인하는 검사입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>움직이지 않으면 위험한 부품인데, 장비에 조립한 뒤에야 불량을 알 수 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>조립 전에 채널 3개를 따로 구동해 센서로 확인하는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Arduino</li><li>C/C++</li><li>릴레이</li><li>센서·LCD</li></ul></div></div>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">어떤 작업인가</div><p>장비의 출력을 차단하는 안전 관련 부품의 동작을 확인하는 검사입니다.</p></div><div class="card"><div class="kv">어떤 문제였나</div><p>움직이지 않으면 위험한 부품인데, 장비에 조립한 뒤에야 불량을 알 수 있었습니다.</p></div><div class="card"><div class="kv">어떻게 바꿨나</div><p>조립 전에 3채널을 동시에 구동하고 센서로 각 채널의 동작과 복귀를 판정하는 지그를 만들었습니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Arduino</li><li>C/C++</li><li>릴레이</li><li>센서·LCD</li></ul></div></div>
  <h3 style="margin:24px 0 8px">확인할 점</h3><p>동작뿐 아니라 해제한 뒤 원래대로 돌아오는지까지 봅니다.</p>
 <div class="blk" id="o1"><h3>왜 만들었나</h3><p>Shutter 어셈블리는 장비의 출력 경로를 막는 안전 관련 부품입니다.</p><p>원자재나 조립 문제로 움직이지 않는 일이 있었는데, 장비에 조립한 뒤에야 알 수 있었습니다. 다시 분해해야 하고 작업자 안전에도 문제가 될 수 있어, 조립 전에 걸러낼 지그를 만들었습니다.</p></div>
 <div class="blk" id="o2"><h3>현장에서</h3><p>생산팀에서 썼습니다. 검사에서 실제로 불량을 걸러냈습니다.</p></div>
@@ -84,7 +84,7 @@
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <div class="blk" id="d4"><h3>만들면서 처리한 것</h3><div class="scroll"><table><thead><tr><th>문제</th><th>처리</th></tr></thead><tbody><tr><td>LCD에 한글이 깨짐</td><td>화면 문구를 영어로 바꿨습니다.</td></tr><tr><td>짧은 문구를 쓰면 앞 글자가 남음</td><td>문구 뒤를 공백으로 채웁니다.</td></tr><tr><td>검사 직후 배터리 표시가 늦게 돌아옴</td><td>타이머를 검사 끝 시각으로 다시 맞춥니다.</td></tr><tr><td>장비 전원이 없는 자리에서도 검사해야 함</td><td>배터리 3개와 강압 모듈로 따로 전원을 만들었습니다.</td></tr></tbody></table></div></div>
-<div class="blk" id="d5"><h3>막혔던 일</h3><p>솔레노이드를 끌 때 발생하는 역기전력 문제를 지그를 제작하며 확인했습니다.</p><p>그래서 역방향 다이오드를 달아 해결했습니다. 코일에 생긴 전압은 이 다이오드로 빠집니다.</p><figure class="photo"><img src="media/flyback-diode.jpg" alt="솔레노이드 배선에 거꾸로 납땜한 다이오드" loading="lazy"><figcaption><i class="ev rec">실물</i> <b>역방향 다이오드.</b> 솔레노이드 배선에 달았습니다.</figcaption></figure></div>
+<div class="blk" id="d5"><h3>막혔던 일</h3><p>솔레노이드를 끌 때 발생하는 역기전력 문제를 지그를 제작하며 확인했습니다.</p><p>그래서 역방향 다이오드를 달아 해결했습니다. 구동을 끌 때 코일에 흐르던 전류가 다이오드로 순환해 역기전력에 의한 전압 상승을 억제합니다.</p><figure class="photo"><img src="media/flyback-diode.jpg" alt="솔레노이드 배선에 거꾸로 납땜한 다이오드" loading="lazy"><figcaption><i class="ev rec">실물</i> <b>역방향 다이오드.</b> 솔레노이드 배선에 달았습니다.</figcaption></figure></div>
 <div class="blk" id="d6"><h3>이렇게 정한 이유</h3><div class="scroll"><table><thead><tr><th>정한 것</th><th>이유</th></tr></thead><tbody><tr><td>센서만 읽지 않고 직접 구동합니다</td><td>실제로 움직이는 조건에서 동작과 복귀를 모두 확인합니다.</td></tr><tr><td>장비 조립 전 단계에서 검사합니다</td><td>조립한 뒤에 발견하면 다시 작업해야 하고 안전 위험도 생깁니다.</td></tr><tr><td>센서로 판정합니다</td><td>작업자가 눈으로 보고 판단하지 않게 했습니다.</td></tr><tr><td>외관을 직접 설계해 3D 프린터로 제작했습니다</td><td>버튼·화면·커넥터·LED를 실제 작업 동선에 맞춰 한 상자에 모았습니다.</td></tr><tr><td>배터리로 동작합니다</td><td>장비 전원 없이 검사할 수 있습니다.</td></tr></tbody></table></div></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>

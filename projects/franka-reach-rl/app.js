@@ -39,8 +39,7 @@ if(heroPlay&&heroVids.length){
   heroVids.forEach(v=>{v.currentTime=0;if(!isStatic)v.play().catch(()=>{})});
   syncHeroBtn();
  });
- heroVids[0].addEventListener('play',syncHeroBtn);
- heroVids[0].addEventListener('pause',syncHeroBtn);
+ heroVids.forEach(v=>{v.addEventListener('play',syncHeroBtn);v.addEventListener('pause',syncHeroBtn);});
 }
 
 /* 학습 단계 동시 영상 제어 */

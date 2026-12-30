@@ -72,8 +72,8 @@ lazyViewer('#v0', async v => {
   let spin = true, vis = true;
   $('#v0 canvas').addEventListener('pointerdown', () => { spin = false; });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe($('#v0'));
-  const tick = () => { if (spin && vis && !document.hidden) { v.state.az += .0022; v.state.dirty = true; v.draw(); } requestAnimationFrame(tick); };
-  setTimeout(() => requestAnimationFrame(tick), 3200);
+  const tick = () => { if (!spin) return; if (vis && !document.hidden) { v.state.az += .0022; v.state.dirty = true; v.draw(); } requestAnimationFrame(tick); };
+  setTimeout(() => { if (spin) requestAnimationFrame(tick); }, 3200);
 });
 
 /* ---------- 장면 1: 실제 STL 조립 ---------- */

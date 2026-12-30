@@ -22,7 +22,7 @@
 .box .m{font:600 12px var(--mono);color:#6ea0dc;display:block;margin-bottom:6px;letter-spacing:.04em}
 .box.no{border-top:3px solid var(--verm)}.box.yes{border-top:3px solid #6ea0dc}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
-.gal figure img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:var(--r);background:var(--panel)}
+.gal figure img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:var(--r);background:var(--panel)}.gal figure img[src$="photo-receiver.jpg"]{object-fit:contain}
 .gal.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gal .zoomable{cursor:zoom-in}
 .tool{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--raise);margin-top:20px}
@@ -142,7 +142,7 @@ figcaption .ev::before{background:#6ea0dc}
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/photo-system.jpg" alt="Basys 3 보드 두 대와 LED·조도 센서 회로로 구성한 LuxBit 실물" data-cap="전체 시스템 실물"></div><figcaption><i class="ev">실물</i><b>실물 사진.</b> 왼쪽과 오른쪽의 두 보드를 빛으로 연결했습니다.</figcaption></figure>
  </div>
- <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>글자 하나를 보내는 시간</dt><dd>500 ms</dd></div><div><dt>데이터 구간 이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd><small>cds_rx · p2_axi_regs · motor_drive</small></div></dl>
+ <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>프로토콜 글자 전송 간격(설정값)</dt><dd>500 ms</dd></div><div><dt>데이터 구간 이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd><small>cds_rx · p2_axi_regs · motor_drive</small></div></dl>
 </div>
 </section>
 

@@ -51,7 +51,7 @@
       $('#tdTargetD').textContent = (td === 0 ? '±' : '+') + delta(td) + (td === 0 ? '' : ' 지연(다음 갱신에서 해소)');
       $('#tdWhy').textContent = nd === 0 && td === 0
         ? '호출이 정상이면 두 방식 모두 정확합니다. 차이는 호출이 늦어질 때 드러납니다.'
-        : '단순 감소는 놓친 호출만큼 영구히 틀어집니다. 종료 시각 방식은 표시가 최대 한 호출 간격만큼 늦을 뿐, 다음 갱신에서 바로 정확해집니다.';
+        : '단순 감소는 놓친 호출만큼 영구히 틀어집니다. 종료 시각 방식은 화면이 멈춰도 오차를 누적하지 않고, 복귀 후 첫 갱신에서 바로 정확해집니다.';
     }
     [E, P, S].forEach(function (el) { el.addEventListener('input', drift); });
     var play = $('#tdPlay'), reset = $('#tdReset');

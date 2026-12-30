@@ -20,7 +20,7 @@ pre code{font-size:inherit}
 .eyebrow{font:600 13px var(--mono);letter-spacing:.08em;color:var(--g);text-transform:uppercase;margin-bottom:12px}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:66ch}
 .lvl b{background:var(--g);color:var(--on);padding:3px 9px;border-radius:3px;margin-right:10px;letter-spacing:.04em}
-.top{--bg:#0e1a15;--bg2:#1f2329;--ink:#e6eee9;--ink2:#aaaeb4;--rule:#2e3238;color:var(--ink)}
+.top{--bg:#10141b;--bg2:#1f2329;--ink:#eef1f5;--ink2:#aaaeb4;--rule:#2e3238;color:var(--ink)}
 .brand i{width:14px;height:14px;border-radius:4px;display:block;background:linear-gradient(135deg,#868a90,#44484e)}
 .menu .list{position:absolute;right:0;top:calc(100% + 8px);background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:6px;min-width:260px;max-height:calc(100vh - 90px);overflow:auto;display:grid;box-shadow:0 12px 40px #0004}
 .menu .list a{color:var(--ink)}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="웹과 라벨 편집기를 오가던 17단계 작업을, 한 화면에 값을 넣으면 라벨 PDF가 나오게 바꿨습니다.">
+<meta name="description" content="발급 사이트와 편집기를 오가던 반복 입력·편집을 자동화해 메인·핸드피스·세트 패키지 PDF를 만들고 작업자가 확인 후 인쇄합니다.">
 <title>Production UDI Label Automation | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
@@ -34,8 +34,8 @@
  <div class="hero-grid">
   <div>
    <div class="eyebrow">Python · Tkinter · Selenium · ReportLab · OpenCV</div>
-   <h1>17단계 라벨 작업을 <span>한 화면 입력</span>으로 바꾼 프로그램</h1>
-   <p class="hero-sub">Production UDI Label Automation. 웹과 라벨 편집기를 오가던 17단계 작업을, 한 화면에 값을 넣으면 라벨 PDF가 나오게 바꿨습니다.</p>
+   <h1>17단계 출하 라벨 업무를 <span>한 화면 입력</span>으로 줄인 프로그램</h1>
+   <p class="hero-sub">Production UDI Label Automation. 발급 사이트와 편집기를 오가던 반복 입력·편집을 자동화해 메인·핸드피스·세트 패키지 PDF를 만들고 작업자가 확인 후 인쇄합니다.</p>
    <p class="who-line">1인 · AI 활용</p>
   </div>
   <figure class="hfig"><img src="../../assets/hub/thumbs/mfg-udi.jpg" alt="생산 라벨 자동화 흐름 도식"><figcaption><i class="ev con">설명용 그림</i> 생산 라벨 자동화 흐름 도식입니다.</figcaption></figure>
@@ -54,7 +54,7 @@
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
-<div class="blk" id="s1"><h3>프로그램 화면</h3><p>한 화면에 값을 입력해 라벨 PDF를 생성합니다.</p><figure class="wide" style="max-width:657px"><img src="media/window.png" width="822" height="535" alt="장비, 나라, 번호 범위, 완료일, 작업자, UDI 포함 여부를 입력하는 창"><figcaption><i class="ev rec">실행 기록</i> 원본 코드의 창을 다시 띄운 화면입니다. 제품·작업자 이름과 입력값은 예시입니다.</figcaption></figure></div>
+<div class="blk" id="s1"><h3>프로그램 화면</h3><p>한 화면에 값을 입력해 라벨 PDF를 생성합니다.</p><figure class="wide" style="max-width:822px"><a href="media/window.png" target="_blank" rel="noopener" aria-label="실제 프로그램 화면 원본 크기로 보기"><img src="media/window.png" width="822" height="535" alt="장비, 나라, 번호 범위, 완료일, 작업자, UDI 포함 여부를 입력하는 창"></a><p style="margin:8px 0 0;font-size:12.5px"><a href="media/window.png" target="_blank" rel="noopener">원본 크기로 보기 ↗</a></p><figcaption><i class="ev rec">실행 기록</i> 원본 코드의 창을 다시 띄운 화면입니다. 제품·작업자 이름과 입력값은 예시입니다.</figcaption></figure></div>
 <div class="blk" id="s2"><h3>만드는 라벨</h3><div class="scroll"><table><thead><tr><th>라벨</th><th>용도</th></tr></thead><tbody><tr><td>메인 라벨</td><td>장비 본체 (국가별 양식)</td></tr><tr><td>핸드피스 라벨</td><td>손에 쥐는 부속</td></tr><tr><td>세트 패키지 라벨</td><td>포장 상자</td></tr></tbody></table></div></div>
 <div class="blk" id="s3"><h3>구성</h3><figure class="wide"><svg class="dia" viewBox="0 0 360 372" role="img" aria-label="입력부터 설정 파일, 발급 사이트 자동 조작, 라벨 PDF 조립, 사람의 확인과 인쇄까지의 흐름"><rect class="" x="40" y="2" width="280" height="46" rx="9"/><text x="180.0" y="22.0" text-anchor="middle">입력 창</text><text class="sub" x="180.0" y="38.0" text-anchor="middle">제품 · 국가 · 번호 범위 · 날짜 · 작업자</text><path class="ln" d="M180 48L180 66"/><path class="tip" d="M180 66L176 59L184 59Z"/><rect class="" x="40" y="66" width="280" height="46" rx="9"/><text x="180.0" y="86.0" text-anchor="middle">제품별 설정 파일</text><text class="sub" x="180.0" y="102.0" text-anchor="middle">라벨 크기 · 좌표 · 글자 크기 · 매수</text><path class="ln" d="M180 112L180 130"/><path class="tip" d="M180 130L176 123L184 123Z"/><rect class="hw" x="40" y="130" width="280" height="46" rx="9"/><text x="180.0" y="150.0" text-anchor="middle">브라우저 자동 조작</text><text class="sub" x="180.0" y="166.0" text-anchor="middle">UDI 발급 사이트에서 바코드 생성</text><path class="ln" d="M180 176L180 194"/><path class="tip" d="M180 194L176 187L184 187Z"/><rect class="" x="40" y="194" width="280" height="46" rx="9"/><text x="180.0" y="221.5" text-anchor="middle">바코드 이미지와 번호 가져오기</text><path class="ln" d="M180 240L180 258"/><path class="tip" d="M180 258L176 251L184 251Z"/><rect class="" x="40" y="258" width="280" height="46" rx="9"/><text x="180.0" y="278.0" text-anchor="middle">라벨 PDF 조립</text><text class="sub" x="180.0" y="294.0" text-anchor="middle">메인 · 핸드피스 · 세트 패키지</text><path class="ln" d="M180 304L180 322"/><path class="tip" d="M180 322L176 315L184 315Z"/><rect class="hw" x="40" y="322" width="280" height="46" rx="9"/><text x="180.0" y="349.5" text-anchor="middle">사람이 확인하고 인쇄</text></svg><figcaption><i class="ev con">설명용 그림</i> <b>구성도.</b> 프로그램 구성을 그린 것입니다.</figcaption></figure></div>
 <div class="blk" id="s4"><h3>입력과 확인</h3><div class="scroll"><table><thead><tr><th>입력</th><th>방식</th><th>막는 경우</th></tr></thead><tbody><tr><td>장비</td><td>목록에서 고름</td><td>-</td></tr><tr><td>나라</td><td>고른 장비에 있는 나라만 표시</td><td>-</td></tr><tr><td>첫 번호 · 마지막 번호</td><td>직접 입력</td><td>비었거나 첫 번호가 더 클 때</td></tr><tr><td>완료일</td><td>6자리 숫자</td><td>6자리 숫자가 아닐 때</td></tr><tr><td>작업자</td><td>목록에서 고름</td><td>-</td></tr><tr><td>UDI 포함 · 속도</td><td>체크와 5단계 선택</td><td>-</td></tr></tbody></table></div></div>

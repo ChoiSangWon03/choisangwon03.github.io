@@ -175,7 +175,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   </div>
   <ol class="fsm" id="fsmNodes">
    <li data-s="WAIT_START_LINE"><b>WAIT_START_LINE</b>모터를 멈춥니다. 센서 4개가 3번 연속 모두 감지되면 다음 단계로 넘어갑니다.<em>출발선 대기</em></li>
-   <li data-s="WAIT_START_CLEAR"><b>WAIT_START_CLEAR</b>출발선을 벗어날 때까지 9/9로 직진합니다. 센서 4개가 모두 감지되지 않은 상태가 3번 이어지면 다음 단계로 갑니다.<em>출발선 통과 중</em></li>
+   <li data-s="WAIT_START_CLEAR"><b>WAIT_START_CLEAR</b>출발선을 벗어날 때까지 9/9로 직진합니다. 센서 4개가 모두 감지된 상태가 아닌 경우가 3번 이어지면 다음 단계로 갑니다.<em>출발선 통과 중</em></li>
    <li data-s="RUNNING"><b>RUNNING</b>센서 패턴에 따라 직진, 좌, 우를 고르고 라인을 놓치면 직전 방향으로 찾습니다. 센서 4개가 3번 연속 감지되면 끝냅니다.<em>라인 추적</em></li>
    <li data-s="FINISHED"><b>FINISHED</b>매 루프 <code>motor_stop()</code>. 나가는 전이 없음.<em>결승 정지</em></li>
   </ol>

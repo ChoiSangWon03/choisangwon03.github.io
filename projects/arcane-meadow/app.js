@@ -85,8 +85,21 @@
         var ok = res.filter(function (x) { return x === 'ok'; }).length;
         msg.textContent = '연타 5회 입력 → 발사 ' + ok + '회, 무시 ' + (5 - ok) + '회(저장 소진 또는 간격 제한).'; draw(); } }, 60);
     });
-    setInterval(draw, 100);
     build();
+    var visible = true, redrawTimer = null;
+    function syncRedraw() {
+      if (visible && !document.hidden) {
+        draw();
+        if (redrawTimer === null) redrawTimer = setInterval(draw, 100);
+      } else if (redrawTimer !== null) {
+        clearInterval(redrawTimer); redrawTimer = null;
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; syncRedraw(); }).observe($('#chargeSim'));
+    }
+    document.addEventListener('visibilitychange', syncRedraw);
+    syncRedraw();
   }
 
   /* ---------- 장면 4: Q 마법진 누적 (SpellCaster 상수) ---------- */

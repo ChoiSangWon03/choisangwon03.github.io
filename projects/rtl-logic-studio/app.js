@@ -28,7 +28,7 @@
   function asciiOf(byte) { return byte >= 32 && byte < 127 ? String.fromCharCode(byte) : '·'; }
   function decodeUart(signal, o) {
     var changes = signal.changes || [], gaps = signal.gaps || [];
-    var baud = o.baud, dataBits = 8, parity = o.parity, stopBits = 1, from = 0, to = Infinity;
+    var baud = o.baud, dataBits = 8, parity = o.parity, stopBits = 1, from = 0, to = signal.end;
     var bit = 1e12 / baud, parityBits = parity === 'none' ? 0 : 1;
     var frames = [], unknown = [], cursor = from, previous = valueAt(changes, from - 1);
     for (var n = 0; n < changes.length; n++) {
@@ -103,7 +103,7 @@
       var sig = encode(bytes, { baud: tb, parity: tp, badParity: $('#uBp').checked && tp !== 'none', badStop: $('#uBs').checked, start: bitTx });
       var gaps = [];
       if ($('#uGap').checked && bytes.length) gaps.push([bitTx + 4 * bitTx, bitTx + 6 * bitTx]);
-      var res = decodeUart({ changes: sig.changes, gaps: gaps }, { baud: rb, parity: rp });
+      var res = decodeUart({ changes: sig.changes, gaps: gaps, end: Math.max(sig.end + bitTx, 12 * bitTx) }, { baud: rb, parity: rp });
 
       // 결과 표
       var body = $('#uTab tbody');
@@ -114,7 +114,9 @@
       $('#uText').textContent = res.frames.length ? res.frames.map(function (f) { return f.ascii; }).join('') : '(해석된 문자 없음)';
       $('#uUnk').textContent = res.unknown.length
         ? '확인 불가 구간 ' + res.unknown.length + '개: ' + res.unknown.map(function (u) { return fmt(u.startPs) + ' ~ ' + fmt(u.endPs); }).join(', ') + ' · 기록되지 않은 구간은 문자로 채우지 않습니다.'
-        : (rb !== tb || rp !== tp ? '송신과 해석 설정이 다릅니다. 맞지 않는 설정에서는 정상 문자를 얻지 못하거나 오류로 표시됩니다.' : '');
+        : (rb !== tb || rp !== tp ? '송신과 해석 설정이 다릅니다. 문자가 달라지거나 프레임 오류가 날 수 있습니다.' : '');
+
+      if (res.pending) $('#uUnk').textContent += ($('#uUnk').textContent ? ' · ' : '') + '관측 범위 안에서 완성되지 않은 프레임 후보: ' + fmt(res.pending.startPs) + ' 시작, 확인 불가';
 
       // 파형
       var svg = $('#uWave'); while (svg.firstChild) svg.removeChild(svg.firstChild);

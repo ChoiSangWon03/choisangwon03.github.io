@@ -50,7 +50,7 @@ VC.explorer=function(cfg){
     if(cfg.onSelect)cfg.onSelect(c,slot);
     if(user)try{history.replaceState(null,'','#case='+encodeURIComponent((cfg.key||'')+c.id))}catch(e){}
   }
-  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;drawBar();drawTiles()});
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;drawBar();drawTiles();if(filt!=='ALL'&&cur&&cur.verdict!==filt){var first=cases.find(function(c){return c.verdict===filt});if(first)show(first,true)}var active=bar.querySelector('button[aria-pressed="true"]');if(active)active.focus()});
   tiles.addEventListener('click',function(e){var t=e.target.closest('.tile');if(!t)return;show(cases.filter(function(c){return c.id===t.dataset.id})[0],true)});
   tiles.addEventListener('keydown',function(e){
     var k=e.key;if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].indexOf(k)<0)return;

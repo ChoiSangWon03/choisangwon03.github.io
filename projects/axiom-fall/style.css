@@ -93,6 +93,7 @@ html:not(.js) .live{display:none}
 .dsec:first-of-type{border-top:0;margin-top:20px}
 .dsec h3{margin-bottom:12px}
 .arch,.flow{margin:18px 0 0}.arch svg,.flow svg{width:100%;height:auto}
+@media(max-width:600px){.arch{overflow-x:auto}.arch svg{min-width:680px}}
 .arch .bx rect,.flow .bx rect{fill:var(--panel);stroke:var(--g);stroke-width:1.5}.arch .bx.g2 rect,.flow .bx.g2 rect{fill:var(--g2)}.arch .bx.dash rect{stroke:var(--ink2);stroke-dasharray:4 4}
 .arch .bx text,.flow .bx text{fill:var(--ink);font:700 14px var(--sans);text-anchor:middle}.arch .bx text.s,.flow .bx text.s{font:500 11.5px var(--sans);fill:var(--ink2)}
 .arch .ln,.flow .ln{stroke:var(--g);stroke-width:2;fill:none}.arch .ln.d{stroke:var(--ink2);stroke-dasharray:5 4}

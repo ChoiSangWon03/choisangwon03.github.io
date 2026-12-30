@@ -109,7 +109,6 @@ if(vidPlay&&cmpVids.length){
   cmpVids.forEach(v=>{v.currentTime=0;if(!isStatic)v.play().catch(()=>{})});
   syncCmpBtn();
  });
- cmpVids[0].addEventListener('play',syncCmpBtn);
- cmpVids[0].addEventListener('pause',syncCmpBtn);
+ cmpVids.forEach(v=>{v.addEventListener('play',syncCmpBtn);v.addEventListener('pause',syncCmpBtn);});
 }
 })();

@@ -18,9 +18,9 @@ function run(){
  bars.forEach(b=>{const x=L+b.t0*sc+1,w=(b.t1-b.t0)*sc-2,y=top+b.s*rowH+6;
   if(b.bad&&b.tries===2){const m=(b.t1-b.t0)/2;h+=`<rect class="rt" x="${x}" y="${y}" width="${m*sc-1}" height="30" rx="4"/><rect class="bad" x="${x+m*sc}" y="${y}" width="${m*sc-3}" height="30" rx="4"/><text class="bt" x="${x+4}" y="${y+19}">${b.n}</text><text class="bt" x="${x+m*sc+4}" y="${y+19}">재시도</text>`}
   else{h+=`<rect class="${b.bad?'bad':'ok'}" x="${x}" y="${y}" width="${w}" height="30" rx="4"/><text class="bt" x="${x+4}" y="${y+19}">${b.n}</text>`}});
- const ay=top+2*rowH+6,aw=Math.max(sc-2,84),ax=Math.min(L+specEnd*sc+1,Rr-aw);
+ const ay=top+2*rowH+6,aw=sc-2,ax=L+specEnd*sc+1;
  if(go)h+=`<rect class="at" x="${ax}" y="${ay}" width="${sc-2}" height="30" rx="4"/><text class="bt" x="${ax+4}" y="${ay+19}">ATLAS</text>`;
- else h+=`<rect class="hold" x="${ax}" y="${ay}" width="${aw}" height="30" rx="4"/><text class="bt d" x="${ax+6}" y="${ay+19}">ATLAS(보류)</text>`;
+ else h+=`<rect class="hold" x="${ax}" y="${ay}" width="${aw}" height="30" rx="4"/><text class="bt d" x="${ax+6}" y="${ay+19}">보류</text>`;
  $('qsvg').innerHTML=h;
  $('qfo').textContent=nf;
  const o=$('qsum');o.className='qsum'+(go?'':' no');

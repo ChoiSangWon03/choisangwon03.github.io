@@ -84,7 +84,7 @@ html[data-wf-static="1"] .wf-node rect,html[data-wf-static="1"] .wf-edge .ln,htm
  <div class="wf-panel-k">STEP 1 · 브라우저 ON / OFF 버튼</div>
  <p class="wf-panel-t">같은 로컬 네트워크의 PC나 휴대전화 브라우저에서 ON 또는 OFF 버튼을 눌러 제어 요청을 보냅니다.</p>
 </div>
-<figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 각 단계를 누르거나 버튼으로 동작 순서를 따라가며 볼 수 있습니다.</figcaption></figure><p>POST만 받는 이유는 새로고침이나 링크 미리보기로 LED가 바뀌지 않게 하려는 것입니다.</p></div>
+<figcaption><i class="ev">설명용 그림</i> <b>흐름도.</b> 각 단계를 누르거나 버튼으로 동작 순서를 따라가며 볼 수 있습니다.</figcaption></figure><p>GET 요청이 들어오는 링크 접근이나 미리보기만으로 GPIO가 바뀌지 않도록 POST로 분리했습니다.</p></div>
 <div class="blk" id="s2"><h3>하드웨어</h3><p>BCM GPIO 17은 헤더의 물리 11번 핀이고, GND는 6번 핀을 씁니다(물리 17번 핀은 3.3 V라 쓰지 않습니다).</p></div>
 </div></section>
 

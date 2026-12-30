@@ -177,7 +177,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>자동 시험 통과</dt><dd>104</dd></div><div><dt>벤치마크 질문 (답 있음 + 답 없음)</dt><dd>11 + 2</dd></div><div><dt>로컬 우선 provider</dt><dd>4</dd></div><div><dt>필수 API key · 클라우드 의존</dt><dd>0</dd></div></dl>
- <p class="uh-cap">시험 104개는 Windows / Python 3.12.10에서 통과했고, 벤치마크는 한 번 실행한 결과입니다(아래 “질문별 benchmark” 참고).</p>
+ <p class="uh-cap">시험 104개는 Windows / Python 3.12.10에서 통과했고, 벤치마크는 한 번 실행한 결과입니다.</p>
 </div>
 </section>
 
@@ -228,7 +228,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <figure><div class="plate"><img class="zoomable" src="media/s2-unsupported.jpg" alt="unsupported 응답: 문서에 없는 I2C 주소 질문" data-cap="문서에 없는 질문(I2C address)에 근거 0개와 'Not confirmed in this document'를 반환. 오른쪽 소스 뷰어에는 직전 질문의 페이지가 남아 있습니다." loading="lazy"></div><figcaption><b>unsupported.</b> 문서에 없는 질문에는 지어낸 답 대신 "문서에서 확인되지 않음"과 근거 0개를 반환합니다.</figcaption></figure>
   <figure><div class="plate"><img class="zoomable" src="media/s3-hybrid.jpg" alt="Hybrid 모드에서 Ollama 없이 동작하는 화면" data-cap="Hybrid 모드를 선택하고 같은 질문을 실행. Ollama 서버가 없는 환경이라 발췌 방식(extractive)으로 바뀌어 같은 근거를 반환합니다(API 응답의 provider는 hybrid-degraded-extractive)." loading="lazy"></div><figcaption><b>Hybrid, Ollama 없음.</b> 로컬 모델이 없어도 요청이 실패하지 않고 모델 없이 발췌만 보여 주는 방식으로 바뀌며, 응답의 provider 필드가 그 사실을 표시합니다.</figcaption></figure>
  </div>
- <p class="note warn"><b>다음에 개선할 점(합성 문서).</b> 같은 합성 문서에서 "What is the function of pin 3?"를 Extractive로 물었을 때 근거를 찾지 못하고 <code>unsupported</code>가 반환됐습니다(문서 3페이지에 "Pin 3: USART1_TX"가 있음). 질문에 쓰인 단어가 문서에 거의 없는 짧은 질문에서 단어 검색이 놓치는 사례입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다. 위 “질문의 여정” 3번이 이 사례입니다.</p>
+ <p class="note warn"><b>다음에 개선할 점(합성 문서).</b> 같은 합성 문서에서 "What is the function of pin 3?"를 Extractive로 물었을 때 근거를 찾지 못하고 <code>unsupported</code>가 반환됐습니다(문서 3페이지에 "Pin 3: USART1_TX"가 있음). 질문에 쓰인 단어가 문서에 거의 없는 짧은 질문에서 단어 검색이 놓치는 사례입니다. 단일 합성 문서의 관찰이며 정확도 수치가 아닙니다. 위 질문 흐름의 3단계이 이 사례입니다.</p>
 </div></section>
 
 <section class="scene dim" id="bench" data-t="질문별 benchmark"><div class="wrap">
@@ -240,7 +240,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="scroll"><table class="bq" id="bq"><thead><tr><th>질문</th><th>Extractive</th><th>Ollama</th><th>Hybrid</th><th>Hybrid + Emb.</th></tr></thead><tbody></tbody></table></div>
   <p class="small mute" id="bqNote" style="margin:12px 0 0" aria-live="polite"></p>
   <div class="leg"><span>✓ 인용 페이지 정확</span><span>◐ 근거 페이지는 맞지만 UNRESOLVED</span><span>✗ 인용 선택 실패(검색은 성공)</span><span>✗ 검색 실패(필요한 페이지 미검색)</span><span>– 거절</span></div>
-  <noscript><p class="small mute">JavaScript를 켜면 질문별 표가 표시됩니다. 요약은 아래 “검증과 개선할 점”의 benchmark 표를 참고하세요.</p></noscript>
+  <noscript><p class="small mute">JavaScript를 켜면 질문별 표가 표시됩니다. 요약은 “확인한 범위”의 벤치마크 항목에 있습니다.</p></noscript>
  </div>
  <h3 style="margin:36px 0 8px">실패에서 배운 것: 합치기보다 원문 우선</h3>
  <p class="mute">개발 중 benchmark 점수가 떨어졌다가 되찾은 과정입니다.</p>
@@ -293,8 +293,8 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <p class="uh-more">대상: 데이터시트에서 값·핀·타이밍을 자주 확인하는 전자·임베디드 개발자 · 구성: Python · FastAPI · SQLite FTS5 · PyMuPDF · Ollama(선택)</p>
 <p class="uh-more">이 도구는 답변 텍스트의 정확성을 보증하지 않습니다. 서버가 통제하는 것은 인용 메타데이터(페이지·발췌)의 무결성입니다. 복잡한 표가 있는 페이지는 PDF 텍스트 추출 한계로 여전히 어렵고, 상용 제품이나 정확도 보증을 주장하지 않습니다.</p>
 <div id="verify"><p>시험 종류가 서로 달라 숫자를 합치지 않았습니다.</p><div class="tiers">
-  <div class="box"><h3>① 자동 시험 <span>저장소 기록</span></h3><ul><li>기능 개발을 마친 시점의 커밋 <code>415292c</code>에서 <code>104 passed, 1 warning</code></li><li>마지막 검토에서 심각한 결함 없음 (별도 AI 세션으로 검토)</li><li>범위: PDF 파싱, 검색, 업로드·API, Ollama가 없을 때의 대체 동작, 근거 ID 안전성, Hybrid 3상태, 임베딩 캐시 자가 복구, 수치 overflow</li></ul></div>
-  <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행</li><li>답 없는 질문의 "확인되지 않음"(근거 0개)와 Ollama 없이도 Hybrid가 동작함을 확인</li><li>짧은 질문에서 단어 검색이 놓치는 사례 1건 관찰(위 “실제 화면”)</li></ul></div>
+  <div class="box"><h3>① 자동 시험 <span>저장소 기록</span></h3><ul><li>기능 개발을 마친 시점의 커밋 <code>415292c</code>에서 자동 시험 <b>104개가 모두 통과</b>했습니다(<code>104 passed, 1 warning</code>)</li><li>범위: PDF 파싱, 검색, 업로드·API, Ollama가 없을 때의 대체 동작, 근거 ID 안전성, Hybrid 3상태, 임베딩 캐시 자가 복구, 수치 overflow</li></ul></div>
+  <div class="box"><h3>② 실행 확인 <span>합성 PDF</span></h3><ul><li>업로드 → 질의 → 근거 페이지 → 원문 보기 흐름을 실제 앱에서 실행</li><li>답 없는 질문의 "확인되지 않음"(근거 0개)와 Ollama 없이도 Hybrid가 동작함을 확인</li><li>짧은 질문에서 단어 검색이 놓치는 사례 1건 관찰(합성 문서 실행 화면)</li></ul></div>
   <div class="box"><h3>③ 벤치마크 <span>기록된 1회 실행</span></h3><ul><li>TI LM358/LM358B 데이터시트(SLOS068AB) 기준 질문 11 + 2</li><li>모델이 고른 인용은 실행마다 달라질 수 있어서, 항상 맞는 값으로 보지 않습니다.</li><li>마지막 점검 때 전체 benchmark를 다시 돌리지 않아 표는 그 전 값</li></ul></div>
  </div></div>
 <div id="role"><h3>개발과 검증 방식</h3><ul>
@@ -306,9 +306,9 @@ article h2+p{color:var(--ink2);max-width:66ch}
 
  <div class="cols">
   <div class="box"><ul><li>복잡하고 밀집된 표는 잘 읽지 못합니다(PDF 텍스트 선형화 문제).</li><li>semantic 유사도와 직접 근거를 가려내는 데 한계가 있습니다.</li><li>근거 선택은 로컬 모델 판단과 표본 변동의 영향을 받습니다.</li><li>semantic 경로는 캐시 기준으로 질문당 약 2초가 걸립니다.</li><li>Ollama 모델 revision이 바뀌어도 임베딩 캐시는 자동으로 무효화되지 않습니다.</li><li>프롬프트 인젝션 방어는 제한적입니다.</li></ul></div>
-  <div class="box"><ul><li>macOS/Linux에서의 전체 시험 통과 (Windows만 기록)</li><li>개발 종료 뒤 LM358 benchmark와 Ollama·bge-m3 경로의 전체 재실행</li><li>실제 벤더 PDF로 찍은 화면 (재배포 권리가 확인되지 않아 저장소·페이지 모두에서 제외)</li><li>여러 실제 문서 유형의 private 검증 내용 (저장소가 의도적으로 비공개)</li></ul></div>
+  <div class="box"><ul><li>macOS/Linux에서는 전체 시험을 확인하지 않았습니다. 통과 기록은 Windows뿐입니다.</li><li>개발이 끝난 뒤에는 LM358 벤치마크와 Ollama·bge-m3 경로를 전체 다시 실행하지 않았습니다.</li><li>실제 벤더 PDF로 찍은 화면은 싣지 않았습니다. 재배포 권리를 확인하지 못해 저장소와 이 페이지에서 모두 뺐습니다.</li><li>여러 실제 문서 유형으로 한 검증 내용은 일부러 비공개로 두어 여기에 적지 않았습니다.</li></ul></div>
  </div>
- <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>비고</th></tr></thead><tbody id="scope"></tbody></table></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>분류</th><th>비고</th></tr></thead><tbody id="scope"><tr><td>PDF 페이지 단위 추출·FTS5 색인·BM25 검색</td><td><span class="st ok">구현·자동 시험</span></td><td class="mute">표 구조는 복원하지 않음</td></tr><tr><td>Extractive provider (API key 불필요)</td><td><span class="st ok">구현·실행 확인</span></td><td class="mute">합성 PDF로 실행</td></tr><tr><td>evidence-id 화이트리스트 인용 통제</td><td><span class="st ok">구현·자동 시험</span></td><td class="mute">답변 텍스트 정확성과는 별개</td></tr><tr><td>Hybrid 3상태 (SUPPORTED / UNSUPPORTED / EVIDENCE_FOUND_UNRESOLVED)</td><td><span class="st ok">구현·자동 시험</span></td><td class="mute">Ollama 없이 발췌 방식으로 바뀌는 것은 실행 확인</td></tr><tr><td>Ollama(qwen3:8b) 재작성·근거 기반 답변</td><td><span class="st part">구현·기록된 benchmark</span></td><td class="mute">기록된 1회 실행 기준</td></tr><tr><td>Hybrid + bge-m3 임베딩 보완 (실험)</td><td><span class="st part">구현·기록된 benchmark</span></td><td class="mute">기록된 1회 실행 기준</td></tr><tr><td>OpenAI / Anthropic adapter</td><td><span class="st no">코드 존재</span></td><td class="mute">검증과 benchmark의 중심이 아님</td></tr><tr><td>여러 문서 검색, 표 구조 추출, 계정·배포</td><td><span class="st no">미구현</span></td><td class="mute">설계상 제외 (Non-goals)</td></tr></tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>

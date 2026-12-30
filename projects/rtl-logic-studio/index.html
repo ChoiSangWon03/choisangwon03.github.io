@@ -44,7 +44,7 @@
   </div>
   <figure class="shot" aria-labelledby="heroCap">
    <img src="media/hierarchy-waveform.jpg" width="960" height="506" alt="RTL Logic Studio 화면. 왼쪽에 소스 파일과 Design Sources, 가운데에 clock_study 모듈의 계층형 회로, 아래에 XSim 지속 세션 제어와 파형이 있습니다.">
-   <figcaption id="heroCap"><b>실행 화면.</b> 실제 Windows 앱에서 자체 작성 예제(<code>clock_study</code>)를 실행한 화면. UI 배치는 검증 시점 버전과 다를 수 있습니다.<i class="ev rec">실행 기록</i></figcaption>
+   <figcaption id="heroCap"><b>실행 화면.</b> 실제 Windows 앱에서 자체 작성 예제(<code>clock_study</code>)를 실행한 화면.<i class="ev rec">실행 기록</i></figcaption>
   </figure>
  </div>
 </div>
@@ -58,8 +58,6 @@
   <dl class="stats">
    <div><dd class="num"><b>15.9×</b></dd><dt>고속 진행의 엔진 시간 단축<small>독립 Counter 12 Clock · 0.761초 → 0.048초 </small></dt></div>
    <div><dd class="num"><b>32회</b></dd><dt>UART 반복 송신 확인<small>1 Mbaud 독립 UART 앱 · z→a, 터미널 재열기 후 기록 유지 </small></dt></div>
-   <div><dd class="num"><b>2/2</b></dd><dt>고밀도 기록에서 보존된 저속 에지<small>누적 VCD 11.07 MB, 20개 구간 </small></dt></div>
-   <div><dd class="num"><b>207,000,000</b></dd><dt>Clock 주기 전환 후 DUT 카운터 일치<small>100 ns → 10 ns </small></dt></div>
   </dl>
   <div class="grid2 facts">
    <div class="panel">
@@ -68,7 +66,7 @@
      <tr><th scope="row">호스트</th><td>C# / .NET 10 / WPF. 파일 작업, 프로세스와 시뮬레이션 수명주기. WebView2로 로컬 웹 UI 연결</td></tr>
      <tr><th scope="row">화면</th><td>JavaScript / SVG / CSS. 계층형 회로, 배선, 직접 조작, 파형, UART 터미널</td></tr>
      <tr><th scope="row">엔진 연결</th><td>Python 3.12가 분석, XSim 세션, 파형 처리를 맡고 Tcl이 Vivado·XSim 명령을 돌립니다.</td></tr>
-     <tr><th scope="row">입력</th><td>Verilog(<code>.v</code>) 중심. 소스 약 1.4만 줄(호스트·UI·Python·Tcl, 검증 코드 포함)</td></tr>
+     <tr><th scope="row">입력</th><td>Verilog(<code>.v</code>) 중심. 소스 약 1.4만 줄(호스트·UI·Python·Tcl, 검증 코드 포함). AI 코딩 에이전트와 함께 작성</td></tr>
     </tbody></table>
    </div>
    <div class="panel">
@@ -289,7 +287,7 @@
    <div class="scroll"><table>
     <thead><tr><th>독립 Counter, 3 ms 진행</th><th class="r">기준판</th><th class="r">수정판</th></tr></thead>
     <tbody>
-     <tr><td>실행 벽시계</td><td class="r num">0.60초</td><td class="r num">6.32초</td></tr>
+     <tr><td>실행 시간</td><td class="r num">0.60초</td><td class="r num">6.32초</td></tr>
      <tr><td>Python 프로세스 최대 Working Set</td><td class="r num">20.4 MiB</td><td class="r num">29.7 MiB</td></tr>
      <tr><td>VCD 쓰기 / 개별 최대</td><td class="r num">4.19 MB / 4,194,386 B</td><td class="r num">11.07 MB / 657,245 B</td></tr>
      <tr><td>저속 배선 실제 에지 보존</td><td class="r num">0/2</td><td class="r num">2/2</td></tr>
@@ -341,7 +339,7 @@
      
      <ul class="tick">
       <li>WebView2·XSim 자식 프로세스를 포함한 전체 앱 메모리와 장시간 UI 응답은 재지 않았습니다.</li>
-      <li>다른 대형 HDL, 모든 포트 조합, 공유 형식 전체는 다시 재지 않았습니다.</li>
+      <li>다른 대형 HDL, 모든 포트 조합, 공유 형식 전체는 재지 않았습니다.</li>
       <li>표본 사이의 펄스와 같은 시간의 델타 전이는 지원하지 않습니다.</li>
       <li>FSM 원본 상태 자동 매핑과 미노출 메모리는 지원하지 않습니다.</li>
      </ul>

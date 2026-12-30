@@ -212,9 +212,9 @@ pre.code .k{color:var(--sky)}.pre.code .c{color:var(--ink2)}pre.code .c{color:va
 @media(max-width:560px){.wd .r{grid-template-columns:1fr 3.8em}.wd .r span.n{grid-column:1/-1}}
 
 /* 3단계 상세 */
-.dd{border-top:1px solid var(--rule)}.dd>summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:3em 1fr auto 1.2em;gap:12px;align-items:baseline}
+.dd{border-top:1px solid var(--rule)}.dd>summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
 .dd>summary b{font-size:19px}.dd>summary span.n{font:600 13px var(--mono);color:var(--lime)}
-.dd>summary::after{content:"+";font:600 20px var(--mono);color:var(--ink2)}.dd[open]>summary::after{content:"–"}
+.dd>summary::after{margin-left:auto;content:"+";font:600 20px var(--mono);color:var(--ink2)}.dd[open]>summary::after{content:"–"}
 .ddb{padding:0 0 26px 0}
 .prob{border-top:1px solid var(--rule)}.prob summary{cursor:pointer;list-style:none;padding:12px 0;display:grid;grid-template-columns:2.4em 1fr;gap:4px 10px}.prob summary::-webkit-details-marker{display:none}
 .prob summary span.n{font:600 13px var(--mono);color:var(--lime)}.prob .in{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:4px 0 16px 2.9em;font-size:14.5px}

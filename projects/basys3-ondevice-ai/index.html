@@ -71,7 +71,7 @@ window.__FX=fx;})();
   </figure>
  </div>
  <dl class="uh-stats"><div><dt>시험 정확도</dt><dd><b id="acc1">93.0%</dd><small>8×8 손글씨 숫자 100장</small></div><div><dt>FPGA가 직접 고치는 파라미터</dt><dd>1,210</dd><small>가중치·바이어스</small></div><div><dt>타이밍 제약 충족</dt><dd>100 MHz</dd><small>WNS +0.311 ns (Vivado)</small></div><div><dt>신경망 구조</dt><dd>64→16→10</dd><small>Q8.8 고정소수점</small></div></dl>
- <p class="uh-cap">학습 1,697장, 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값).</p>
+ <p class="uh-cap">학습 1,697장, 8 epoch 중 5 epoch 채택(시험 100장으로 고른 값). 같은 100장으로 정확도를 냈기 때문에 93%는 실제보다 높게 나왔을 수 있습니다.</p>
 </div>
 </section>
 
@@ -314,7 +314,7 @@ window.__FX=fx;})();
       <div class="sbar"><span>클래스 4</span><div class="t"><i class="o" id="b4"></i></div><span class="num">0.1211</span></div>
      </div>
      <p class="small mute"><i class="ev">실물</i> train step 62015 → 62024, 정확히 +9. 학습 후 클래스 3 점수 0.8398, 클래스 4 점수 0.1211. 시연 당시의 값입니다.</p>
-     <p class="small mute">이 장면은 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)의 결과를 화면으로 다시 구성한 것이고, 그때 녹화는 하지 않았습니다.</p>
+     <p class="small mute">이 추가 학습 장면만은 녹화한 영상이 없어, 시험 한 건(62015 → 62024, 클래스 3 점수 0.8398)의 값으로 화면을 다시 구성했습니다.</p>
     </div>
    </div>
    <a class="skipnext" href="#s7">다음 장면으로</a>
@@ -335,7 +335,6 @@ window.__FX=fx;})();
     <div class="dec"><b class="num">epoch 5 채택</b><span>시험 정확도는 epoch 5와 7이 93%로 같았고, 시험 loss가 가장 낮은(0.0883) 5를 택했습니다. 마지막 epoch 8은 89%였습니다.</span></div>
     <div class="dec"><b class="num">400 → 1,697장</b><span>학습 데이터를 늘리자 87%가 93%가 됐습니다.</span></div>
     <div class="dec"><b class="num">이동 증강은 제외</b><span>1칸 이동 입력의 정확도는 38.8%에서 45.7%로 올랐지만 깨끗한 입력의 정확도가 93%에서 81%로 떨어져 쓰지 않았습니다.</span></div>
-    <p class="small mute caveat">epoch를 고른 시험 100장으로 정확도도 냈기 때문에 93%는 실제보다 높게 나왔을 수 있습니다. 검증 세트는 따로 두지 않았습니다.</p>
    </div>
   </div>
  </div>
@@ -417,7 +416,7 @@ window.__FX=fx;})();
       </tbody></table></div>
      </div>
     </div>
-    <p class="small mute" style="margin:10px 0 0"><i class="ev">실행 기록</i> 93%는 이 8×8 숫자 데이터와 학습 조건에서의 결과입니다. epoch 선택과 최종 보고에 같은 시험 100장을 썼습니다. <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다.</p>
+    <p class="small mute" style="margin:10px 0 0"><i class="ev">실행 기록</i> <sup>*</sup>시험 100장을 원본과 8방향 1칸 이동, 9가지로 만들어 FPGA 추론한 정확도입니다.</p>
    </div>
   </details>
 <details class="dd" id="d4"><summary><b>개발 과정과 문제 해결</b><span>UART 두 숫자 전송에서 온디바이스 학습까지</span></summary>
@@ -436,7 +435,7 @@ window.__FX=fx;})();
     <p class="mute">64→16→10 구조에서 입력을 고정한 전체 흐름 시험을 실제 FPGA로 돌려 항목마다 Python 기준값과 비교했습니다.</p>
     <ul class="pass" id="pass"><!--b--><li><span>Signature</span><b>PASS</b></li><li><span>Prediction</span><b>PASS</b></li><li><span>Loss</span><b>PASS</b></li><li><span>16 hidden activations</span><b>PASS</b></li><li><span>10 output scores</span><b>PASS</b></li><li><span>16 hidden deltas</span><b>PASS</b></li><li><span>160 output weight updates</span><b>PASS</b></li><li><span>10 output bias updates</span><b>PASS</b></li><li><span>1024 hidden weight updates</span><b>PASS</b></li><li><span>16 hidden bias updates</span><b>PASS</b></li><li><span>Train step increment</span><b>PASS</b></li><li><span>Inference no parameter update</span><b>PASS</b></li><!--/b--></ul>
     <div class="grid2" style="margin-top:20px">
-     <div class="panel"><h3>검증 범위와 개선할 점</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고른 세트와 정확도를 보고한 세트가 같은 시험 100장입니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산값입니다. 온도·전원을 바꾼 시험은 하지 않았습니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이고, 보드에서 재지는 않았습니다. 구조도와 3D 화면은 설명용 그림입니다.</li><li>타이밍을 고치는 중간 단계 값도 기록하기.</li><li>타이밍 리포트 화면까지 남기기(수치는 개발 당시 값).</li></ul></div>
+     <div class="panel"><h3>검증 범위와 개선할 점</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>93%는 이 작은 숫자 그림과 이 학습 조건에서 나온 값입니다. epoch를 고른 세트와 정확도를 보고한 세트가 같은 시험 100장이라, 실제보다 높게 나왔을 수 있습니다.</li><li>타이밍 여유 +0.311 ns는 설계 도구의 계산값입니다. 온도·전원을 바꾼 시험은 하지 않았습니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이고, 보드에서 재지는 않았습니다. 구조도와 3D 화면은 설명용 그림입니다.</li></ul></div>
      <div class="panel rel"><div><h3 style="margin-top:8px">Q8.8 MLP Cross-Target Verification</h3><p class="mute small" style="margin:6px 0 0">최종 64→16→10 RTL 코어를 재사용해 Python 정수 기준 ↔ C ↔ RTL/XSim의 추론 산술 일치를 검증했습니다. 12,271레코드 × 2세션, 불일치 0. 물리 FPGA 실행은 없으며 목적과 가중치가 달라 이 페이지의 93%와 섞지 않습니다.</p></div>
       <a class="btn pri" href="../q88-mlp-verification/index.html">검증 사례 보기</a></div>
     </div>
@@ -446,7 +445,7 @@ window.__FX=fx;})();
   </details>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<ul><li>epoch를 고른 세트와 정확도를 보고한 세트가 같은 시험 100장입니다.</li><li>온도·전원을 바꾼 타이밍 시험은 하지 않았습니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이며 보드에서 재지 않았습니다.</li></ul>
+<ul><li>온도·전원을 바꾼 타이밍 시험은 하지 않았습니다.</li><li>신호 모양과 클럭 수는 코드로 계산한 값이며 보드에서 재지 않았습니다.</li></ul>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>3인 팀 · 담당: 구현</p>
@@ -455,7 +454,6 @@ window.__FX=fx;})();
 </div></section>
 
 <!-- ================= LEVEL 02 · Cinematic Engineering Showcase ================= -->
-<div class="band" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b> 구현 쇼케이스</div><p>스크롤하면 시스템이 움직입니다. 바로 근거를 보려면 <a href="#deep">기술 상세</a>로 이동하세요.</p></div></div>
 
 <!-- 1 · 시스템 -->
 

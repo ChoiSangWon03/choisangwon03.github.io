@@ -8,7 +8,7 @@
 <title>CONFLUX — 여러 에이전트, 한 작업대</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
-<link rel="stylesheet" href="style.css?v=silver1">
+<link rel="stylesheet" href="style.css?v=silver2">
 <script>
 /* 연출 사용 조건: 넓은 화면 + 움직임 줄이기 아님 + ?static 아님. 아니면 같은 내용이 정지 상태로 보입니다. */
 (function(){var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](reduced|static)\b/.test(q);
@@ -59,7 +59,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
   <h2 id="hov">무엇을, 왜 만들었나</h2>
-  <p><b>만든 방식과 역할</b> · 본인(개발 주도): 제품 방향·범위, 요구사항, 실사용 시험과 최종 결정. AI 코딩 에이전트(Claude Code, Codex): 구현, 시험 코드 작성, 문서화, 독립 리뷰. 코드를 혼자 작성한 것은 아닙니다.</p>
+  <p><b>만든 방식과 역할</b> · 본인(개발 주도): 제품 방향·범위, 요구사항, 실사용 시험과 최종 결정. AI 코딩 에이전트(Claude Code, Codex): 구현, 시험 코드 작성, 문서화, 독립 리뷰. 코드는 AI 코딩 에이전트가 작성했고, 방향·요구사항·시험·최종 결정은 제가 맡았습니다.</p>
   <div class="ov">
    <div>
     <h3>무엇을 만들었나</h3>
@@ -102,7 +102,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene dim" id="roles" aria-labelledby="hroles">
  <div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래 화면은 프로그램을 실제로 실행해 얻은 것입니다. 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
-  <div class="eyebrow">Technology</div>
+  <div class="eyebrow">사용한 기술</div>
   <h3 class="uh-h" id="hroles">기술이 맡은 역할</h3>
   <p class="lead">Rust 엔진부터 WebView2까지, 각 기술이 맡은 모듈과 그 소스 위치입니다.</p>
   <div class="scroll"><table class="roles">
@@ -123,7 +123,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene has-track dark" id="s1" aria-labelledby="h1">
  <div class="track" id="tr1" style="--len:360vh"><div class="stick"><div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 01 · 실제 앱</div><h3 class="uh-h" id="h1">앱 화면이 곧 설명입니다</h3><p class="lead">모두 합성 데모 저장소에서 띄운 실제 앱 창입니다.<i class="ev rec">실행 기록</i></p></div>
+  <div class="head"><div class="eyebrow">장면 1</div><h3 class="uh-h" id="h1">실제 앱 화면</h3><p class="lead">모두 합성 데모 저장소에서 띄운 실제 앱 창입니다.<i class="ev rec">실행 기록</i></p></div>
   <div class="tour">
    <div class="appwin" id="appwin" role="img" aria-label="CONFLUX 실제 앱 화면. 단계에 따라 세션 트리, Pane 배치, 하위 에이전트 현황 띠, 상태 칩을 확대해서 보여 줍니다.">
     <div class="pan" id="pan">
@@ -149,7 +149,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene dim" id="s2" aria-labelledby="h2">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 02 · Architecture</div><h3 class="uh-h" id="h2">엔진은 UI와 다른 프로세스입니다</h3>
+  <div class="head"><div class="eyebrow">장면 2 · 구조</div><h3 class="uh-h" id="h2">엔진은 UI와 다른 프로세스입니다</h3>
   <p class="lead">구성 요소를 눌러 역할과 소스 위치를 확인하세요. 화면이 멈춰도 세션 수명·입출력·저장은 엔진이 계속 맡습니다.<i class="ev cr">설명용 그림</i></p></div>
   <div class="arch">
    <div class="archsvg"><svg id="archsvg" viewBox="0 0 760 480" role="group" aria-label="시스템 구조도. 구성 요소 버튼을 선택하면 오른쪽에 설명이 나옵니다."></svg></div>
@@ -161,7 +161,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene has-track dark" id="s3" aria-labelledby="h3">
  <div class="track" id="tr3" style="--len:320vh"><div class="stick"><div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 03 · Data path</div><h3 class="uh-h" id="h3">키 입력 하나가 셸에 닿고, 출력이 돌아오는 길</h3><p class="lead">입력은 주황, 출력은 파랑으로 이동합니다. 줄 형식과 처리 규칙은 소스 그대로이고, 세션 번호·내용은 예시입니다.<i class="ev cr">시뮬레이션</i></p></div>
+  <div class="head"><div class="eyebrow">장면 3 · 데이터 흐름</div><h3 class="uh-h" id="h3">키 입력 하나가 셸에 닿고, 출력이 돌아오는 길</h3><p class="lead">입력은 주황, 출력은 파랑으로 이동합니다. 줄 형식과 처리 규칙은 소스 그대로이고, 세션 번호·내용은 예시입니다.<i class="ev cr">시뮬레이션</i></p></div>
   <ol class="steps" id="steps3" aria-label="진행 단계"><li>입력</li><li>출력</li></ol>
   <div class="route" id="route"></div>
   <div class="wire" aria-hidden="true"><i></i><span class="pkt" id="pkt"></span></div>
@@ -173,7 +173,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene dim" id="s4" aria-labelledby="h4">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 04 · Process lifecycle</div><h3 class="uh-h" id="h4">프로세스 생성부터 정리까지</h3>
+  <div class="head"><div class="eyebrow">장면 4 · 프로세스 생명 주기</div><h3 class="uh-h" id="h4">프로세스 생성부터 정리까지</h3>
   <p class="lead">세션 하나는 Job Object 하나, ConPTY 하나, 셸 프로세스 하나입니다. 세 가지 종료 경로를 눌러 보세요. 어느 경로든 자손 프로세스가 남지 않도록 같은 Job으로 정리합니다.<i class="ev sim">시뮬레이션</i> 코드 규칙</p></div>
   <div class="chips" id="lifeBtns" role="group" aria-label="종료 경로 선택"><button type="button" data-p="stop" aria-pressed="false">① 사용자가 중지(STOP)</button><button type="button" data-p="self" aria-pressed="false">② 셸이 스스로 종료</button><button type="button" data-p="close" aria-pressed="false">③ 앱 창을 닫음</button><button type="button" data-p="reset" aria-pressed="false">처음 상태</button></div>
   <div class="life">
@@ -186,7 +186,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene" id="s5" aria-labelledby="h5">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 05 · Flow control</div><h3 class="uh-h" id="h5">느린 Pane 하나가 전체를 막지 않게</h3>
+  <div class="head"><div class="eyebrow">장면 5 · 흐름 제어</div><h3 class="uh-h" id="h5">느린 Pane 하나가 전체를 막지 않게</h3>
   <p class="lead">Pane 2의 소비를 지연시켜 보세요. 오른쪽은 엔진 <code>output.rs</code>의 전송 허용량(credit) 규칙을 그대로 다시 계산한 것입니다. 왼쪽은 이전 단일 선로 방식을 설명하기 위한 단순 모델입니다.</p></div>
   <div class="flow">
    <div class="fl"><h3>전: 단일 선로 <i class="ev con">설명용 그림</i></h3>
@@ -205,7 +205,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene dim dark" id="s6" aria-labelledby="h6">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 06 · Minimal capture</div><h3 class="uh-h" id="h6">대화는 저장하지 않고, 네 값과 기록 시각만 남깁니다</h3>
+  <div class="head"><div class="eyebrow">장면 6 · 최소 수집</div><h3 class="uh-h" id="h6">대화는 저장하지 않고, 네 값과 기록 시각만 남깁니다</h3>
   <p class="lead">Claude Hook의 입력에는 프롬프트와 응답이 들어 있습니다. 엔진의 <code>hook</code> 서브커맨드는 최상위 문자열 네 개만 골라 한 줄로 저장합니다.<i class="ev cr">시뮬레이션</i> 시험 입력</p></div>
   <div class="hk" id="hk">
    <div><h4>Hook이 받는 JSON (엔진 단위 시험의 입력을 줄인 예)</h4>
@@ -220,7 +220,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene" id="s7" aria-labelledby="h7">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Scene 07 · Unicode width</div><h3 class="uh-h" id="h7">같은 글자, 다른 칸 수</h3>
+  <div class="head"><div class="eyebrow">장면 7 · 글자 폭</div><h3 class="uh-h" id="h7">같은 글자, 다른 칸 수</h3>
   <p class="lead">ConPTY가 실제로 보고한 커서 이동 칸 수와 xterm.js 기본값을 비교했습니다. 불일치한 17개 줄을 켜 보세요. 로컬 폭 규칙을 적용하면 25개가 모두 ConPTY와 같습니다.<i class="ev rec">실행 기록</i></p></div>
   <div class="chips"><button type="button" id="wOnly" aria-pressed="false">불일치만 보기</button></div>
   <div class="scroll"><table class="wtab" id="wtab"><thead><tr><th>샘플</th><th>이름</th><th class="r">ConPTY</th><th class="r">xterm.js 기본</th><th class="r">로컬 규칙</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -232,7 +232,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 
 <section class="scene deep" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
-<p>구조, 주요 규칙, 선택 이유, 해결한 문제를 짧게 정리했습니다. 항목을 눌러 펼칩니다.</p><details class="dd" id="d1"><summary><b>D1</b><h3>시스템 설계<small>프로세스와 저장 방식</small></h3></summary><div class="ddb">
+<p>구조, 주요 규칙, 선택 이유, 해결한 문제를 짧게 정리했습니다. 항목을 눌러 펼칩니다.</p><details class="dd" id="d1"><summary><h3>시스템 설계<small>프로세스와 저장 방식</small></h3></summary><div class="ddb">
    <ul><li><b>화면과 엔진을 나눴습니다.</b> WPF 앱이 Rust 엔진(<code>conflux-engine.exe</code>)을 자식 프로세스로 실행하고, 둘은 파이프로 한 줄씩 메시지를 주고받습니다.</li>
    <li><b>종료하면 남는 프로세스가 없게 했습니다.</b> 세션마다 Windows Job Object 하나로 셸과 그 아래 프로세스를 묶어 한 번에 정리합니다.</li>
    <li><b>배치 파일이 깨져도 세션 목록은 남습니다.</b> 세션 목록과 화면 배치를 다른 파일에 저장합니다.</li>
@@ -240,7 +240,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
   </div></details>
 </div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
-<details class="dd" id="d3"><summary><b>D3</b><h3>기술 선택 이유<small>무엇을 왜 골랐나</small></h3></summary><div class="ddb">
+<details class="dd" id="d3"><summary><h3>기술 선택 이유<small>무엇을 왜 골랐나</small></h3></summary><div class="ddb">
    <div class="scroll"><table><thead><tr><th>선택</th><th>이유</th></tr></thead><tbody>
     <tr><td>Rust 엔진 분리</td><td>프로세스와 파이프를 안전하게 직접 다루기 위해. 외부 라이브러리를 쓰지 않았습니다.</td></tr>
     <tr><td>ConPTY</td><td>Claude Code·Codex의 공식 터미널 화면을 그대로 실행하기 위해</td></tr>
@@ -250,20 +250,20 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <tr><td>관찰 중심으로 범위 축소</td><td>작업 분배 기능은 Claude Code와 Codex가 이미 제공해 덧붙이지 않았습니다.</td></tr>
    </tbody></table></div>
   </div></details>
-<details class="dd" id="d4"><summary><b>D4</b><h3>해결한 문제<small>대표 4건</small></h3></summary><div class="ddb">
-   <div class="cx"><h4><b>C1</b>실행 중인 프로그램이 Ctrl+C로 멈추지 않음</h4><dl>
+<details class="dd" id="d4"><summary><h3>해결한 문제<small>대표 4건</small></h3></summary><div class="ddb">
+   <div class="cx"><h4>실행 중인 프로그램이 Ctrl+C로 멈추지 않음</h4><dl>
     <dt>원인</dt><dd>부모 프로세스의 "Ctrl+C 무시" 설정이 셸에 그대로 물려졌습니다.</dd>
     <dt>해결</dt><dd>셸을 만들기 전에 엔진이 이 설정을 해제했습니다.</dd>
     <dt>확인</dt><dd>자동 시험에서 CMD·PowerShell의 ping이 멈추고, 끝난 뒤 남은 프로세스는 0개였습니다. 사람이 직접 키를 눌러 보는 시험은 하지 못했습니다.</dd></dl></div>
-   <div class="cx"><h4><b>C2</b>이모지에서 글자 위치가 어긋남</h4><dl>
+   <div class="cx"><h4>이모지에서 글자 위치가 어긋남</h4><dl>
     <dt>원인</dt><dd>Windows 콘솔과 xterm.js가 이모지의 폭을 다르게 계산했습니다. 25개 샘플 중 17개가 달랐습니다.</dd>
     <dt>해결</dt><dd>새 라이브러리 없이 78줄짜리 폭 규칙을 만들었습니다.</dd>
-    <dt>확인</dt><dd>25개 샘플이 모두 일치합니다(Scene 07). 일부 결합 이모지는 뒤 글자가 한 칸쯤 왼쪽으로 보입니다.</dd></dl></div>
-   <div class="cx"><h4><b>C3</b>한 Pane이 느리면 다른 Pane까지 멈춤</h4><dl>
+    <dt>확인</dt><dd>25개 샘플이 모두 일치합니다(장면 7). 일부 결합 이모지는 뒤 글자가 한 칸쯤 왼쪽으로 보입니다.</dd></dl></div>
+   <div class="cx"><h4>한 Pane이 느리면 다른 Pane까지 멈춤</h4><dl>
     <dt>원인</dt><dd>모든 세션의 출력이 통로 하나를 같이 썼습니다.</dd>
-    <dt>해결</dt><dd>세션마다 출력 허용량을 따로 뒀습니다(Scene 05).</dd>
+    <dt>해결</dt><dd>세션마다 출력 허용량을 따로 뒀습니다(장면 5).</dd>
     <dt>확인</dt><dd>한 Pane을 5초 멈춘 시험에서 다른 Pane의 출력은 0 → 1,691,354바이트, 응답 시간은 3,033 → 14.9 ms가 됐습니다.</dd></dl></div>
-   <div class="cx"><h4><b>C4</b>에이전트 사이의 작업 전달 기능을 중단</h4><dl>
+   <div class="cx"><h4>에이전트 사이의 작업 전달 기능을 중단</h4><dl>
     <dt>상황</dt><dd>Claude 입력줄에 작업 지시를 넣는 기능이 직접 해 본 시험에서 4회 연속 실패했습니다.</dd>
     <dt>판단</dt><dd>화면 글자에 의존하는 방식은 도구가 업데이트될 때마다 흔들렸습니다. 원인 하나는 고쳤지만, 기능을 늘리지 않고 관찰에 집중하기로 했습니다.</dd>
     <dt>현재</dt><dd>중단 상태이며 코드는 남겨 뒀습니다. <b>에이전트 간 협업은 구현되지 않았습니다.</b></dd></dl></div>
@@ -272,7 +272,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
 <p class="uh-more">에이전트끼리 자동 협업하는 도구는 아닙니다.</p>
 <p class="uh-more">2026-11-29부터 12-03까지 개발하고 12-04에 기능 개발을 마쳤습니다. 앱에는 계정, 서버, Telemetry가 없습니다. 시험은 Windows 11 PC 한 대에서 실행했고 CI는 구성하지 않았습니다.</p>
-<details class="dd" id="d2"><summary><b>D2</b><h3>주요 규칙<small>소스에서 확인한 값</small></h3></summary><div class="ddb">
+<details class="dd" id="d2"><summary><h3>주요 규칙<small>소스에서 확인한 값</small></h3></summary><div class="ddb">
    <div class="scroll"><table><thead><tr><th>규칙</th><th>내용</th></tr></thead><tbody>
     <tr><td>출력 허용량</td><td>세션마다 8 KiB 조각 16개 대기열과 2,560 KiB 허용량. 화면이 처리했다고 알려 오면 허용량을 되돌립니다.</td></tr>
     <tr><td>동시 세션 상한</td><td>터미널 24개까지</td></tr>
@@ -280,7 +280,7 @@ var fx=innerWidth>=900&&!r;document.documentElement.classList.add('js');if(fx)do
     <tr><td>파일 변경 승인</td><td>지금 진행 중인 요청이고, 변경 목록을 모두 보여 줄 수 있고, 작업 폴더 안의 일반 파일일 때만 1회 승인합니다.</td></tr>
    </tbody></table></div>
   </div></details>
-<details class="dd" id="d5" open><summary><b>D5</b><h3>검증 범위와 개선할 점<small>무엇을 확인했고 무엇이 남았나</small></h3></summary><div class="ddb">
+<details class="dd" id="d5" open><summary><h3>검증 범위와 개선할 점<small>무엇을 확인했고 무엇이 남았나</small></h3></summary><div class="ddb">
    <p class="mute">모든 시험은 Windows 11 PC 한 대에서 실행했습니다. 확인한 버전은 Claude Code 2.1.334, Codex CLI 0.166.0입니다.</p>
    <div class="grid3">
     <div class="panel"><h3>① 자동 시험</h3><ul style="padding-left:1.1em;font-size:14.5px"><li>Rust 단위 44개 통과 (2026-12-03)</li><li>Node 160/160 (2026-12-03)</li><li>Release 빌드 경고 0·오류 0 (2026-12-03)</li></ul></div>

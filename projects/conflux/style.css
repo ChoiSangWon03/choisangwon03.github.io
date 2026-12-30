@@ -185,7 +185,7 @@ code,.mono{font-family:var(--mono);font-size:.9em}
 /* ---------- 13 기술 상세 ---------- */
 .deep .wrap>h2+p{color:var(--ink2);max-width:66ch}
 .dd{border:1px solid var(--rule);border-radius:var(--r);margin:12px 0;background:var(--panel)}
-.dd>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:3em 1fr 1.2em;gap:8px;align-items:center}
+.dd>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:1fr 1.2em;gap:8px;align-items:center}
 .dd>summary b{font:600 13px var(--mono);color:var(--mt)}
 .dd>summary h3{font-size:18px}.dd>summary small{display:block;font-weight:400;color:var(--ink2);font-size:13px;margin-top:2px}
 .dd>summary::after{content:"+";font:600 20px var(--mono);color:var(--ink2)}
@@ -232,7 +232,7 @@ h2{font-size:17pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}.lead{fo
 .arch{grid-template-columns:1fr}.detail{display:none}
 .route{grid-template-columns:repeat(7,1fr)}.wire{display:none}.hop.on{box-shadow:none}
 .life,.flow,.hk{grid-template-columns:1fr 1fr}.lsteps li{opacity:1}.pn.pend{opacity:1}
-.dd>summary::after{display:none}.dd>summary{grid-template-columns:3em 1fr}
+.dd>summary::after{display:none}.dd>summary{grid-template-columns:1fr}
 .stored{opacity:1}
 .scroll{overflow:visible}table{font-size:8.5pt}
 #deep{break-before:page}

@@ -76,17 +76,17 @@
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/photo-system.jpg" alt="Basys 3 보드 두 대와 LED·조도 센서 회로로 구성한 LuxBit 실물" data-cap="전체 시스템 실물"></div><figcaption><b>실물 사진.</b> 왼쪽과 오른쪽의 두 보드를 빛으로 잇습니다.</figcaption></figure>
  </div>
- <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>글자 하나를 보내는 시간</dt><dd>500 ms</dd></div><div><dt>이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd></div></dl>
+ <dl class="uh-stats"><div><dt>광 채널 DATA + ACK</dt><dd>8 + 1</dd></div><div><dt>글자 하나를 보내는 시간</dt><dd>500 ms</dd></div><div><dt>이론 전송률(계산값)</dt><dd>16 bit/s</dd></div><div><dt>RTL 시뮬레이션 통과 항목</dt><dd>7 · 11 · 6</dd><small>cds_rx · p2_axi_regs · motor_drive</small></div></dl>
 </div>
 </section>
 
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave 보드와 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">검증 범위와 개선할 점</div><p>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 문자열을 주고받고, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave 보드와 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ASCII 문자열 송수신, START·STOP 광 ACK (실물)</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
 </div></section>
 
-<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2><p class="uh-kind">아래는 실물 하드웨어 자료입니다. 화면에서 직접 눌러 보는 시연은 웹에서 다시 계산한 것입니다.</p>
+<section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
  
  
 <div class="blk" id="system"><h3>시스템 구조</h3><p>Master 보드가 PC에서 받은 글자를 LED로 내보내고, Slave 보드가 빛을 읽어 글자로 되돌립니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/system-architecture.svg" alt="Master와 Slave 보드, 광 링크 9채널, 모터 구동부의 연결도" loading="lazy" data-cap="설계 도식" style="width:100%"></div><figcaption><b>설계 도식.</b> 회로 구성을 그린 것입니다.</figcaption></figure><p>START와 STOP 신호에서는 받았다는 답(ACK)을 최대 3초 기다립니다. 글자는 답을 기다리지 않고 500 ms씩 보냅니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/protocol-timing.svg" alt="DATA와 ACK 신호의 시간 순서 파형" loading="lazy" data-cap="설명용 파형" style="width:100%"></div><figcaption><b>파형.</b> 신호의 모양을 설명하는 그림입니다.</figcaption></figure></div>

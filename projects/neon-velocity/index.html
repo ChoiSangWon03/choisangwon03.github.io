@@ -50,6 +50,7 @@
 .stage-bar button:hover,.ba-btns button:hover{border-color:var(--cobalt);color:var(--ink)}
 .stage-bar button.on,.ba-btns button.on{background:var(--cobalt);color:#0b0d12;border-color:var(--cobalt)}
 .stage-gal figure.off{display:none}
+@media(min-width:601px){.stage-gal:not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stage-gal.single{grid-template-columns:minmax(0,1fr)}
 .ba-cmp{border:1px solid var(--rule);border-radius:var(--r);padding:14px;background:var(--raise);margin:16px 0 20px}
 .ba-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}

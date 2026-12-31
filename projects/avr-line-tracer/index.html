@@ -47,21 +47,21 @@
    <figcaption id="mxcap"><b><span id="mxName">직진</span> 이미지.</b> 소스의 8×8 이미지 배열을 그대로 그린 것입니다. <i class="ev con">설명용 그림</i></figcaption>
   </figure>
  </div>
- <dl class="uh-stats"><div><dt>상태 플래그 → 상태 enum</dt><dd>17→1</dd><small>st·right·left·start·end 등 17개를 4단계 하나로</small></div><div><dt>개선판 Timer0 설정 불일치</dt><dd>0.5 ms vs 1 ms</dd><small>CS01|CS00(011)=÷32(200 Hz·50 ms) vs 주석 ÷64(100 Hz·100 ms) · 실측 전</small></div><div><dt>회전 시 안쪽 바퀴 명령(PWM 듀티)</dt><dd>0%→40%</dd><small>한쪽 OFF → duty 4/10 명령 변경값(실제 속도·회전 성능 실측 아님)</small></div><div><dt>소스 줄 수(주석 포함)</dt><dd>364/762</dd><small>original_2024.c / improved_fsm.c</small></div></dl>
+ <dl class="uh-stats"><div><dt>상태 플래그 → 상태 enum</dt><dd>17→1</dd><small>st·right·left·start·end 등 17개를 4단계 하나로</small></div><div><dt>개선판 Timer0 설정 비교</dt><dd>0.5 ms vs 1 ms</dd><small>ATmega128A 가정 시 ÷32(200 Hz·50 ms) vs 주석 ÷64(100 Hz·100 ms) · 실측 전</small></div><div><dt>회전 시 안쪽 바퀴 명령(PWM 듀티)</dt><dd>0%→40%</dd><small>한쪽 OFF → duty 4/10 명령 변경값(실제 속도·회전 성능 실측 아님)</small></div><div><dt>소스 줄 수(주석 포함)</dt><dd>364/762</dd><small>original_2024.c / improved_fsm.c</small></div></dl>
 </div>
 </section>
 
 <section class="scene" id="overview" aria-labelledby="hov">
  <div class="wrap">
   <div class="lvl"><b>LEVEL 01</b>요약</div>
-  <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">2026년에 그 코드를 다시 읽고 코드에서 원인 후보를 찾아 구조를 개선했습니다. 다만 2026 개선판에는 Timer0 분주비 설정 불일치(<code>CS01|CS00</code> = ÷32, 약 0.5 ms vs 주석 ÷64, 1 ms)가 남아 있으며, 실차 주행이 아닌 시뮬레이션·코드 검토로만 확인했습니다.</p>
- <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>2024년에 짠 AVR 라인트레이서 코드를 다시 읽고 코드에서 원인 후보를 찾아 구조를 개선했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>2024년 원본의 실제 주행 기록과, 2026년 개선판의 시뮬레이션·코드 구조 검토 결과(구분 관리)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>개선판 Timer0 분주비 수정(÷32→÷64), 실차 주행 검증, 센서 극성과 모터 핀 매핑</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>AVR</li><li>C/C++</li><li>FSM</li><li>Software PWM</li><li>Timer·인터럽트</li></ul></div></div>
+  <h2 id="hov">무엇을, 왜 만들었나</h2><p class="uh-intro">2026년에 그 코드를 다시 읽고 코드에서 원인 후보를 찾아 구조를 개선했습니다. 2026 개선판은 ATmega128A의 타이머 표를 적용하면 분주비 설정과 주석이 다릅니다(<code>CS01|CS00</code> = ÷32, 약 0.5 ms vs 주석 ÷64, 1 ms). 정확한 MCU 모델과 실제 tick은 미확인이고, 실차 재검증 전입니다.</p>
+ <div class="grid4 uh-sum"><div class="card"><div class="kv">무엇을</div><p>2024년에 짠 AVR 라인트레이서 코드를 다시 읽고 코드에서 원인 후보를 찾아 구조를 개선했습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>2024년 원본의 실제 주행 기록과, 2026년 개선판의 시뮬레이션·코드 구조 검토 결과(구분 관리)</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>MCU 모델과 Timer0 분주비 확인·필요시 수정, 실차 주행 검증, 센서 극성과 모터 핀 매핑</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>AVR</li><li>C/C++</li><li>FSM</li><li>Software PWM</li><li>Timer·인터럽트</li></ul></div></div>
   <div class="ov">
    <div>
     <h3>자세히</h3>
     <p class="lead">적외선 센서 4개로 바닥 라인을 읽고 좌우 모터를 제어하는 라인트레이서입니다. 8×8 Dot Matrix로 진행 방향을, 4자리 FND로 주행 시간을 보여 줍니다.</p>
     <p>새 코드를 쓰는 것보다, <b>기존 코드가 Timer·인터럽트·상태 모델·모터 제어에서 왜 거칠었는지</b> 정리했습니다. 원본은 일부러 덮어쓰지 않고 그대로 두고, 개선판을 따로 두어 두 설계를 나란히 비교할 수 있게 했습니다.</p>
-    <div class="note"><b>구분해서 읽어 주세요.</b> 실제 주행으로 확인된 것은 <b>2024 원본</b>뿐입니다. <b>2026 개선판</b>은 코드 검토와 브라우저 시뮬레이션으로만 확인했으며 실차 주행 검증 전입니다. 또한 개선판의 <code>CS01|CS00</code>(011) 설정은 ATmega128 데이터시트 표 기준 <code>÷32</code>(약 0.5 ms → PWM 200 Hz, 100 tick = 50 ms)로, 주석 의도(<code>÷64</code>, 1 ms → PWM 100 Hz, 100 tick = 100 ms)와 불일치가 남아 있습니다. PWM 값(9/9, 4/9, 9/4)은 구조를 설명하는 기준 명령값이고, 센서 극성·모터 핀 매핑·튜닝은 실차에서 다시 확인해야 합니다.</div>
+    <div class="note"><b>구분해서 읽어 주세요.</b> 실제 주행으로 확인된 것은 <b>2024 원본</b>뿐입니다. <b>2026 개선판</b>은 코드 검토와 브라우저 시뮬레이션으로만 확인했으며 실차 주행 검증 전입니다. 또한 개선판의 <code>CS01|CS00</code>(011) 설정은 ATmega128A를 가정한 데이터시트 표 기준 <code>÷32</code>(약 0.5 ms → PWM 200 Hz, 100 tick = 50 ms)로, 주석 의도(<code>÷64</code>, 1 ms → PWM 100 Hz, 100 tick = 100 ms)와 다릅니다. 정확한 MCU 모델은 보존 소스로 확정할 수 없습니다. PWM 값(9/9, 4/9, 9/4)은 구조를 설명하는 기준 명령값이고, 센서 극성·모터 핀 매핑·튜닝은 실차에서 다시 확인해야 합니다.</div>
    </div>
    <div>
     <h3>자료 종류 표시</h3>
@@ -134,11 +134,11 @@ return PINE &amp; SENSOR_ALL;</pre><p>상태는 이름을 붙인 4단계 변수 
 <pre>TCCR0 = 0x0c;
 OCR0  = 249;
 ...
-if(a_0 == 100){ //0.1초</pre><p>저장소 문서는 이 설정을 CTC·÷256(약 4 ms)으로 계산했고, 코드는 100번을 "0.1초"로 셉니다. 그러나 사용한 ATmega128A의 데이터시트 표로는 ÷64(약 1 ms)로 해석되므로, 원본 코드의 분주비 설정 자체는 의도한 시간대와 맞았을 가능성이 큽니다(실측 아님).</p></div>
+if(a_0 == 100){ //0.1초</pre><p>저장소 문서는 이 설정을 CTC·÷256(약 4 ms)으로 계산했고, 코드는 100번을 "0.1초"로 셉니다. 그러나 ATmega128A를 사용했다는 당시 기억을 전제로 데이터시트 표를 적용하면 ÷64(약 1 ms)로 해석되므로, 원본 코드의 분주비 설정 자체는 의도한 시간대와 맞았을 가능성이 큽니다(실측 아님).</p></div>
      <div class="cbox b"><header><span>2026 개선판</span><span>improved_fsm.c</span></header>
 <pre>TCCR0 = (1 &lt;&lt; WGM01)
       | (1 &lt;&lt; CS01) | (1 &lt;&lt; CS00);
-OCR0 = 249;   // 주석: 16MHz/64 → 1ms</pre><p>문서 계산은 ÷64, OCR0=249로 1 ms tick입니다. 그러나 <code>CS01|CS00</code>(011)은 ATmega128 데이터시트 표로는 ÷32(약 0.5 ms)입니다. PWM(10 tick)과 FND 시간(100 tick)은 1 ms를 전제로 했습니다.</p></div>
+OCR0 = 249;   // 주석: 16MHz/64 → 1ms</pre><p>문서 계산은 ÷64, OCR0=249로 1 ms tick입니다. 그러나 <code>CS01|CS00</code>(011)은 ATmega128A 가정 시 ÷32(약 0.5 ms)입니다. PWM(10 tick)과 FND 시간(100 tick)은 1 ms를 전제로 했습니다.</p></div>
     </div></article>
    <article class="cmp" data-t="finish"><h4>결승 처리 — 끝났다는 것을 어떻게 알고 멈추나</h4>
     <div class="cmpbox">
@@ -224,15 +224,15 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <!-- S3 -->
   <div id="s3" class="sc-head" style="margin-top:56px">
    <h3>03 · Timer0 계산 — 한 tick이 몇 ms인가</h3>
-   <p class="mute">tick = (OCR0 + 1) × 분주비 ÷ F_CPU. 같은 OCR0=249라도 분주비가 다르면 4배 차이가 납니다.<i class="ev cr">시뮬레이션</i></p>
+   <p class="mute">tick = (OCR0 + 1) × 분주비 ÷ F_CPU. 같은 OCR0=249에서도 분주비에 따라 tick 길이가 달라집니다. 아래 설정은 비교용 계산이며 실측이 아닙니다.<i class="ev cr">시뮬레이션</i></p>
   </div>
   <div class="tm demo" id="tmDemo">
    <div>
     <div class="chips demo-ctl" role="group" aria-label="예시 설정">
      <button type="button" data-pre="256" data-ocr="249" aria-pressed="true">원본 · 저장소 문서 ÷256</button>
-     <button type="button" data-pre="64" data-ocr="249" aria-pressed="false">원본 · ATmega128 표 ÷64</button>
+     <button type="button" data-pre="64" data-ocr="249" aria-pressed="false">원본 · ATmega128A 가정 ÷64</button>
      <button type="button" data-pre="64" data-ocr="249" aria-pressed="false">개선 · 저장소 문서 ÷64</button>
-     <button type="button" data-pre="32" data-ocr="249" aria-pressed="false">개선 · ATmega128 표 ÷32</button>
+     <button type="button" data-pre="32" data-ocr="249" aria-pressed="false">개선 · ATmega128A 가정 ÷32</button>
     </div>
     <label class="field">분주비 (prescaler)<select id="tmPre"><option>1</option><option>8</option><option>32</option><option>64</option><option>128</option><option selected>256</option><option>1024</option></select></label>
     <label class="field">OCR0 (0~255)<input id="tmOcr" type="number" min="0" max="255" value="249"></label>
@@ -245,14 +245,14 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
     <p id="tmImpl" style="margin-top:12px;font-size:14.5px"></p>
    </div>
   </div>
-  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 MCU 모델명이 없지만 사용한 칩은 ATmega128A(JMOD 보드)이고, 쓰인 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)는 ATmega128 계열을 가리킵니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 그래서 원본은 1 ms, 개선판은 0.5 ms로 봤습니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
+  <div class="note bl"><b>분주비 해석의 결론.</b> 저장소 문서는 <code>TCCR0 = 0x0c</code>를 CTC + ÷256으로 계산해 "원본은 약 4 ms인데 1 ms로 썼다"고 설명합니다. 보존 소스에는 정확한 MCU 모델명이 없습니다. 당시 기억으로는 ATmega128A(JMOD 보드)였지만, 레지스터(PORTA~PORTF, INT4~INT7, <code>TIMER0_COMP</code>)만으로 정확한 모델을 확정할 수 없습니다. ATmega128A 데이터시트(문서 8151H, Table 14-6)에서 Timer0 CS02:0은 011=÷32, 100=÷64, 110=÷256이라, 이 표로 읽으면 0x0c는 ÷64(1 ms)이고 개선판의 011은 ÷32(0.5 ms)가 됩니다. 따라서 ATmega128A라는 가정과 16 MHz 조건이 맞다면 원본은 1 ms, 개선판은 0.5 ms입니다. 이 시연은 비교를 위해 두 해석을 계산해 보여 줄 뿐 실측이 아닙니다.</div>
   <div class="panel" style="margin-top:16px">
    <h4>Timer0 설정 비교 요약 (F_CPU = 16 MHz, OCR0 = 249, 실측 전 계산값) <i class="ev con">설명용 그림</i></h4>
    <div class="scroll"><table><thead><tr><th>구분 · 해석</th><th>레지스터 · 분주비</th><th>목표 tick</th><th>설정상 tick</th><th>PWM 주파수 (10 tick)</th><th>FND 시간 환산 (100 tick)</th></tr></thead><tbody>
     <tr><td>2024 원본 · 저장소 문서</td><td class="mono">0x0c · ÷256</td><td>1 ms</td><td>4 ms</td><td>25 Hz</td><td>400 ms (0.4초)</td></tr>
-    <tr><td>2024 원본 · ATmega128A 표</td><td class="mono">0x0c · ÷64</td><td>1 ms</td><td>1 ms</td><td>100 Hz</td><td>100 ms (0.1초)</td></tr>
+    <tr><td>2024 원본 · ATmega128A 가정</td><td class="mono">0x0c · ÷64</td><td>1 ms</td><td>1 ms</td><td>100 Hz</td><td>100 ms (0.1초)</td></tr>
     <tr><td>2026 개선판 · 주석 의도</td><td class="mono">주석 · ÷64</td><td>1 ms</td><td>1 ms</td><td>100 Hz</td><td>100 ms (0.1초)</td></tr>
-    <tr><td><b>2026 개선판 · ATmega128A 표</b></td><td class="mono">CS01|CS00 (011) · ÷32</td><td>1 ms</td><td><b>0.5 ms</b></td><td><b>200 Hz</b></td><td><b>50 ms (0.05초)</b></td></tr></tbody></table></div>
+    <tr><td><b>2026 개선판 · ATmega128A 가정</b></td><td class="mono">CS01|CS00 (011) · ÷32</td><td>1 ms</td><td><b>0.5 ms</b></td><td><b>200 Hz</b></td><td><b>50 ms (0.05초)</b></td></tr></tbody></table></div>
   </div>
 
   <!-- S4 -->
@@ -311,8 +311,8 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <div><h4>개선</h4><p>공유 변수에 <code>volatile</code>을 붙였습니다. 여러 바이트 값을 한 번에 읽는 문제는 따로 다뤄야 한다고 문서에 적었습니다.</p></div></div></details>
   <details class="prob"><summary><i>04</i><b>Timer0 분주비: 문서 해석과 데이터시트 표가 다릅니다</b></summary><div class="body">
    <div><h4>증상</h4><p>코드의 "0.1초" 같은 시간 값이 실제와 맞는지 확실하지 않습니다.</p></div>
-   <div><h4>원인 후보</h4><p>저장소 문서는 ÷256(약 4 ms)으로 계산했습니다. ATmega128A 표에서는 0x0c가 ÷64(약 1 ms)로 해석되므로, 원본 코드의 분주비 설정 자체는 의도와 맞았을 가능성이 큽니다(실측 전).</p></div>
-   <div><h4>개선판 쪽</h4><p>개선판의 011 설정은 주석이 1 ms지만 ATmega128A 표로는 0.5 ms라서 PWM과 표시 시간이 의도보다 두 배 빠릅니다. 실측과 수정이 남아 있습니다.</p></div></div></details>
+   <div><h4>원인 후보</h4><p>저장소 문서는 ÷256(약 4 ms)으로 계산했습니다. ATmega128A를 가정하면 0x0c가 ÷64(약 1 ms)로 해석되므로, 원본 코드의 분주비 설정 자체는 의도와 맞았을 가능성이 큽니다(실측 전).</p></div>
+   <div><h4>개선판 쪽</h4><p>개선판의 011 설정은 주석이 1 ms지만 ATmega128A·16 MHz 가정에서는 0.5 ms입니다. 이 경우 PWM과 표시 시간이 의도보다 두 배 빠르므로, MCU 확인·실측 후 수정 여부를 판단해야 합니다.</p></div></div></details>
   <details class="prob"><summary><i>05</i><b>상태가 플래그 조합으로 흩어져 있습니다</b></summary><div class="body">
    <div><h4>증상</h4><p>코드 흐름을 따라가기 어렵습니다.</p></div>
    <div><h4>원인 후보</h4><p>st, right, left와 쌍으로 된 보조 플래그, start와 end 4개씩을 합친 17개 변수의 조합이 상태를 만들었습니다.</p></div>
@@ -323,7 +323,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
 <section class="deep dark" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c1"><h2>구조</h2>
 <h3 id="d1">하드웨어 구성</h3>
-  <p class="mute">핀 배치입니다. MCU는 ATmega128A(JMOD 보드, 당시 기억)입니다. 코드는 PORTA~PORTF, INT4~INT7, Timer0 등을 쓰는 16 MHz 8비트 AVR용입니다.<i class="ev rec">실행 기록</i></p>
+  <p class="mute">소스에서 확인한 핀 배치입니다. 당시 기억은 ATmega128A(JMOD 보드)이나 정확한 MCU 모델은 보존 소스로 확인되지 않습니다. 코드는 PORTA~PORTF, INT4~INT7, Timer0 등을 쓰며 F_CPU는 16 MHz로 정의했습니다.<i class="ev rec">코드 기록</i></p>
   <div class="scroll"><table><thead><tr><th>기능</th><th>핀</th><th>역할</th></tr></thead><tbody>
    <tr><td>IR 센서 1~4</td><td class="mono">PE4~PE7</td><td>라인 위치 감지 (개선판은 왼쪽 바깥 · 왼쪽 안쪽 · 오른쪽 안쪽 · 오른쪽 바깥 순으로 가정)</td></tr>
    <tr><td>모터</td><td class="mono">PF2 / PF3</td><td>좌우 모터 구동 신호</td></tr>
@@ -338,18 +338,18 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
    <tr><td>회전</td><td>한쪽 모터 OFF</td><td>좌우 PWM 차동</td></tr>
    <tr><td>결승 판정</td><td>end_1~4 누적 플래그</td><td>4센서 연속 3회</td></tr>
    <tr><td>종료 후</td><td>정지 실패 가능</td><td>FINISHED에서 반복 정지</td></tr>
-   <tr><td>Timer0 tick</td><td>약 1 ms (데이터시트 계산, 실측 전)</td><td>약 0.5 ms (데이터시트 계산, 실측 전)</td></tr>
+   <tr><td>Timer0 tick (ATmega128A·16 MHz 가정)</td><td>약 1 ms (계산값)</td><td>약 0.5 ms (계산값)</td></tr>
    <tr><td>공유 변수</td><td>volatile 없음</td><td>volatile 적용</td></tr>
    <tr><td>FND 변환</td><td>if / else if 체인</td><td>lookup table</td></tr>
    <tr><td>라인 이탈</td><td>별도 전략 없음</td><td>직전 방향 기반 재탐색</td></tr>
    <tr><td>실물 검증</td><td>출발→결승 주행 확인</td><td>재검증 필요</td></tr></tbody></table></div>
 </div>
 <div class="uh-cat" id="uh-c4"><h2>확인한 범위</h2>
-<p class="uh-more"> 사진·영상·회로도는 없고, MCU는 ATmega128A(JMOD 보드)입니다.</p>
+<p class="uh-more"> 사진·영상·회로도가 없고, 당시 기억은 ATmega128A(JMOD 보드)이나 정확한 MCU 모델은 미확인입니다.</p>
 <h3 id="d3">검증 범위 — 무엇이 확인됐고 무엇이 아닌가</h3>
   <div class="grid2">
    <div class="panel"><h4>확인된 것</h4><ul class="facts"><li>2024 원본이 실제 하드웨어에서 출발→결승 주행을 했다는 당시 기록</li><li>원본·개선 소스 전문을 직접 읽어 확인한 구조 차이(플래그, 모터 명령, Timer0 설정, volatile 유무, FND 표)</li><li>개선판의 FSM 규칙과 duty 값 (이 페이지 시연이 같은 규칙으로 계산)</li></ul></div>
-   <div class="panel"><h4>확인되지 않은 것</h4><ul class="facts"><li>2026 개선판의 실차 주행</li><li>센서 극성, PF2/PF3의 좌우 매핑, duty 최적값</li><li>Timer0 tick의 실측값 (데이터시트 계산: 원본 1 ms, 개선판 0.5 ms)</li><li>사진·영상·회로도 (없음)</li><li>2024 원본의 정지 실패가 어느 조건에서 얼마나 자주 났는지</li></ul></div>
+   <div class="panel"><h4>확인되지 않은 것</h4><ul class="facts"><li>2026 개선판의 실차 주행</li><li>센서 극성, PF2/PF3의 좌우 매핑, duty 최적값</li><li>정확한 MCU 모델, Timer0 tick 실측값 (ATmega128A·16 MHz 가정 계산: 원본 1 ms, 개선판 0.5 ms)</li><li>사진·영상·회로도 (없음)</li><li>2024 원본의 정지 실패가 어느 조건에서 얼마나 자주 났는지</li></ul></div>
   </div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
@@ -357,7 +357,7 @@ volatile uint16_t ms_count;</pre><p>ISR이 건드리는 값에 <code>volatile</c
   <div class="grid2">
    <div>
     <h4>개선판에서 더 고칠 점</h4>
-    <ul class="facts"><li>표시부의 <code>_delay_ms()</code> 때문에 센서 읽기 주기가 약 12 ms 이상이며, 연속 3회 결승선 판정에는 최소 약 36 ms 이상의 지연이 생겨 고속 주행 시 결승선을 지나칠 위험이 있습니다.</li><li>"연속 3회" 판정은 실제 시간이 아닌 루프 횟수 기준입니다.</li><li>Software PWM은 10단계입니다(1 ms tick 기준 약 100 Hz로 짰고, 데이터시트 표로는 그 두 배인 200 Hz).</li><li>센서 가중치와 PID는 넣지 않았습니다.</li><li>표시부는 타이머 기반 비차단 방식이 아닙니다.</li></ul>
+    <ul class="facts"><li>표시부의 <code>_delay_ms()</code> 때문에 센서 읽기 주기가 약 12 ms 이상이며, 연속 3회 결승선 판정에는 최소 약 36 ms 이상의 지연이 생겨 고속 주행 시 결승선을 지나칠 위험이 있습니다.</li><li>"연속 3회" 판정은 실제 시간이 아닌 루프 횟수 기준입니다.</li><li>Software PWM은 10단계입니다(1 ms tick 기준 약 100 Hz로 짰고, ATmega128A·16 MHz 가정 계산으로는 200 Hz).</li><li>센서 가중치와 PID는 넣지 않았습니다.</li><li>표시부는 타이머 기반 비차단 방식이 아닙니다.</li></ul>
    </div>
    <div>
     <h4>실차에서 다시 확인할 항목 (개선 노트 목록)</h4>

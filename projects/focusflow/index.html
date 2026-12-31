@@ -59,7 +59,7 @@
    <div><dd class="num"><b>10</b></dd><dt>Backend 테스트<small>96% 커버리지 </small></dt></div>
    <div><dd class="num"><b>9</b></dd><dt>Frontend 테스트<small>100% 라인 커버리지 </small></dt></div>
    <div><dd class="num"><b>15</b></dd><dt>REST 메서드 라우트<small><code>/api/v1</code> 아래 5개 라우터의 14개 + <code>/health</code></small></dt></div>
-   <div><dd class="num"><b>5</b></dd><dt>SQLite 테이블<small>모든 데이터 테이블이 <code>user_id</code>로 연결</small></dt></div>
+   <div><dd class="num"><b>5</b></dd><dt>SQLite 테이블<small>사용자별 데이터는 <code>user_id</code>로 연결</small></dt></div>
   </dl>
   <div class="grid2 facts">
    <div class="panel">
@@ -88,7 +88,7 @@
   <div class="grid4 decide">
    <article class="panel"><span class="no">1</span><h4>절대 종료 시각</h4><p>남은 시간을 <code>targetEnd − Date.now()</code>로 매번 계산합니다. 탭이 느려져도 오차가 쌓이지 않습니다.</p><a href="#s2">드리프트 비교</a></article>
    <article class="panel"><span class="no">2</span><h4>서버 측 세션</h4><p>브라우저에 JWT를 두지 않습니다. 무작위 토큰은 HttpOnly 쿠키에만 담고 DB에는 SHA-256 해시만 저장합니다.</p><a href="#s3">인증 흐름</a></article>
-   <article class="panel"><span class="no">3</span><h4>모든 쿼리에 <code>user_id</code></h4><p>리소스 ID만으로 찾지 않습니다. 소유자가 아니면 <code>404</code>를 돌려 존재 여부도 숨깁니다.</p><a href="#s4">격리 시연</a></article>
+   <article class="panel"><span class="no">3</span><h4>Task·집중 세션 소유권 검사</h4><p>리소스 ID만으로 찾지 않습니다. 소유자가 아니면 <code>404</code>를 돌려 존재 여부도 숨깁니다.</p><a href="#s4">격리 시연</a></article>
    <article class="panel"><span class="no">4</span><h4>상태 범위 분리</h4><p>250 ms마다 바뀌는 시계 상태를 타이머 컴포넌트 안에 가두어 일정·통계 화면이 다시 그려지지 않게 했습니다.</p><a href="#d2">상태 관리</a></article>
   </div>
 
@@ -325,7 +325,7 @@ void onComplete({ ... }).finally(() =&gt;
      <tr><td>토큰 탈취(XSS)</td><td>세션 토큰은 HttpOnly 쿠키에만 존재</td><td>로그인 라우터</td></tr>
      <tr><td>DB 유출</td><td>세션 토큰은 SHA-256 해시로만 저장</td><td>보안 모듈</td></tr>
      <tr><td>CSRF</td><td>상태 변경 시 헤더·쿠키·세션 저장값 3자 일치</td><td><code>dependencies.py</code></td></tr>
-     <tr><td>남의 데이터 접근</td><td>모든 쿼리에 <code>user_id</code> 조건, 없으면 404</td><td><code>routers/*</code></td></tr>
+     <tr><td>남의 데이터 접근</td><td>Task·집중 세션 조회에 <code>user_id</code> 조건, 소유하지 않으면 404</td><td><code>routers/*</code></td></tr>
      <tr><td>무차별 대입·과다 요청</td><td>로그인 분당 8회, 전체 API 분당 180회 제한(클라이언트 주소별, 메모리)</td><td><code>rate_limit.py</code></td></tr>
      <tr><td>SQL 삽입</td><td>명시적 SQL과 bound parameter, Pydantic 입력 검증</td><td><code>routers/*</code>, <code>schemas.py</code></td></tr>
      <tr><td>대용량·브라우저 악용</td><td>본문 1 MiB 제한, CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy</td><td><code>main.py</code></td></tr>

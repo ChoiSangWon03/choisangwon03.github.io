@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 시간순 기록, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.">
+<meta name="description" content="Claude Code 세션 기록은 긴 JSONL 파일이라 사람이 읽기 어렵습니다. 이 앱은 세션 파일을 목록, 파일·기록 순서, 이벤트 상세로 보여 주고, 기록 속 명령은 실행하지 않습니다.">
 <title>Agent Session Studio | 최상원</title>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
 <link rel="stylesheet" href="../../assets/css/pf-base.css?v=silver1">
@@ -63,7 +63,7 @@
   <div class="uh-txt">
    <div class="eyebrow">Agent Session Studio · Electron · React · TypeScript · Vite · Node.js</div>
    <h1>Claude Code 세션 기록을 읽기 쉬운 화면으로 보여 주는 앱</h1>
-   <p class="uh-sub">Agent Session Studio는 긴 JSONL 형식의 Claude Code 세션 기록을 목록, 시간순 타임라인, 이벤트 상세로 정리해 보여 주는 읽기 전용 Electron 앱입니다. 기록 속 명령은 실행하지 않습니다.</p>
+   <p class="uh-sub">Agent Session Studio는 긴 JSONL 형식의 Claude Code 세션 기록을 목록, 파일·기록 순서 타임라인, 이벤트 상세로 정리해 보여 주는 읽기 전용 Electron 앱입니다. 기록 속 명령은 실행하지 않습니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
   </div>
   <figure class="hfig"><img src="media/session-studio.png" alt="실제 Electron 창의 목록, 타임라인, 상세 (합성 데이터)"><figcaption><b>앱 창.</b> 목록, 타임라인, 상세를 합성 데이터로 띄운 Electron 창입니다.<span class="ev-line"><i class="ev">실행 기록</i></span> <a href="media/session-studio.png" target="_blank" rel="noopener">원본 화면 확대 (1859 × 974)</a></figcaption></figure>
@@ -86,7 +86,7 @@
  <li>렌더러는 <code>contextIsolation: true</code>, <code>sandbox: true</code>, <code>nodeIntegration: false</code>, <code>webviewTag: false</code>로 격리했습니다. <code>file:</code>·<code>devtools:</code> 외 네트워크 요청과 팝업·내비게이션도 메인 프로세스에서 차단합니다.</li>
  <li><code>preload.cts</code>는 <code>window.archive</code>에 <code>chooseLibrary</code>, <code>openSession(id)</code>, <code>sample</code> 3개 IPC 메서드만 노출합니다. 렌더러에는 일반 파일·셸·네트워크 API가 없습니다.</li>
  <li><code>SessionLibrary</code>는 사용자가 고른 폴더에서 심볼릭 링크와 보호 경로(<code>.ssh</code>·<code>.aws</code>·<code>.codex</code>·<code>credentials</code> 등)를 건너뛰고 깊이 1까지 UUID 이름의 <code>.jsonl</code> 파일만 탐색해 불투명 <code>randomUUID()</code> ID를 부여합니다. 임의 경로 요청은 거부하며, 열기 직전 <code>realpath</code>와 <code>dev</code>·<code>ino</code>를 다시 확인합니다.</li>
- <li>파서(<code>parse.ts</code>)는 파일 <code>64 MiB</code>, 한 줄 <code>2 MiB</code>, 최대 <code>200,000</code>줄·<code>100,000</code>이벤트, 이벤트당 <code>16,000</code>자·전체 <code>16 MiB</code> 텍스트 상한 안에서 줄 단위로 읽습니다. 한 메시지의 여러 블록을 분리하고 <code>user</code> 기록 안의 <code>tool_result</code>를 실제 사용자 입력과 구분합니다.</li>
+ <li>파서(<code>parse.ts</code>)는 파일 <code>64 MiB</code>, 한 줄 <code>2,097,152</code> UTF-16 코드 단위, 최대 <code>200,000</code>줄·<code>100,000</code>이벤트, 이벤트당 <code>16,000</code>·전체 <code>16,777,216</code> UTF-16 코드 단위의 텍스트 상한 안에서 줄 단위로 읽습니다. 한 메시지의 여러 블록을 분리하고 <code>user</code> 기록 안의 <code>tool_result</code>를 실제 사용자 입력과 구분합니다.</li>
  <li><code>history-suppression</code> 마커가 있으면 본문 표시를 비우고, 손상·초과 줄은 원문을 복사하지 않은 채 <code>unknown</code> 이벤트로 기록합니다. 명령 문자열은 기록으로만 표시하며 실행 사실로 해석하지 않습니다.</li>
 </ul>
 
@@ -110,7 +110,7 @@
   <div class="as-static-item"><strong>1. Renderer · Preload 격리</strong><p>sandbox·contextIsolation을 켜고 nodeIntegration·webviewTag를 끕니다. window.archive의 3개 메서드만 노출하고 file:·devtools: 외 네트워크 요청을 차단합니다.</p></div>
   <div class="as-static-item"><strong>2. Main IPC 검증</strong><p>ipcMain.handle에서 요청 발신자가 메인 창(webContents·mainFrame)과 trustedUrl인지 검증하고, 단일 실행 busy 잠금으로 동시 읽기를 막습니다.</p></div>
   <div class="as-static-item"><strong>3. 불투명 ID · 경계 읽기</strong><p>탐색한 UUID .jsonl 파일에만 randomUUID() ID를 부여해 임의 경로 입력을 차단합니다. 열기 시 realpath와 dev·ino를 재확인하고 64 MiB 상한으로 청크 읽기합니다.</p></div>
-  <div class="as-static-item"><strong>4. JSONL 파서 · 블록 분리</strong><p>줄 단위 스캔(2 MiB/줄, 100,000 이벤트 상한)으로 user_message와 tool_result, assistant_message와 tool_call을 분리하며, history-suppression 마커와 파일 순서를 유지합니다.</p></div>
+  <div class="as-static-item"><strong>4. JSONL 파서 · 블록 분리</strong><p>줄 단위 스캔(2,097,152 UTF-16 코드 단위/줄, 100,000 이벤트 상한)으로 user_message와 tool_result, assistant_message와 tool_call을 분리하며, history-suppression 마커와 파일 순서를 유지합니다.</p></div>
  </div>
  <p class="note ev-line"><i class="ev">설명용 그림</i></p>
 </div>
@@ -122,7 +122,7 @@
 <div class="blk" id="d1"><h3>확인한 것</h3><ul><li>합성 데이터로 단위 시험 21/21, 실제 Electron UI 점검 21/21을 통과했습니다(<code>evidence/ui-smoke.json</code>).</li><li><code>typecheck</code>·<code>lint</code>·<code>main-compile</code>·<code>build</code>가 모두 오류 0건으로 통과했습니다(<code>evidence/verification.json</code>).</li><li>UI 점검에서 렌더러 오류·HTTP/WS 요청 0건과 선택한 파일 바이트·mtime 무변경(읽기 전용)을 확인했습니다.</li></ul><p class="note ev-line"><i class="ev">실행 기록</i></p></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div class="blk" id="d2"><ul><li>실제 개인 세션 파일과의 호환은 아직 확인하지 않았습니다.</li><li>비밀값 가리기는 알려진 형식(<code>sk-</code>, <code>ghp_</code>, <code>Bearer</code> 등)만 처리하는 보조 기능입니다.</li><li>대용량 기록에서의 화면 반응은 아직 확인하지 않았습니다.</li></ul></div>
+<div class="blk" id="d2"><ul><li>실제 개인 세션 파일과의 호환은 아직 확인하지 않았습니다.</li><li>실제 OS 폴더 선택 대화상자는 미검증입니다. 자동 시험에서는 선택 결과만 대신 주입했습니다.</li><li>비밀값 가리기는 알려진 형식(<code>sk-</code>, <code>ghp_</code>, <code>Bearer</code> 등)만 처리하는 보조 기능입니다.</li><li>대용량 기록에서의 화면 반응은 아직 확인하지 않았습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <p>1인 · AI 활용</p>
@@ -157,8 +157,8 @@
     },
     {
       title: '4. JSONL 줄 단위 파서 · 블록 분리',
-      desc: 'parseTranscript는 전체 split 없이 줄 단위로 스캔하며 2 MiB/줄, 200,000줄, 100,000이벤트, 16,000자/이벤트(총 16 MiB) 상한을 적용합니다. user 내 tool_result와 사용자 입력을 구분하고, history-suppression 마커와 파일 순서를 그대로 유지합니다.',
-      meta: ['src/adapters/claude/parse.ts', '100,000 이벤트 · 16 MiB 텍스트 상한', '명령 텍스트 실행 없음 · 패턴 기반 보조 가리기']
+      desc: 'parseTranscript는 전체 split 없이 줄 단위로 스캔하며 2,097,152 UTF-16 코드 단위/줄, 200,000줄, 100,000이벤트, 이벤트당 16,000·전체 16,777,216 UTF-16 코드 단위 상한을 적용합니다. user 내 tool_result와 사용자 입력을 구분하고, history-suppression 마커와 파일 순서를 그대로 유지합니다.',
+      meta: ['src/adapters/claude/parse.ts', '100,000 이벤트 · 16,777,216 UTF-16 코드 단위 텍스트 상한', '명령 텍스트 실행 없음 · 패턴 기반 보조 가리기']
     }
   ];
   var btns = Array.prototype.slice.call(walk.querySelectorAll('.as-tabs button'));

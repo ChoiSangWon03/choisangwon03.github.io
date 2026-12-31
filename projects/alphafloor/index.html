@@ -131,7 +131,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="uh-txt">
    <div class="eyebrow">AlphaFloor · 소프트웨어·AI · React · TypeScript · Node.js / Express · Ollama</div>
    <h1>시장 데이터와 로컬 LLM 에이전트로 만든 주식 리서치 도구</h1>
-   <p class="uh-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 그 근거만 보고 의견을 냅니다.</p>
+   <p class="uh-sub">미국 주식 티커를 입력하면 Alpaca Basic IEX 시세와 SEC EDGAR의 공시·재무 자료, 무료 뉴스를 출처가 붙은 근거 묶음(Evidence Package)으로 묶습니다. 로컬 Ollama 모델로 동작하는 전문 에이전트 9개와 ATLAS는 근거 묶음과 분석용 요약 정보를 바탕으로 의견을 냅니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
   </div>
   <figure class="hfig">
@@ -207,7 +207,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene dim" id="agents" data-t="에이전트 역할"><div class="wrap">
  
  <h3 class="uh-h">열 개의 역할, 같은 근거</h3>
- <p>9개 전문 에이전트는 같은 근거 묶음을 받아 각자의 관점만 담당하고, ATLAS는 검증을 통과한 전문 결과를 종합합니다. 역할 표는 <code>docs/AGENTS.md</code>와 서버의 역할 규칙(<code>roleRules</code>)을 따랐습니다.</p>
+ <p>9개 전문 에이전트는 같은 근거 묶음을 받아 각자의 관점만 담당하고, ATLAS에는 9개 전문 결과와 각 검증 상태를 함께 전달하고, 검증 통과가 5개 미만이면 최종 판단을 보류하고 확신도를 0으로 제한합니다. 역할 표는 <code>docs/AGENTS.md</code>와 서버의 역할 규칙(<code>roleRules</code>)을 따랐습니다.</p>
  <div class="agtools"><div class="seg" id="agSeg" role="group" aria-label="주요 근거로 거르기"></div><span class="small mute">문서의 "주요 근거" 기준으로 표를 거릅니다.</span></div>
  <div class="scroll"><table class="stack agents"><thead><tr><th>에이전트</th><th>역할</th><th>주요 근거</th><th>비고</th></tr></thead><tbody id="agBody"></tbody></table></div>
  <p class="note"><b>VERIFY는 캐릭터가 아닙니다.</b> 별도 LLM이 아니라, 에이전트가 낸 근거 ID를 서버가 검사하는 검증 계층입니다. 코드에서는 모델 응답을 받는 단계에서 모든 finding을 확인합니다.</p>
@@ -354,7 +354,7 @@ const F={
  req:{n:'① 분석 요청',on:['ui','st','api','or','env'],s:['사용자가 ticker·성향을 입력하면 클라이언트가 <code>POST /api/analyses</code> 호출','서버가 데이터 제공처 상태를 확인하고, Live 설정이 불완전하면 <code>503 CONFIGURATION_REQUIRED</code>로 거절','설정이 맞으면 <code>generateLive</code>가 분석을 조립','응답을 기다리는 동안 클라이언트는 경과 시간 기반 진행 표현을 그림(서버 이벤트 아님)']},
  collect:{n:'② 근거 수집',on:['or','alp','sec','env'],s:['Alpaca 스냅샷·일봉·뉴스 조회 — 실패하면 분석 중단(Mock 전환 없음)','SEC 공시·XBRL 조회 — 실패해도 "데이터 공백"으로 기록하고 계속','두 출처의 항목을 하나의 Evidence Package로 합침','"거시경제 데이터 미연결" 등 공백 목록을 함께 구성']},
  agents:{n:'③ 에이전트 분석',on:['or','ol','oll'],s:['9개 역할을 병렬로 요청하되 큐가 동시 실행을 2개로 제한','각 요청: 역할 프롬프트 + Evidence Package(앞 24개) + 요약 컨텍스트, JSON Schema 출력','요청당 90초 시간 제한, 2회 시도. 실패한 역할은 확신도 0의 INSUFFICIENT_DATA','응답 안의 finding마다 근거 ID를 allowlist와 대조(VERIFY)']},
- final:{n:'④ ATLAS·저장',on:['or','ol','oll','sto','json','ui'],s:['검증 통과 전문 결과가 5개 미만이면 ATLAS는 판단 보류','충분하면 ATLAS가 같은 방식으로 종합(이 결과도 같은 검증을 거침)','완성된 분석을 로컬 JSON으로 저장하고 클라이언트에 반환','화면은 에이전트별 보고서와 ATLAS 패널로 렌더링']}};
+ final:{n:'④ ATLAS·저장',on:['or','ol','oll','sto','json','ui'],s:['9개 전문 결과와 각 검증 상태를 ATLAS에 함께 전달해 종합','ATLAS 결과도 근거 ID 검증을 거치며, 전문 결과 검증 통과가 5개 미만이면 최종 판단 보류·확신도 0','완성된 분석을 로컬 JSON으로 저장하고 클라이언트에 반환','화면은 에이전트별 보고서와 ATLAS 패널로 렌더링']}};
 let flow='req';
 $('flowSeg').innerHTML=Object.entries(F).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k===flow}">${v.n}</button>`).join('');
 $('lay').innerHTML=COLS.map(([t,ns])=>`<div class="col"><b>${esc(t)}</b>${ns.map(n=>`<div class="nd" data-n="${n[0]}">${esc(n[1])}<small>${esc(n[2])}</small></div>`).join('')}</div>`).join('');
@@ -373,7 +373,7 @@ const AG=[['MOAT','사업 경쟁력 · 사업 모델과 경쟁 우위','공시',
 ['PULSE','투자 심리','시세·뉴스','가격·거래량·뉴스 흐름','mkt news'],
 ['CHART','기술적 분석','시세','실제 일봉 OHLCV 정량지표','mkt'],
 ['GUARD','리스크 관리 · 반대 논리','누락·출처','약한 출처·누락·회계·규제·가격 위험 점검','all'],
-['ATLAS','수석 투자 책임자 · 최종 종합','검증된 결과','검증 통과 전문 결과만 종합. 5개 미만이면 보류','atlas']];
+['ATLAS','수석 투자 책임자 · 최종 종합','9개 전문 결과와 검증 상태','전체 결과와 검증 상태를 전달. 통과 5개 미만이면 판단 보류·확신도 0','atlas']];
 const FILT=[['all','전체'],['mkt','시세·OHLCV'],['fin','재무'],['disc','공시'],['news','뉴스']];
 let fl='all';
 $('agSeg').innerHTML=FILT.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===fl}">${n}</button>`).join('');

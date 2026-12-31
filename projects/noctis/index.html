@@ -33,7 +33,7 @@
 .dgm .b rect{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.dgm .b.k rect{fill:var(--cobalt-bg);stroke:var(--cobalt)}
 .dgm text{font:12.5px var(--sans);fill:var(--ink)}.dgm text.m{font:11px var(--mono);fill:var(--ink2)}.dgm .w{stroke:var(--ink2);stroke-width:1.8;fill:none}
 .ev-t td:first-child{width:34%}
-/* 페이지 전용: 두 카메라 3단계 렌더 패스 + 5상태 단계 선택 */
+/* 페이지 전용: 두 카메라 3단계 렌더 패스 + 5개 탐험 단계 선택 */
 .rp-bar,.st-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .rp-tabs,.st-tabs,.rp-nav{display:flex;flex-wrap:wrap;gap:6px}
 .rp-tabs button,.rp-nav button,.st-tabs button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:7px 13px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;min-height:38px;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
@@ -102,9 +102,9 @@
    <p class="uh-sub">NOCTIS는 우주선 실내(미터 단위)와 거대한 천체(표시 축척)의 거리 규모를 분리하고, 같은 시선과 시야각을 가진 두 카메라로 한 화면을 합성하는 1인칭 우주 탐험 프로토타입입니다. 조종석에서 에어록을 통과해 EVA(선외 활동) 후 복귀하며, 같은 가상 항성계의 궤도와 이심률을 관측하는 모드도 포함합니다.</p>
    <p class="uh-who">1인 · AI 활용</p>
   </div>
-  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/expedition-start.jpg" alt="NOCTIS 시작 화면: 조종석 창밖의 행성과 BEGIN EXPEDITION 버튼" data-cap="실제 브라우저에서 캡처한 NOCTIS 시작 화면입니다."></div><figcaption><i class="ev rec">실행 기록</i> <b>시작 화면.</b> 기존 시작 화면입니다. 별도로 기존 빌드의 조종석·관측·선외 활동 화면을 추가 확보했습니다.</figcaption></figure>
+  <figure class="hfig"><div class="plate"><img class="zoomable" src="media/noctis-observation.png" alt="NOCTIS 실제 관측 모드: 고리 행성과 궤도 실험 UI" data-cap="2026-12-31 기존 빌드 관측 모드 실제 실행 캡처(Chromium 1440×900, 자동 UI 입력)."></div><figcaption><i class="ev rec">실행 기록</i> <b>관측 모드.</b> 기존 빌드에서 자동 UI 입력으로 촬영했습니다. 시작·조종석·선외 활동 화면은 아래에서 볼 수 있습니다.</figcaption></figure>
  </div>
- <dl class="uh-stats"><div><dt>최종 테스트 통과 수(앞 단계 59개 + 추가 40개)</dt><dd>99 / 99</dd></div><div><dt>실내(미터)와 천체(표시 축척) 분리</dt><dd>2 카메라</dd></div><div><dt>Kepler 이심률 허용 범위</dt><dd>0 ~ 0.6</dd></div><div><dt>조종석 · 실내 이동 · 에어록 · EVA · 복귀</dt><dd>5 상태</dd></div></dl>
+ <dl class="uh-stats"><div><dt>최종 테스트 통과 수(앞 단계 59개 + 추가 40개)</dt><dd>99 / 99</dd></div><div><dt>실내(미터)와 천체(표시 축척) 분리</dt><dd>2 카메라</dd></div><div><dt>Kepler 이심률 허용 범위</dt><dd>0 ~ 0.6</dd></div><div><dt>조종석 · 실내 이동 · 에어록 · EVA · 복귀</dt><dd>5 탐험 단계</dd></div></dl>
  <p class="uh-cap">99개 테스트와 오프라인 왕복 주행은 컨트롤러 입력 기반 검증이며, 브라우저 전체 게임 플레이 및 GPU 성능 검증과는 구분됩니다.</p>
 </div>
 </section>
@@ -205,7 +205,7 @@
 </div>
 
 <div class="blk" id="systems">
- <h3>구성과 5상태 흐름</h3>
+ <h3>구성과 5개 탐험 단계</h3><p class="small">탐험 여정을 5단계로 묶어 설명합니다. 내부 상태에는 에어록 감압·재가압 및 복귀 상태가 별도로 포함됩니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>구성</th><th>역할</th></tr></thead><tbody>
   <tr><td data-l="구성">flight.ts</td><td data-l="역할">좌석·보행·에어록·EVA·복귀 상태 전이, 충돌, 상대 속도를 처리합니다.</td></tr>
   <tr><td data-l="구성">flight-space.ts · orbital.ts</td><td data-l="역할">천체 프레임과 로컬 위치 변환, Kepler 궤도 계산을 담당합니다.</td></tr>
@@ -216,7 +216,7 @@
 
  <div class="tool" id="stateTool">
   <div class="hd">
-   <b>탐험 5상태 단계 보기</b>
+   <b>탐험 5개 단계 보기</b>
    <span class="ev">설명용 그림</span>
   </div>
   <div class="st-bar">
@@ -243,7 +243,7 @@
 </div>
 </div></section>
 
-<section class="scene" id="recent-execution-evidence"><div class="wrap"><div class="blk"><h3>추가로 확인한 실제 실행 기록</h3><p>기존 dist를 격리 복사하여 Chromium 1440×900에서 실제 UI 버튼·키 자동 입력으로 촬영한 화면입니다. 새 빌드나 실측 GPU 성능 검증은 아닙니다.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px"><figure style="margin:0"><div class="plate"><a href="media/noctis-observation.png" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/noctis-observation.png" alt="기존 빌드 · 관측 모드" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 빌드 · 관측 모드 · <a href="media/noctis-observation.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure><figure style="margin:0"><div class="plate"><a href="media/noctis-cockpit.png" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/noctis-cockpit.png" alt="기존 빌드 · 조종석" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 빌드 · 조종석 · <a href="media/noctis-cockpit.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure><figure style="margin:0"><div class="plate"><a href="media/noctis-eva.png" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/noctis-eva.png" alt="기존 빌드 · EVA 선외 활동" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 빌드 · EVA 선외 활동 · <a href="media/noctis-eva.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure></div></div></div></section>
+<section class="scene" id="recent-execution-evidence"><div class="wrap"><div class="blk"><h3>추가로 확인한 실제 실행 기록</h3><p>기존 dist를 격리 복사하여 Chromium 1440×900에서 실제 UI 버튼·키 자동 입력으로 촬영한 화면입니다. 새 빌드나 실측 GPU 성능 검증은 아닙니다.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px"><figure style="margin:0"><div class="plate"><a href="media/expedition-start.jpg" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/expedition-start.jpg" alt="기존 NOCTIS 시작 화면: 조종석 창밖 행성과 BEGIN EXPEDITION 버튼" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 시작 화면 · <a href="media/expedition-start.jpg" target="_blank" rel="noopener">원본 확대</a></figcaption></figure><figure style="margin:0"><div class="plate"><a href="media/noctis-cockpit.png" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/noctis-cockpit.png" alt="기존 빌드 · 조종석" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 빌드 · 조종석 · <a href="media/noctis-cockpit.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure><figure style="margin:0"><div class="plate"><a href="media/noctis-eva.png" target="_blank" rel="noopener"><img style="width:100%;height:auto;object-fit:contain" src="media/noctis-eva.png" alt="기존 빌드 · EVA 선외 활동" loading="lazy"></a></div><figcaption><i class="ev">실행 기록</i> 기존 빌드 · EVA 선외 활동 · <a href="media/noctis-eva.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure></div></div></div></section>
 <section class="scene" id="deep" data-t="기술 상세"><div class="wrap"><div class="lvl"><b>LEVEL 03</b>기술 상세</div>
 <div class="uh-cat" id="uh-c3"><h2>문제와 해결</h2>
 <div class="blk" id="problems">

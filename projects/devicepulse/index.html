@@ -78,6 +78,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 .badge[data-s=WARNING]{border-color:var(--ink);color:var(--ink)}
 .badge[data-s=ERROR]{border-color:var(--verm);color:var(--verm);background:var(--verm-bg)}
 .badge[data-s=OFFLINE]{border-style:dashed}
+.badge[data-s=INPUT_ERROR]{border-color:var(--verm);color:var(--verm);background:var(--verm-bg);font-size:16px}
 .why{margin:0;padding-left:1.1em;font-size:15px}.why li{margin:2px 0}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
 /* screens */
@@ -187,7 +188,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
 <section class="scene" id="timeline" data-t="상태 전이"><div class="wrap">
  
  <h3 class="uh-h">OFFLINE에서 WARNING으로: 한 장치의 80초</h3>
- <p>가상 장치 한 대가 정상으로 동작하다가 통신이 끊기고 다시 돌아오는 과정입니다. 슬라이더를 움직이면 그 시각의 판정과 그때까지 쌓인 이벤트가 나옵니다. 20초 동안 수신이 없으면 오프라인으로 보고, 2초마다 점검하며, 상태가 바뀔 때만 이벤트를 남깁니다. 이 값들은 소스에서 읽었습니다.</p>
+ <p>가상 장치 한 대가 정상으로 동작하다가 통신이 끊기고 다시 돌아오는 과정입니다. 슬라이더를 움직이면 그 시각의 판정과 그때까지 쌓인 이벤트가 나옵니다. 마지막 수신 후 20초를 초과한 장치를 점검 시 오프라인으로 판정하며, 백그라운드 점검 주기는 2초이고, 상태가 바뀔 때만 이벤트를 남깁니다. 이 값들은 소스에서 읽었습니다.</p>
  <div class="tl">
   <div class="hd"><b>가상 장치 1대 · 5초 간격 전송</b><span class="explain">시뮬레이션</span></div>
   <div class="ctl">
@@ -198,7 +199,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="tlsvg"><svg id="tlsvg" viewBox="0 0 760 176" role="img" aria-label="80초 동안 정상, 통신 중단 후 오프라인, 복귀 후 서버 판정 상태가 이어지는 타임라인. 슬라이더 위치가 세로선으로 표시됩니다"></svg></div>
   <div class="tlst"><div class="badge" id="tbadge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="tlwhy"></ul></div>
   <ul class="evl" id="evl" style="margin-top:12px" aria-label="그 시각까지의 이벤트"></ul><div id="tlx"></div>
-  <noscript><p class="note">JavaScript가 꺼져 있어 타임라인을 표시하지 못했습니다. 요약: 마지막 수신 후 20초가 지나 다음 2초 주기 점검에서 OFFLINE(<code>device_offline</code>), 복귀하면 새 상태가 무엇이든 <code>communication_restored</code> 1건이 기록됩니다.</p></noscript>
+  <noscript><p class="note">JavaScript가 꺼져 있어 타임라인을 표시하지 못했습니다. 요약: 마지막 수신 후 20초를 초과한 다음 점검에서 OFFLINE(<code>device_offline</code>), 복귀하면 새 상태가 무엇이든 <code>communication_restored</code> 1건이 기록됩니다.</p></noscript>
  </div>
  <p class="note"><b>OFFLINE에서 복귀하면 새 상태가 WARNING이어도 <code>telemetry_warning</code>이 아니라 <code>communication_restored</code> 이벤트 1건이 남습니다</b>(메시지에 새 상태가 들어갑니다). 점검 주기의 시작 위상은 짝수 초로 가정했으며 실제로는 최대 2초 차이가 납니다. 이 시뮬레이션은 <code>service.py</code>의 규칙을 옮긴 것이며 실행 기록이 아닙니다.</p>
 </div></section>
@@ -218,12 +219,12 @@ article h2+p{color:var(--ink2);max-width:66ch}
   <div class="hd"><b>설명용 상태 판정 계산기</b><span class="explain">설명용 그림</span></div>
   <div class="presets" id="presets" role="group" aria-label="예시 입력"></div>
   <div class="cin">
-   <label>온도 (°C)<input type="number" id="cT" step="0.1" value="36.4"></label>
-   <label>전압 (V)<input type="number" id="cV" step="0.01" value="3.31"></label>
-   <label>RSSI (dBm)<input type="number" id="cR" step="1" value="-55"></label>
+   <label>온도 (°C)<input type="number" id="cT" min="-80" max="200" step="any" value="36.4"></label>
+   <label>전압 (V)<input type="number" id="cV" min="0" max="60" step="any" value="3.31"></label>
+   <label>RSSI (dBm)<input type="number" id="cR" min="-127" max="0" step="1" value="-55"></label>
    <label>장치가 보고한 status<select id="cS"><option value="">(보내지 않음)</option><option>NORMAL</option><option>WARNING</option><option>ERROR</option></select></label>
    <label class="chk"><input type="checkbox" id="cE">error_code 있음 (예: SENSOR_FAULT)</label>
-   <label class="chk"><input type="checkbox" id="cO">20초 이상 수신 없음</label>
+   <label class="chk"><input type="checkbox" id="cO">20초 초과 수신 없음</label>
   </div>
   <div class="out"><div class="badge" id="badge" data-s="NORMAL" aria-live="polite">NORMAL</div><ul class="why" id="why"></ul></div>
  </div>
@@ -351,7 +352,7 @@ secs.forEach(s=>spy.observe(s));
 
 /* architecture explorer (설명용) */
 const COLS=[['장치 측',[['sim','device_simulator.py','가상 장치 5대 · 스레드 5개 (시뮬레이션)'],['mcu','ESP32 / STM32','미구현 · 같은 API 규칙을 쓰도록 설계만',1]]],
- ['FastAPI /api/v1',[['val','models.py','Pydantic 엄격 검증'],['eng','service.py','서버 상태 판정 · 이벤트 생성'],['mon','offline monitor','main.py · 20초 무수신 → OFFLINE']]],
+ ['FastAPI /api/v1',[['val','models.py','Pydantic 엄격 검증'],['eng','service.py','서버 상태 판정 · 이벤트 생성'],['mon','offline monitor','main.py · 무수신 20초 초과 → OFFLINE']]],
  ['SQLite (WAL)',[['dev','devices','최신 스냅샷'],['tel','telemetry','추가 전용 이력'],['evt','events','상태 전환 기록']]],
  ['브라우저',[['dash','dashboard.js','5초마다 GET /devices'],['det','detail.js','이력 120건 · 이벤트 30건 · Canvas']]]];
 const F={
@@ -370,10 +371,10 @@ $('flowSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(
 const T={wt:60,et:80,wv:3.10,ev:2.90,wr:-85};
 const P=[['Device-01 · 정상',36.4,3.31,-55,0,0],['Device-02 · 과열 경고',65.7,3.27,-62,0,0],['Device-03 · 오류',84.2,3.22,-68,1,0],['Device-05 · 약한 신호',38.1,3.29,-88,0,0],['Device-04 · 무수신',35.7,3.29,-68,0,1]];
 $('presets').innerHTML=P.map((p,i)=>`<button type="button" class="btn" data-i="${i}">${esc(p[0])}</button>`).join('');
-const calc=()=>{const t=parseFloat($('cT').value),v=parseFloat($('cV').value),r=parseFloat($('cR').value),e=$('cE').checked,o=$('cO').checked;
+const calc=()=>{const t=$('cT').valueAsNumber,v=$('cV').valueAsNumber,r=$('cR').valueAsNumber,e=$('cE').checked,o=$('cO').checked;
  let s='NORMAL';const w=[];
- if(o){s='OFFLINE';w.push('20초 이상 텔레메트리를 받지 못했습니다.')}
- else if([t,v,r].some(Number.isNaN)){s='NORMAL';w.push('값을 입력하세요')}
+ if(o){s='OFFLINE';w.push('마지막 수신 후 20초를 초과한 상태에서 점검했다고 가정합니다. 새 텔레메트리는 없는 상태입니다.')}
+ else if(![t,v,r].every(Number.isFinite)||t < -80||t > 200||v < 0||v > 60||!Number.isInteger(r)||r < -127||r > 0){s='INPUT_ERROR';w.push('온도 -80~200°C, 전압 0~60V, RSSI -127~0 정수를 입력하세요. 실제 API는 허용 범위 밖·누락 입력을 422로 거부합니다.')}
  else{
   const er=[],wr=[];
   if(e)er.push('error_code가 있습니다.');
@@ -386,7 +387,7 @@ const calc=()=>{const t=parseFloat($('cT').value),v=parseFloat($('cV').value),r=
   else if(wr.length){s='WARNING';w.push(...wr)}
   else w.push('경고·오류 조건이 없습니다.')}
  const rep=$('cS').value;
- if(rep)w.push(`장치가 보고한 status(${rep})는 저장만 하고 판정에는 쓰지 않습니다.`);
+ if(rep&&s!=='INPUT_ERROR'&&s!=='OFFLINE')w.push(`장치가 보고한 status(${rep})는 저장만 하고 판정에는 쓰지 않습니다.`);
  $('badge').dataset.s=s;$('badge').textContent=s;$('why').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('')};
 ['cT','cV','cR','cS','cE','cO'].forEach(id=>$(id).addEventListener('input',calc));
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];$('cT').value=p[1];$('cV').value=p[2];$('cR').value=p[3];$('cE').checked=!!p[4];$('cO').checked=!!p[5];calc()});

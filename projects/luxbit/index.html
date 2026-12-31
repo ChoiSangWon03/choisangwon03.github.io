@@ -46,7 +46,7 @@ figcaption .ev::before{background:#6ea0dc}
 .vlc-btn[aria-pressed=true],.vlc-btn.on{background:#6ea0dc;color:#0b111a;border-color:#6ea0dc}
 .vlc-stage-wrap{border:1px solid var(--rule);border-radius:12px;background:#0b0d12;padding:12px;overflow:hidden}
 .vlc-svg{display:block;width:100%;height:auto}
-.vlc-svg .v-node{cursor:pointer}
+.vlc-svg .v-node{cursor:default}
 .vlc-svg .v-node rect{fill:#141820;stroke:#353c48;stroke-width:1.6;transition:fill .2s ease,stroke .2s ease}
 .vlc-svg .v-node:hover rect,.vlc-svg .v-node:focus-visible rect{stroke:#6ea0dc}
 .vlc-svg .v-node.active rect{fill:#152336;stroke:#6ea0dc;stroke-width:2.4}
@@ -56,14 +56,14 @@ figcaption .ev::before{background:#6ea0dc}
 .vlc-svg .v-wire{fill:none;stroke:#3f4856;stroke-width:2}
 .vlc-svg .v-wire.active{stroke:#6ea0dc;stroke-width:2.5}
 .vlc-svg .v-wire-ack{fill:none;stroke:#3f4856;stroke-width:2;stroke-dasharray:6 5}
-.vlc-svg .v-wire-ack.active{stroke:#d49a52;stroke-width:2.5}
+.vlc-svg .v-wire-ack.active{stroke:#a2b6ee;stroke-width:2.5}
 .vlc-svg .v-beam{fill:none;stroke:#6ea0dc;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 18;opacity:0}
 .vlc-svg .v-beam.on{opacity:1}
-.vlc-svg .v-beam-ack{fill:none;stroke:#d49a52;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 18;opacity:0}
+.vlc-svg .v-beam-ack{fill:none;stroke:#a2b6ee;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 18;opacity:0}
 .vlc-svg .v-beam-ack.on{opacity:1}
 .vlc-svg .v-cap{font:600 11px var(--mono);fill:#8fa6c2}
-.vlc-svg .v-cap.ack{fill:#d49a52}
-.vlc-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.vlc-svg .v-cap.ack{fill:#a2b6ee}
+.vlc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .vlc-step{border:1px solid var(--rule);background:var(--raise);color:var(--ink);border-radius:10px;padding:8px 8px;text-align:left;cursor:pointer;min-width:0;transition:border-color .18s ease,background .18s ease}
 .vlc-step:hover{border-color:#6ea0dc}
 .vlc-step:focus-visible{outline:2px solid #6ea0dc;outline-offset:2px}
@@ -84,11 +84,11 @@ figcaption .ev::before{background:#6ea0dc}
 .vlc-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
 .vlc-ch{border:1px solid var(--rule);border-radius:8px;padding:6px 3px;text-align:center;background:#101319;min-width:0}
 .vlc-ch.hi{border-color:rgba(110,160,220,.7);background:rgba(110,160,220,.14)}
-.vlc-ch.ack-hi{border-color:rgba(212,154,82,.8);background:rgba(212,154,82,.16)}
+.vlc-ch.ack-hi{border-color:rgba(162,182,238,.8);background:rgba(162,182,238,.16)}
 .vlc-ch .ch-n{display:block;font:600 10px var(--mono);color:#8fa6c2}
 .vlc-ch .ch-dot{display:block;width:10px;height:10px;border-radius:50%;margin:5px auto;background:#2a303a;border:1px solid #485160}
-.vlc-ch.hi .ch-dot{background:#f7d154;border-color:#ffe794;box-shadow:0 0 8px rgba(247,209,84,.65)}
-.vlc-ch.ack-hi .ch-dot{background:#d49a52;border-color:#f0c286;box-shadow:0 0 8px rgba(212,154,82,.65)}
+.vlc-ch.hi .ch-dot{background:#6ea0dc;border-color:#c4dcff;box-shadow:0 0 8px rgba(110,160,220,.65)}
+.vlc-ch.ack-hi .ch-dot{background:#a2b6ee;border-color:#d1ddff;box-shadow:0 0 8px rgba(162,182,238,.65)}
 .vlc-ch .ch-v{display:block;font:700 11.5px var(--mono);color:var(--ink)}
 .vlc-ch .ch-p{display:block;font:500 9.5px var(--mono);color:var(--ink2);margin-top:2px}
 .vlc-bits-foot{font-size:12px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
@@ -109,11 +109,11 @@ figcaption .ev::before{background:#6ea0dc}
 .vlc-static .vlc-svg .v-beam.on,.vlc-static .vlc-svg .v-beam-ack.on{animation:none!important}
 .vlc-static .vlc-btn,.vlc-static .vlc-step,.vlc-static .vlc-svg .v-node rect{transition:none!important}
 @media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.vlc-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.vlc-detail{grid-template-columns:1fr}}
-@media(max-width:600px){.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}.vlc-lab{padding:14px}.vlc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vlc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.vlc-stage-wrap{overflow-x:auto}.vlc-svg{min-width:640px}.cols,.cols3,.gal,.gal.two{grid-template-columns:1fr}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}.vlc-lab{padding:14px}.vlc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vlc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media print{.tool .seg,.tool input{display:none}.gal{grid-template-columns:repeat(3,1fr)}.cols3{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="icon" type="image/png" href="../../assets/hub/csw-mark.png">
-<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone9" media="screen">
+<link rel="stylesheet" href="../../assets/showroom/dark.css?v=tone10" media="screen">
 <style id="tone" media="screen">:root:not([data-theme=light]){--cobalt:#6ea0dc;--cy:#6ea0dc;--label:#6ea0dc;--tone:#6ea0dc;}</style>
 <script src="../../assets/showroom/brief-motion.js?v=3" defer></script>
 <link rel="stylesheet" href="../../assets/showroom/uh.css?v=1">
@@ -138,7 +138,7 @@ figcaption .ev::before{background:#6ea0dc}
   <div class="uh-txt">
    <div class="eyebrow">LuxBit · FPGA 가시광 통신 · 3인 팀 · Basys 3 · Verilog · MicroBlaze V · C · Vivado · Vitis</div>
    <h1>FPGA 보드 두 대가 빛으로 문자열을 전송하고 모터를 제어하는 장치</h1>
-   <p class="uh-sub">FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, 받은 문자열로 DC 모터를 움직입니다. 3인 팀 프로젝트이며, 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p>
+   <p class="uh-sub">FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, STOP ACK 종료 후 확정된 정상 FAN 명령으로 DC 모터를 제어합니다. 3인 팀 프로젝트이며, 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p>
   </div>
   <figure class="hfig"><div class="plate"><img class="zoomable" src="media/photo-system.jpg" alt="Basys 3 보드 두 대와 LED·조도 센서 회로로 구성한 LuxBit 실물" data-cap="전체 시스템 실물"></div><figcaption><i class="ev">실물</i><b>실물 사진.</b> 왼쪽과 오른쪽의 두 보드를 빛으로 연결했습니다.</figcaption></figure>
  </div>
@@ -149,14 +149,14 @@ figcaption .ev::before{background:#6ea0dc}
 <section class="scene" id="overview"><div class="wrap">
  <div class="lvl"><b>LEVEL 01</b>요약</div>
  <h2>무엇을, 왜 만들었나</h2>
- <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, 받은 문자열로 DC 모터를 제어하는 가시광 통신 장치입니다. 3인 팀 프로젝트에서 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ASCII 문자열 송수신, START·STOP 광 ACK, FND 표시, DC 모터 ON/OFF·PWM·방향 전환을 실물에서 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>통신 거리·비트 오류율·모터 회전수(RPM)는 측정하지 않았습니다. ACK 수신 극성은 핀 측정으로 추가 확인해야 합니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
+ <div class="grid4"><div class="card"><div class="kv">무엇을</div><p>FPGA 보드 두 대가 LED와 조도 센서(CdS)로 Master에서 Slave로 문자열을 전송하고 Slave에서 광 ACK를 반환하며, STOP ACK 종료 후 확정된 정상 FAN 명령으로 DC 모터를 제어하는 가시광 통신 장치입니다. 3인 팀 프로젝트에서 저는 <b>Slave RTL·수신 펌웨어, 수신 회로, 발표</b>를 맡았습니다.</p></div><div class="card"><div class="kv">확인한 것</div><p>ASCII 문자열 송수신, START·STOP 광 ACK, FND 표시, DC 모터 ON/OFF·PWM 듀티 명령·방향 전환 동작을 실물에서 확인했습니다.</p></div><div class="card"><div class="kv">다음에 확인할 것</div><p>통신 거리·비트 오류율·모터 회전수(RPM)는 측정하지 않았습니다. ACK 수신 극성은 핀 측정으로 추가 확인해야 합니다.</p></div><div class="card"><div class="kv">쓴 기술</div><ul class="tags"><li>Basys 3</li><li>Verilog</li><li>MicroBlaze V</li><li>C</li><li>Vivado</li><li>Vitis</li></ul></div></div>
 </div></section>
 
 <section class="scene dim" id="showcase"><div class="wrap"><div class="lvl"><b>LEVEL 02</b>구현</div><h2>어떻게 동작하나</h2>
 
 <div class="blk" id="vlc-flow">
  <h3>가시광 통신 단계별 신호 흐름</h3>
- <p>PC 터미널의 문자열이 8비트 병렬 빛 신호로 변환되어 CdS 수신 회로, Slave RTL, FND·DC 모터와 광 ACK 응답까지 이어지는 전체 과정을 단계별로 확인할 수 있습니다. 아래 사양과 타이밍은 LuxBit 프로토콜 V1.0 및 구현된 RTL·펌웨어 기준입니다.</p>
+ <p>원본 프로토콜 V1.0과 최종 Master·Slave 펌웨어의 시간 순서에 맞춰 IDLE → START → START ACK → DATA → STOP → STOP ACK → IDLE 복귀를 표시합니다. 아래 구성도는 데이터와 ACK의 물리 경로이고, 단계 버튼은 실제 프로토콜 순서입니다. 재생 속도는 설명용입니다.</p>
  <figure style="margin:18px 0 0">
   <div class="vlc-lab" id="vlcLab" aria-label="LuxBit 가시광 통신 신호 흐름 탐색기">
    <div class="vlc-top">
@@ -166,19 +166,23 @@ figcaption .ev::before{background:#6ea0dc}
      <button type="button" class="vlc-btn" data-msg="FAN ON" aria-pressed="false">FAN ON</button>
      <button type="button" class="vlc-btn" data-msg="FAN SPEED 70" aria-pressed="false">FAN SPEED 70</button>
      <button type="button" class="vlc-btn" data-msg="FAN CCW" aria-pressed="false">FAN CCW</button>
+     <button type="button" class="vlc-btn" data-msg="FAN OFF" aria-pressed="false">FAN OFF</button>
+     <button type="button" class="vlc-btn" data-msg="FAN CW" aria-pressed="false">FAN CW</button>
+     <button type="button" class="vlc-btn" data-msg="FAN STATUS" aria-pressed="false">FAN STATUS</button>
+     <button type="button" class="vlc-btn" data-msg="FAN SPEED 120" aria-pressed="false">FAN SPEED 120</button>
     </div>
     <div class="vlc-ctrl" role="group" aria-label="단계 재생 제어">
      <button type="button" class="vlc-btn" id="vlcPrev" aria-label="이전 단계">← 이전</button>
-     <button type="button" class="vlc-btn on" id="vlcPlay" aria-pressed="true">일시정지</button>
+     <button type="button" class="vlc-btn" id="vlcPlay" aria-pressed="false">자동 재생</button>
      <button type="button" class="vlc-btn" id="vlcNext" aria-label="다음 단계">다음 →</button>
     </div>
    </div>
-   <div class="vlc-stage-wrap">
-    <svg class="vlc-svg" viewBox="0 0 880 300" role="img" aria-label="Master 송신에서 LED 광 링크, CdS 수신 회로, Slave RTL, 펌웨어·FND·모터, 광 ACK 복귀까지의 6단계 신호 흐름도">
+   <div class="vlc-stage-wrap" tabindex="0" aria-label="구성도 · 작은 화면에서는 가로 스크롤">
+    <svg class="vlc-svg" viewBox="0 0 880 300" role="img" aria-label="Master의 DATA 전송 경로와 Slave의 역방향 광 ACK 경로를 나타내는 구성도">
      <defs>
       <marker id="vArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#6ea0dc"/></marker>
       <marker id="vArrDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#5b6678"/></marker>
-      <marker id="vArrAck" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#d49a52"/></marker>
+      <marker id="vArrAck" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#a2b6ee"/></marker>
      </defs>
      <!-- Top row: 1 -> 2 -> 3 -> 4 -> 5 -->
      <path id="vw12" class="v-wire" d="M168 88 L206 88" marker-end="url(#vArrDim)"/>
@@ -193,77 +197,80 @@ figcaption .ev::before{background:#6ea0dc}
      <path id="vb56" class="v-beam-ack" d="M632 218 L486 218"/>
      <path id="vw61" class="v-wire-ack" d="M320 218 L88 218 L88 136" marker-end="url(#vArrDim)"/>
      <path id="vb61" class="v-beam-ack" d="M320 218 L88 218 L88 140"/>
-     <text class="v-cap ack" x="204" y="206" text-anchor="middle">ACK 1ch 광 응답 (500 ms)</text>
+     <text class="v-cap ack" x="204" y="206" text-anchor="middle">← ACK 1ch · START / STOP 응답</text>
 
      <!-- Uniform step boxes (160x84) -->
-     <g class="v-node active" data-step="0" tabindex="0" role="button" aria-label="1단계: PC와 Master 펌웨어">
+     <g class="v-node active">
       <rect x="8" y="46" width="160" height="84" rx="10"/>
-      <text class="v-num" x="22" y="68">01 · MASTER FW</text>
+      <text class="v-num" x="22" y="68">MASTER FW</text>
       <text class="v-ttl" x="22" y="91">PC · UART 입력</text>
       <text class="v-sub" x="22" y="112">ASCII 0x20~0x7E</text>
      </g>
-     <g class="v-node" data-step="1" tabindex="0" role="button" aria-label="2단계: Master AXI GPIO와 LED 송신">
+     <g class="v-node">
       <rect x="206" y="46" width="160" height="84" rx="10"/>
-      <text class="v-num" x="220" y="68">02 · OPTICAL TX</text>
+      <text class="v-num" x="220" y="68">OPTICAL TX</text>
       <text class="v-ttl" x="220" y="91">AXI GPIO → LED</text>
       <text class="v-sub" x="220" y="112">OOK 8ch 병렬 출력</text>
      </g>
-     <g class="v-node" data-step="2" tabindex="0" role="button" aria-label="3단계: CdS와 2N7000 광 수신 회로">
+     <g class="v-node">
       <rect x="434" y="46" width="160" height="84" rx="10"/>
-      <text class="v-num" x="448" y="68">03 · OPTICAL RX</text>
+      <text class="v-num" x="448" y="68">OPTICAL RX</text>
       <text class="v-ttl" x="448" y="91">CdS + 2N7000</text>
       <text class="v-sub" x="448" y="112">R2 100kΩ · 반전 입력</text>
      </g>
-     <g class="v-node" data-step="3" tabindex="0" role="button" aria-label="4단계: Slave RTL 동기화와 레지스터">
+     <g class="v-node">
       <rect x="632" y="46" width="160" height="84" rx="10"/>
-      <text class="v-num" x="646" y="68">04 · SLAVE RTL</text>
+      <text class="v-num" x="646" y="68">SLAVE RTL</text>
       <text class="v-ttl" x="646" y="91">cds_rx · AXI Regs</text>
       <text class="v-sub" x="646" y="112">2단 FF · 10ms×2 필터</text>
      </g>
-     <g class="v-node" data-step="4" tabindex="0" role="button" aria-label="5단계: Slave FSM과 FND, 모터 제어">
+     <g class="v-node">
       <rect x="632" y="176" width="160" height="84" rx="10"/>
-      <text class="v-num" x="646" y="198">05 · SLAVE FW/OUT</text>
-      <text class="v-ttl" x="646" y="221">FSM · FND · Motor</text>
-      <text class="v-sub" x="646" y="242">1kHz PWM · 100ms DT</text>
+      <text class="v-num" x="646" y="198">SLAVE FW</text>
+      <text class="v-ttl" x="646" y="221">FSM · FND 표시</text>
+      <text class="v-sub" x="646" y="242">STOP ACK 뒤 명령</text>
      </g>
-     <g class="v-node" data-step="5" tabindex="0" role="button" aria-label="6단계: START와 STOP 광 ACK 핸드셰이크">
+     <g class="v-node">
       <rect x="320" y="176" width="160" height="84" rx="10"/>
-      <text class="v-num" x="334" y="198">06 · HANDSHAKE</text>
-      <text class="v-ttl" x="334" y="221">START·STOP ACK</text>
+      <text class="v-num" x="334" y="198">HANDSHAKE</text>
+      <text class="v-ttl" x="334" y="221">광 ACK 복귀</text>
       <text class="v-sub" x="334" y="242">ACK 500ms · 대기 3s</text>
      </g>
     </svg>
    </div>
-   <div class="vlc-steps" role="tablist" aria-label="통신 단계 선택">
-    <button type="button" class="vlc-step on" data-step="0" role="tab" aria-selected="true"><span>01</span><strong>PC · Master FW</strong></button>
-    <button type="button" class="vlc-step" data-step="1" role="tab" aria-selected="false"><span>02</span><strong>LED 8ch 송신</strong></button>
-    <button type="button" class="vlc-step" data-step="2" role="tab" aria-selected="false"><span>03</span><strong>CdS · 2N7000</strong></button>
-    <button type="button" class="vlc-step" data-step="3" role="tab" aria-selected="false"><span>04</span><strong>Slave RTL</strong></button>
-    <button type="button" class="vlc-step" data-step="4" role="tab" aria-selected="false"><span>05</span><strong>FSM · FND · 모터</strong></button>
-    <button type="button" class="vlc-step" data-step="5" role="tab" aria-selected="false"><span>06</span><strong>광 ACK 복귀</strong></button>
+   <div class="vlc-steps" role="group" aria-label="프로토콜 단계 선택">
+    <button type="button" class="vlc-step on" data-phase="0" aria-pressed="true"><span>01</span><strong>IDLE 0xFF</strong></button>
+    <button type="button" class="vlc-step" data-phase="1" aria-pressed="false"><span>02</span><strong>START 0x00</strong></button>
+    <button type="button" class="vlc-step" data-phase="2" aria-pressed="false"><span>03</span><strong>START ACK</strong></button>
+    <button type="button" class="vlc-step" data-phase="3" aria-pressed="false"><span>04</span><strong>ACK LOW</strong></button>
+    <button type="button" class="vlc-step" data-phase="4" aria-pressed="false"><span>05</span><strong>DATA 문자</strong></button>
+    <button type="button" class="vlc-step" data-phase="5" aria-pressed="false"><span>06</span><strong>STOP 0x00</strong></button>
+    <button type="button" class="vlc-step" data-phase="6" aria-pressed="false"><span>07</span><strong>STOP ACK</strong></button>
+    <button type="button" class="vlc-step" data-phase="7" aria-pressed="false"><span>08</span><strong>완료 / IDLE</strong></button>
    </div>
    <div class="vlc-detail">
     <div class="vlc-info" aria-live="polite">
-     <div class="vlc-info-head"><span class="tag" id="vlcTag">STEP 01 / 06</span><span class="time" id="vlcTime">대기 IDLE 0xFF → START 0x00</span></div>
-     <h4 id="vlcTitle">PC 터미널 입력과 Master 송신 준비</h4>
-     <p id="vlcDesc">PC UART에서 최대 64글자의 ASCII 문자열을 받아 허용 범위(0x20~0x7E)를 확인합니다. 송신 전에는 IDLE(0xFF, LED 모두 ON)을 유지하며, 전송 시작 시 START(0x00)를 출력합니다.</p>
-     <p class="vlc-note" id="vlcNote">선택 메시지: HELLO (5글자 · 이론 최소 3.5초 / 유효 11.4 bit/s)</p>
+     <div class="vlc-info-head"><span class="tag" id="vlcTag">1 / 12 · IDLE</span><span class="time" id="vlcTime">0xFF · ACK LED OFF</span></div>
+     <h4 id="vlcTitle">대기: DATA LED 8개 모두 켜짐</h4>
+     <p id="vlcDesc">Master는 0xFF를 출력합니다. Slave는 IDLE을 확인한 뒤 START를 기다립니다.</p>
+     <p class="vlc-note" id="vlcNote">선택: HELLO (5글자) · 두 ACK 유지시간만 포함한 이론 최소 3.5초, STOP 감지·센서 지연 제외.</p>
     </div>
     <div class="vlc-bits">
-     <div class="vlc-bits-hd"><b id="vlcSampleLbl">8비트 채널 상태 · 'H' (0x48)</b><span id="vlcBinLbl">0100 1000</span></div>
+     <div class="vlc-bits-hd"><b id="vlcSampleLbl">DATA 8비트 · IDLE (0xFF)</b><span id="vlcBinLbl">1111 1111</span></div>
      <div class="vlc-grid" id="vlcGrid" aria-label="8비트 DATA 채널과 1비트 ACK 채널 상태"></div>
-     <p class="vlc-bits-foot" id="vlcBitsFoot">왼쪽 bit 7 → 오른쪽 bit 0 (Slave FND 표시 순서). 2N7000 수신 회로는 빛이 들어오면 FPGA 핀을 LOW로 내리고, cds_rx가 이를 1로 복원합니다.</p>
+     <p class="vlc-bits-foot" id="vlcBitsFoot">DATA는 bit 7 → bit 0이며 Pin L/H는 Slave DATA 수신 핀의 반전 전 상태입니다. ACK 칸은 Slave ACK LED 상태이지 Master ACK 핀 해석값이 아닙니다. 표시 색은 설명용입니다.</p>
     </div>
    </div>
   </div>
-  <figcaption><i class="ev">설명용 그림</i><b>인터랙티브 신호 흐름도.</b> LuxBit 프로토콜 V1.0과 RTL·펌웨어 사양을 바탕으로 단계별 광 펄스와 8비트 채널 상태를 정리했습니다.</figcaption>
+  <noscript><p>프로토콜: IDLE 0xFF → START 0x00 → START ACK HIGH/LOW 확인 → 문자별 DATA 500 ms → STOP 0x00 → STOP ACK HIGH/LOW → 정상 프레임 확정 및 IDLE 복귀.</p></noscript>
+  <figcaption><i class="ev">설명용 그림</i><b>구성 경로와 시간 순서.</b> DATA는 오른쪽, ACK는 왼쪽으로 이동합니다. 단계 재생 속도는 실측이 아닙니다. <a href="https://github.com/KanghyuckMoon/Luxbit/blob/50e8a8f0185c24cf2d545aa912bc3536aaf14b47/docs/Protocol.md" target="_blank" rel="noopener">원본 프로토콜 V1.0</a> · <a href="https://github.com/KanghyuckMoon/Luxbit/blob/50e8a8f0185c24cf2d545aa912bc3536aaf14b47/master/firmware/luxbit_master_app/src/main.c" target="_blank" rel="noopener">Master 펌웨어</a> · <a href="https://github.com/KanghyuckMoon/Luxbit/blob/50e8a8f0185c24cf2d545aa912bc3536aaf14b47/slave/firmware/luxbit_sa/src/main.c" target="_blank" rel="noopener">Slave 펌웨어</a>.</figcaption>
  </figure>
 </div>
 
-<div class="blk" id="system"><h3>시스템 구조</h3><p>Master 보드가 PC에서 받은 글자를 LED로 내보내고, Slave 보드가 빛을 읽어 글자로 되돌립니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/system-architecture.svg" alt="Master와 Slave 보드, 광 링크 9채널, 모터 구동부의 연결도" loading="lazy" data-cap="설계 도식" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>설계 도식.</b> 두 보드와 9채널 광 링크, 모터 구동부의 전체 연결 구성입니다.</figcaption></figure><p>START와 STOP 신호에서는 받았다는 응답(ACK)을 최대 3초 기다립니다. 글자 구간은 ACK를 기다리지 않고 500 ms씩 보냅니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/protocol-timing.svg" alt="DATA와 ACK 신호의 시간 순서 파형" loading="lazy" data-cap="설명용 파형" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>파형.</b> START, DATA, STOP과 ACK 신호의 시간 순서를 설명합니다.</figcaption></figure></div>
+<div class="blk" id="system"><h3>시스템 구조</h3><p>Master 보드가 PC에서 받은 글자를 LED로 내보내고, Slave 보드가 빛을 읽어 글자로 되돌립니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/system-architecture.svg" alt="Master와 Slave 보드, 광 링크 9채널, 모터 구동부의 연결도" loading="lazy" data-cap="설계 도식" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>설계 도식.</b> 두 보드와 9채널 광 링크, 모터 구동부의 전체 연결 구성입니다.</figcaption></figure><p>START와 STOP에서는 각각 ACK HIGH와 LOW를 확인합니다(각각 최대 3초 대기). START ACK가 끝나야 문자별 500 ms DATA를 보내고, STOP ACK가 끝난 뒤 정상 메시지를 확정합니다. 글자별 ACK·오류 검출·재전송은 없습니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/protocol-timing.svg" alt="DATA와 ACK 신호의 시간 순서 파형" loading="lazy" data-cap="설명용 파형" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>파형.</b> START, DATA, STOP과 ACK 신호의 시간 순서를 설명합니다.</figcaption></figure></div>
 <div class="blk" id="mine"><h3>본인 담당: Slave와 회로</h3><p>센서 저항 변화를 2N7000으로 0과 1 신호로 바꾸고, FPGA에서 동기화하고 흔들림을 걸러 펌웨어가 읽습니다.</p><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/cds-receiver-comparison.svg" alt="CdS 수신 회로의 개선 전후 비교" loading="lazy" data-cap="회로 도식 (개선 전후)" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>회로 도식.</b> R2를 10 kΩ에서 100 kΩ으로 바꾼 개선 전후를 비교했습니다.</figcaption></figure><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/slave-rx-path.svg" alt="CdS에서 펌웨어까지의 신호 경로" loading="lazy" data-cap="CdS → 2N7000 → 동기화 → 필터 → REG16 → 펌웨어" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>수신 경로.</b> CdS → 2N7000 → 동기화 → 필터 → REG16 → 펌웨어 순서로 처리합니다.</figcaption></figure>
 <div class="cols"><div class="box"><span class="m">SLAVE FIRMWARE</span><h3>펌웨어</h3><ul><li>1 ms 타이머 인터럽트에서는 시각 값만 1씩 올립니다.</li><li>메인 루프에서는 멈추지 않고 정해진 시각이 됐는지만 확인합니다.</li><li>받은 문자열을 명령으로 해석하고 2 KB 대기열로 UART 로그를 출력합니다.</li></ul></div><div class="box"><span class="m">SLAVE RTL · CUSTOM AXI IP</span><h3>RTL (사용자 AXI IP)</h3><ul><li>수신 신호 처리(cds_rx): 10 ms마다 읽어 두 번 연속 같을 때만 출력을 갱신합니다.</li><li>레지스터 인터페이스(p2_axi_regs): 32비트 × 32개 레지스터로 CPU와 RTL을 연결합니다.</li><li>모터 구동(motor_drive): 1 kHz PWM을 생성하고, 방향 전환·정지 시 100 ms Dead Time을 둡니다.</li></ul></div></div><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/slave-fsm.svg" alt="Slave 수신 상태 머신" loading="lazy" data-cap="Slave 수신 상태 머신" style="width:100%"></div><figcaption><i class="ev">설명용 그림</i><b>상태 머신.</b> Slave 펌웨어의 수신 상태 전이입니다.</figcaption></figure><figure style="margin:20px 0"><div class="plate" style="background:#fff;overflow-x:auto"><img class="zoomable" src="media/slave-bd.png" alt="Slave Vivado Block Design" loading="lazy" data-cap="Slave Vivado Block Design" style="width:100%"></div><figcaption><i class="ev">실행 기록</i><b>Block Design.</b> Slave의 Vivado 구성 화면입니다.</figcaption></figure></div>
-<div class="blk" id="demo"><h3>실물 시연</h3><p>실제 장치를 촬영한 영상입니다(소리 없음).</p><div class="gal"><figure><video src="media/demo-text.mp4" poster="media/demo-text.jpg" controls muted playsinline preload="none" aria-label="문자열 송수신 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>문자열 송수신.</b> 두 보드가 글자를 주고받는 영상입니다.</figcaption></figure><figure><video src="media/demo-handshake.mp4" poster="media/demo-handshake.jpg" controls muted playsinline preload="none" aria-label="START·STOP 핸드셰이크 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>핸드셰이크.</b> START와 STOP을 주고받는 영상입니다.</figcaption></figure><figure><video src="media/demo-fnd.mp4" poster="media/demo-fnd.jpg" controls muted playsinline preload="none" aria-label="FND 실시간 표시 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>FND 표시.</b> 받은 글자를 실시간으로 표시합니다.</figcaption></figure><figure><video src="media/demo-onoff.mp4" poster="media/demo-onoff.jpg" controls muted playsinline preload="none" aria-label="모터 ON / OFF 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>모터 ON / OFF.</b> 받은 명령으로 모터를 켜고 끕니다.</figcaption></figure><figure><video src="media/demo-speed.mp4" poster="media/demo-speed.jpg" controls muted playsinline preload="none" aria-label="PWM 듀티 변경 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>PWM 듀티.</b> 명령으로 모터 속도를 바꿉니다.</figcaption></figure><figure><video src="media/demo-direction.mp4" poster="media/demo-direction.jpg" controls muted playsinline preload="none" aria-label="회전 방향 전환 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>회전 방향.</b> 명령으로 모터 방향을 바꿉니다.</figcaption></figure></div></div>
+<div class="blk" id="demo"><h3>실물 시연</h3><p>실제 장치를 촬영한 영상입니다(소리 없음).</p><div class="gal"><figure><video src="media/demo-text.mp4" poster="media/demo-text.jpg" controls muted playsinline preload="none" aria-label="문자열 송수신 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>문자열 송수신.</b> 두 보드가 글자를 주고받는 영상입니다.</figcaption></figure><figure><video src="media/demo-handshake.mp4" poster="media/demo-handshake.jpg" controls muted playsinline preload="none" aria-label="START·STOP 핸드셰이크 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>핸드셰이크.</b> START와 STOP을 주고받는 영상입니다.</figcaption></figure><figure><video src="media/demo-fnd.mp4" poster="media/demo-fnd.jpg" controls muted playsinline preload="none" aria-label="FND 실시간 표시 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>FND 표시.</b> 받은 글자를 실시간으로 표시합니다.</figcaption></figure><figure><video src="media/demo-onoff.mp4" poster="media/demo-onoff.jpg" controls muted playsinline preload="none" aria-label="모터 ON / OFF 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>모터 ON / OFF.</b> 받은 명령으로 모터를 켜고 끕니다.</figcaption></figure><figure><video src="media/demo-speed.mp4" poster="media/demo-speed.jpg" controls muted playsinline preload="none" aria-label="PWM 듀티 변경 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>PWM 듀티.</b> 명령으로 PWM 듀티 설정을 바꿉니다. 회전수(RPM)는 측정하지 않았습니다.</figcaption></figure><figure><video src="media/demo-direction.mp4" poster="media/demo-direction.jpg" controls muted playsinline preload="none" aria-label="회전 방향 전환 실물 영상" style="width:100%;border-radius:var(--r)"></video><figcaption><i class="ev">실물</i><b>회전 방향.</b> 명령으로 모터 방향을 바꿉니다.</figcaption></figure></div></div>
 <div class="blk" id="web"><h3>웹 발표 자료와 스마트폰 리모컨</h3><p>정지된 슬라이드만으로는 비트 변화가 모터로 이어지는 과정을 설명하기 어려웠습니다. 값을 바꾸면 바로 반응하는 웹 발표 자료를 만들었습니다. 이 웹 발표 자료와 스마트폰 리모컨은 AI 도구로 제작했습니다.</p>
 <div class="gal two"><figure><img class="zoomable" src="media/web-arch.jpg" alt="웹 발표 자료의 시스템 아키텍처 장면" loading="lazy" data-cap="글자 하나가 8개 채널로 가는 장면"><figcaption><i class="ev">설명용 그림</i><b>8개 채널.</b> 글자 하나가 8개 채널로 나뉘는 장면입니다.</figcaption></figure><figure><img class="zoomable" src="media/web-link.jpg" alt="웹 발표 자료의 8비트 병렬 전송 장면" loading="lazy" data-cap="비트마다 LED, 센서, 반전 값을 보여 주는 장면"><figcaption><i class="ev">설명용 그림</i><b>비트 처리.</b> 비트마다 LED, 센서, 반전 값을 보여 줍니다.</figcaption></figure><figure><img class="zoomable" src="media/web-regs.jpg" alt="웹 발표 자료의 모터 제어 레지스터 장면" loading="lazy" data-cap="명령에 따라 레지스터 비트가 바뀌는 장면"><figcaption><i class="ev">설명용 그림</i><b>레지스터.</b> 명령에 따라 비트가 바뀌는 장면입니다.</figcaption></figure><figure><img class="zoomable" src="media/web-rtl.jpg" alt="웹 발표 자료의 RTL 파형 장면" loading="lazy" data-cap="PWM과 100 ms Dead Time 파형 장면"><figcaption><i class="ev">설명용 그림</i><b>PWM 파형.</b> 100 ms Dead Time을 보여 주는 장면입니다.</figcaption></figure></div>
 <div class="cols"><div class="box"><span class="m">WEB DECK</span><h3>구성</h3><ul><li>핵심 25장면과 질의응답용 보조 15장면으로 구성했습니다.</li><li>외부 라이브러리 없이 HTML · CSS · JavaScript · SVG · Canvas로 구현했습니다.</li><li>설치와 인터넷 연결 없이 브라우저에서 바로 실행할 수 있습니다.</li></ul></div><div class="box"><span class="m">MOBILE REMOTE</span><h3>스마트폰 리모컨</h3><ul><li>같은 핫스팟의 스마트폰 브라우저로 접속하며 별도 앱 설치가 필요 없습니다.</li><li>Node.js 서버와 Server-Sent Events로 발표 화면과 실시간 연결했습니다.</li><li>장면별 전용 버튼·슬라이더와 발표자 대본 수정·저장 기능을 넣었습니다.</li></ul></div></div>
@@ -278,7 +285,7 @@ figcaption .ev::before{background:#6ea0dc}
 <div class="blk" id="limits"><h3>검증된 범위와 근거</h3><div class="cols"><div class="box yes"><span class="m">VERIFIED · 실물</span><h3>실물 및 영상 분석</h3><ul><li><code>HELLO LUXBIT</code> 12바이트 문자열 송수신과 START·STOP 광 ACK 완료를 실물 UART 로그에서 확인했습니다.</li><li>FND 실시간 표시(왼쪽 bit 7)와 DC 모터 ON/OFF · PWM 듀티(30~100%) · 방향 전환(CW/CCW)을 실물 영상과 로그로 확인했습니다.</li><li><code>HELLO</code> 핸드셰이크 영상(30 fps, ±33 ms) 프레임 분석에서 글자 간격 약 0.5초, START~IDLE 약 3.5초(유효 약 11.4 bit/s)를 확인했습니다.</li></ul></div><div class="box yes"><span class="m">VERIFIED · RTL 시뮬레이션</span><h3>Vivado xsim 2024.2</h3><ul><li><code>cds_rx</code> 7개 항목 통과(극성 반전, 2회 연속 일치 필터, 짧은 노이즈 무시).</li><li><code>p2_axi_regs</code> 11개 항목 통과(읽기·쓰기, 비트 위치, 읽기 전용, 바이트 쓰기).</li><li><code>motor_drive</code> 6개 항목 통과(1 kHz PWM, 듀티 70%, 방향 전환 시 100 ms Dead Time, IN1·IN2 동시 1 방지).</li></ul></div></div></div>
 </div>
 <div class="uh-cat" id="uh-c5"><h2>다음에 개선할 점</h2>
-<div class="box no"><span class="m">UNVERIFIED · 한계</span><ul><li>통신 거리, 비트 오류율, 반복 성공률, 실제 CdS 저항·Gate 전압, 모터 회전수(RPM)는 측정하지 않았습니다.</li><li>영상 분석에서 Master가 ACK 소등 약 0.25초 전에 IDLE로 복귀하는 현상이 관찰되었으며, ACK 수신 회로의 실제 극성은 핀 측정으로 추가 확인해야 합니다.</li><li>글자 단위 확인, CRC 오류 검출, 재전송 기능은 구현하지 않았습니다.</li></ul></div>
+<div class="box no"><span class="m">UNVERIFIED · 한계</span><ul><li>통신 거리, 비트 오류율, 반복 성공률, 실제 CdS 저항·Gate 전압, 모터 회전수(RPM)와 실물 PWM·Dead Time은 측정하지 않았습니다.</li><li>영상 분석에서 Master가 ACK 소등 약 0.25초 전에 IDLE로 복귀하는 현상이 관찰되었으며, ACK 수신 회로의 실제 극성은 핀 측정으로 추가 확인해야 합니다.</li><li>글자 단위 확인, CRC 오류 검출, 재전송 기능은 구현하지 않았습니다.</li></ul></div>
 </div>
 <div class="uh-cat" id="uh-c6"><h2>담당</h2>
 <div class="cols"><div class="box"><span class="m">본인 담당 (최상원)</span><h3>Slave 보드 · 수신 회로 · 발표</h3><ul><li>Slave RTL(<code>cds_rx</code>, <code>p2_axi_regs</code>, <code>motor_drive</code>, <code>fnd_scan_controller</code>) 및 비차단 수신 펌웨어 구현</li><li>CdS + 2N7000 수신 회로 감도 개선(R2 10 kΩ → 100 kΩ) 및 골판지 차광 구조 제작</li><li>발표 진행 및 인터랙티브 웹 발표 자료·스마트폰 리모컨 구성(웹 발표 도구·리모컨은 AI로 제작)</li></ul></div><div class="box"><span class="m">팀 협업 (3인 팀)</span><h3>역할 경계</h3><ul><li>Master 보드(송신부 Block Design, <code>usleep</code> 기반 송신 펌웨어, DATA LED 송신부)는 팀원이 담당했습니다.</li><li>두 보드 통합 테스트와 실물 시연 촬영을 함께 진행했습니다.</li></ul></div></div>
@@ -291,192 +298,79 @@ figcaption .ev::before{background:#6ea0dc}
 const lb=document.getElementById('lb');document.querySelectorAll('.zoomable').forEach(i=>{i.tabIndex=0;const o=()=>{document.getElementById('lbImg').src=i.src;document.getElementById('lbImg').alt=i.alt;document.getElementById('lbCap').textContent=i.dataset.cap||'';lb.classList.add('on');document.getElementById('lbX').focus()};i.addEventListener('click',o);i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})});
 const cl=()=>lb.classList.remove('on');document.getElementById('lbX').onclick=cl;lb.addEventListener('click',e=>{if(e.target===lb)cl()});addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 
+
 (function(){
-  const lab=document.getElementById('vlcLab');
-  if(!lab)return;
-  const isStatic=new URLSearchParams(location.search).has('static');
-  const reduced=Boolean(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const noMotion=isStatic||reduced;
+  const lab=document.getElementById('vlcLab'); if(!lab)return;
+  const noMotion=new URLSearchParams(location.search).has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(noMotion)document.documentElement.classList.add('vlc-static');
-
   const MSGS={
-    'HELLO':{text:'HELLO',ch:'H',code:0x48,len:5,minSec:'3.5초',eff:'11.4 bit/s',outcome:'텍스트 메시지([INFO] Text message)로 출력되며 모터 상태는 바꾸지 않습니다. 실물 핸드셰이크 영상 분석에서 START~IDLE 약 3.5초를 확인했습니다.'},
-    'FAN ON':{text:'FAN ON',ch:'F',code:0x46,len:6,minSec:'4.0초',eff:'12.0 bit/s',outcome:'초기 설정(CW, PWM 50%)으로 L298N을 구동합니다. 실물 시연과 Slave UART 로그([OK] FAN ON)로 확인했습니다.'},
-    'FAN SPEED 70':{text:'FAN SPEED 70',ch:'7',code:0x37,len:12,minSec:'7.0초',eff:'13.7 bit/s',outcome:'motor_drive의 1 kHz PWM 듀티를 70%로 변경합니다. 실물 영상(30·50·70·100%)과 시뮬레이션으로 확인했습니다.'},
-    'FAN CCW':{text:'FAN CCW',ch:'C',code:0x43,len:7,minSec:'4.5초',eff:'12.4 bit/s',outcome:'방향 전환 시 모든 출력을 끄고 100 ms Dead Time을 둔 뒤 CCW로 구동합니다. 실물 로그와 시뮬레이션으로 확인했습니다.'}
+    'HELLO':'일반 문자열은 Slave UART에 표시되며 모터를 변경하지 않습니다.',
+    'FAN ON':'현재 저장된 방향·듀티로 구동합니다. 초기값은 CW·50%이고 듀티가 0이면 정지합니다.',
+    'FAN OFF':'모터를 정지합니다.',
+    'FAN CW':'CW 방향을 설정합니다. 반대 방향 구동 중이면 100 ms 출력 차단 후 전환하며 정지 중이면 설정만 저장합니다.',
+    'FAN CCW':'CCW 방향을 설정합니다. 반대 방향 구동 중이면 100 ms 출력 차단 후 전환하며 정지 중이면 설정만 저장합니다.',
+    'FAN SPEED 70':'듀티 설정을 70%로 바꿉니다. 구동 중이면 적용하고 정지 중이면 설정만 저장합니다. RPM 값이 아닙니다.',
+    'FAN STATUS':'현재 구동 상태·듀티·방향을 Slave UART에 표시합니다. 광 ACK로 정보를 돌려보내지 않습니다.',
+    'FAN SPEED 120':'허용 범위(정수 0~100%)를 벗어나므로 오류를 Slave UART에 출력하고 기존 설정을 유지합니다.'
   };
-
-  const STAGES=[
-    {
-      tag:'STEP 01 / 06 · MASTER FW',
-      time:'IDLE 0xFF → START 0x00',
-      title:'PC 터미널 입력과 Master 송신 준비',
-      desc:'PC UART에서 최대 64글자의 ASCII 문자열(0x20~0x7E)을 받습니다. 대기 중에는 IDLE(0xFF, LED 모두 ON)을 유지해 8채널 정렬을 확인할 수 있고, 송신 시작 시 START(0x00)를 출력합니다.',
-      wires:['vw12'],beams:[],ack:false,mode:'idle'
-    },
-    {
-      tag:'STEP 02 / 06 · OPTICAL TX',
-      time:'글자당 500 ms · OOK 8ch',
-      title:'Master AXI GPIO와 LED 8채널 광 펄스 송신',
-      desc:'AXI GPIO 하위 8비트(xlslice)가 노란색 LED 8개를 OOK 방식으로 구동합니다. 비트 1이면 LED를 켜고 0이면 끄며, 글자마다 ACK를 기다리지 않고 500 ms씩 연속 출력합니다.',
-      wires:['vw12','vw23'],beams:['vb23'],ack:false,mode:'char'
-    },
-    {
-      tag:'STEP 03 / 06 · OPTICAL RX',
-      time:'R2 100 kΩ · 반전 입력',
-      title:'CdS 조도 센서 + 2N7000 광 수신 회로',
-      desc:'LED 빛이 닿으면 CdS 저항이 낮아져 Gate 전압이 올라가고 2N7000이 켜져 FPGA 핀이 LOW로 내려갑니다. R2를 100 kΩ으로 높여 감도를 개선하고 골판지로 인접 채널 빛을 차단했습니다.',
-      wires:['vw23','vw34'],beams:['vb23'],ack:false,mode:'char'
-    },
-    {
-      tag:'STEP 04 / 06 · SLAVE RTL',
-      time:'2단 FF · 10 ms × 2회 일치',
-      title:'Slave RTL 동기화·필터링(cds_rx)과 AXI 레지스터',
-      desc:'cds_rx가 100 MHz 2단 플립플롭으로 동기화한 뒤 반전 극성을 복원(빛=1)하고, 10 ms 간격으로 2회 연속 같을 때만 갱신합니다(안정화 약 10~20 ms, 계산값). 결과는 p2_axi_regs(REG16)에 기록됩니다.',
-      wires:['vw34','vw45'],beams:[],ack:false,mode:'char'
-    },
-    {
-      tag:'STEP 05 / 06 · SLAVE FW/OUT',
-      time:'ACK LOW + 250 ms 첫 샘플 · 500 ms 주기',
-      title:'Slave FSM 샘플링, FND 표시 및 DC 모터 구동',
-      desc:'1 ms 타이머 인터럽트를 기준으로 ACK LOW + 250 ms에 첫 글자를 읽고 이후 500 ms마다 샘플링합니다. FND(4 ms 스캔, 왼쪽 bit 7)에 실시간 표시하며, STOP 확정 후 FAN 명령이면 motor_drive(1 kHz PWM, 100 ms Dead Time)를 제어합니다.',
-      wires:['vw45'],beams:[],ack:false,mode:'char'
-    },
-    {
-      tag:'STEP 06 / 06 · HANDSHAKE',
-      time:'ACK LED 500 ms · Master 최대 3초 대기',
-      title:'START·STOP 광 ACK 핸드셰이크 복귀',
-      desc:'Slave가 START 또는 STOP(0x00)을 감지하면 ACK LED를 500 ms 동안 켭니다. Master는 1 ms 간격으로 최대 3초간 ACK를 확인한 뒤 DATA 송신 또는 IDLE(0xFF)로 복귀합니다.',
-      wires:['vw56','vw61'],beams:['vb56','vb61'],ack:true,mode:'ack'
-    }
+  const forward=['vw12','vw23','vw34','vw45'], back=['vw56','vw61'];
+  const phaseDefs=[
+    {k:'IDLE', title:'대기: DATA LED 8개 모두 켜짐',desc:'Master는 0xFF를 출력합니다. Slave는 IDLE을 확인한 뒤 START를 기다립니다.',time:'0xFF · ACK LED OFF',val:0xFF,roles:[0,1],wires:[],beams:[],ack:false},
+    {k:'START',title:'시작 요청: DATA LED 8개 모두 끔',desc:'Master가 0x00을 내보내고 Slave가 이를 시작 신호로 해석합니다. 아직 문자를 보내지 않습니다.',time:'0x00 · ACK HIGH 대기',val:0,roles:[0,1,2,3,4],wires:forward,beams:['vb23'],ack:false},
+    {k:'START ACK',title:'Slave가 시작을 확인: 광 ACK LED 켜짐',desc:'Slave는 ACK LED를 500 ms 켭니다. Master는 ACK HIGH 확인 뒤 500 ms 더 유지하고 ACK LOW를 기다립니다. HIGH와 LOW 각각 대기 제한 3초입니다.',time:'ACK LED 500 ms · DATA 0x00',val:0,roles:[0,4,5],wires:back,beams:['vb56','vb61'],ack:true},
+    {k:'ACK LOW',title:'START ACK 종료: 이제 데이터 전송 가능',desc:'Slave가 ACK LED를 끕니다. 이 시점을 기준으로 250 ms 뒤 첫 글자를 샘플링하도록 예약하고, Master는 ACK LOW 확인 후 첫 글자를 보냅니다.',time:'시작 ACK LOW · 첫 샘플 +250 ms',val:0,roles:[0,4,5],wires:[],beams:[],ack:false},
+    {k:'DATA',title:'문자 전송',desc:'문자별 500 ms 동안 ASCII 8비트 병렬 OOK 신호를 유지합니다. 글자별 ACK는 없습니다. Slave는 첫 샘플 이후 500 ms마다 읽습니다. 같은 글자가 연속되어도 시간으로 구분합니다. FND는 수신 비트 값의 변화를 표시합니다.',time:'500 ms/글자 · ACK LED OFF',roles:[0,1,2,3,4],wires:forward,beams:['vb23'],ack:false},
+    {k:'STOP',title:'종료 요청: DATA 0x00',desc:'Master가 0x00을 출력하고 ACK HIGH를 기다립니다. Slave는 수신 중 다음 샘플에서 0x00을 만나면 종료로 해석합니다.',time:'0x00 · STOP 감지',val:0,roles:[0,1,2,3,4],wires:forward,beams:['vb23'],ack:false},
+    {k:'STOP ACK',title:'Slave가 종료를 확인: ACK LED 켜짐',desc:'Slave는 ACK LED를 500 ms 켭니다. 이 응답은 STOP 수신을 의미할 뿐, 글자 내용의 정확성이나 명령 성공을 보증하지 않습니다.',time:'ACK LED 500 ms · DATA 0x00',val:0,roles:[0,4,5],wires:back,beams:['vb56','vb61'],ack:true},
+    {k:'완료 / IDLE',title:'ACK LOW 이후 정상 프레임 확정',desc:'Slave는 ACK를 끈 뒤 정상 프레임을 확정해 FAN 명령이면 실행합니다. Master는 ACK LOW를 확인하고 0xFF로 돌아가며, Slave는 다시 IDLE을 확인해야 다음 START를 받습니다.',time:'0xFF 복귀 · ACK LED OFF',val:0xFF,roles:[0,4],wires:[],beams:[],ack:false}
   ];
-
-  let curMsg='HELLO';
-  let curStep=0;
-  let playing=!noMotion;
-  let inView=true;
-  let timer=null;
-
-  const nodes=[].slice.call(lab.querySelectorAll('.v-node'));
-  const tabs=[].slice.call(lab.querySelectorAll('.vlc-step'));
-  const msgBtns=[].slice.call(lab.querySelectorAll('[data-msg]'));
-  const playBtn=document.getElementById('vlcPlay');
-  const prevBtn=document.getElementById('vlcPrev');
-  const nextBtn=document.getElementById('vlcNext');
-  const elTag=document.getElementById('vlcTag');
-  const elTime=document.getElementById('vlcTime');
-  const elTitle=document.getElementById('vlcTitle');
-  const elDesc=document.getElementById('vlcDesc');
-  const elNote=document.getElementById('vlcNote');
-  const elSampleLbl=document.getElementById('vlcSampleLbl');
-  const elBinLbl=document.getElementById('vlcBinLbl');
-  const elGrid=document.getElementById('vlcGrid');
-  const allWires=['vw12','vw23','vw34','vw45','vw56','vw61'];
-  const allBeams=['vb23','vb56','vb61'];
-
-  function renderBits(stage,m){
-    let val=m.code,lbl="'"+m.ch+"' (0x"+m.code.toString(16).toUpperCase().padStart(2,'0')+")";
-    let ackOn=false;
-    if(stage.mode==='idle'){val=0xFF;lbl='IDLE (0xFF · LED 모두 ON)';}
-    else if(stage.mode==='ack'){val=0x00;lbl='START / STOP (0x00) + ACK ON';ackOn=true;}
-    const bin=val.toString(2).padStart(8,'0');
-    elSampleLbl.textContent='8비트 채널 상태 · '+lbl;
-    elBinLbl.textContent=bin.slice(0,4)+' '+bin.slice(4);
-    elGrid.textContent='';
+  let curMsg='HELLO',frames=[],cur=0,playing=false,timer=null,inView=true;
+  const nodes=[...lab.querySelectorAll('.v-node')],tabs=[...lab.querySelectorAll('.vlc-step')],msgBtns=[...lab.querySelectorAll('[data-msg]')];
+  const $=id=>document.getElementById(id), playBtn=$('vlcPlay'),prevBtn=$('vlcPrev'),nextBtn=$('vlcNext');
+  const allWires=[...forward,...back], allBeams=['vb23','vb56','vb61'];
+  function makeFrames(msg){
+    const out=[];
+    phaseDefs.forEach((s,phase)=>{
+      if(phase===4) [...msg].forEach((ch,i)=>out.push({...s,phase,val:ch.charCodeAt(0),ch,i,total:msg.length}));
+      else out.push({...s,phase});
+    }); return out;
+  }
+  function renderBits(s){
+    const val=s.val,bin=val.toString(2).padStart(8,'0'), hx=val.toString(16).toUpperCase().padStart(2,'0');
+    $('vlcSampleLbl').textContent='DATA 8비트 · '+(s.phase===4?'글자 '+(s.i+1)+'/'+s.total+' '+(s.ch===' '?'(공백)':String.fromCharCode(39)+s.ch+String.fromCharCode(39))+' (0x'+hx+')':s.k+' (0x'+hx+')');
+    $('vlcBinLbl').textContent=bin.slice(0,4)+' '+bin.slice(4);
+    const grid=$('vlcGrid');grid.replaceChildren();
     for(let i=0;i<8;i++){
-      const bit=bin[i]==='1';
-      const bIdx=7-i;
-      const d=document.createElement('div');
-      d.className='vlc-ch'+(bit?' hi':'');
-      d.innerHTML='<span class="ch-n">b'+bIdx+'</span><span class="ch-dot" aria-hidden="true"></span><span class="ch-v">'+(bit?'1':'0')+'</span><span class="ch-p">Pin '+(bit?'L':'H')+'</span>';
-      elGrid.appendChild(d);
+      const bit=bin[i]==='1',d=document.createElement('div');d.className='vlc-ch'+(bit?' hi':'');
+      [['ch-n','b'+(7-i)],['ch-dot',''],['ch-v',bit?'1':'0'],['ch-p','Pin '+(bit?'L':'H')]].forEach(([cls,t])=>{let e=document.createElement('span');e.className=cls;e.textContent=t;if(cls==='ch-dot')e.setAttribute('aria-hidden','true');d.append(e)});grid.append(d);
     }
-    const ackEl=document.createElement('div');
-    ackEl.className='vlc-ch'+(ackOn?' ack-hi':'');
-    ackEl.innerHTML='<span class="ch-n">ACK</span><span class="ch-dot" aria-hidden="true"></span><span class="ch-v">'+(ackOn?'ON':'OFF')+'</span><span class="ch-p">'+(ackOn?'500ms':'대기')+'</span>';
-    elGrid.appendChild(ackEl);
+    const ack=document.createElement('div');ack.className='vlc-ch'+(s.ack?' ack-hi':'');
+    [['ch-n','ACK'],['ch-dot',''],['ch-v',s.ack?'ON':'OFF'],['ch-p','LED']].forEach(([cls,t])=>{let e=document.createElement('span');e.className=cls;e.textContent=t;if(cls==='ch-dot')e.setAttribute('aria-hidden','true');ack.append(e)});grid.append(ack);
   }
-
   function render(){
-    const s=STAGES[curStep];
-    const m=MSGS[curMsg];
-    nodes.forEach((n,i)=>n.classList.toggle('active',i===curStep));
-    tabs.forEach((t,i)=>{
-      const on=i===curStep;
-      t.classList.toggle('on',on);
-      t.setAttribute('aria-selected',String(on));
-    });
-    allWires.forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el)return;
-      const active=s.wires.indexOf(id)!==-1;
-      el.classList.toggle('active',active);
-      if(id==='vw56'||id==='vw61')el.setAttribute('marker-end',active?'url(#vArrAck)':'url(#vArrDim)');
-      else el.setAttribute('marker-end',active?'url(#vArr)':'url(#vArrDim)');
-    });
-    allBeams.forEach(id=>{
-      const el=document.getElementById(id);
-      if(el)el.classList.toggle('on',s.beams.indexOf(id)!==-1);
-    });
-    elTag.textContent=s.tag;
-    elTime.textContent=s.time;
-    elTitle.textContent=s.title;
-    elDesc.textContent=s.desc;
-    elNote.textContent=curStep===4?('명령 결과 ('+m.text+'): '+m.outcome):('선택 메시지: '+m.text+' ('+m.len+'글자 · 이론 최소 '+m.minSec+' / 유효 '+m.eff+')');
-    renderBits(s,m);
-    if(noMotion){
-      playBtn.textContent='정적 모드';
-      playBtn.classList.remove('on');
-      playBtn.setAttribute('aria-pressed','false');
-      playBtn.disabled=true;
-    }else{
-      playBtn.textContent=playing?'일시정지':'자동 재생';
-      playBtn.classList.toggle('on',playing);
-      playBtn.setAttribute('aria-pressed',String(playing));
-    }
+    const s=frames[cur]; if(!s)return;
+    nodes.forEach((n,i)=>n.classList.toggle('active',s.roles.includes(i)));
+    tabs.forEach((t,i)=>{let on=i===s.phase;t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));});
+    allWires.forEach(id=>{const el=$(id);if(!el)return;const active=s.wires.includes(id);el.classList.toggle('active',active);el.setAttribute('marker-end',active?(back.includes(id)?'url(#vArrAck)':'url(#vArr)'):'url(#vArrDim)');});
+    allBeams.forEach(id=>{const e=$(id);if(e)e.classList.toggle('on',s.beams.includes(id));});
+    $('vlcTag').textContent=(cur+1)+' / '+frames.length+' · '+s.k;
+    $('vlcTime').textContent=s.time;
+    $('vlcTitle').textContent=s.phase===4? s.title+' '+(s.i+1)+' / '+s.total : s.title;
+    $('vlcDesc').textContent=s.desc;
+    const min=curMsg.length*.5+1;
+    $('vlcNote').textContent=s.phase===7?'정상 메시지라면: '+MSGS[curMsg]:'선택: '+curMsg+' ('+curMsg.length+'글자) · 두 ACK 유지시간만 포함한 이론 최소 '+min.toFixed(1)+'초 ('+(8*curMsg.length/min).toFixed(1)+' bit/s), STOP 감지·센서 지연 제외.';
+    renderBits(s);prevBtn.disabled=cur===0;nextBtn.disabled=cur===frames.length-1;
+    playBtn.textContent=noMotion?'정적 모드':playing?'일시정지':'자동 재생';playBtn.disabled=noMotion;playBtn.classList.toggle('on',playing);playBtn.setAttribute('aria-pressed',String(playing));
   }
-
-  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
-  function syncTimer(){
-    stopTimer();
-    if(playing&&!noMotion&&inView){
-      timer=setInterval(()=>{curStep=(curStep+1)%STAGES.length;render();},3200);
-    }
-  }
-  function setStep(idx,fromUser){
-    curStep=(idx+STAGES.length)%STAGES.length;
-    if(fromUser){playing=false;syncTimer();}
-    render();
-  }
-
-  nodes.forEach((n,i)=>{
-    n.addEventListener('click',()=>setStep(i,true));
-    n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setStep(i,true);}});
-  });
-  tabs.forEach((t,i)=>t.addEventListener('click',()=>setStep(i,true)));
-  prevBtn.addEventListener('click',()=>setStep(curStep-1,true));
-  nextBtn.addEventListener('click',()=>setStep(curStep+1,true));
-  playBtn.addEventListener('click',()=>{
-    if(noMotion){setStep(curStep+1,true);return;}
-    playing=!playing;
-    render();
-    syncTimer();
-  });
-  msgBtns.forEach(b=>b.addEventListener('click',()=>{
-    curMsg=b.dataset.msg;
-    msgBtns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
-    render();
-  }));
-
-  if('IntersectionObserver' in window&&!noMotion){
-    const io=new IntersectionObserver(es=>{
-      inView=es.some(e=>e.isIntersecting);
-      syncTimer();
-    },{threshold:0.15});
-    io.observe(lab);
-  }
-  render();
-  syncTimer();
+  function stop(){if(timer){clearInterval(timer);timer=null;}playing=false;}
+  function syncTimer(){if(timer){clearInterval(timer);timer=null;}if(playing&&!noMotion&&inView)timer=setInterval(()=>{if(cur<frames.length-1){cur++;if(cur===frames.length-1)stop();render();}else{stop();render();}},1400);}
+  function go(i){stop();cur=Math.max(0,Math.min(frames.length-1,i));render();}
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>go(frames.findIndex(s=>s.phase===i))));
+  prevBtn.addEventListener('click',()=>go(cur-1));nextBtn.addEventListener('click',()=>go(cur+1));
+  playBtn.addEventListener('click',()=>{if(noMotion)return;if(playing)stop();else {if(cur===frames.length-1)cur=0;playing=true;syncTimer();}render();});
+  msgBtns.forEach(b=>b.addEventListener('click',()=>{curMsg=b.dataset.msg;frames=makeFrames(curMsg);msgBtns.forEach(x=>{let on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});go(0);}));
+  if('IntersectionObserver'in window&&!noMotion)new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);syncTimer();},{threshold:.15}).observe(lab);
+  frames=makeFrames(curMsg);render();
 })();
 </script>
 </body>

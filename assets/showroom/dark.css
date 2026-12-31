@@ -12,7 +12,7 @@
 :root:not([data-theme=light]) .lsteps li:not(.on){opacity:.85}
 :root:not([data-theme=light]) .bytes{row-gap:20px}
 
-/* 공통 어두운 색 기준 (쇼룸과 같음). 강조색은 프로젝트별로 그대로 둔다. */
+/* 공통 어두운 색 기준. 의미 있는 판정·상태 색은 유지한다. */
 :root:not([data-theme=light]){
 --bg:#000;--stage:#000;--bg2:#0d0d0f;--panel:#141416;--card:#141416;--raise:#1d1d1f;
 --rule:#323236;--line:#323236;--ink:#f5f5f7;--ink2:#a1a1a8}
@@ -40,11 +40,11 @@ main .hero h1:not(:has(+ .hero-sub code)){font-size:clamp(30px,3.6vw,50px)!impor
 .stats dd{font-size:clamp(20px,2.1vw,27px);white-space:nowrap}
 .hero .stats dd b{white-space:nowrap}
 
-/* ---------- 강조색: 스틸 블루, 제조·실물 하드웨어 라벨만 구리색 ---------- */
+/* ---------- 공통 강조색: 스틸 블루 (모든 프로젝트 LEVEL·eyebrow) ---------- */
 html[data-g]{--tone:#6ea0dc;--label:#6ea0dc}
-html[data-hw]{--label:#d49a52}
+html[data-hw]{--label:#6ea0dc}
 html[data-g][data-theme=light]{--tone:#2b5f9e;--label:#2b5f9e}
-html[data-hw][data-theme=light]{--label:#8a5312}
+html[data-hw][data-theme=light]{--label:#2b5f9e}
 :root:not([data-theme=light])[data-g] main .hero h1 :is(span,em){color:var(--tone)!important;-webkit-text-fill-color:currentColor}
 :root:not([data-theme=light])[data-g] main :is(.lvl b,.eyebrow){color:var(--label)}
 :root:not([data-theme=light])[data-g] main .lvl b{border-color:var(--label);background:color-mix(in srgb,var(--label) 14%,transparent)}
@@ -70,3 +70,11 @@ html[data-hw][data-theme=light]{--label:#8a5312}
 .hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage)>figure.stage{margin:0;max-width:none}
 .hero>.wrap:not(.hero-grid):has(>.hero-txt+figure.stage) h1{word-break:keep-all}
 }
+
+/* 공통 LEVEL 라벨: 기존 일반 상세 페이지 규격 */
+html[data-g] main .lvl{font:600 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--ink2);margin-bottom:12px;text-transform:uppercase}
+html[data-g] main .lvl b{display:inline-block;padding:3px 9px;border-radius:3px;margin-right:10px;font:700 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--label);background:color-mix(in srgb,var(--label) 14%,transparent);border-color:var(--label)}
+html[data-g] main .eyebrow{color:var(--label)}
+
+/* 동일 LEVEL 헤딩 크기와 줄 간격 (공통 상세 페이지 기준) */
+html[data-g] main .lvl+h2{font-size:clamp(26px,3.6vw,42px);font-weight:760;line-height:1.16;margin:0 0 14px;letter-spacing:-.035em;text-wrap:balance}

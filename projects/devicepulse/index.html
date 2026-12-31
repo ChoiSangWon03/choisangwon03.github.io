@@ -26,7 +26,7 @@
 .hero h1{max-width:20ch}
 .hero .lead{margin-top:14px}
 .hero .plate{background:#0c0d0f}
-.hero .plate img,.shots .plate img{height:auto;object-fit:contain}
+.hero .plate img,.shots .plate img{height:auto;object-fit:contain}@media screen{.hero .hfig .plate img{aspect-ratio:1140/830;width:100%;height:auto;object-fit:contain}}
 .scope{border:1px solid var(--verm);background:var(--verm-bg);border-radius:var(--r);padding:14px 18px;margin-top:var(--s5);font-size:15px}
 .scope b{color:var(--verm)}
 .spec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:var(--s6)}
@@ -135,7 +135,7 @@ article h2+p{color:var(--ink2);max-width:66ch}
   </div>
   <figure class="hfig">
     <div class="plate"><img class="zoomable" src="media/fleet-overview.jpg" width="1140" height="830" alt="DevicePulse 전체 장치 화면: 장치 5대의 상태 집계와 장치 카드" data-cap="전체 장치 화면. 시뮬레이션 데이터입니다. 실제 장치에서 수집한 값이 아닙니다."></div>
-    <figcaption><span class="simtag">시뮬레이션</span> <b>전체 장치 화면.</b> 가상 장치 5대의 현재 상태입니다(시뮬레이션 데이터).</figcaption>
+    <figcaption><span class="simtag">시뮬레이션</span> <b>전체 장치 화면.</b> 가상 장치 5대의 현재 상태입니다(시뮬레이션 데이터). <span>· 실행 기록 <a href="media/fleet-overview.jpg" target="_blank" rel="noopener">전체 원본 화면 보기</a></span></figcaption>
    </figure>
  </div>
  <dl class="uh-stats"><div><dt>가상 장치 (시뮬레이션)</dt><dd>5</dd></div><div><dt>서버 판정 상태</dt><dd>4</dd></div><div><dt>REST 엔드포인트</dt><dd>6</dd></div><div><dt>pytest 통과</dt><dd>12/12</dd></div></dl>
